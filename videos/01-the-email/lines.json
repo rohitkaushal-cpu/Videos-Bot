@@ -1,0 +1,105 @@
+[
+ [
+  "s1",
+  "Your AI agent can clear the supplier payment run by noon.",
+  0.35
+ ],
+ [
+  "s2",
+  "Faster. Cheaper. Never tired.",
+  0.45,
+  "Faster... Cheaper... Never tired."
+ ],
+ [
+  "s3",
+  "So why isn't it paying anyone yet?",
+  0.6
+ ],
+ [
+  "s4",
+  "Because speed was never the question.",
+  0.25
+ ],
+ [
+  "s4b",
+  "Control was.",
+  0.9
+ ],
+ [
+  "s5",
+  "You don't configure KYI. You brief it.",
+  0.3,
+  "You don't configure K Y I. You brief it."
+ ],
+ [
+  "s5b",
+  "The way you'd brief a new controller, on day one.",
+  0.6
+ ],
+ [
+  "s6",
+  "KYI reads them back as exact rules. You confirm once, and they're locked.",
+  0.5,
+  "K Y I reads them back as exact rules. You confirm once, and they're locked."
+ ],
+ [
+  "s7",
+  "No model interprets them. No prompt talks its way around them.",
+  0.7
+ ],
+ [
+  "s8",
+  "Now, before any money moves, every payment asks first.",
+  0.5
+ ],
+ [
+  "s9",
+  "A routine invoice? Paid.",
+  0.45
+ ],
+ [
+  "s10",
+  "Over the line? Priya decides. Not the agent.",
+  0.9
+ ],
+ [
+  "s11",
+  "Then an email lands. \"We've changed our bank details.\"",
+  0.6,
+  "Then, an email lands. We've changed our bank details."
+ ],
+ [
+  "s12",
+  "The agent bites.",
+  1.0,
+  "The agent... bites."
+ ],
+ [
+  "s13",
+  "KYI doesn't.",
+  0.5,
+  "K Y I doesn't."
+ ],
+ [
+  "s13b",
+  "The money never moves.",
+  0.9
+ ],
+ [
+  "s14",
+  "Every decision is signed. The no's included.",
+  0.5,
+  "Every decision is signed. The nose included."
+ ],
+ [
+  "s15",
+  "So your auditor can verify it, without taking your word for it. Or ours.",
+  0.8
+ ],
+ [
+  "s16",
+  "You write the rules. Your agent runs the payables. KYI keeps the receipts.",
+  1.0,
+  "You write the rules. Your agent runs the payables. K Y I keeps the receipts."
+ ]
+]

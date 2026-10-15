@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Device screens</title>
+<style>
+@font-face { font-family: Figtree; src: url(../../../brand/fonts/Figtree-Variable.ttf); font-weight: 300 900; }
+@font-face { font-family: JBM; src: url(../../../brand/fonts/JetBrainsMono-Variable.ttf); font-weight: 100 800; }
+:root { --bg: #0A0A0A; --surf: #141414; --line: #2E2E2E; --ink: #F4F4F5; --muted: #C4C4C4; --subtle: #8A8A8A; --brand: #72E3AD; --deny: #F2735E; --ask: #F2C14E; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Figtree, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; overflow: hidden; }
+.mono { font-family: JBM, monospace; }
+/* phone: 900 x 1950 */
+#phone { width: 900px; height: 1950px; position: relative; background: radial-gradient(ellipse 90% 60% at 50% 30%, #13201A 0%, #0A0A0A 70%); display: none; }
+#phone .sb { display: flex; justify-content: space-between; padding: 44px 64px 0; font-size: 34px; font-weight: 600; }
+#phone .hd { display: flex; align-items: center; gap: 18px; padding: 70px 64px 0; font-size: 40px; font-weight: 700; }
+#phone .hd .lbl { margin-left: auto; font-family: JBM; font-size: 22px; letter-spacing: .14em; color: var(--subtle); font-weight: 500; }
+#card { position: absolute; left: 40px; right: 40px; top: 250px; bottom: 120px; background: var(--surf); border: 1.5px solid var(--line); border-radius: 44px; padding: 54px 52px 52px; }
+#card .tag { display: inline-flex; gap: 12px; align-items: center; font-family: JBM; font-size: 34px; letter-spacing: .1em; color: var(--ask); background: rgba(242,193,78,.12); padding: 12px 22px; border-radius: 999px; }
+#card .amt { font-size: 196px; font-weight: 700; letter-spacing: -.035em; margin-top: 36px; line-height: 1; }
+#card .who { font-size: 54px; color: var(--muted); margin-top: 22px; }
+#card .rows { margin-top: 44px; border-top: 1.5px solid var(--line); }
+#card .r { display: flex; justify-content: space-between; padding: 34px 0; border-bottom: 1.5px solid var(--line); font-size: 48px; }
+#card .r span:first-child { font-family: JBM; font-size: 32px; letter-spacing: .1em; color: var(--subtle); align-self: center; }
+#btns { display: flex; gap: 26px; position: absolute; left: 52px; right: 52px; bottom: 56px; }
+#btns div { flex: 1; text-align: center; padding: 54px 0; border-radius: 999px; font-size: 58px; font-weight: 700; }
+#bno { border: 2px solid var(--line); color: var(--muted); }
+#byes { background: var(--brand); color: #0A0A0A; }
+#done { position: absolute; left: 48px; right: 48px; top: 300px; text-align: center; padding-top: 220px; display: none; }
+#done .big { width: 380px; height: 380px; margin: 0 auto; border-radius: 50%; background: var(--brand); display: grid; place-items: center; box-shadow: 0 0 140px rgba(114,227,173,.45); }
+#done h1 { font-size: 140px; font-weight: 700; margin-top: 80px; letter-spacing: -.03em; }
+#done p { font-size: 56px; color: var(--muted); margin-top: 22px; }
+#done .rc { margin-top: 80px; font-family: JBM; font-size: 40px; color: var(--subtle); }
+#tap { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: rgba(255,255,255,.35); display: none; }
+/* laptop: 1600 x 1000 */
+#laptop { width: 1600px; height: 1000px; position: relative; background: #0D0D0D; display: none; }
+#laptop .bar { height: 64px; background: #161616; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 0 26px; }
+#laptop .bar i { width: 16px; height: 16px; border-radius: 50%; background: #3A3A3A; display: inline-block; }
+#laptop .url { margin-left: 30px; flex: 1; max-width: 760px; height: 38px; border-radius: 10px; background: #0A0A0A; border: 1px solid var(--line); font-family: JBM; font-size: 18px; color: var(--subtle); display: flex; align-items: center; padding: 0 18px; }
+#laptop .main { padding: 50px 80px; }
+#laptop h1 { font-size: 84px; font-weight: 700; letter-spacing: -.025em; display: flex; align-items: center; gap: 22px; }
+#laptop .sub { font-size: 34px; color: var(--subtle); margin-top: 10px; }
+#laptop .inp { margin-top: 34px; height: 110px; border: 2px solid var(--brand); border-radius: 18px; display: flex; align-items: center; padding: 0 30px; font-family: JBM; font-size: 48px; background: #111; }
+#laptop .res { margin-top: 38px; border: 1px solid var(--line); border-radius: 20px; background: var(--surf); padding: 34px 40px; display: none; }
+#laptop .ok { display: flex; align-items: center; gap: 22px; font-size: 64px; font-weight: 700; color: var(--brand); }
+#laptop .kv { margin-top: 18px; font-family: JBM; font-size: 40px; line-height: 1.5; line-height: 1.75; color: var(--ink); }
+#laptop .kv .k { color: var(--subtle); }
+#laptop .kv .d { color: var(--deny); }
+#laptop .spin { font-family: JBM; font-size: 40px; color: var(--muted); margin-top: 38px; display: none; }
+</style>
+</head>
+<body>
+<div id="phone">
+  <div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div>
+  <div class="hd"><svg width="58" height="54" viewBox="0 0 30 28" class="mk"></svg>KYI<span class="lbl">APPROVALS</span></div>
+  <div id="card">
+    <span class="tag">● ASK A HUMAN</span>
+    <div class="amt">$18,500</div>
+    <div class="who">Kestrel Logistics · INV-1043</div>
+    <div class="rows">
+      <div class="r"><span>RULE</span><b>limit</b></div>
+      <div class="r"><span>LINE</span><b>above $10,000</b></div>
+      
+    </div>
+    <div id="btns"><div id="bno">Decline</div><div id="byes">Approve</div></div>
+  </div>
+  <div id="done"><div class="big"><svg width="150" height="150" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#0A0A0A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1>Approved</h1><p>by Priya · payments officer</p><div class="rc">signed receipt 0x41d0…5be2</div></div>
+  <div id="tap"></div>
+</div>
+
+<div id="laptop">
+  <div class="bar"><i></i><i></i><i></i><div class="url">receipt auditor · open source</div></div>
+  <div class="main">
+    <h1><svg width="62" height="58" viewBox="0 0 30 28" class="mk"></svg>Verify a KYI receipt</h1>
+    <div class="sub">Check the signature yourself.</div>
+    <div class="inp"><span id="typed"></span><span id="car" style="display:inline-block;width:3px;height:40px;background:#72E3AD;margin-left:3px"></span></div>
+    <div class="spin" id="spin">Verifying signature…</div>
+    <div class="res" id="res">
+      <div class="ok"><svg width="54" height="54" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#72E3AD"/><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="#0A0A0A" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Signature valid</div>
+      <div class="kv"><span class="k">decision:</span> <span class="d">deny</span><br><span class="k">rule:</span> <span class="d">bank_change</span><br><span class="k">passed:</span> supplier, amount, invoice<br><span class="k">version:</span> 1</div>
+    </div>
+  </div>
+</div>
+
+<script src="logo.js"></script>
+<script>
+const LG = window.LOGO, $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (k) => 1 - Math.pow(1 - k, 3);
+document.querySelectorAll('.mk').forEach(s => s.innerHTML = `<path d="${LG.tri}" fill="#3ECF8E"/><path d="${LG.triLight}" fill="#68F4B5"/>` + LG.tiles.map(d => `<path d="${d}" fill="#3ECF8E"/>`).join(''));
+const P = new URLSearchParams(location.search), MODE = P.get('s') || 'phone';
+const TAP = parseFloat(P.get('tap') || '0.75');
+$('#' + MODE).style.display = 'block';
+window.render = (t) => {
+  if (MODE === 'phone') {
+    const ci = eo(prog(t, 0, .35));
+    $('#card').style.transform = `translateY(${(1 - ci) * 80}px)`; $('#card').style.opacity = ci;
+    const press = prog(t, TAP - .08, TAP + .1);
+    $('#byes').style.transform = `scale(${1 - .06 * Math.sin(press * Math.PI)})`;
+    $('#byes').style.filter = press > 0 && press < 1 ? 'brightness(1.15)' : '';
+    const tp = prog(t, TAP - .05, TAP + .35);
+    Object.assign($('#tap').style, { display: tp > 0 && tp < 1 ? 'block' : 'none', left: '660px', top: '1640px', opacity: 1 - tp, transform: `scale(${.5 + tp})` });
+    const d = eo(prog(t, TAP + .25, TAP + .6));
+    $('#card').style.display = d < 1 ? 'block' : 'none';
+    $('#card').style.opacity = ci * (1 - d);
+    $('#done').style.display = d > 0 ? 'block' : 'none';
+    $('#done').style.opacity = d; $('#done').style.transform = `scale(${.94 + .06 * d})`;
+  } else {
+    const id = '0x2b91…4e08', n = Math.round(id.length * prog(t, .15, .85));
+    $('#typed').textContent = id.slice(0, n);
+    $('#car').style.opacity = Math.floor(t * 2.4) % 2 ? .2 : 1;
+    $('#spin').style.display = t > 1.0 && t < 1.55 ? 'block' : 'none';
+    const r = eo(prog(t, 1.55, 1.95)); $('#res').style.display = r > 0 ? 'block' : 'none';
+    $('#res').style.opacity = r; $('#res').style.transform = `translateY(${(1 - r) * 30}px)`;
+  }
+};
+window.render(0);
+</script>
+</body>
+</html>

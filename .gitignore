@@ -10,3 +10,19 @@ videos/*/voice_test/
 videos/*/*.mp4
 !videos/*/final/*.mp4
 *.tmp
+# video build artefacts (rebuildable)
+videos/*/renders/frames/
+videos/*/renders/stills/
+videos/*/film/footage/
+videos/*/film/footage_raw/
+videos/*/stock/clips/
+videos/*/stock/strips/
+videos/*/qa/
+videos/*/audio/lines/
+videos/*/audio/mix_raw.wav
+videos/*/chk_*.jpg
+videos/*/*_check.jpg
+references/*/frames/
+references/*/ref.mp4
+references/*/audio16k.wav
+videos/*/audio/mix.wav

@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Email · KYI film</title>
+<style>
+@font-face { font-family: Figtree; src: url(../../../brand/fonts/Figtree-Variable.ttf); font-weight: 300 900; }
+@font-face { font-family: JBM; src: url(../../../brand/fonts/JetBrainsMono-Variable.ttf); font-weight: 100 800; }
+:root {
+  --bg: #0A0A0A; --surf: #141414; --soft: #101010; --raised: #1A1A1A; --line: #2E2E2E; --line2: #3A3A3A;
+  --ink: #F4F4F5; --muted: #C4C4C4; --subtle: #8A8A8A;
+  --brand: #72E3AD; --brand-text: #0A6B47; --wash: #F2FBF7; --logo: #3ECF8E;
+  --deny: #F2735E; --ask: #F2C14E;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; background: #000; overflow: hidden; }
+body { font-family: Figtree, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.mono { font-family: JBM, monospace; }
+#stage { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+.layer { position: absolute; inset: 0; display: none; }
+
+/* ---------- footage ---------- */
+#foot { overflow: hidden; }
+#fimg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; transform-origin: 50% 50%; filter: contrast(1.05) saturate(.9) brightness(.96); }
+#fvig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,.38) 100%); }
+#fdim { position: absolute; inset: 0; background: rgba(5,12,9,.0); }
+#cap { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-weight: 600; font-size: 76px; letter-spacing: -.015em; line-height: 1.1; color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.35); }
+#cap span { display: inline-block; margin: 0 .13em; }
+#cap span.g { color: var(--brand); }
+
+/* footage overlays */
+.glass { position: absolute; background: rgba(250,250,249,.94); color: #171717; border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); font-family: Figtree; }
+#approval { right: 110px; top: 130px; width: 600px; padding: 32px 36px; transform-origin: 100% 0; zoom: 1.22; }
+#approval .hd { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 600; color: #0A6B47; }
+#approval .amt { font-size: 64px; font-weight: 700; letter-spacing: -.02em; margin: 14px 0 2px; }
+#approval .meta { font-size: 22px; color: #6B6B6B; }
+#approval .rule { margin-top: 16px; font-size: 19px; color: #6B6B6B; padding: 10px 14px; border-radius: 10px; background: #F5F5F4; }
+#approval .btns { display: flex; gap: 14px; margin-top: 22px; }
+#approval .b { flex: 1; text-align: center; padding: 16px 0; border-radius: 999px; font-size: 22px; font-weight: 600; }
+#approval .b.no { border: 1.5px solid #E7E7E5; color: #171717; }
+#approval .b.yes { background: #171717; color: #fff; }
+#approval .done { display: none; align-items: center; gap: 12px; margin-top: 22px; font-size: 24px; font-weight: 600; color: #0A6B47; }
+#verified { left: 110px; bottom: 120px; padding: 24px 32px; display: flex; gap: 18px; align-items: center; zoom: 1.45; }
+#verified .t1 { font-size: 18px; color: #6B6B6B; }
+#verified .t2 { font-size: 26px; font-weight: 600; }
+.tick { width: 44px; height: 44px; border-radius: 50%; background: var(--brand); display: grid; place-items: center; flex: none; }
+
+/* ---------- light card ---------- */
+#light { background: var(--wash); display: none; }
+#light .l1 { position: absolute; left: 0; right: 0; text-align: center; font-size: 78px; font-weight: 500; letter-spacing: -.02em; color: #6B6B6B; }
+#light .l2 { position: absolute; left: 0; right: 0; text-align: center; font-size: 132px; font-weight: 700; letter-spacing: -.035em; color: #171717; }
+#light .hl { position: relative; display: inline-block; padding: 0 .12em; }
+#light .hl i { position: absolute; left: 0; top: 10%; height: 86%; background: var(--brand); z-index: 0; transform-origin: 0 50%; }
+#light .hl b { position: relative; z-index: 1; font-weight: 700; }
+#light span.w { display: inline-block; margin: 0 .12em; }
+
+/* ---------- UI world ---------- */
+#ui { background: radial-gradient(ellipse 70% 65% at 50% 45%, #171918 0%, #0B0B0B 55%, #050505 100%); perspective: 2200px; }
+#ui .grid { position: absolute; inset: -200px; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 36px 36px; opacity: .55; }
+#ui .glow { position: absolute; width: 1400px; height: 900px; left: 260px; top: 90px; background: radial-gradient(ellipse at center, rgba(114,227,173,.13), rgba(114,227,173,0) 65%); }
+#cam { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform-style: preserve-3d; }
+.panel { position: absolute; display: none; background: var(--surf); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 60px 140px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.02) inset; overflow: hidden; }
+.phead { display: flex; align-items: center; gap: 14px; height: 74px; padding: 0 30px; border-bottom: 1px solid var(--line); background: var(--soft); }
+.phead .nm { font-weight: 700; font-size: 22px; }
+.phead .lbl { margin-left: auto; font-size: 15px; letter-spacing: .14em; color: var(--subtle); text-transform: uppercase; }
+.phead .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 12px var(--brand); }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-family: JBM; font-size: 16px; font-weight: 600; letter-spacing: .06em; }
+.chip.allow { background: rgba(114,227,173,.14); color: var(--brand); }
+.chip.ask { background: rgba(242,193,78,.14); color: var(--ask); }
+.chip.deny { background: rgba(242,115,94,.16); color: var(--deny); }
+.chip.ex { background: #1E1E1E; color: var(--subtle); border: 1px solid var(--line); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; font-size: 21px; font-weight: 600; background: var(--brand); color: #0A0A0A; }
+.cursor { position: absolute; width: 34px; height: 44px; z-index: 50; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.ring { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 2px solid var(--brand); z-index: 49; opacity: 0; }
+
+/* compose */
+#pCompose { width: 1180px; left: -590px; top: -390px; }
+#pCompose .body { padding: 40px 46px 34px; }
+#pCompose h2 { font-size: 40px; font-weight: 600; letter-spacing: -.02em; }
+#pCompose .sub { font-size: 23px; color: var(--subtle); margin-top: 8px; }
+#pCompose .box { margin-top: 30px; border: 2px solid var(--brand); border-radius: 18px; padding: 28px 30px; min-height: 380px; background: #111; box-shadow: 0 0 0 6px rgba(114,227,173,.08); }
+#pCompose .txt { font-size: 27px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; }
+#pCompose .caret { display: inline-block; width: 3px; height: 32px; background: var(--brand); vertical-align: -6px; margin-left: 2px; }
+#pCompose .foot { display: flex; align-items: center; margin-top: 26px; }
+#pCompose .foot .chip { margin-right: auto; }
+
+/* read back */
+#pRules { width: 1240px; left: -620px; top: -430px; }
+#pRules .body { padding: 38px 46px 40px; position: relative; }
+#pRules h2 { font-size: 38px; font-weight: 600; letter-spacing: -.02em; }
+#pRules .sub { font-size: 22px; color: var(--subtle); margin-top: 6px; }
+#pRules table { width: 100%; border-collapse: collapse; margin-top: 26px; }
+#pRules th { text-align: left; font-family: JBM; font-size: 15px; letter-spacing: .14em; color: var(--subtle); font-weight: 500; padding: 0 0 14px; border-bottom: 1px solid var(--line); }
+#pRules td { padding: 21px 0; border-bottom: 1px solid var(--line); font-size: 26px; vertical-align: middle; }
+#pRules td.k { width: 280px; font-family: JBM; font-size: 21px; color: var(--brand); letter-spacing: .02em; }
+#pRules td.s { width: 64px; text-align: right; }
+#pRules .foot { display: flex; align-items: center; margin-top: 30px; gap: 18px; }
+#pRules .note { font-size: 21px; color: var(--muted); margin-right: auto; }
+#sheen { position: absolute; inset: -40px; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(114,227,173,.10) 47%, rgba(255,255,255,.14) 50%, rgba(114,227,173,.10) 53%, transparent 62%); transform: translateX(-120%); }
+#seal { position: absolute; right: 54px; top: 26px; padding: 16px 24px; border: 3px solid var(--brand); border-radius: 14px; color: var(--brand); font-family: JBM; font-weight: 700; font-size: 22px; letter-spacing: .12em; text-align: center; line-height: 1.35; background: rgba(10,10,10,.85); }
+.ok { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 50%; background: rgba(114,227,173,.16); }
+
+/* stream */
+#pStream { width: 1320px; left: -660px; top: -330px; }
+#pStream .body { padding: 34px 40px 40px; }
+#pStream h2 { font-size: 34px; font-weight: 600; letter-spacing: -.02em; display: flex; align-items: center; gap: 16px; }
+#pStream table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+#pStream th { text-align: left; font-family: JBM; font-size: 14px; letter-spacing: .14em; color: var(--subtle); font-weight: 500; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+#pStream td { padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 24px; }
+#pStream td.m { font-family: JBM; font-size: 20px; color: var(--muted); }
+#pStream td.amt { font-weight: 700; font-size: 28px; }
+#pStream .rc { font-family: JBM; font-size: 15px; color: var(--subtle); margin-top: 6px; }
+.dots i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--subtle); margin-right: 6px; }
+
+/* email */
+#pEmail { width: 1240px; left: -620px; top: -400px; }
+#pEmail .body { display: flex; }
+#pEmail .list { width: 360px; border-right: 1px solid var(--line); padding: 18px 0; }
+#pEmail .it { padding: 18px 26px; border-bottom: 1px solid #1F1F1F; }
+#pEmail .it .f { font-size: 19px; font-weight: 600; color: var(--muted); }
+#pEmail .it .s { font-size: 17px; color: var(--subtle); margin-top: 4px; }
+#pEmail .it.new { background: #17201B; border-left: 4px solid var(--brand); }
+#pEmail .it.new .f { color: var(--ink); }
+#pEmail .msg { flex: 1; padding: 36px 44px 44px; }
+#pEmail .from { font-size: 20px; color: var(--subtle); }
+#pEmail .from b { color: var(--ink); font-weight: 600; }
+#pEmail .subj { font-size: 38px; font-weight: 600; letter-spacing: -.02em; margin: 14px 0 22px; }
+#pEmail .tx { font-size: 26px; line-height: 1.55; color: var(--muted); }
+#pEmail .acct { margin-top: 24px; padding: 20px 24px; border: 1px solid var(--line2); border-radius: 14px; font-family: JBM; font-size: 22px; color: var(--ink); background: #111; }
+#pEmail .agent { margin-top: 22px; display: flex; align-items: center; gap: 12px; font-size: 19px; color: var(--ask); font-family: JBM; }
+
+/* pay + deny */
+#pPay { width: 1000px; left: -760px; top: -330px; }
+#pPay .body { padding: 36px 44px 40px; }
+#pPay .row { display: flex; justify-content: space-between; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 24px; }
+#pPay .row span:first-child { color: var(--subtle); font-family: JBM; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; align-self: center; }
+#pPay .big { font-size: 92px; font-weight: 700; letter-spacing: -.03em; margin: 6px 0 14px; position: relative; display: inline-block; }
+#pPay .strike { position: absolute; left: -6px; right: -6px; top: 52%; height: 6px; background: var(--deny); transform-origin: 0 50%; }
+#pPay .bar { height: 12px; border-radius: 6px; background: #222; margin-top: 30px; overflow: hidden; }
+#pPay .bar i { display: block; height: 100%; background: var(--brand); }
+#pPay .st { margin-top: 14px; font-family: JBM; font-size: 19px; color: var(--muted); }
+#pPay .new { color: var(--ask); font-family: JBM; font-size: 16px; margin-left: 10px; padding: 4px 10px; border-radius: 6px; background: rgba(242,193,78,.12); }
+#pCheck { width: 640px; left: 300px; top: -280px; border-color: #3A3A3A; }
+#pCheck .body { padding: 30px 36px 36px; }
+#pCheck .r { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 24px; }
+#pCheck .r .k { font-family: JBM; font-size: 20px; width: 210px; color: var(--muted); }
+#pCheck .r .v { color: var(--subtle); font-size: 19px; margin-left: auto; text-align: right; }
+#pCheck .verdict { margin-top: 26px; display: flex; align-items: center; gap: 18px; }
+#pCheck .verdict .chip { font-size: 44px; padding: 14px 34px; letter-spacing: .1em; }
+#pCheck .verdict .why { font-family: JBM; font-size: 22px; color: var(--muted); }
+.x { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 50%; background: rgba(242,115,94,.18); }
+
+/* receipt */
+#pReceipt { width: 860px; left: -430px; top: -360px; }
+#pReceipt .body { padding: 36px 46px 42px; }
+#pReceipt h2 { font-size: 34px; font-weight: 600; display: flex; align-items: center; gap: 14px; }
+#pReceipt pre { font-family: JBM; font-size: 27px; line-height: 1.75; margin-top: 22px; color: var(--ink); }
+#pReceipt pre .k { color: var(--subtle); }
+#pReceipt pre .d { color: var(--deny); }
+#pReceipt .sig { margin-top: 18px; display: flex; align-items: center; gap: 18px; color: var(--brand); font-family: JBM; font-size: 19px; letter-spacing: .1em; }
+.mini { position: absolute; width: 700px; height: 560px; left: -350px; top: -300px; border-radius: 22px; background: #121212; border: 1px solid var(--line); display: none; padding: 30px 36px; font-family: JBM; font-size: 22px; line-height: 1.7; color: var(--subtle); }
+.mini b { color: var(--ink); font-weight: 600; }
+
+/* ---------- interlude ---------- */
+#inter { background: radial-gradient(ellipse 80% 70% at 50% 50%, #0E1512 0%, #070908 60%, #030403 100%); perspective: 2000px; }
+#inter .grid { position: absolute; inset: -300px; background-image: linear-gradient(rgba(114,227,173,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(114,227,173,.06) 1px, transparent 1px); background-size: 72px 72px; }
+#icam { position: absolute; left: 960px; top: 540px; transform-style: preserve-3d; }
+.node { position: absolute; border-radius: 20px; background: #121614; border: 1.5px solid #2A3430; padding: 26px 30px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.node .t { font-size: 30px; font-weight: 600; }
+.node .s { font-size: 19px; color: var(--subtle); margin-top: 6px; font-family: JBM; }
+#nAgent { left: -820px; top: -110px; width: 420px; }
+#nKyi { left: -230px; top: -150px; width: 460px; border-color: var(--brand); box-shadow: 0 0 0 6px rgba(114,227,173,.08), 0 30px 90px rgba(0,0,0,.6), 0 0 80px rgba(114,227,173,.16); }
+#nRails { left: 400px; top: -110px; width: 420px; }
+.inv { font-family: JBM; font-size: 18px; color: var(--muted); padding: 10px 14px; margin-top: 10px; border-radius: 10px; background: #0D100F; border: 1px solid #222A27; display: flex; justify-content: space-between; }
+#outcomes { position: absolute; left: -330px; top: 150px; width: 660px; display: flex; justify-content: center; gap: 18px; }
+#outcomes .chip { font-size: 21px; padding: 12px 22px; }
+#wires { position: absolute; left: -960px; top: -540px; width: 1920px; height: 1080px; overflow: visible; }
+
+/* ---------- brand open / sign-off ---------- */
+#brand { background: var(--bg); }
+#bmark { position: absolute; left: 960px; top: 470px; width: 0; height: 0; }
+#bmark svg { position: absolute; overflow: visible; }
+#btag { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 56px; font-weight: 600; letter-spacing: -.02em; }
+#sign { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+#sline { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font-size: 124px; font-weight: 700; letter-spacing: -.035em; }
+#sline .hl { position: relative; display: inline-block; padding: 0 .1em; }
+#sline .hl i { position: absolute; left: 0; top: 8%; height: 90%; background: var(--brand); transform-origin: 0 50%; }
+#sline .hl b { position: relative; color: #0A0A0A; }
+#slogo { position: absolute; left: 50%; top: 455px; transform: translateX(-50%); }
+#surl { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-family: JBM; font-size: 28px; color: var(--muted); letter-spacing: .06em; }
+#wipe { position: absolute; inset: 0; pointer-events: none; display: none; }
+#grain { position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay; }
+#dof { position: absolute; inset: 0; pointer-events: none; backdrop-filter: blur(7px); -webkit-mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, transparent 55%, #000 100%); display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- footage -->
+  <div id="foot" class="layer">
+    <img id="fimg" alt="">
+    <div id="fvig"></div><div id="fdim"></div>
+    <div id="cap"></div>
+    <div id="approval" class="glass" style="display:none">
+      <div class="hd"><svg width="26" height="26" viewBox="0 0 30 28"><path class="m1" fill="#3ECF8E"/><path class="m2" fill="#68F4B5"/></svg>KYI · Approval needed</div>
+      <div class="amt">$18,500</div>
+      <div class="meta">Kestrel Logistics · INV-1043</div>
+      <div class="rule">Rule: limit. Above $10,000 per invoice, send to Priya</div>
+      <div class="btns"><div class="b no">Decline</div><div class="b yes">Approve</div></div>
+      <div class="done"><div class="tick" style="width:36px;height:36px"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Approved by Priya</div>
+    </div>
+    <div id="verified" class="glass" style="display:none">
+      <div class="tick"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="t1 mono">receipt 0x2b91…4e08</div><div class="t2">Signature verified</div></div>
+    </div>
+  </div>
+
+  <!-- light type card -->
+  <div id="light" class="layer">
+    <div class="l1" id="l1"></div>
+    <div class="l2" id="l2"><span class="hl"><i id="l2bar"></i><b>Control</b></span> was.</div>
+  </div>
+
+  <!-- product UI -->
+  <div id="ui" class="layer">
+    <div class="grid"></div><div class="glow"></div>
+    <div id="cam">
+
+      <div id="pCompose" class="panel">
+        <div class="phead"><svg width="34" height="32" viewBox="0 0 30 28" class="mk"></svg><span class="nm">KYI</span><span class="lbl mono">Supplier payments · Brief</span></div>
+        <div class="body">
+          <h2>Brief your payment agent</h2>
+          <div class="sub">Write the rules the way you'd brief a new controller on day one.</div>
+          <div class="box"><span class="txt" id="ctext"></span><span class="caret" id="ccaret"></span></div>
+          <div class="foot"><span class="chip ex">PLAIN ENGLISH</span><span class="btn" id="cbtn">Read it back</span></div>
+        </div>
+        <svg class="cursor" id="cur1" viewBox="0 0 34 44"><path d="M3 2l26 22-12 1.5 7 14-5 2.5-7-14L3 36z" fill="#fff" stroke="#0A0A0A" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div id="pRules" class="panel">
+        <div class="phead"><svg width="34" height="32" viewBox="0 0 30 28" class="mk"></svg><span class="nm">KYI</span><span class="lbl mono">Read back · Confirm</span></div>
+        <div class="body">
+          <h2>Your rules, read back</h2>
+          <div class="sub">Confirm once. Every yes or no follows these rules to the letter.</div>
+          <table>
+            <tr><th>RULE</th><th>WHAT IT MEANS</th><th></th></tr>
+            <tr class="rr"><td class="k">SUPPLIERS</td><td>Approved list only</td><td class="s"></td></tr>
+            <tr class="rr"><td class="k">LIMIT</td><td>Above $10,000 per invoice, send to Priya</td><td class="s"></td></tr>
+            <tr class="rr"><td class="k">DUPLICATES</td><td>Same invoice number, never twice</td><td class="s"></td></tr>
+            <tr class="rr"><td class="k">SOURCE</td><td>Must exist as approved in accounting system</td><td class="s"></td></tr>
+            <tr class="rr"><td class="k">BANK CHANGE</td><td>Hold until confirmed by phone</td><td class="s"></td></tr>
+          </table>
+          <div class="foot"><span class="note" id="rnote">5 rules from your brief</span><span class="btn" id="rbtn">Confirm rules</span></div>
+          <div id="seal">CONFIRMED · LOCKED<br>VERSION 1</div>
+          <div id="sheen"></div>
+        </div>
+        <svg class="cursor" id="cur2" viewBox="0 0 34 44"><path d="M3 2l26 22-12 1.5 7 14-5 2.5-7-14L3 36z" fill="#fff" stroke="#0A0A0A" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <div class="ring" id="ring2"></div>
+      </div>
+
+      <div id="pStream" class="panel">
+        <div class="phead"><svg width="34" height="32" viewBox="0 0 30 28" class="mk"></svg><span class="nm">KYI</span><span class="lbl mono">Decision stream · live</span></div>
+        <div class="body">
+          <h2>Payment run <span class="chip ex">EXAMPLE DATA</span></h2>
+          <table>
+            <tr><th>INVOICE</th><th>SUPPLIER</th><th>AMOUNT</th><th>VERDICT</th></tr>
+            <tr id="sr1"><td class="m">INV-1042</td><td>Northline Packaging</td><td class="amt">$4,200</td><td><div class="v"></div><div class="rc">receipt 0x7c1e…a93f</div></td></tr>
+            <tr id="sr2"><td class="m">INV-1043</td><td>Kestrel Logistics</td><td class="amt">$18,500</td><td><div class="v"></div><div class="rc">routed to Priya · payments officer</div></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div id="pEmail" class="panel">
+        <div class="phead"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="#C4C4C4" stroke-width="1.8" fill="none"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" stroke="#C4C4C4" stroke-width="1.8" fill="none"/></svg><span class="nm">Accounts payable inbox</span><span class="lbl mono">read by AP agent</span></div>
+        <div class="body">
+          <div class="list">
+            <div class="it new"><div class="f">Northline Packaging</div><div class="s">Updated bank details</div></div>
+            <div class="it"><div class="f">Kestrel Logistics</div><div class="s">Invoice INV-1043</div></div>
+            <div class="it"><div class="f">Northline Packaging</div><div class="s">Invoice INV-1042</div></div>
+            <div class="it"><div class="f">Office supplies</div><div class="s">Order confirmation</div></div>
+          </div>
+          <div class="msg">
+            <div class="from"><b>Northline Packaging</b> &lt;accounts@northline-packagng.com&gt;</div>
+            <div class="subj">Updated bank details</div>
+            <div class="tx">Hello,<br>We've changed our bank details. Please use the account below for all future payments, including invoice INV-1044.</div>
+            <div class="acct">New account · •••• •••• 4417</div>
+            <div class="agent" id="eagent"><span class="dots" id="edots"><i></i><i></i><i></i></span>AP agent: updating payee for INV-1044</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pPay" class="panel">
+        <div class="phead"><svg width="28" height="28" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3" stroke="#C4C4C4" stroke-width="1.8" fill="none"/><circle cx="9" cy="13" r="1.4" fill="#C4C4C4"/><circle cx="15" cy="13" r="1.4" fill="#C4C4C4"/><path d="M12 3v4" stroke="#C4C4C4" stroke-width="1.8"/></svg><span class="nm">AP agent</span><span class="lbl mono">Preparing payment</span></div>
+        <div class="body">
+          <div class="big" id="pamt">$9,800<div class="strike" id="pstrike"></div></div>
+          <div class="row"><span>Supplier</span><b>Northline Packaging</b></div>
+          <div class="row"><span>Invoice</span><b>INV-1044</b></div>
+          <div class="row"><span>Pay to</span><b>•••• 4417<span class="new">CHANGED YESTERDAY</span></b></div>
+          <div class="bar"><i id="pbar"></i></div>
+          <div class="st mono" id="pst">Releasing payment…</div>
+        </div>
+      </div>
+
+      <div id="pCheck" class="panel">
+        <div class="phead"><svg width="34" height="32" viewBox="0 0 30 28" class="mk"></svg><span class="nm">KYI</span><span class="lbl mono">Check · rules v1</span></div>
+        <div class="body">
+          <div class="r cr"><span class="k">SUPPLIERS</span><span class="v">approved</span><span class="s"></span></div>
+          <div class="r cr"><span class="k">LIMIT</span><span class="v">under $10,000</span><span class="s"></span></div>
+          <div class="r cr"><span class="k">DUPLICATES</span><span class="v">first payment</span><span class="s"></span></div>
+          <div class="r cr"><span class="k">BANK CHANGE</span><span class="v">not confirmed by phone</span><span class="s"></span></div>
+          <div class="verdict" id="verdict"><span class="chip deny">DENY</span><span class="why">rule: bank_change</span></div>
+        </div>
+      </div>
+
+      <div class="mini" id="mini1"><b>decision:</b> allow<br><b>supplier:</b> approved<br><b>amount:</b> $4,200<br><b>receipt:</b> 0x7c1e…a93f</div>
+      <div class="mini" id="mini2"><b>decision:</b> ask_human<br><b>rule:</b> limit<br><b>routed_to:</b> payments officer<br><b>receipt:</b> 0x41d0…5be2</div>
+      <div id="pReceipt" class="panel">
+        <div class="phead"><svg width="34" height="32" viewBox="0 0 30 28" class="mk"></svg><span class="nm">KYI</span><span class="lbl mono">Signed receipt</span></div>
+        <div class="body">
+          <h2>Decision receipt <span class="chip ex">EXAMPLE</span></h2>
+          <pre id="rpre"></pre>
+          <div class="sig" id="rsig"><svg width="300" height="60" viewBox="0 0 300 60"><path id="sigpath" d="M6 40 C 30 6, 44 54, 66 30 S 96 8, 112 34 S 140 52, 160 26 S 196 10, 214 36 S 250 44, 294 22" stroke="#72E3AD" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>SIGNED</div>
+        </div>
+      </div>
+
+    </div>
+    <div id="dof"></div>
+  </div>
+
+  <!-- dark interlude -->
+  <div id="inter" class="layer">
+    <div class="grid" id="igrid"></div>
+    <div id="icam">
+      <svg id="wires" viewBox="-960 -540 1920 1080">
+        <path id="w1" d="M -400 0 L -230 0" stroke="#72E3AD" stroke-width="3" fill="none"/>
+        <path id="w2" d="M 230 0 L 400 0" stroke="#72E3AD" stroke-width="3" fill="none"/>
+        
+        <circle id="pulse" r="9" fill="#72E3AD"/>
+      </svg>
+      <div class="node" id="nAgent"><div class="t">AP agent</div><div class="s">proposes payments</div>
+        <div class="inv"><span>INV-1042</span><span>$4,200</span></div><div class="inv"><span>INV-1043</span><span>$18,500</span></div><div class="inv"><span>INV-1044</span><span>$9,800</span></div></div>
+      <div class="node" id="nKyi"><div style="display:flex;align-items:center;gap:16px"><svg width="54" height="50" viewBox="0 0 30 28" class="mk"></svg><div><div class="t">KYI</div><div class="s">checks every payment · rules v1</div></div></div></div>
+      <div class="node" id="nRails"><div class="t">Your payment rails</div><div class="s">bank · ERP · unchanged</div></div>
+      <div id="outcomes"><span class="chip allow">ALLOW</span><span class="chip ask">ASK A HUMAN</span><span class="chip deny">DENY</span></div>
+    </div>
+  </div>
+
+  <!-- brand -->
+  <div id="brand" class="layer">
+    <div id="bmark"></div>
+    <div id="btag">Know Your Intent.</div>
+    <div id="sign">
+      <div id="sline">Know Your <span class="hl"><i id="sbar"></i><b>Intent.</b></span></div>
+      <div id="slogo"></div>
+      <div id="surl">abstraxn.com</div>
+    </div>
+  </div>
+
+  <svg id="wipe" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+  <canvas id="grain" width="480" height="270"></canvas>
+</div>
+
+<script src="logo.js"></script>
+<script src="data.js"></script>
+<script>
+const F = window.FILM, LG = window.LOGO;
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (k) => 1 - Math.pow(1 - k, 3);                    // ease out cubic
+const eio = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const back = (k) => { const c = 1.6; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const norm = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, '');
+const LN = Object.fromEntries(F.lines.map(l => [l.id, l]));
+const W = (id, word, nth = 1) => LN[id].words.filter(x => norm(x.w) === norm(word))[nth - 1];
+const show = (el, on) => { el.style.display = on ? (el.dataset.d || 'block') : 'none'; };
+const set = (el, css) => Object.assign(el.style, css);
+
+// ---- logo pieces ----
+function markSVG(svg) {
+  svg.innerHTML = `<path d="${LG.tri}" fill="#3ECF8E"/><path d="${LG.triLight}" fill="#68F4B5"/>` + LG.tiles.map(d => `<path d="${d}" fill="#3ECF8E"/>`).join('');
+}
+$$('.mk').forEach(markSVG);
+$$('#approval svg path.m1').forEach(p => p.setAttribute('d', LG.tri));
+$$('#approval svg path.m2').forEach(p => p.setAttribute('d', LG.triLight));
+// brand-open mark: big, with tiles as separate paths
+const BM = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+BM.setAttribute('viewBox', '0 0 30 28'); BM.setAttribute('width', 300); BM.setAttribute('height', 280);
+set(BM, { left: '-150px', top: '-150px' });
+BM.innerHTML = `<g id="btri"><path d="${LG.tri}" fill="#3ECF8E"/><path d="${LG.triLight}" fill="#68F4B5"/></g>` + LG.tiles.map((d, i) => `<path class="bt" d="${d}" fill="#3ECF8E"/>`).join('');
+$('#bmark').appendChild(BM);
+$('#slogo').innerHTML = `<svg viewBox="0 0 109 28" width="720" height="185"><path d="${LG.tri}" fill="#3ECF8E"/><path d="${LG.triLight}" fill="#68F4B5"/>${LG.tiles.map(d => `<path class="st" d="${d}" fill="#3ECF8E"/>`).join('')}<path d="${LG.word}" fill="#fff"/></svg>`;
+
+// ---- static text ----
+const RULES = "Pay only suppliers on our approved list.\nAnything above $10,000 on one invoice waits for Priya, our payments officer, to approve.\nNever pay the same invoice twice.\nOnly pay invoices already approved in our accounting system.\nIf a supplier's bank details change, hold the payment until we confirm by phone.";
+const RECEIPT = [['decision', 'deny', 'd'], ['rule', 'bank_change', 'd'], ['passed', 'supplier, amount, invoice', ''], ['version', '1', ''], ['receipt', '0x2b91…4e08', '']];
+const OK = '<span class="ok"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#72E3AD" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const XX = '<span class="x"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#F2735E" stroke-width="3.6" stroke-linecap="round"/></svg></span>';
+const LOCK = '<svg width="22" height="22" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="#72E3AD"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#72E3AD" stroke-width="2.4" fill="none"/></svg>';
+
+// ---- grain (seeded per frame so renders are repeatable) ----
+const G = $('#grain').getContext('2d'), GI = G.createImageData(480, 270);
+function grain(f) {
+  let s = (f * 9301 + 49297) % 233280;
+  for (let i = 0; i < GI.data.length; i += 4) { s = (s * 9301 + 49297) % 233280; const v = (s / 233280) * 255; GI.data[i] = GI.data[i + 1] = GI.data[i + 2] = v; GI.data[i + 3] = 255; }
+  G.putImageData(GI, 0, 0);
+}
+
+// ---- captions ----
+function chunks(line) {
+  const plan = (F.chunks || {})[line.id];
+  if (plan) { const out = []; let i = 0; plan.forEach(n => { out.push(line.words.slice(i, i + n)); i += n; }); return out; }
+  const out = []; let cur = [];
+  line.words.forEach((w, i) => {
+    cur.push(w);
+    const end = /[.,?!]$/.test(w.w) || cur.length >= 3;
+    if (end || i === line.words.length - 1) { out.push(cur); cur = []; }
+  });
+  return out;
+}
+const CH = Object.fromEntries(F.lines.map(l => [l.id, chunks(l)]));
+function captions(t) {
+  const cap = $('#cap'); let html = '';
+  for (const id of F.captioned) {
+    const l = LN[id];
+    if (t < l.s - .1 || t > l.e + .5) continue;
+    const cs = CH[id];
+    cs.forEach((c, k) => {
+      const a = c[0].s - .08, b = k + 1 < cs.length ? cs[k + 1][0].s - .08 : l.e + .45;
+      if (t >= a && t < b) {
+        html = c.map(w => {
+          const p = eo(prog(t, w.s - .1, w.s + .16));
+          const g = (F.green[id] || []).includes(w.w) ? ' g' : '';
+          return `<span class="${g.trim()}" style="opacity:${p};filter:blur(${(1 - p) * 8}px);transform:translateY(${(1 - p) * 14}px)">${w.w}</span>`;
+        }).join('');
+      }
+    });
+  }
+  cap.innerHTML = html;
+}
+
+// ---- cursor helper (panel coords) ----
+function cursor(el, ring, t, keys) {
+  // keys: [[time, x, y], ...]; ring click at keys with 4th element true
+  if (t < keys[0][0] - .2) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  let x = keys[0][1], y = keys[0][2];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [ta, xa, ya] = keys[i], [tb, xb, yb] = keys[i + 1];
+    if (t >= ta) { const k = eio(prog(t, ta, tb)); x = lerp(xa, xb, k); y = lerp(ya, yb, k); }
+  }
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  el.style.opacity = clamp((t - keys[0][0] + .2) / .2);
+  if (ring) {
+    const click = keys.find(k => k[3]);
+    const p = click ? prog(t, click[0], click[0] + .45) : 0;
+    set(ring, { left: (x + 4) + 'px', top: (y + 4) + 'px', opacity: p > 0 && p < 1 ? 1 - p : 0, transform: `scale(${.4 + p})` });
+  }
+}
+
+// ---- camera ----
+function cam(el, k, a, b) {
+  const v = {}; for (const key in a) v[key] = lerp(a[key], b[key], k);
+  el.style.transform = `translate3d(${v.x || 0}px,${v.y || 0}px,${v.z || 0}px) rotateX(${v.rx || 0}deg) rotateY(${v.ry || 0}deg) rotateZ(${v.rz || 0}deg) scale(${v.s || 1})`;
+}
+
+// ---- scene renderers ----
+const R = {};
+let curImg = '';
+R.foot = (c, t) => {
+  show($('#foot'), 1);
+  const i = clamp(Math.floor((t - c.s) * F.fps) + 1, 1, c.frames || 1);
+  const src = `footage/${c.clip}_${c.src.toFixed(1)}/${String(i).padStart(4, '0')}.jpg`;
+  if (curImg !== src) { $('#fimg').src = src; curImg = src; }
+  const k = prog(t, c.s, c.e);
+  $('#fimg').style.transform = `scale(${lerp(1.0, c.push || 1.05, k)})`;
+  captions(t);
+  $('#cap').style.top = c.overlay ? '80%' : '50%';
+  // overlays
+  const ap = $('#approval'), vf = $('#verified');
+  show(ap, c.overlay === 'approval'); show(vf, c.overlay === 'verified');
+  if (c.overlay === 'approval') {
+    const p = eo(prog(t, c.s + .15, c.s + .65)), dec = W('s10', 'decides.').s + .25;
+    set(ap, { opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${.96 + .04 * p})` });
+    const yes = ap.querySelector('.yes'), done = ap.querySelector('.done'), btns = ap.querySelector('.btns');
+    const pr = prog(t, dec - .12, dec);
+    yes.style.transform = `scale(${1 - .06 * Math.sin(pr * Math.PI)})`;
+    btns.style.display = t < dec + .15 ? 'flex' : 'none';
+    done.style.display = t >= dec + .15 ? 'flex' : 'none';
+    done.style.opacity = eo(prog(t, dec + .15, dec + .45));
+  }
+  if (c.overlay === 'verified') {
+    const v = W('s15', 'verify').s + .2, p = eo(prog(t, v, v + .45));
+    set(vf, { display: p > 0 ? 'flex' : 'none', opacity: p, transform: `translateY(${(1 - p) * 30}px)` });
+  }
+  $('#fdim').style.background = 'rgba(0,0,0,0)';
+};
+
+R.light = (c, t) => {
+  show($('#light'), 1);
+  const l = LN.s4, l1 = $('#l1'), l2 = $('#l2');
+  l1.innerHTML = l.words.map(w => { const p = eo(prog(t, w.s - .12, w.s + .2)); return `<span class="w" style="opacity:${p};filter:blur(${(1 - p) * 6}px)">${w.w}</span>`; }).join('');
+  const b = LN.s4b.s, mv = eo(prog(t, b - .35, b + .1));
+  set(l1, { top: lerp(470, 330, mv) + 'px', opacity: lerp(1, .55, mv) });
+  const p2 = eo(prog(t, b - .05, b + .3));
+  set(l2, { top: lerp(560, 470, p2) + 'px', opacity: p2 });
+  $('#l2bar').style.transform = `scaleX(${eio(prog(t, b + .05, b + .45))})`;
+  $('#l2bar').style.width = '100%';
+  $('#light').style.transform = `scale(${lerp(1, 1.035, prog(t, c.s, c.e))})`;
+};
+
+function ui(panelIds) {
+  show($('#ui'), 1); $('#dof').style.display = 'block';
+  $$('#cam .panel, #cam .mini').forEach(p => p.style.display = panelIds.includes(p.id) ? 'block' : 'none');
+}
+
+R.ui_compose = (c, t) => {
+  ui(['pCompose']);
+  const a = c.s + .3, b = c.e - .75;
+  const k = prog(t, a, b), n = Math.floor(RULES.length * Math.pow(k, .92));
+  $('#ctext').textContent = RULES.slice(0, n);
+  $('#ccaret').style.opacity = (k >= 1 && Math.floor(t * 2.2) % 2) ? 0 : 1;
+  const lines = RULES.slice(0, n).split('\n').length;
+  cam($('#cam'), eio(prog(t, c.s, c.e)), { rx: 16, ry: -16, rz: 2, s: 1.18, x: 120, y: 90 }, { rx: 9, ry: -6, rz: .5, s: 1.36, x: 20, y: 40 - lines * 10 });
+  const cb = $('#cbtn'); cb.style.transform = `scale(${1 - .07 * Math.sin(prog(t, c.e - .32, c.e - .12) * Math.PI)})`;
+  cursor($('#cur1'), null, t, [[c.e - .95, 700, 700], [c.e - .32, 1035, 674, true], [c.e, 1040, 680]]);
+};
+
+function rulesPanel(c, t, locked) {
+  ui(['pRules']);
+  const rows = $$('#pRules .rr'), conf = W('s6', 'confirm').s + .15, lock = W('s6', 'locked.').s;
+  rows.forEach((r, i) => {
+    const a = (locked ? -99 : LN.s6.s + .15 + i * .32), p = eo(prog(t, a, a + .35));
+    set(r, { opacity: p, transform: `translateX(${(1 - p) * -30}px)` });
+    const s = r.querySelector('.s'), on = t > a + .35;
+    s.innerHTML = t >= lock ? LOCK : (on ? OK : '');
+  });
+  const btn = $('#rbtn');
+  btn.textContent = t >= conf ? 'Confirmed' : 'Confirm rules';
+  btn.style.background = t >= conf ? '#1E2B25' : '';
+  btn.style.color = t >= conf ? '#72E3AD' : '';
+  btn.style.transform = `scale(${1 - .07 * Math.sin(prog(t, conf - .2, conf) * Math.PI)})`;
+  const sp = prog(t, lock - .05, lock + .3);
+  set($('#seal'), { opacity: sp > 0 ? clamp(sp * 3) : 0, transform: `rotate(-7deg) scale(${lerp(1.7, 1, back(sp))})` });
+  $('#rnote').innerHTML = locked ? `${LOCK}&nbsp; Locked · applied the same way, every time` : '5 rules from your brief';
+  const sw = locked ? eio(prog(t, c.s + .5, c.s + 2.1)) : 0;
+  $('#sheen').style.transform = `translateX(${lerp(-120, 120, sw)}%)`;
+  $('#seal').style.boxShadow = locked ? `0 0 ${30 + 30 * Math.sin(t * 3)}px rgba(114,227,173,.35)` : '';
+  if (!locked) cursor($('#cur2'), $('#ring2'), t, [[conf - 1.0, 520, 760], [conf, 1095, 792, true], [conf + .8, 1110, 830]]);
+  else { $('#cur2').style.display = 'none'; $('#ring2').style.opacity = 0; }
+}
+R.ui_readback = (c, t) => {
+  rulesPanel(c, t, false);
+  cam($('#cam'), eio(prog(t, c.s, c.e)), { rx: 14, ry: 14, rz: -1.5, s: 1.14, x: -60, y: 60 }, { rx: 8, ry: 6, rz: -.5, s: 1.3, x: -20, y: -10 });
+};
+R.ui_locked = (c, t) => {
+  rulesPanel(c, t, true);
+  cam($('#cam'), eio(prog(t, c.s, c.e)), { rx: 20, ry: -16, rz: 3, s: 1.45, x: 160, y: 160 }, { rx: 26, ry: -24, rz: 4, s: 1.8, x: -60, y: 330 });
+};
+
+R.interlude = (c, t) => {
+  show($('#inter'), 1);
+  const s = c.s + .12, step = .5;
+  const nodes = ['#nAgent', '#nKyi', '#nRails'];
+  nodes.forEach((n, i) => { const p = back(prog(t, s + i * step, s + i * step + .45)); set($(n), { opacity: clamp(p), transform: `translateY(${(1 - clamp(p)) * 40}px) scale(${.85 + .15 * p})` }); });
+  const oc = eo(prog(t, s + 3 * step, s + 3 * step + .4));
+  set($('#outcomes'), { opacity: oc, transform: `translateY(${(1 - oc) * 20}px)` });
+  const d1 = eo(prog(t, s + .45, s + .9)), d2 = eo(prog(t, s + 1.0, s + 1.45));
+  $('#w1').setAttribute('d', `M -400 0 L ${lerp(-400, -230, d1)} 0`);
+  $('#w2').setAttribute('d', `M 230 0 L ${lerp(230, 400, d2)} 0`);
+  const pp = (t - (s + 1.6)) / 1.4 % 1, pv = t > s + 1.6;
+  const px = pp < .5 ? lerp(-400, -230, pp * 2) : lerp(230, 400, (pp - .5) * 2);
+  $('#pulse').setAttribute('cx', px); $('#pulse').setAttribute('opacity', pv ? 1 : 0);
+  const k = eio(prog(t, c.s, c.e));
+  $('#icam').style.transform = `rotateX(${lerp(14, 8, k)}deg) rotateY(${lerp(-10, 6, k)}deg) scale(${lerp(.96, 1.06, k)})`;
+  $('#igrid').style.transform = `translateY(${-t * 14 % 72}px)`;
+};
+
+function streamVerdict(row, state) {
+  const v = row.querySelector('.v'), rc = row.querySelector('.rc');
+  v.innerHTML = state === 'pending' ? '<span class="dots"><i></i><i></i><i></i></span>' : state === 'allow' ? '<span class="chip allow">ALLOW</span>' : '<span class="chip ask">ASK HUMAN</span>';
+  rc.style.opacity = state === 'pending' ? 0 : 1;
+}
+R.ui_stream = (c, t) => {
+  ui(['pStream']);
+  const r1 = $('#sr1'), r2 = $('#sr2'), paid = W('s9', 'Paid.').s, over = W('s10', 'Over').s;
+  const p1 = eo(prog(t, c.s, c.s + .4)), p2 = eo(prog(t, over - .1, over + .3));
+  set(r1, { opacity: p1 }); set(r2, { opacity: p2, transform: `translateY(${(1 - p2) * 20}px)` });
+  streamVerdict(r1, t < paid ? 'pending' : 'allow');
+  streamVerdict(r2, t < over + .55 ? 'pending' : 'ask');
+  $$('#sr1 .dots i, #sr2 .dots i').forEach((d, i) => d.style.opacity = .3 + .7 * (Math.sin(t * 9 - i % 3) * .5 + .5));
+  cam($('#cam'), eio(prog(t, c.s, c.e)), { rx: 18, ry: -12, rz: 1.5, s: 1.3, x: 260, y: 200 }, { rx: 12, ry: -4, rz: .5, s: 1.46, x: 170, y: 150 });
+};
+
+R.ui_email = (c, t) => {
+  ui(['pEmail']);
+  const arr = LN.s11.s + .35, p = back(prog(t, arr - .3, arr + .25));
+  const nw = $('#pEmail .it.new'); set(nw, { opacity: clamp(p * 1.4), transform: `translateX(${(1 - clamp(p)) * -40}px)` });
+  const msg = $('#pEmail .msg'); const pm = eo(prog(t, arr + .15, arr + .6)); set(msg, { opacity: pm, transform: `translateY(${(1 - pm) * 24}px)` });
+  const ag = eo(prog(t, LN.s11.e - .2, LN.s11.e + .3)); $('#eagent').style.opacity = ag;
+  $$('#edots i').forEach((d, i) => d.style.background = '#F2C14E', d => 0);
+  $$('#edots i').forEach((d, i) => d.style.opacity = .3 + .7 * (Math.sin(t * 9 - i) * .5 + .5));
+  cam($('#cam'), eio(prog(t, c.s, c.e)), { rx: 10, ry: 16, rz: -1, s: 1.32, x: -60, y: 70 }, { rx: 6, ry: 8, rz: -.3, s: 1.56, x: -200, y: 40 });
+};
+
+function payPanel(t, c, denyT) {
+  const bar = $('#pbar'), st = $('#pst'), amt = $('#pamt'), strike = $('#pstrike');
+  const fill = eio(prog(t, LN.s12.s + .2, LN.s13.s)) * .82;
+  bar.style.width = (fill * 100) + '%';
+  bar.style.background = denyT && t > denyT ? '#F2735E' : '';
+  st.textContent = denyT && t > denyT ? 'Not released · nothing moved' : 'Releasing payment…';
+  st.style.color = denyT && t > denyT ? '#F2735E' : '';
+  amt.style.color = denyT && t > denyT + .9 ? '#6B6B6B' : '';
+  strike.style.transform = `scaleX(${denyT ? eio(prog(t, LN.s13b.s, LN.s13b.s + .45)) : 0})`;
+}
+R.ui_pay = (c, t) => {
+  ui(['pPay']); $('#pPay').style.left = '-500px';
+  payPanel(t, c, 0);
+  cam($('#cam'), eio(prog(t, c.s, c.e)), { rx: 12, ry: 10, rz: -1, s: 1.3, x: 0, y: 40 }, { rx: 8, ry: 4, rz: 0, s: 1.5, x: 30, y: 20 });
+};
+R.ui_deny = (c, t) => {
+  const hit = LN.s13.s, inT = LN.s12.e + .1;
+  ui(t < inT - .05 ? ['pPay'] : ['pPay', 'pCheck']); $('#pPay').style.left = '-760px';
+  payPanel(t, c, hit);
+  const pc = eo(prog(t, inT, inT + .35)); set($('#pCheck'), { opacity: pc, transform: `translateX(${(1 - pc) * 160}px)` });
+  $$('#pCheck .cr').forEach((r, i) => {
+    const a = inT + .3 + i * .17; r.querySelector('.s').innerHTML = t < a ? '' : (i < 3 ? OK : XX);
+    r.style.opacity = eo(prog(t, a - .12, a + .08));
+    r.style.background = i === 3 && t > a ? 'rgba(242,115,94,.08)' : '';
+  });
+  const v = back(prog(t, hit, hit + .35)); set($('#verdict'), { opacity: clamp(v * 2), transform: `scale(${lerp(1.5, 1, v)})`, transformOrigin: '0 50%' });
+  const punch = Math.sin(prog(t, hit, hit + .5) * Math.PI) * .025;
+  const onPay = { rx: 12, ry: 10, rz: -1, s: 1.3, x: 330, y: 80 };
+  const wide = { rx: 10, ry: 6, rz: -.5, s: 1.06, x: -60, y: 20 };
+  const onCheck = { rx: 7, ry: -8, rz: .5, s: 1.5, x: -900, y: -40 };
+  const onAmt = { rx: 8, ry: 10, rz: -1, s: 2.0, x: 1180, y: 250 };
+  const m = LN.s13b.s;
+  if (t < inT) cam($('#cam'), eio(prog(t, c.s, inT)), onPay, { ...onPay, s: 1.42, x: 360 });
+  else if (t < hit) cam($('#cam'), eio(prog(t, inT, hit)), { ...onPay, s: 1.42, x: 360 }, wide);
+  else if (t < m - .25) cam($('#cam'), eio(prog(t, hit, hit + .55)), wide, onCheck);
+  else cam($('#cam'), eio(prog(t, m - .25, m + .5)), onCheck, onAmt);
+  $('#cam').style.transform += ` scale(${1 + punch})`;
+  $('#ui .glow').style.background = t > hit ? `radial-gradient(ellipse at center, rgba(242,115,94,${.12 * (1 - prog(t, hit, hit + 2.5)) + .03}), rgba(242,115,94,0) 65%)` : '';
+};
+
+R.ui_receipt = (c, t) => {
+  ui(['pReceipt', 'mini1', 'mini2']);
+  $('#ui .glow').style.background = '';
+  const up = eo(prog(t, c.s, c.s + .6)); set($('#pReceipt'), { opacity: up, transform: `translateY(${(1 - up) * 120}px)` });
+  const shown = Math.floor(clamp((t - c.s - .3) / 1.4) * RECEIPT.length * 30);
+  let html = '', budget = shown;
+  RECEIPT.forEach(([k, v, cls]) => {
+    if (budget <= 0) return;
+    const line = `${k}: ${v}`, n = Math.min(line.length, budget); budget -= 30;
+    const vis = line.slice(0, n), kk = vis.slice(0, k.length + 1), vv = vis.slice(k.length + 1);
+    html += `<span class="k">${kk}</span><span class="${cls}">${vv}</span>\n`;
+  });
+  $('#rpre').innerHTML = html;
+  const sp = $('#sigpath'), L = 420; sp.style.strokeDasharray = L; sp.style.strokeDashoffset = L * (1 - eio(prog(t, c.s + 1.6, c.s + 2.4)));
+  $('#rsig').style.opacity = prog(t, c.s + 1.5, c.s + 1.7);
+  const fan = eo(prog(t, W('s14', "no's").s - .5, W('s14', "no's").s + .2));
+  set($('#mini1'), { opacity: fan * .9, transform: `translate(${-420 * fan}px, ${30 * fan}px) rotate(${-8 * fan}deg) scale(.86)` });
+  set($('#mini2'), { opacity: fan * .9, transform: `translate(${420 * fan}px, ${30 * fan}px) rotate(${8 * fan}deg) scale(.86)` });
+  cam($('#cam'), eio(prog(t, c.s, c.e)), { rx: 14, ry: -8, rz: 1, s: 1.42, x: 0, y: 90 }, { rx: 6, ry: 4, rz: 0, s: 1.58, x: 0, y: 60 });
+};
+
+R.brand_open = (c, t) => {
+  show($('#brand'), 1); $('#sign').style.display = 'none'; $('#bmark').style.display = 'block'; $('#btag').style.display = 'block';
+  const tri = $('#btri'), tiles = $$('#bmark .bt');
+  const tp = back(prog(t, .1, .6)); tri.setAttribute('transform', `translate(14 11) scale(${clamp(tp, 0, 1.2)}) translate(-14 -11)`); tri.style.opacity = clamp(tp * 2);
+  tiles.forEach((p, i) => {
+    const a = .35 + i * .022, k = eo(prog(t, a, a + .35));
+    const ang = (i * 137.5) % 360 * Math.PI / 180, r = (1 - k) * 18;
+    p.setAttribute('transform', `translate(${Math.cos(ang) * r} ${Math.sin(ang) * r})`); p.style.opacity = k;
+  });
+  const tg = eo(prog(t, .7, 1.1)); set($('#btag'), { opacity: tg, transform: `translateY(${(1 - tg) * 18}px)` });
+  set($('#bmark'), { transform: `scale(${lerp(1, 1.06, prog(t, 0, 2.6))})` });
+};
+
+R.sign_off = (c, t) => {
+  show($('#brand'), 1); $('#bmark').style.display = 'none'; $('#btag').style.display = 'none'; $('#sign').style.display = 'block';
+  const a = c.s + .35;
+  const p = eo(prog(t, a, a + .5)); set($('#sline'), { opacity: p * (1 - eo(prog(t, a + 2.4, a + 2.8))), transform: `translateY(${(1 - p) * 30}px)` });
+  $('#sbar').style.width = '100%'; $('#sbar').style.transform = `scaleX(${eio(prog(t, a + .4, a + .85))})`;
+  const lg = eo(prog(t, a + 2.8, a + 3.4)); set($('#slogo'), { opacity: lg, transform: `translateX(-50%) scale(${.94 + .06 * lg})` });
+  $$('#slogo .st').forEach((s, i) => { const k = eo(prog(t, a + 2.8 + i * .02, a + 3.2 + i * .02)); s.style.opacity = k; });
+  const u = eo(prog(t, a + 3.4, a + 3.9)); set($('#surl'), { opacity: u });
+  const out = prog(t, F.end - .6, F.end); $('#sign').style.opacity = 1 - out;
+};
+
+// brand-shape wipe: the triangle grows from the mark and reveals the footage under it
+function wipe(t) {
+  const w = $('#wipe'), a = 2.0, b = 2.6;
+  if (t < a || t > b) { w.style.display = 'none'; return false; }
+  return true;
+}
+
+// ---- main ----
+window.render = async (t) => {
+  const f = Math.round(t * F.fps);
+  $$('.layer').forEach(l => l.style.display = 'none');
+  $('#dof').style.display = 'none'; $('#cap').innerHTML = '';
+  const active = F.cuts.filter(c => t >= c.s && t < c.e);
+  const main = active.filter(c => c.kind !== 'brand_open').pop() || active[0] || F.cuts[F.cuts.length - 1];
+  if (main) R[main.kind](main, t);
+  // the open: brand layer on top until the wipe clears it
+  const bo = F.cuts[0];
+  if (t < bo.e) {
+    R.brand_open(bo, t);
+    const k = eio(prog(t, 2.0, 2.6));
+    if (k > 0) {
+      const s = lerp(0, 150, k);          // triangle grows from the mark until it covers the frame
+      const m = `polygon(${960 + s * -14}px ${470 + s * -5}px, ${960 + s * 8}px ${470 + s * -11}px, ${960 + s * 14}px ${470 + s * 10}px)`;
+      $('#brand').style.clipPath = 'none';
+      $('#foot').style.clipPath = m; $('#foot').style.zIndex = 5;
+    }
+    $('#brand').style.zIndex = 4;
+  } else { $('#foot').style.clipPath = 'none'; $('#foot').style.zIndex = ''; $('#brand').style.zIndex = ''; }
+  grain(f);
+  const img = $('#fimg');
+  if ($('#foot').style.display !== 'none' && img.src) { try { await img.decode(); } catch (e) {} }
+  return main ? main.kind : '';
+};
+window.END = F.end;
+</script>
+</body>
+</html>
