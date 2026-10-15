@@ -1,0 +1,75 @@
+Your agent moved
+the money.
+Can you prove it was
+allowed to?
+FOUR QUESTIONS FOR ANY AGENT
+INFRASTRUCTURE VENDOR
+01
+Can the agent bypass the
+policy check?
+02
+Is every decision replayable
+as evidence?
+03
+Who actually holds the
+signing key?
+04
+Can the operator audit its own
+infrastructure?
+KYI
+KNOW YOUR INTENT
+Our answers:
+abstraxn.com/t49 .
+AGENT AUTHORIZATION
+INFRASTRUCTURE
+WHAT WE RUN
+Identity On-chain agent identity
+Wallets Embedded Smart Accounts
+operating within TEEs
+Payments x402 and MPP rails
+Settlement
+layer
+Bundler, paymaster and
+relayer, in production
+WALLETS AND PAYMENTS RUNNING FOR
+WORKING WITH
+abstraxn.com/t49
+The KYI overview and a short
+technical walkthrough.
+TOKEN2049 SINGAPORE · BOOTH MB89
+KYI
+KNOW YOUR INTENT
+Checked against a mandate before the
+agent signs. Proof written after.
+abstraxn.com
+
+The questions
+are the same.
+The actor is not.
+Compliance, restated
+for autonomous actors.
+UNTIL NOW THE AGENTIC ERA
+KYC
+Know Your Customer
+Identity, verified once, at onboarding.
+KYT
+Know Your Transaction
+Screens addresses and flows. Assumes a
+human meant it.
+KYA
+Know Your Agent
+On-chain identity, portable across registries.
+KYI
+Know Your Intent
+The mandate is checked before the agent
+signs. The proof is posted after.
+abstraxn.com/t49
+The actor becomes autonomous
+PERSON
+AGENT
+VERIFIED ACTS
+Same checkpoint. New question.
+KYT IS THE TRANSACTION RISKY?
+KYI WAS THE AGENT
+ALLOWED TO DO THIS?
+PRE-SIGN SIGNED

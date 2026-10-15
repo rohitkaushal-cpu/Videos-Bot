@@ -1,0 +1,48 @@
+{
+  "_source": "abstraxn.com/brand-kit (published swatches) + site CSS :root / .dark tokens, captured 2026-10-15",
+  "brand_kit": {
+    "brand": "#72E3AD",
+    "brand_text": "#0A6B47",
+    "ink": "#171717",
+    "ink_muted": "#6B6B6B",
+    "surface": "#FFFFFF",
+    "surface_dark": "#0A0A0A",
+    "border": "#E7E7E5",
+    "border_dark": "#3A3A3A"
+  },
+  "web_light": {
+    "brand": "#72E3AD", "brand_text": "#0A6B47", "brand_wash": "#F2FBF7",
+    "ink": "#171717", "ink_muted": "#6B6B6B", "ink_subtle": "#9A9A9A",
+    "surface": "#FFFFFF", "surface_soft": "#F5F5F4", "surface_softer": "#FAFAF9",
+    "border": "#E7E7E5", "border_soft": "#EFEFED"
+  },
+  "web_dark_default": {
+    "brand": "#72E3AD", "brand_text": "#72E3AD", "brand_wash": "#0F1C17",
+    "ink": "#F4F4F5", "ink_muted": "#C4C4C4", "ink_subtle": "#9A9A9A",
+    "surface": "#0A0A0A", "surface_soft": "#141414", "surface_softer": "#101010", "surface_raised": "#1A1A1A",
+    "border": "#3A3A3A", "border_soft": "#2E2E2E"
+  },
+  "logo_mark": {
+    "green": "#3ECF8E",
+    "green_light": "#68F4B5",
+    "wordmark_on_light": "#000000",
+    "wordmark_on_dark": "#FFFFFF"
+  },
+  "print_trifold_token2049": {
+    "dark": "#0B1D16",
+    "cream": "#F2F0E9",
+    "green": "#3ECF8E"
+  },
+  "youtube_thumbnail_ruling_2026_10_06": {
+    "_note": "Rohit ruled Abstraxn thumbnails use the Antier theme; logos keep their own colours. Conflicts with the brand kit; confirm before building videos.",
+    "navy": "#0A1628",
+    "blue": "#0C9EDA",
+    "cream_text": "#F2F0E9"
+  },
+  "type": {
+    "sans": "Figtree (variable, brand/fonts/)",
+    "mono": "JetBrains Mono (variable, brand/fonts/)",
+    "print_display": "Archivo condensed/black (trifold + thumbnails)",
+    "thumbnail_ruling": "Inter Bold 80, Title Case (Rohit's V12 edit)"
+  }
+}

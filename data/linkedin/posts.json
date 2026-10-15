@@ -1,0 +1,242 @@
+[
+  {
+    "activity_id": "7515740808138944513",
+    "date": "2026-10-13T11:50:44.371Z",
+    "url": "https://www.linkedin.com/posts/abstraxn_ai-agents-for-accounts-payable-activity-7515740808138944513-c6sz",
+    "text": "Most finance teams could hand an AI agent their supplier payments tomorrow.\n\nMost won't. And it has nothing to do with whether the agent can do the job.\n\nAsk a CFO why and you get two answers.\n\nThey can't say exactly what the agent is allowed to pay.\nAnd if something goes wrong, they can't prove what it did, or what it tried to do.\n\nBoth are about authority. Neither gets fixed by a smarter model.\n\nSo we're starting a series on where KYI (Know Your Intent) fits in real workflows. First up: supplier payments, because every finance team already knows what good controls look like there.\n\n→ The finance head writes the rules the way they'd brief a new controller. Plain English. No forms.\n→ KYI reads them back as exact rules. Once confirmed, they're locked. No model interprets them after that.\n→ Every payment checks in first: yes, no, or ask a human. Every answer comes with a signed receipt, the no's included.\n\nSlide 5 is the one worth stopping on. A \"we've changed our bank details\" email lands, the agent tries to pay the new account, and the money never moves.\n\nA question for finance and ops leaders: if you handed an agent your payables tomorrow, what's the first rule you'd write?\n\n#AgenticAI #AccountsPayable #FinanceTransformation",
+    "likes": 11,
+    "comments": 0,
+    "images": [],
+    "documents": [
+      {
+        "title": "AI Agents for Accounts Payable",
+        "pages": 7,
+        "manifest": "https://media.licdn.com/dms/document/pl/v2/D4D1FAQHqWZ31AJE0xQ/feedshare-document-master-manifest/B4DaE1GHWYKABY-/0/1791892159069?e=2147483647&v=beta&t=bcJGIbrCoGOrEE2tTjdItdCVz89fpQ9E-IukFR-Eiis",
+        "page_files": [
+          "carousels/2026-10-13_ai-agents-for-accounts-payable/page-01.jpg",
+          "carousels/2026-10-13_ai-agents-for-accounts-payable/page-02.jpg",
+          "carousels/2026-10-13_ai-agents-for-accounts-payable/page-03.jpg",
+          "carousels/2026-10-13_ai-agents-for-accounts-payable/page-04.jpg",
+          "carousels/2026-10-13_ai-agents-for-accounts-payable/page-05.jpg",
+          "carousels/2026-10-13_ai-agents-for-accounts-payable/page-06.jpg",
+          "carousels/2026-10-13_ai-agents-for-accounts-payable/page-07.jpg"
+        ]
+      }
+    ],
+    "videos": [],
+    "possibly_reshare": false,
+    "image_files": []
+  },
+  {
+    "activity_id": "7510286503605055488",
+    "date": "2026-09-28T10:37:16.833Z",
+    "url": "https://www.linkedin.com/posts/abstraxn_token2049-agenticai-payments-activity-7510286503605055488-Cqyu",
+    "text": "When an AI agent spends money, how do you prove what the human actually allowed?\n\nThat question got Abstraxn into the 𝗧𝗢𝗞𝗘𝗡𝟮𝟬𝟰𝟵 𝗡𝗘𝗫𝗨𝗦 𝗧𝗼𝗽 𝟱𝟬.\nOur answer is Know Your Intent (KYI).\n\nKYC became KYA once agents started acting for people. KYT now has to become KYI, because knowing what moved isn't enough without knowing it matched what was authorized.\n\nHow it works:\n\n → The owner sets the rules once, as a signed mandate\n → Every agent action is checked against it before it runs\n → Allowed or denied, each decision returns a signed receipt anyone can verify\n\nThanks to the TOKEN2049 team for the recognition. Our leadership will be at TOKEN2049 on 𝟳-𝟴 𝗢𝗰𝘁𝗼𝗯𝗲𝗿, 𝗠𝗮𝗿𝗶𝗻𝗮 𝗕𝗮𝘆 𝗦𝗮𝗻𝗱𝘀, 𝗕𝗼𝗼𝘁𝗵 𝗠𝗕𝟰 𝟴𝟵.\n\nOne question for teams putting agents near payments: 𝘄𝗵𝗲𝗿𝗲 𝗱𝗼𝗲𝘀 𝘆𝗼𝘂𝗿 𝗮𝗴𝗲𝗻𝘁'𝘀 𝗮𝘂𝘁𝗵𝗼𝗿𝗶𝘇𝗮𝘁𝗶𝗼𝗻 𝗰𝗵𝗲𝗰𝗸 𝗹𝗶𝘃𝗲 𝘁𝗼𝗱𝗮𝘆? In the prompt, at the wallet, or nowhere yet?\n\n#TOKEN2049 #AgenticAI #Payments",
+    "likes": 65,
+    "comments": 24,
+    "images": [
+      "https://media.licdn.com/dms/image/v2/D4D22AQEKMMBA-lbJ7A/feedshare-shrink_1280/B4DaDnlxq3I0AM-/0/1790591835213?e=2147483647&v=beta&t=YCEzMluyKVkaBfy7rU0feTt0GyOOUnposK143Lq6r_M"
+    ],
+    "documents": [],
+    "videos": [],
+    "possibly_reshare": false,
+    "image_files": [
+      "images/2026-09-28_7510286503605055488_1.jpg"
+    ]
+  },
+  {
+    "activity_id": "7509219550375325696",
+    "date": "2026-09-25T11:57:35.361Z",
+    "url": "https://www.linkedin.com/posts/abstraxn_abstraxn-will-be-at-token2049-singapore-on-activity-7509219550375325696-9-Sa",
+    "text": "Abstraxn will be at TOKEN2049 Singapore on 7-8 Oct with our parent team at Antier, Booth MB89.\n\nIf you're letting AI agents move money, your risk team won't ask whether the agent can pay. They'll ask who authorised it, within what limits, and whether you can prove it afterwards.\n\nThat's what KYI (Know Your Intent) is for. Every agent action is checked against the mandate a human set and gets allowed or denied before it's signed. Each decision leaves a receipt you can replay.\n\nAnkit Bhatia will be at the booth. Come test it, or DM us to book time.",
+    "likes": 7,
+    "comments": 0,
+    "images": [],
+    "documents": [],
+    "videos": [],
+    "possibly_reshare": false,
+    "image_files": []
+  },
+  {
+    "activity_id": "7509212711977693184",
+    "date": "2026-09-25T11:30:24.960Z",
+    "url": "https://www.linkedin.com/posts/abstraxn_embeddedwallets-accountabstraction-web3-activity-7509212711977693184-PDMe",
+    "text": "Your users shouldn't need to know what a wallet is to get one.\nThis is Abstraxn Embedded Wallets. In 30 seconds:\n\n→ Turn on the sign-in methods you want: email OTP, passkey, Google, Discord, X, or external wallets\n → Grab your API key from the dashboard\n → Jump straight into code with Quick Start\n → Set theme, color and logo, and watch the sign-in screen update live\n\nEvery user who signs in gets a smart account with an EVM wallet and a Solana address, without ever seeing a seed phrase.\n\nYour app, your brand, wallets built in.\n\nBuilders: when you give users every option, which one do they actually pick?\nTry the demo, link in the first comment.\n\n#EmbeddedWallets #AccountAbstraction #Web3",
+    "likes": 15,
+    "comments": 1,
+    "images": [],
+    "documents": [],
+    "videos": [
+      "https://dms.licdn.com/playlist/vid/v2/D4D05AQHaOZ3cA2dG2g/mp4-720p-30fp-crf28/B4DaDYVIC_GYB8-/0/1790335818249?e=2147483647&v=beta&t=9EFyGBa0PNYSQOzhNxA7dXjmzB4ccpLVwZjMt3_0LBY",
+      "https://dms.licdn.com/playlist/vid/v2/D4D05AQHaOZ3cA2dG2g/mp4-640p-30fp-crf28/B4DaDYVIC_GYBk-/0/1790335818249?e=2147483647&v=beta&t=wP4sfwG-H07BhW3OpLSw6IEH-LodXBOAh_VFXAOSyfc",
+      "https://dms.licdn.com/playlist/vid/v2/D4D05AQHaOZ3cA2dG2g/video-auto-caption-webvtt-acs-singleton/B4DaDYVIC_GYEE-/0/1790335828942?e=2147483647&v=beta&t=SzG2CNU2t9zn_H8NmbNaPaPlQz71qZpP8qVg53QCmqo",
+      "[{&quot;src&quot;:&quot;https://dms.licdn.com/playlist/vid/v2/D4D05AQHaOZ3cA2dG2g/mp4-720p-30fp-crf28/B4DaDYVIC_GYB8-/0/1790335818249?e=2147483647&amp;v=beta&amp;t=9EFyGBa0PNYSQOzhNxA7dXjmzB4ccpLVwZjMt3_0LBY&quot;,&quot;type&quot;:&quot;video/mp4&quot;,&quot;data-bitrate&quot;:353830},{&quot;src&quot;:&quot;https://dms.licdn.com/playlist/vid/v2/D4D05AQHaOZ3cA2dG2g/mp4-640p-30fp-crf28/B4DaDYVIC_GYBk-/0/1790335818249?e=2147483647&amp;v=beta&amp;t=wP4sfwG-H07BhW3OpLSw6IEH-LodXBOAh_VFXAOSyfc&quot;,&quot;type&quot;:&quot;video/mp4&quot;,&quot;data-bitrate&quot;:278866}]"
+    ],
+    "possibly_reshare": false,
+    "image_files": [],
+    "video_files": [
+      "videos/2026-09-25_7509212711977693184.mp4",
+      "videos/2026-09-25_7509212711977693184.vtt"
+    ]
+  },
+  {
+    "activity_id": "7509137911574003712",
+    "date": "2026-09-25T06:33:11.155000+00:00",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7509137911574003712/",
+    "text": null,
+    "likes": 7,
+    "comments": 1,
+    "images": [
+      "https://media.licdn.com/dms/image/v2/D4D22AQF459DzvoSNug/feedshare-shrink_800/B4DaDXRIw0IkAc-/0/1790317989205?e=2147483647&v=beta&t=0toXib_-JdvS57Ir2vRVqNLfBjbmXI8oCnSxrm-2Vn4"
+    ],
+    "documents": [],
+    "videos": [],
+    "possibly_reshare": true,
+    "image_files": [
+      "images/2026-09-25_7509137911574003712_1.jpg"
+    ],
+    "reshared_from": {
+      "author": "Antier",
+      "text": "Antier product and engineering team is heading to TOKEN2049 in Singapore this October 7th to 8th.\n\nIf you are evaluating distribution models for tokenized real-world assets, are designing next-generation smart contract architecture, or are looking to keep yield within your own products, let’s exchange perspectives.\n\nStop by Booth MB4 89 or drop us a direct message to schedule a time to meet.\nSee you in Singapore!\n\n#TOKEN2049  #Token2049Singapore  #Web3Infrastructure #Institutionalfinance  #DigitalAssets  #Fintech  #Antier",
+      "url": null
+    }
+  },
+  {
+    "activity_id": "7505955307286691840",
+    "date": "2026-09-16T11:46:39.146Z",
+    "url": "https://www.linkedin.com/posts/abstraxn_abstraxn-agentic-questionnare-activity-7505955307286691840-1Ld4",
+    "text": "Eight of the twelve questions in an enterprise AI agent security review, you can write your way through. Four you cannot.\n\nOne of those four you cannot produce yourself at all, because it asks whether your records can be checked without you.\n\nThat question is what Abstraxn's KYI Framework exists for.\n\nWarrant is the module that does it. Your backend creates a mandate. The owner signs it, after a plain-English readback generated by fixed rules rather than a model, so the thing confirmed and the thing enforced are the same thing. At runtime your agent calls check() before the action. It returns ALLOW or DENY, plus a signed receipt.\n\nDenials take the identical path as approvals. Same schema, same signature, same storage, same retrieval. That matters because an approval record only shows an action happened. A denial record shows something checked it and refused, which is the artefact an auditor is actually testing for.\nReceipts are Ed25519-signed. The verifying key sits on an unauthenticated endpoint and the verifier is MIT-licensed, so your buyer's auditor checks a decision offline, with no call to you and no call to us.\n\nThe reason that is worth anything is a constraint rather than a feature. Abstraxn never holds funds, never holds keys, and never sits in the execution path. No stake in whether an action succeeds is the only thing that makes a record we issue mean something to whoever reads it two years later.\n\nYou were never going to pass question 8 alone. Nobody was. It is not a gap in your product, it is a property of who is allowed to vouch for evidence.\nAll twelve questions are in the carousel, with what a passing answer sounds like. Docs and the offline verifier are in the first comment.",
+    "likes": 6,
+    "comments": 1,
+    "images": [],
+    "documents": [
+      {
+        "title": "Abstraxn Agentic questionnare",
+        "pages": 9,
+        "manifest": "https://media.licdn.com/dms/document/pl/v2/D4D1FAQF1ZeQi-bPFaA/feedshare-document-master-manifest/B4DaCqCcbOKwBc-/0/1789559164412?e=2147483647&v=beta&t=6jPw7YPs8JGKS9iG-11Im4o-kvxY2alpyV3d1IKqKVE",
+        "page_files": [
+          "carousels/2026-09-16_abstraxn-agentic-questionnare/page-01.jpg",
+          "carousels/2026-09-16_abstraxn-agentic-questionnare/page-02.jpg",
+          "carousels/2026-09-16_abstraxn-agentic-questionnare/page-03.jpg",
+          "carousels/2026-09-16_abstraxn-agentic-questionnare/page-04.jpg",
+          "carousels/2026-09-16_abstraxn-agentic-questionnare/page-05.jpg",
+          "carousels/2026-09-16_abstraxn-agentic-questionnare/page-06.jpg",
+          "carousels/2026-09-16_abstraxn-agentic-questionnare/page-07.jpg",
+          "carousels/2026-09-16_abstraxn-agentic-questionnare/page-08.jpg",
+          "carousels/2026-09-16_abstraxn-agentic-questionnare/page-09.jpg"
+        ]
+      }
+    ],
+    "videos": [],
+    "possibly_reshare": false,
+    "image_files": []
+  },
+  {
+    "activity_id": "7503314763079122944",
+    "date": "2026-09-09T04:54:04.365000+00:00",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7503314763079122944/",
+    "text": "I’m in Mumbai this week for Global Fintech Fest 2026, presenting two products we built at Antier.\nTokel is institutional infrastructure for compliant tokenized real-world assets.\nIt provides the infrastructure to issue, distribute, manage and trade tokenized assets, with compliance embedded into the asset lifecycle — including investor eligibility, KYC/KYB, jurisdictional restrictions, transfer controls, corporate actions, NAV, dividends and redemptions.\nTokel is designed to work with evolving tokenization standards and regulatory frameworks rather than being tied to a single token standard. Today, it supports standards such as ERC-3643 for compliance-enforced token transfers, alongside the broader infrastructure required to operate institutional tokenized assets across primary and secondary markets.\nIt supports 40+ asset types and can be deployed as SaaS, white-label or on-premise.\nLearn More at tokel.org\nAbstraxn is spend authority infrastructure for autonomous agents.\nEvery action an agent initiates is evaluated against signed policy before execution, returning allow, deny or escalate. Refusals are signed alongside approvals, creating an auditable record of what an agent attempted to do — including what it was not permitted to do.\nAbstraxn holds no funds and no keys, and sits outside the payment path.\nLearn More at abstraxn.com\nI’ll be in Mumbai through 11 September and would be happy to go into the discuss and synergise with anyone working in tokenization, digital assets, institutional finance, autonomous agents or agentic payments.\nIf you’re at GFF, let’s connect.",
+    "likes": 68,
+    "comments": 1,
+    "images": [
+      "https://media.licdn.com/dms/image/v2/D5622AQH6TogcGGrGKQ/feedshare-shrink_800/B56aCBCUsxIkAc-/0/1788871265480?e=2147483647&v=beta&t=Dfy_DBYsyQ4_iPsk3ZXu3KsLlF_qjmHk21NeKCUVnPU"
+    ],
+    "documents": [],
+    "videos": [],
+    "possibly_reshare": false,
+    "image_files": [
+      "images/2026-09-09_7503314763079122944_1.jpg"
+    ]
+  },
+  {
+    "activity_id": "7500862631336148992",
+    "date": "2026-09-02T10:30:10.462Z",
+    "url": "https://www.linkedin.com/posts/abstraxn_a-perfectly-verified-ai-agent-can-still-delete-activity-7500862631336148992-Dtkl",
+    "text": "A perfectly verified AI agent can still delete the wrong records. Its identity will be flawless in every one of those log lines.\n\nFinancial services took thirty years to learn that identity and action are separate controls. KYC tells you who the customer is. KYT tells you whether this particular transaction should complete. Two boxes, two categories, two budget lines.\n\nAgents got their identity layer fast. Know Your Agent is already crowded, and it should be.\n\nThe second box is empty.\n\nNothing checks, at the moment of the action, whether what an agent is about to do sits inside an authority a human actually granted. Nothing produces a record of that decision anyone outside the transaction can verify.\n\nThe IMF, MAS and HM Treasury each described the missing piece this year. None of them built it.\n\nThe empty box has a name. Know Your Intent.\n\nIdentity attributes an action. Intent authorises one. An agent stack with only the first is a bank that ran KYC and skipped transaction monitoring.\nWhen your agent takes an action nobody approved, what artifact do you show, and who is holding it?",
+    "likes": 7,
+    "comments": 1,
+    "images": [
+      "https://media.licdn.com/dms/image/v2/D4D22AQGWF5Dsf1uL1g/feedshare-shrink_800/B4DaBhkOZ7JgAc-/0/1788343281681?e=2147483647&v=beta&t=OuugQ1RV1c3r-AvQV8Jr4WJjDLLPz5CGDDlFQpxzdmw"
+    ],
+    "documents": [],
+    "videos": [],
+    "possibly_reshare": false,
+    "image_files": [
+      "images/2026-09-02_7500862631336148992_1.jpg"
+    ]
+  },
+  {
+    "activity_id": "7495797508820987904",
+    "date": "2026-08-19T11:03:11.267Z",
+    "url": "https://www.linkedin.com/posts/abstraxn_your-next-customer-is-an-ai-agent-and-it-activity-7495797508820987904-tlSp",
+    "text": "Prashant Hooda's framing of the Authorization Gap is the right one. The earliest implementations of it are worth reading closely, because of how narrow they are.\n\nRazorpay and NPCI have run agentic UPI twice, on ChatGPT in October 2025 and on Claude in February 2026. The February one is a closed pilot: three merchants, one-time consent, a per-merchant spending cap, instantly revocable. Mastercard's live agentic payment in Dubai in November 2025 shipped with a Know Your Agent step attached to it.\n\nNone of those boundaries are there because of doubt about the payment. The payment works. They are that tight because the layer that would let them widen does not exist yet. There is no portable way to establish which agent this is, no enforceable policy that travels with it across merchants, and no reversal path once the chargeback assumption goes away.\nWhich is the article's argument, arriving from the other direction. The rails moved ahead of the controls, and the controls are what set the ceiling on scope.\n\nThat ceiling is the work. Agent identity, policy enforced at signing, and an audit trail that survives a dispute. It is where Abstraxn builds.",
+    "likes": 6,
+    "comments": 0,
+    "images": [],
+    "documents": [],
+    "videos": [],
+    "possibly_reshare": false,
+    "image_files": []
+  },
+  {
+    "activity_id": "7495745692993286144",
+    "date": "2026-08-19T07:37:17.430000+00:00",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7495745692993286144/",
+    "text": null,
+    "likes": 6,
+    "comments": 0,
+    "images": [],
+    "documents": [],
+    "videos": [],
+    "possibly_reshare": true,
+    "image_files": [],
+    "reshared_from": {
+      "author": "Prashant Hooda",
+      "text": "Your highest-value customer next year won't have a face.\n\nAnd right now, you can't take its money.\n\nAI agents are about to start shopping, negotiating and paying on our behalf — 24/7, in milliseconds, with no human in the loop. But every payment rail we've built (cards, UPI, wallets) assumes one thing: a person standing at the checkout, entering a PIN.\n\nTake the human out of that loop and the whole stack wobbles. I call it the Authorization Gap — and closing it is a trillion-dollar problem.\n\nI wrote up where this is heading - the standards war already underway (Google, Coinbase, Stripe, Visa) and what it means for UPI — in the article below.\n\nOne question I keep circling: when an AI agent makes a bad purchase, who's liable - the user, the developer, or the rail?\n\nCurious where you land.\n\n#AgenticPayments #Stablecoins #Fintech #AI #Payments",
+      "url": null
+    }
+  },
+  {
+    "activity_id": "7495460778326523904",
+    "date": "2026-08-18T12:45:08.447Z",
+    "url": "https://www.linkedin.com/posts/abstraxn_arjun-tells-his-agent-order-lunch-under-activity-7495460778326523904-OGfj",
+    "text": "Arjun tells his agent: order lunch, under ₹500, vegetarian, weekdays only, nothing rated below four, and check with me above ₹350.\nSix conditions. One errand. Perfectly ordinary.\nWhat reaches the payment rail is: 500.\n\nEverything else falls off between his sentence and the transaction. Not because the rail is badly built, but because a cap is the only part of an instruction a payment message was ever designed to carry.\nSo when the agent orders a paneer dish that turns out to contain egg, at eleven at night, from a place rated 3.8, the payment is entirely valid. Every check passes. The rail did its job.\n\nArjun is still going to say he never agreed to that. He will be right. And nobody will be able to show it either way, because the six conditions he actually set were never written down anywhere that outlives the conversation.\nIndia has largely solved letting an agent pay. UPI Circle has carried delegated spending since 2024, Reserve Pay since last October, and both work better than anything comparable anywhere else.\n\nThe unsolved half is making the instruction survive the journey. The mandate has to become an artifact of its own, one that exists before the transaction, gets checked against it, and can still be read afterwards by someone who was not in the room.\n\nThat is where we are spending our time.\n\nSix conditions in. One number out. That gap is where the next few years get decided.",
+    "likes": 6,
+    "comments": 1,
+    "images": [
+      "https://media.licdn.com/dms/image/v2/D5622AQHXPxaQx6HKHQ/feedshare-shrink_800/B56aAU527HIMAg-/0/1787057107017?e=2147483647&v=beta&t=_zhEQoGck8aufEwz_PF-U0GSnxPm6tR7vJQiDsUTGnw"
+    ],
+    "documents": [],
+    "videos": [],
+    "possibly_reshare": false,
+    "image_files": [
+      "images/2026-08-18_7495460778326523904_1.jpg"
+    ]
+  },
+  {
+    "activity_id": "7493977335998902272",
+    "date": "2026-08-14T10:30:28.241Z",
+    "url": "https://www.linkedin.com/posts/abstraxn_market-map-activity-7493977335998902272-dpX6",
+    "text": "On the eve of India's Independence Day, Here's a narrower question about authority.\n\nNot the national one, the one inside your bank account. Who gets to spend your money, and how far before they ask you ?\n\nIn February, an AI agent paid for someone's dinner on UPI. India's rails had been getting ready for that since 2024.\n\nHere are five slides on how UPI learned to delegate, what is on the record, and the one piece, we still feel is missing.\n\nWhen an agent transacts on your behalf, where should the spend policy live? In the app, the agent, or the rail?",
+    "likes": 10,
+    "comments": 1,
+    "images": [],
+    "documents": [
+      {
+        "title": "Market-map",
+        "pages": 5,
+        "manifest": "https://media.licdn.com/dms/document/pl/v2/D561FAQFZdWs6Sd2SEA/feedshare-document-master-manifest/B56Z__0jXiK8BY-/0/1786703395521?e=2147483647&v=beta&t=9P9pOyZpfpA-knmG5Sky4wrEQwg38kLp2cpKmO21D14",
+        "page_files": [
+          "carousels/2026-08-14_market-map/page-01.jpg",
+          "carousels/2026-08-14_market-map/page-02.jpg",
+          "carousels/2026-08-14_market-map/page-03.jpg",
+          "carousels/2026-08-14_market-map/page-04.jpg",
+          "carousels/2026-08-14_market-map/page-05.jpg"
+        ]
+      }
+    ],
+    "videos": [],
+    "possibly_reshare": false,
+    "image_files": []
+  }
+]

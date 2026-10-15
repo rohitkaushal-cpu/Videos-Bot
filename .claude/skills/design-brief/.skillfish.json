@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "design-brief",
+  "owner": "nexu-io",
+  "repo": "open-design",
+  "path": "plugins/_official/examples/design-brief",
+  "branch": "main",
+  "sha": "3ccfe61b782ebab94ff6e3fd2d862b00a5ac4954",
+  "source": "manual"
+}

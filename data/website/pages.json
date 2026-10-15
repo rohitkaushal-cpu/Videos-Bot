@@ -1,0 +1,1896 @@
+[
+  {
+    "url": "https://abstraxn.com/",
+    "file": "pages/home.md",
+    "title": "Abstraxn | Superpowers for AI Agents & Web3 Infrastructure",
+    "description": "Identity, wallets, payments, and policy. One SDK for autonomous agents. Enterprise-grade embedded wallets and Web3 infrastructure built for Agentic AI.",
+    "published": null,
+    "author": null,
+    "words": 1848,
+    "images": [
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/captcha.svg",
+        "alt": "2Captcha logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/agent-mail.svg",
+        "alt": "AgentMail logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/agent-phone.svg",
+        "alt": "AgentPhone logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/Alchemy.svg",
+        "alt": "Alchemy logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/Allium.svg",
+        "alt": "Allium logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/Anthropic.svg",
+        "alt": "Anthropic logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/Apollo.svg",
+        "alt": "Apollo logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/Auor.svg",
+        "alt": "Auor logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/AviationStack.svg",
+        "alt": "AviationStack logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/Browserbase.svg",
+        "alt": "Browserbase logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/Browser-use.svg",
+        "alt": "Browser Use logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/economy-icon/BuiltWith.svg",
+        "alt": "BuiltWith logo"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/settlement-img/embeded.svg",
+        "alt": "Embedded Wallets"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/settlement-img/bundler.svg",
+        "alt": "Bundler"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/settlement-img/paymaster.svg",
+        "alt": "Paymaster"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/settlement-img/relayer.svg",
+        "alt": "Relayer"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/settlement-img/embeded.svg",
+        "alt": "Embedded Wallets"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/logo/mob-logo.svg",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/products",
+    "file": "pages/products.md",
+    "title": "Products | Abstraxn",
+    "description": "Explore Abstraxn infrastructure and agentic layers: embedded wallets, bundler, paymaster, relayer, agent kit, identity, discovery, trust, and x402 payments.",
+    "published": null,
+    "author": null,
+    "words": 479,
+    "images": [
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/settlement-img/embeded.svg",
+        "alt": "Embedded Wallets"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/settlement-img/bundler.svg",
+        "alt": "Bundler"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/settlement-img/paymaster.svg",
+        "alt": "Paymaster"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/settlement-img/relayer.svg",
+        "alt": "Relayer"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/pricing",
+    "file": "pages/pricing.md",
+    "title": "Pricing | Abstraxn",
+    "description": "Abstraxn Agents subscription plans: Starter, Growth, Scale, and Enterprise. Compare wallets, signatures, apps, agents, x402, and support.",
+    "published": null,
+    "author": null,
+    "words": 326,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs",
+    "file": "pages/blogs.md",
+    "title": "Blogs | Abstraxn",
+    "description": "Engineering posts, research notes, and systems thinking on programmable mandates, agent wallets, paymasters, and onchain identity from the Abstraxn team.",
+    "published": null,
+    "author": null,
+    "words": 2480,
+    "images": [
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-23.webp",
+        "alt": "The Future of Ecommerce Has No Storefront: What AI Shopping Agents Taught Us While Building Sorted"
+      },
+      {
+        "src": "/team/ankit-bhatia.png",
+        "alt": "Ankit Bhatia"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-25.webp",
+        "alt": "AI Agents for Accounts Payable: Who Does the Agent Answer To?"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-22.webp",
+        "alt": "The AI Agent Security Questionnaire: 12 Questions Enterprise Buyers Ask, and What a Passing Answer Looks Like"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-21.webp",
+        "alt": "Know Your Intent (KYI): Agents Have an Identity Layer. They Have No Intent Layer."
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-19.webp",
+        "alt": "India's Agent Trust Layer: The Mandate Gap Nobody Has Filled"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-18.webp",
+        "alt": "Crypto Market Data Agent: Agentic AI Payments With CoinMarketCap x402"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-16.webp",
+        "alt": "Build an AI Transaction Simulation Agent Using Abstraxn + Tenderly"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-12-1.webp",
+        "alt": "Trading Agent with Coinbase"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-17.webp",
+        "alt": "Build a Web Research Agent with Abstraxn + Firecrawl"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-01.webp",
+        "alt": "Start Here: Build a Hello Wallet Agent with Abstraxn"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image-04.webp",
+        "alt": "The Score Travels. The Reason It Was Earned Doesn't."
+      },
+      {
+        "src": "/team/ankit-bhatia.png",
+        "alt": "Ankit Bhatia"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image-02.webp",
+        "alt": "Every Rule Held. That Was the Problem."
+      },
+      {
+        "src": "/team/ankit-bhatia.png",
+        "alt": "Ankit Bhatia"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image-03.webp",
+        "alt": "The Chain Was Never the Problem. The Legibility Was."
+      },
+      {
+        "src": "/team/ankit-bhatia.png",
+        "alt": "Ankit Bhatia"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image-01.webp",
+        "alt": "We Are Building Guardrails in the Wrong Places"
+      },
+      {
+        "src": "/team/ankit-bhatia.png",
+        "alt": "Ankit Bhatia"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image-05.webp",
+        "alt": "Continuous Trust: Agent Identity Is a Verb, Not a Noun"
+      },
+      {
+        "src": "/team/ankit-bhatia.png",
+        "alt": "Ankit Bhatia"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image-06.webp",
+        "alt": "The Interoperable Machine Economy: Notes From a Builder"
+      },
+      {
+        "src": "/team/ankit-bhatia.png",
+        "alt": "Ankit Bhatia"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-25.webp",
+        "alt": "AI Agents for Accounts Payable: Who Does the Agent Answer To?"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-22.webp",
+        "alt": "The AI Agent Security Questionnaire: 12 Questions Enterprise Buyers Ask, and What a Passing Answer Looks Like"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-21.webp",
+        "alt": "Know Your Intent (KYI): Agents Have an Identity Layer. They Have No Intent Layer."
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-18.webp",
+        "alt": "Crypto Market Data Agent: Agentic AI Payments With CoinMarketCap x402"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-16.webp",
+        "alt": "Build an AI Transaction Simulation Agent Using Abstraxn + Tenderly"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-12-1.webp",
+        "alt": "Trading Agent with Coinbase"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-17.webp",
+        "alt": "Build a Web Research Agent with Abstraxn + Firecrawl"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-01.webp",
+        "alt": "Start Here: Build a Hello Wallet Agent with Abstraxn"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-19.webp",
+        "alt": "India's Agent Trust Layer: The Mandate Gap Nobody Has Filled"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-02.webp",
+        "alt": "The Seller Side of x402 Just Got Solved. The Buyer Side Is the Hard Part."
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-03.webp",
+        "alt": "Agent Identity Verification: The Control Plane for Agentic Payments"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-04.webp",
+        "alt": "Agentic Commerce Infrastructure: The Rails Decide Who Wins"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-05.webp",
+        "alt": "Agentic Banking Infrastructure API: What It Is and How to Build On It"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image005.webp",
+        "alt": "What Is Agentic AI Identity and Why Every Agent Needs ERC-8004"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-09.webp",
+        "alt": "AI Agent Spending Limits: How to Build a Mandate That Can't Be Overspent"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-10.webp",
+        "alt": "Agentic Commerce Compliance: Why the Boring Layer Is the One That Unlocks the Money"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-11.webp",
+        "alt": "Know Your Agent: The Infrastructure for Agent-Initiated Financial Actions"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-12.webp",
+        "alt": "Building an AI Agent That Can Pay Its Own API Bills"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-local-13.webp",
+        "alt": "HTTP 402 Payment Required: What It Means, How to Fix It, and Why It's Suddenly Relevant Again"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image007.webp",
+        "alt": "AI Agent Wallets: How to Build an Agent That Can Actually Pay"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image003.webp",
+        "alt": "Agent Identity (ERC-8004) and Payments (x402)"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image002.webp",
+        "alt": "MetaMask Agent Wallet: What It Means for AI Agents & How to Build One"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/image001.webp",
+        "alt": "Agent vs Bot vs Assistant: What Is an AI Agent?"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-15.webp",
+        "alt": "Who Is Liable When an AI Agent Is Right?"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-13.webp",
+        "alt": "What Actually Ships: The Four Powers of an Agent"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-07.webp",
+        "alt": "How ERC-4337 Paymasters Actually Work"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-10.webp",
+        "alt": "Account Abstraction Bundlers"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-14.webp",
+        "alt": "Agentic Payments Cannot Live on Web2"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-04.webp",
+        "alt": "Account Recovery Without Seed Phrases"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/blog-covers/cover-02.webp",
+        "alt": "EOAs vs Smart Accounts: Where Onboarding Friction Comes From"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/contact-us",
+    "file": "pages/contact-us.md",
+    "title": "Contact Us | Abstraxn",
+    "description": "Connect with Abstraxn to discuss how we can simplify your Web3 experience with embedded wallets, agents, and infrastructure.",
+    "published": null,
+    "author": null,
+    "words": 553,
+    "images": [
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fa-1f1f8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1eb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1f1.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e9-1f1ff.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1e9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1fc.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1fa.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1ff.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1f8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1ed.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1e9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1e7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1fe.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1ff.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1ef.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1fc.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ee-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1f3.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1eb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1ee.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1ed.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1fb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1f6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1fe.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1eb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1e9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1f1.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1f3.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1e9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1ee.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ed-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1fa.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1fc.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1fe.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1ff.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e9-1f1f0.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e9-1f1ef.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e9-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e9-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ea-1f1e8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ea-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1fb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1f6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ea-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ea-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ea-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1eb-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1eb-1f1ef.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1eb-1f1ee.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1eb-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1eb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1eb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e9-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1ed.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1ee.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1f1.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1e9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1f5.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1fa.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1f3.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1fc.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1fe.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ed-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ed-1f1f3.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ed-1f1f0.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ed-1f1fa.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ee-1f1f8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ee-1f1f3.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ee-1f1e9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ee-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ee-1f1f6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ee-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ee-1f1f1.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ee-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ef-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ef-1f1f5.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ef-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1ff.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1ee.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fd-1f1f0.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1fc.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1fb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1e7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1f8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1fe.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1ee.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1fa.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1f0.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1fc.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1fe.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1fb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1f1.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1ed.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1f6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1fa.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fe-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1fd.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1eb-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1e9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1e8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1f3.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1ff.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f2-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f3-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f3-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f3-1f1f5.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f3-1f1f1.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f3-1f1e8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f3-1f1ff.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f3-1f1ee.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f3-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f3-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1f5.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f3-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f4-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1f0.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1fc.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1f8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1fe.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1ed.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1f1.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f6-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f7-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f7-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f7-1f1fa.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f7-1f1fc.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1f3.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1e8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f5-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fb-1f1e8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fc-1f1f8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1f3.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f7-1f1f8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1e8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1f1.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1f0.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1ee.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1e7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ff-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1f8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ea-1f1f8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f1-1f1f0.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1e9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1ff.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e8-1f1ed.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f8-1f1fe.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1fc.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1ef.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1ff.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1ed.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1f1.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1f4.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1f9.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1f3.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1f7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f9-1f1fb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fa-1f1ec.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fa-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e6-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ec-1f1e7.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fa-1f1f8.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fa-1f1fe.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fa-1f1ff.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fb-1f1fa.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fb-1f1e6.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fb-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fb-1f1f3.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fc-1f1eb.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fe-1f1ea.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ff-1f1f2.svg",
+        "alt": ""
+      },
+      {
+        "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ff-1f1fc.svg",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/brand-kit",
+    "file": "pages/brand-kit.md",
+    "title": "Brand Kit | Abstraxn",
+    "description": "Official Abstraxn logos, color palette, and icons. Download our brand assets to use in your projects, press, and partnerships.",
+    "published": null,
+    "author": null,
+    "words": 174,
+    "images": [
+      {
+        "src": "/brand/logo-light.svg",
+        "alt": "Abstraxn logo for light backgrounds"
+      },
+      {
+        "src": "/brand/logo-dark.svg",
+        "alt": "Abstraxn logo for dark backgrounds"
+      },
+      {
+        "src": "/brand/icon-512.png",
+        "alt": "Abstraxn app icon"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/events",
+    "file": "pages/events.md",
+    "title": "Events | Abstraxn at KBW, TOKEN2049 & Conferences",
+    "description": "Meet the Abstraxn team at conferences and founder meetups. Next up: Korea Blockchain Week (Sep 29–Oct 1) and TOKEN2049 Singapore (Oct 6–9), 2026.",
+    "published": null,
+    "author": null,
+    "words": 69,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/events/token2049",
+    "file": "pages/events__token2049.md",
+    "title": "TOKEN2049 Singapore | Meet Abstraxn · Oct 6–9, 2026",
+    "description": "Meet Ankit Bhatia and Karan Bhai at TOKEN2049 Singapore, October 6–9, 2026. Booth MB4 89 at Marina Bay Sands. Abstraxn is a NEXUS Top 50 startup, and you can pick up a KYI trifold or book a live demo at the booth.",
+    "published": null,
+    "author": null,
+    "words": 418,
+    "images": [
+      {
+        "src": "/events/token2049/inside-left.jpg",
+        "alt": "Inside Left"
+      },
+      {
+        "src": "/events/token2049/outside-right.jpg",
+        "alt": "Front Cover"
+      },
+      {
+        "src": "/events/token2049/inside-center.jpg",
+        "alt": "Inside Center"
+      },
+      {
+        "src": "/events/token2049/outside-center.jpg",
+        "alt": "QR Code Back Page"
+      },
+      {
+        "src": "/events/token2049/inside-right.jpg",
+        "alt": "Inside Right"
+      },
+      {
+        "src": "/events/token2049/outside-left.jpg",
+        "alt": "Inside Flap"
+      },
+      {
+        "src": "/_next/image?url=%2Fteam%2Fankit-bhatia.png&w=1920&q=75",
+        "alt": "Ankit Bhatia"
+      },
+      {
+        "src": "/_next/image?url=%2Fteam%2Fkaran-bhai.jpg&w=1920&q=75",
+        "alt": "Karan Bhai"
+      },
+      {
+        "src": "/_next/image?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FeO61_qtXH50%2Fhqdefault.jpg&w=1920&q=75",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/events/kbw2026",
+    "file": "pages/events__kbw2026.md",
+    "title": "Korea Blockchain Week 2026 | Meet Abstraxn · Sep 29–Oct 1",
+    "description": "Meet Shashi Pal Singh and Ankit Bhatia at Korea Blockchain Week in Seoul, September 29 – October 1, 2026. Pick up a pamphlet or book a live demo.",
+    "published": null,
+    "author": null,
+    "words": 361,
+    "images": [
+      {
+        "src": "/events/kbw2026/front.jpg",
+        "alt": "Pamphlet front"
+      },
+      {
+        "src": "/events/kbw2026/back.jpg",
+        "alt": "Pamphlet back"
+      },
+      {
+        "src": "/_next/image?url=%2Fteam%2Fshashi-pal-singh.jpg&w=1920&q=75",
+        "alt": "Shashi Pal Singh"
+      },
+      {
+        "src": "/_next/image?url=%2Fteam%2Fankit-bhatia.png&w=1920&q=75",
+        "alt": "Ankit Bhatia"
+      },
+      {
+        "src": "/_next/image?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FeO61_qtXH50%2Fhqdefault.jpg&w=1920&q=75",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/products/bundler",
+    "file": "pages/products__bundler.md",
+    "title": "Bundler | ERC-4337 Account Abstraction | Abstraxn",
+    "description": "Scale your Web3 app with Abstraxn's ERC-4337 Bundler. Aggregate UserOperations, ensure atomic execution, and manage account abstraction with deterministic gas estimates.",
+    "published": null,
+    "author": null,
+    "words": 201,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/products/embedded-wallets",
+    "file": "pages/products__embedded-wallets.md",
+    "title": "Wallet-as-a-Service | Non-Custodial Embedded Wallets | Abstraxn",
+    "description": "Provision non-custodial embedded wallets for users and AI agents via passkeys, OAuth, and email. Multi-chain support for Ethereum, Base, Arbitrum, and Polygon.",
+    "published": null,
+    "author": null,
+    "words": 215,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/products/paymaster",
+    "file": "pages/products__paymaster.md",
+    "title": "Paymaster | Gas Sponsorship & ERC-20 Fees | Abstraxn",
+    "description": "Sponsor gas fees or accept ERC-20 payments with Abstraxn's Paymaster. Set granular policies and per-agent rate limits for frictionless Web3 onboarding.",
+    "published": null,
+    "author": null,
+    "words": 251,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/products/relayer",
+    "file": "pages/products__relayer.md",
+    "title": "Cross-Chain Relayer | Managed Web3 Infrastructure | Abstraxn",
+    "description": "Submit signed transactions across Ethereum, Base, Arbitrum, and Polygon. 99.9% transaction success rates with automated retries and nonce recovery.",
+    "published": null,
+    "author": null,
+    "words": 209,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/products/agent-interface",
+    "file": "pages/products__agent-interface.md",
+    "title": "Agent Interface | MCP for ChatGPT, Claude & AI Agents | Abstraxn",
+    "description": "Roll out agents on Abstraxn and expose them via MCP to ChatGPT, Claude, Cursor, Hermes Agent, and any compatible host. Web3 tools, x402 payments, and tenant-scoped wallets in one server.",
+    "published": null,
+    "author": null,
+    "words": 627,
+    "images": [
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/framework-icon/ChatGPT.svg",
+        "alt": "ChatGPT"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/framework-icon/claude.svg",
+        "alt": "Claude"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/framework-icon/cursor.svg",
+        "alt": "Cursor"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/framework-icon/windsurf.svg",
+        "alt": "Windsurf"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/framework-icon/vscode.svg",
+        "alt": "VS Code"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/framework-icon/hermes.svg",
+        "alt": "Hermes Agent"
+      },
+      {
+        "src": "https://obs-cdn.abstraxn.com/abstraxn/images/framework-icon/mcp.svg",
+        "alt": "Any MCP host"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/products/identity-layer",
+    "file": "pages/products__identity-layer.md",
+    "title": "Identity Layer | ERC-8004 On-Chain Agent Identity | Abstraxn",
+    "description": "Register agents on ERC-8004 with verifiable ownership, public registration files, and global IDs. Multi-chain EVM identity linked to MCP and x402 discovery.",
+    "published": null,
+    "author": null,
+    "words": 764,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/products/discovery-layer",
+    "file": "pages/products__discovery-layer.md",
+    "title": "Discovery Layer | x402 Bazaar API Search for AI Agents | Abstraxn",
+    "description": "Search 50+ x402-monetized APIs via MCP. discover_services, get_service, and paid_fetch connect agents to the CDP Bazaar without hard-coding vendor URLs.",
+    "published": null,
+    "author": null,
+    "words": 593,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/products/kyi-agent-authorization",
+    "file": "pages/products__kyi-agent-authorization.md",
+    "title": "AI Agent Authorization | KYI by Abstraxn",
+    "description": "Set what an AI agent may spend, prove who it is, and check both before it pays. Know Your Intent turns a person's words into signed rules an agent cannot exceed.",
+    "published": null,
+    "author": null,
+    "words": 1688,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/products/payments-layer",
+    "file": "pages/products__payments-layer.md",
+    "title": "Payments Layer | x402 Pay-Per-Call for AI Agents | Abstraxn",
+    "description": "x402 pay-per-call for MCP agents with network-aware facilitators: x402.org on testnet, Coinbase CDP on mainnet. Verify, settle on chain, and audit via paymentReceipt and tool-call logs.",
+    "published": null,
+    "author": null,
+    "words": 1214,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/privacy-policy",
+    "file": "pages/privacy-policy.md",
+    "title": "Privacy Policy | Abstraxn",
+    "description": "Learn how Abstraxn collects, uses, and protects your data when you use our embedded wallet and Web3 infrastructure services.",
+    "published": null,
+    "author": null,
+    "words": 450,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/terms-of-service",
+    "file": "pages/terms-of-service.md",
+    "title": "Terms of Service | Abstraxn",
+    "description": "Terms of service governing your use of Abstraxn.com, our products, services, and Web3 infrastructure.",
+    "published": null,
+    "author": null,
+    "words": 1460,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/ai-agents-accounts-payable-controls",
+    "file": "pages/blogs__ai-agents-accounts-payable-controls.md",
+    "title": "Accounts Payable Controls for AI Agents: What Still Holds | Abstraxn",
+    "description": "Accounts payable controls were built for people. When an AI agent releases supplier payments, approvals, maker-checker and bank change checks quietly break. Here is how KYI keeps them intact.",
+    "published": "2026-10-13",
+    "author": "Parth Chaudhary",
+    "words": 3291,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/ai-shopping-agents-future-of-ecommerce",
+    "file": "pages/blogs__ai-shopping-agents-future-of-ecommerce.md",
+    "title": "The Future of Ecommerce Has No Storefront: What AI Shopping Agents Taught Us While Building Sorted | Abstraxn",
+    "description": "We built Sorted, an MCP aggregator where AI shopping agents order under signed mandates. What it taught us about the future of ecommerce.",
+    "published": "2026-09-24",
+    "author": "Ankit Bhatia",
+    "words": 4444,
+    "images": [
+      {
+        "src": "/_next/image?url=https%3A%2F%2Fobs-cdn.abstraxn.com%2Fabstraxn%2Fblog-covers%2Fcover-local-24.webp&w=1920&q=75",
+        "alt": "Sorted decision log showing three DENY outcomes against a ₹500 per-order limit, each marked chain confirmed"
+      },
+      {
+        "src": "/_next/image?url=%2Fteam%2Fankit-bhatia.png&w=128&q=75",
+        "alt": "Ankit Bhatia"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/blogs/ai-agent-security-questionnaire",
+    "file": "pages/blogs__ai-agent-security-questionnaire.md",
+    "title": "The AI Agent Security Questionnaire: 12 Questions Enterprise Buyers Ask, and What a Passing Answer Looks Like | Abstraxn",
+    "description": "The 12 questions enterprise buyers now ask in an AI agent security review, what each one is testing, and what a passing answer sounds like. Eight you can answer. Four you have to have.",
+    "published": "2026-09-14",
+    "author": "Parth Chaudhary",
+    "words": 4892,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/know-your-intent-kyi",
+    "file": "pages/blogs__know-your-intent-kyi.md",
+    "title": "Know Your Intent (KYI): Agents Have an Identity Layer. They Have No Intent Layer. | Abstraxn",
+    "description": "Know Your Intent (KYI) verifies what an AI agent is about to do, not just who it is. Why KYA repeats KYC, and why agents still have no equivalent of KYT.",
+    "published": "2026-09-02",
+    "author": "Parth Chaudhary",
+    "words": 2895,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/india-agent-trust-layer-upi-mandate-gap",
+    "file": "pages/blogs__india-agent-trust-layer-upi-mandate-gap.md",
+    "title": "India's Agent Trust Layer: The Mandate Gap Nobody Has Filled | Abstraxn",
+    "description": "An analysis of India's agentic payment pilots, the IT Act s.11(c) attribution framework, the UPI basket problem, quick commerce margin fragility, and why every existing agent mandate scheme lacks independence from the party being checked.",
+    "published": "2026-08-21",
+    "author": "Parth Chaudhary",
+    "words": 3983,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/build-crypto-market-data-agent-abstraxn",
+    "file": "pages/blogs__build-crypto-market-data-agent-abstraxn.md",
+    "title": "Crypto Market Data Agent: Agentic AI Payments With CoinMarketCap x402 | Abstraxn",
+    "description": "Agentic AI payments in practice: a crypto market data agent that calls CoinMarketCap's x402-paywalled MCP server through Abstraxn, resolves the 402 challenge with its own server wallet, and retries. No subscription, no platform signing key.",
+    "published": "2026-08-20",
+    "author": "Abhishek Upadhyay",
+    "words": 2088,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/build-tx-monitoring-agent-abstraxn",
+    "file": "pages/blogs__build-tx-monitoring-agent-abstraxn.md",
+    "title": "Build an AI Transaction Simulation Agent Using Abstraxn + Tenderly | Abstraxn",
+    "description": "An AI transaction simulation agent traces every transaction ID back to a real answer: confirmed or not, would it succeed or not. This agent previews outcomes before signing and decodes failures after, with Tenderly doing the simulation work underneath.",
+    "published": "2026-07-31",
+    "author": "Shubham Singla",
+    "words": 3633,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/build-trading-agent-abstraxn",
+    "file": "pages/blogs__build-trading-agent-abstraxn.md",
+    "title": "Trading Agent with Coinbase | Abstraxn",
+    "description": "Agent-initiated financial actions infrastructure in practice: an AI trading agent that trades on Coinbase Advanced Trade through Abstraxn Agent Kit and MCP. Your Coinbase key stays in your own backend; only a short-lived token and two spend guardrails ever reach Abstraxn.",
+    "published": "2026-07-30",
+    "author": "Abhishek Upadhyay",
+    "words": 2702,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/build-web-research-agent-firecrawl",
+    "file": "pages/blogs__build-web-research-agent-firecrawl.md",
+    "title": "Build a Web Research Agent with Abstraxn + Firecrawl | Abstraxn",
+    "description": "Most research agents cite URLs they never opened. Here's how we built one that scrapes first, summarizes second, and ships from a repo you can clone in minutes.",
+    "published": "2026-07-28",
+    "author": "Sandeep Jaiswal",
+    "words": 1120,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/portable-reputation-portable-enforcement",
+    "file": "pages/blogs__portable-reputation-portable-enforcement.md",
+    "title": "The Score Travels. The Reason It Was Earned Doesn't. | Abstraxn",
+    "description": "Discover why AI agent reputation fails to travel between venues, what the ERC-8004 registry studies actually found, and why evidence beats scores in agent trust.",
+    "published": "2026-07-28",
+    "author": "Ankit Bhatia",
+    "words": 2176,
+    "images": [
+      {
+        "src": "/_next/image?url=%2Fteam%2Fankit-bhatia.png&w=128&q=75",
+        "alt": "Ankit Bhatia"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/blogs/every-rule-held-agent-reversibility",
+    "file": "pages/blogs__every-rule-held-agent-reversibility.md",
+    "title": "Every Rule Held. That Was the Problem. | Abstraxn",
+    "description": "Learn why agentic payments need a reversibility budget, signed reversal obligations, and mandate-derived idempotency keys, not just stronger policy checks.",
+    "published": "2026-07-23",
+    "author": "Ankit Bhatia",
+    "words": 3766,
+    "images": [
+      {
+        "src": "/_next/image?url=%2Fteam%2Fankit-bhatia.png&w=128&q=75",
+        "alt": "Ankit Bhatia"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/blogs/build-hello-wallet-agent-abstraxn",
+    "file": "pages/blogs__build-hello-wallet-agent-abstraxn.md",
+    "title": "Start Here: Build a Hello Wallet Agent with Abstraxn | Abstraxn",
+    "description": "Smoke-test your ai agent infrastructure before anything else: provision a wallet, bind an MCP token, and call three read-only tools in under five minutes.",
+    "published": "2026-07-21",
+    "author": "Sandeep Jaiswal",
+    "words": 1735,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/the-chain-was-never-the-problem",
+    "file": "pages/blogs__the-chain-was-never-the-problem.md",
+    "title": "The Chain Was Never the Problem. The Legibility Was. | Abstraxn",
+    "description": "Understand why on-chain agent policy fails on legibility rather than enforcement, and how TEEs and zero-knowledge proofs separate the two for agentic infrastructure.",
+    "published": "2026-07-21",
+    "author": "Ankit Bhatia",
+    "words": 4416,
+    "images": [
+      {
+        "src": "/_next/image?url=%2Fteam%2Fankit-bhatia.png&w=128&q=75",
+        "alt": "Ankit Bhatia"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/blogs/guardrails-in-the-wrong-places",
+    "file": "pages/blogs__guardrails-in-the-wrong-places.md",
+    "title": "We Are Building Guardrails in the Wrong Places | Abstraxn",
+    "description": "Discover why the three prevailing placements for AI agent policy all fail, and where enforcement has to sit to be portable, opaque, and unreachable by the agent.",
+    "published": "2026-07-17",
+    "author": "Ankit Bhatia",
+    "words": 3356,
+    "images": [
+      {
+        "src": "/_next/image?url=%2Fteam%2Fankit-bhatia.png&w=128&q=75",
+        "alt": "Ankit Bhatia"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/blogs/cloudflare-monetization-gateway-x402-buyer-side",
+    "file": "pages/blogs__cloudflare-monetization-gateway-x402-buyer-side.md",
+    "title": "The Seller Side of x402 Just Got Solved. The Buyer Side Is the Hard Part. | Abstraxn",
+    "description": "Cloudflare made any resource chargeable over x402. Here's the buyer stack an AI agent needs (identity, wallet, payments, and policy) to clear that paywall safely.",
+    "published": "2026-07-15",
+    "author": "Pankaj Kumar",
+    "words": 2924,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/continuous-trust-agent-identity-is-a-verb",
+    "file": "pages/blogs__continuous-trust-agent-identity-is-a-verb.md",
+    "title": "Continuous Trust: Agent Identity Is a Verb, Not a Noun | Abstraxn",
+    "description": "Learn why AI agent identity must become continuous behavioral validation rather than a static API key, and what that means for agentic infrastructure.",
+    "published": "2026-07-10",
+    "author": "Ankit Bhatia",
+    "words": 1533,
+    "images": [
+      {
+        "src": "/_next/image?url=%2Fteam%2Fankit-bhatia.png&w=128&q=75",
+        "alt": "Ankit Bhatia"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/blogs/agent-identity-verification",
+    "file": "pages/blogs__agent-identity-verification.md",
+    "title": "Agent Identity Verification: The Control Plane for Agentic Payments | Abstraxn",
+    "description": "How AI agents prove identity in agentic payments. Visa, Mastercard, Nuvei, AP2 and ERC-8004 compared, and why a portable identity layer beats siloed registries.",
+    "published": "2026-07-06",
+    "author": "Parth Chaudhary",
+    "words": 3156,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/agentic-commerce-infrastructure",
+    "file": "pages/blogs__agentic-commerce-infrastructure.md",
+    "title": "Agentic Commerce Infrastructure: The Rails Decide Who Wins | Abstraxn",
+    "description": "Agentic commerce went live across Visa, Adyen, Stripe and Microsoft in a single week. The models were never the hard part. The agentic commerce infrastructure underneath is. Here is what the rails actually need.",
+    "published": "2026-07-03",
+    "author": "Parth Chaudhary",
+    "words": 1625,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/agentic-banking-infrastructure-api",
+    "file": "pages/blogs__agentic-banking-infrastructure-api.md",
+    "title": "Agentic Banking Infrastructure API: What It Is and How to Build On It | Abstraxn",
+    "description": "Discover how an agentic banking infrastructure api enables autonomous agents to hold value, pay fees, and execute internet native payments securely without human intervention.",
+    "published": "2026-06-29",
+    "author": "Parth Chaudhary",
+    "words": 1723,
+    "images": [
+      {
+        "src": "/_next/image?url=https%3A%2F%2Fobs-cdn.abstraxn.com%2Fabstraxn%2Fimages%2Fblogs-images%2Fblog-img-01.webp&w=1920&q=75",
+        "alt": "Abstraxn agentic banking infrastructure stack"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/blogs/agentic-ai-identity-erc-8004",
+    "file": "pages/blogs__agentic-ai-identity-erc-8004.md",
+    "title": "What Is Agentic AI Identity and Why Every Agent Needs ERC-8004 | Abstraxn",
+    "description": "ERC-8004 is the on-chain identity standard for AI agents. Learn what agentic identity is, why an EVM address isn't enough, and how to register with the @abstraxn/agent-kit SDK.",
+    "published": "2026-06-26",
+    "author": "Pankaj Kumar",
+    "words": 4094,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/ai-agent-spending-limits-mandate-that-cant-be-overspent",
+    "file": "pages/blogs__ai-agent-spending-limits-mandate-that-cant-be-overspent.md",
+    "title": "AI Agent Spending Limits: How to Build a Mandate That Can't Be Overspent | Abstraxn",
+    "description": "A spending limit in your agent's prompt is a suggestion. Here's how to build an AI agent spending mandate enforced at the wallet and x402 rail, so it can't be overspent.",
+    "published": "2026-06-23",
+    "author": "Pankaj Kumar",
+    "words": 3617,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/agentic-commerce-compliance",
+    "file": "pages/blogs__agentic-commerce-compliance.md",
+    "title": "Agentic Commerce Compliance: Why the Boring Layer Is the One That Unlocks the Money | Abstraxn",
+    "description": "Everyone is racing to let AI agents check out. The winners will be whoever can prove what an agent bought, why, and on whose authority. A practitioner's guide to agentic commerce compliance, why it is the growth layer and not the friction, and the controls every autonomous transaction needs.",
+    "published": "2026-06-22",
+    "author": "Parth Chaudhary",
+    "words": 2095,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/know-your-agent-infrastructure",
+    "file": "pages/blogs__know-your-agent-infrastructure.md",
+    "title": "Know Your Agent: The Infrastructure for Agent-Initiated Financial Actions | Abstraxn",
+    "description": "We spent a century building financial infrastructure for humans. Now software wants a wallet, a budget, and the right to spend it. A playful, philosophical look at agent-initiated financial actions, why Know Your Agent is the new KYC, and the agentic infrastructure that makes it safe.",
+    "published": "2026-06-19",
+    "author": "Parth Chaudhary",
+    "words": 2575,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/agent-autonomous-402-payments",
+    "file": "pages/blogs__agent-autonomous-402-payments.md",
+    "title": "Building an AI Agent That Can Pay Its Own API Bills | Abstraxn",
+    "description": "Most agents silently fail when they hit a 402. Here's how to build one that detects the error, pays the API autonomously with USDC, and keeps going using @abstraxn/agent-kit.",
+    "published": "2026-06-18",
+    "author": "Pankaj Kumar",
+    "words": 3769,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/http-402-payment-required",
+    "file": "pages/blogs__http-402-payment-required.md",
+    "title": "HTTP 402 Payment Required: What It Means, How to Fix It, and Why It's Suddenly Relevant Again | Abstraxn",
+    "description": "HTTP 402 Payment Required means your request was valid but payment is needed. Learn what causes it, how to fix it on npm, Stripe, WordPress, nginx, Azure, and why AI agents are finally making it relevant.",
+    "published": "2026-06-16",
+    "author": "Pankaj Kumar",
+    "words": 2773,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/interoperable-machine-economy-agentic-infrastructure-2026",
+    "file": "pages/blogs__interoperable-machine-economy-agentic-infrastructure-2026.md",
+    "title": "The Interoperable Machine Economy: Notes From a Builder | Abstraxn",
+    "description": "Mastercard, OpenAI, Visa, and MetaMask just validated the machine economy thesis in a single quarter. A builder's reflection on what they confirmed, what they missed, and why the interoperable layer is the gap that decides the next year of agentic infrastructure.",
+    "published": "2026-06-12",
+    "author": "Ankit Bhatia",
+    "words": 2645,
+    "images": [
+      {
+        "src": "/_next/image?url=%2Fteam%2Fankit-bhatia.png&w=128&q=75",
+        "alt": "Ankit Bhatia"
+      }
+    ]
+  },
+  {
+    "url": "https://abstraxn.com/blogs/ai-agent-wallet-build-an-agent-that-can-pay",
+    "file": "pages/blogs__ai-agent-wallet-build-an-agent-that-can-pay.md",
+    "title": "AI Agent Wallets: How to Build an Agent That Can Actually Pay | Abstraxn",
+    "description": "How to give an AI agent a crypto wallet it can't drain: an on-chain identity, gasless x402 payments, and a hard spending cap, all via account abstraction.",
+    "published": "2026-06-11",
+    "author": "Pankaj Kumar",
+    "words": 4148,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/ai-agent-identity-and-payments-integration",
+    "file": "pages/blogs__ai-agent-identity-and-payments-integration.md",
+    "title": "Agent Identity (ERC-8004) and Payments (x402) | Abstraxn",
+    "description": "Two of the four powers are live. Here is how to give an AI agent an ERC-8004 on-chain identity and x402 payments with the Abstraxn Agent Kit, step by step.",
+    "published": "2026-06-09",
+    "author": "Parth Chaudhary",
+    "words": 3323,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/metamask-agent-wallet-agent-economy",
+    "file": "pages/blogs__metamask-agent-wallet-agent-economy.md",
+    "title": "MetaMask Agent Wallet: What It Means for AI Agents & How to Build One | Abstraxn",
+    "description": "MetaMask just launched an Agent Wallet for AI agents. Here is what it signals for the agent economy, and how to build your own agentic apps with Abstraxn's ERC-8004 identity, x402 payments, and account abstraction.",
+    "published": "2026-06-09",
+    "author": "Parth Chaudhary",
+    "words": 2157,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/what-is-an-ai-agent",
+    "file": "pages/blogs__what-is-an-ai-agent.md",
+    "title": "Agent vs Bot vs Assistant: What Is an AI Agent? | Abstraxn",
+    "description": "A bot follows rules, an assistant recommends, an agent acts. And on-chain, an agent looks exactly like a wallet. Here is what actually makes something an agent.",
+    "published": "2026-06-05",
+    "author": "Parth Chaudhary",
+    "words": 3380,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/who-is-liable-when-the-agent-is-right",
+    "file": "pages/blogs__who-is-liable-when-the-agent-is-right.md",
+    "title": "Who Is Liable When an AI Agent Is Right? | Abstraxn",
+    "description": "Agent fraud is the easy problem. The hard one is the authorized, in-mandate transaction a user regrets. Why agent payment liability is a design choice.",
+    "published": "2026-05-29",
+    "author": "Parth Chaudhary",
+    "words": 3044,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/agentic-payments-web2",
+    "file": "pages/blogs__agentic-payments-web2.md",
+    "title": "Agentic Payments Cannot Live on Web2 | Abstraxn",
+    "description": "Agentic payments break on Web2 the moment a CAPTCHA appears. Smart accounts and session keys are the only real fix.",
+    "published": "2026-05-26",
+    "author": "Parth Chaudhary",
+    "words": 1042,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/ai-agent-infrastructure-four-powers",
+    "file": "pages/blogs__ai-agent-infrastructure-four-powers.md",
+    "title": "What Actually Ships: The Four Powers of an Agent | Abstraxn",
+    "description": "AI agent infrastructure needs four primitives: identity, wallet, payments, policy. Why ERC-4337 and ERC-8004 are the foundation.",
+    "published": "2026-05-26",
+    "author": "Parth Chaudhary",
+    "words": 1326,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/account-recovery-without-seed-phrases",
+    "file": "pages/blogs__account-recovery-without-seed-phrases.md",
+    "title": "Account Recovery Without Seed Phrases | Abstraxn",
+    "description": "Seed phrases give you ownership, not access continuity. Recovery has to be enforced by infrastructure, not memorized by users.",
+    "published": "2026-04-28",
+    "author": "Parth Chaudhary",
+    "words": 1030,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/erc-4337-paymasters-gasless-transactions",
+    "file": "pages/blogs__erc-4337-paymasters-gasless-transactions.md",
+    "title": "How ERC-4337 Paymasters Actually Work | Abstraxn",
+    "description": "Gasless transactions are not a pricing trick. They are an execution-layer rewrite. Here is what paymasters do and how they hold up in production.",
+    "published": "2026-04-27",
+    "author": "Parth Chaudhary",
+    "words": 1247,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/account-abstraction-bundlers",
+    "file": "pages/blogs__account-abstraction-bundlers.md",
+    "title": "Account Abstraction Bundlers | Abstraxn",
+    "description": "Standalone bundlers process UserOperations. They do not solve execution. The unified-stack argument matters more than the bundler itself.",
+    "published": "2026-04-08",
+    "author": "Parth Chaudhary",
+    "words": 1180,
+    "images": []
+  },
+  {
+    "url": "https://abstraxn.com/blogs/eoas-vs-smart-accounts",
+    "file": "pages/blogs__eoas-vs-smart-accounts.md",
+    "title": "EOAs vs Smart Accounts: Where Onboarding Friction Comes From | Abstraxn",
+    "description": "Onboarding drop-off in Web3 is not a UX problem. It is a wallet architecture problem. EOAs and smart accounts produce different journeys for structural reasons.",
+    "published": "2026-03-23",
+    "author": "Parth Chaudhary",
+    "words": 1124,
+    "images": []
+  }
+]

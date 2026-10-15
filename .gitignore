@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+# render outputs and caches (keep sources, not frames)
+videos/*/frames/
+videos/*/cl/
+videos/*/voice_test/
+videos/*/*.mp4
+!videos/*/final/*.mp4
+*.tmp

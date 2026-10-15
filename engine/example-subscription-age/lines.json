@@ -1,0 +1,284 @@
+[
+[
+"hook",
+"एक टाइम था...",
+"Ek time tha...",
+0.45
+],
+[
+"hook",
+"जब हम चीज़ें बाय करते थे।",
+"jab hum cheezein buy karte the.",
+0.45
+],
+[
+"hook",
+"टीवी हमारा। कार हमारी। म्यूज़िक हमारा। सॉफ़्टवेयर हमारा।",
+"TV hamara. Car hamari. Music hamara. Software hamara.",
+0.8
+],
+[
+"hook",
+"लेकिन आज...",
+"Lekin aaj...",
+0.8
+],
+[
+"hook",
+"हम चीज़ें ओन कम... सब्सक्राइब ज़्यादा कर रहे हैं।",
+"Hum cheezein own kam... subscribe zyada kar rahe hain.",
+0.6
+],
+[
+"everyday",
+"म्यूज़िक के लिए सब्सक्रिप्शन।",
+"Music ke liye subscription.",
+0.3
+],
+[
+"everyday",
+"मूवीज़ के लिए सब्सक्रिप्शन।",
+"Movies ke liye subscription.",
+0.3
+],
+[
+"everyday",
+"सॉफ़्टवेयर के लिए सब्सक्रिप्शन।",
+"Software ke liye subscription.",
+0.3
+],
+[
+"everyday",
+"क्लाउड स्टोरेज के लिए सब्सक्रिप्शन।",
+"Cloud storage ke liye subscription.",
+0.3
+],
+[
+"everyday",
+"ईवन फ़िटनेस... और फ़ूड तक।",
+"Even fitness... aur food tak.",
+0.8
+],
+[
+"everyday",
+"एक बार पेमेंट करना... अब बिज़नेस का फ़ेवरेट मॉडल नहीं रहा।",
+"Ek baar payment karna... ab business ka favourite model nahi raha.",
+0.6
+],
+[
+"why",
+"क्योंकि बिज़नेस के लिए सब्सक्रिप्शन का मतलब है... प्रेडिक्टेबल रेवेन्यू।",
+"Kyuki business ke liye subscription ka matlab hai... predictable revenue.",
+0.45
+],
+[
+"why",
+"कस्टमर एक बार नहीं आता।",
+"Customer ek baar nahi aata.",
+0.3
+],
+[
+"why",
+"वो हर मंथ वापस आता है।",
+"Woh har month wapas aata hai.",
+0.45
+],
+[
+"why",
+"और कंपनी को पता होता है:",
+"Aur company ko pata hota hai:",
+0.3
+],
+[
+"why",
+"कितने कस्टमर्स हैं,",
+"kitne customers hain,",
+0.22
+],
+[
+"why",
+"कितना रेवेन्यू आ रहा है,",
+"kitna revenue aa raha hai,",
+0.22
+],
+[
+"why",
+"और कितने कस्टमर्स कल भी रहेंगे।",
+"aur kitne customers kal bhi rahenge.",
+0.6
+],
+[
+"psych",
+"लेकिन सिर्फ़ कंपनीज़ ही स्मार्ट नहीं हुईं।",
+"Lekin sirf companies hi smart nahi hui.",
+0.3
+],
+[
+"psych",
+"हम भी चेंज हो गए।",
+"Hum bhi change ho gaye.",
+0.45
+],
+[
+"psych",
+"बारह हज़ार रुपये एक साथ देना... एक्सपेंसिव लगता है।",
+"₹12,000 ek saath dena... expensive lagta hai.",
+0.45
+],
+[
+"psych",
+"नौ सौ निन्यानवे रुपये पर मंथ?",
+"₹999 per month?",
+0.3
+],
+[
+"psych",
+"ईज़ी।",
+"Easy.",
+0.8
+],
+[
+"psych",
+"सब्सक्रिप्शन ने एक पावरफ़ुल आइडिया सेल किया:",
+"Subscription ne ek powerful idea sell kiya:",
+0.3
+],
+[
+"psych",
+"ओनरशिप नहीं... कन्वीनियंस।",
+"ownership nahi... convenience.",
+0.6
+],
+[
+"hidden",
+"प्रॉब्लम?",
+"Problem?",
+0.6
+],
+[
+"hidden",
+"हर सब्सक्रिप्शन इंडिविजुअली छोटा लगता है।",
+"Har subscription individually chhota lagta hai.",
+0.4
+],
+[
+"hidden",
+"एक सौ निन्यानवे रुपये। चार सौ निन्यानवे रुपये। नौ सौ निन्यानवे रुपये।",
+"₹199. ₹499. ₹999.",
+0.45
+],
+[
+"hidden",
+"लेकिन जब सब एक साथ जुड़ते हैं... कॉस्ट डिसअपीयर नहीं होती।",
+"Lekin jab sab ek saath judte hain... cost disappear nahi hoti.",
+0.45
+],
+[
+"hidden",
+"बस... छोटे पीसेज़ में हाइड हो जाती है।",
+"Bas... chhote pieces mein hide ho jaati hai.",
+0.6
+],
+[
+"owning",
+"पहले... आप प्रोडक्ट ख़रीदते थे।",
+"Pehle... aap product khareedte the.",
+0.4
+],
+[
+"owning",
+"अब... आप एक्सेस ख़रीदते हो।",
+"Ab... aap access khareedte ho.",
+0.45
+],
+[
+"owning",
+"आप मूवी नहीं ओन करते।",
+"Aap movie nahi own karte.",
+0.3
+],
+[
+"owning",
+"आप उसे एक्सेस करते हो।",
+"Aap usse access karte ho.",
+0.4
+],
+[
+"owning",
+"सॉफ़्टवेयर नहीं ख़रीदते।",
+"Software nahi khareedte.",
+0.3
+],
+[
+"owning",
+"उसका राइट-टू-यूज़ लेते हो।",
+"Uska right-to-use lete ho.",
+0.8
+],
+[
+"owning",
+"मतलब... ओनरशिप का मीनिंग ही चेंज हो रहा है।",
+"Matlab... ownership ka meaning hi change ho raha hai.",
+0.6
+],
+[
+"future",
+"अब इमैजिन करो...",
+"Ab imagine karo...",
+0.45
+],
+[
+"future",
+"अगर कल कार भी सब्सक्रिप्शन बन जाए?",
+"Agar kal car bhi subscription ban jaaye?",
+0.4
+],
+[
+"future",
+"होम? वर्कस्पेस? हेल्थकेयर? एजुकेशन?",
+"Home? Workspace? Healthcare? Education?",
+0.4
+],
+[
+"future",
+"एवरीथिंग मंथली...",
+"Everything monthly...",
+0.8
+],
+[
+"future",
+"तो फ़्यूचर में क्वेश्चन ये नहीं होगा:",
+"Toh future mein question ye nahi hoga:",
+0.3
+],
+[
+"future",
+"",
+"'What do you own?'",
+0.4
+],
+[
+"future",
+"क्वेश्चन होगा...",
+"Question hoga...",
+1.6
+],
+[
+"reveal",
+"",
+"'How much of your life... do you actually own?'",
+1.4
+],
+[
+"reveal",
+"",
+"Because there was a time... when we bought things to keep them.",
+0.6
+],
+[
+"reveal",
+"",
+"Now... we pay to keep using them.",
+0
+]
+]

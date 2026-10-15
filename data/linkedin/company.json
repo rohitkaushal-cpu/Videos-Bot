@@ -1,0 +1,29 @@
+{
+  "description": "Abstraxn is the infrastructure platform that lets AI agents operate on their own.\nAn agent needs four powers to act: identity, wallets, payments, and policy. Abstraxn builds all four.\n◆ Identity. Agents that can be verified, discovered, and trusted across systems. Built on ERC-8004.\n◆ Wallet. Smart accounts with programmatic key management and transaction signing, delivered as Wallet-as-a-Service. Built on ERC-4337 and EIP-7702.\n◆ Payments. Agent-native rails so agents transact without human checkout flows. Built on x402 and MPP.\n◆ Policy. Programmable guardrails at the signing layer that define what an agent can spend, call, and execute. In active development.\nThe market built wallets and payment rails. Identity and policy stayed under-built. Abstraxn closes that gap and covers the full stack an autonomous agent needs to act.\nTwo layers make it work. The Settlement Layer delivers account abstraction: Bundler, Paymaster, Relayer, Smart Accounts, and WaaS. The Agent Layer adds a deployment dashboard, pre-integrated MCPs, and ready-to-use tools, so teams go from idea to a working agent in one place.\nFor businesses, that means recognizing who is acting, trusting it, and letting it pay and get paid safely, with guardrails you control.\nBuild agents that can actually do things.",
+  "website": "https://www.abstraxn.com/\nExternal link for Abstraxn",
+  "industry": "Technology, Information and Internet",
+  "size": "2-10 employees",
+  "headquarters": "Mohali",
+  "organizationType": "Self-Owned",
+  "foundedOn": "2022",
+  "meta_description": "Abstraxn | 358 followers on LinkedIn. The infrastructure that lets AI agents operate on their own. Identity, wallets, payments, and policy. | Abstraxn is the infrastructure platform that lets AI agents operate on their own.\n\nAn agent needs four powers to act: identity, wallets, payments, and policy. Abstraxn builds all four",
+  "followers": 358,
+  "subline": "The infrastructure that lets AI agents operate on their own. Identity, wallets, payments, and policy.",
+  "tagline": null,
+  "logo_url": null,
+  "cover_url": null,
+  "people_listed": [
+    {
+      "url": "https://in.linkedin.com/in/ankit-bhatia-b6833370",
+      "text": "Ankit Bhatia"
+    },
+    {
+      "url": "https://in.linkedin.com/in/karan-bhai-57628071",
+      "text": "Karan Bhai"
+    },
+    {
+      "url": "https://in.linkedin.com/in/prashant-hooda-15695193",
+      "text": "Prashant Hooda"
+    }
+  ]
+}

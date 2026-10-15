@@ -1,0 +1,15 @@
+# Data collection
+yt-dlp>=2026.8.19
+pypdf
+pymupdf
+pillow
+# Video engine (render + audio)
+playwright          # then: python -m playwright install chromium
+imageio-ffmpeg
+numpy
+scipy
+soundfile
+edge-tts            # fallback stock voice only
+# Cloned voice (GPU machine only, see voice/README.md)
+# pip install chatterbox-tts faster-whisper
+# pip install --force-reinstall torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
