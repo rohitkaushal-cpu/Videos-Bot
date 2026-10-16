@@ -1,6 +1,6 @@
 """Crawl every URL in abstraxn.com/sitemap.xml and save each page as Markdown.
 
-Usage: python -I -X utf8 scripts/crawl_website.py
+Usage: python -I -X utf8 scripts/crawl_website.py [urls.txt out_dir]   (defaults: abstraxn.com sitemap -> data/website)
 Writes data/website/pages/<slug>.md, raw/<slug>.html, pages.json (index) and assets.txt.
 The site is Next.js with server rendering, so the plain HTML already holds the copy.
 robots.txt disallows /about, which is not in the sitemap, so it is never fetched.
@@ -63,7 +63,7 @@ class ToMarkdown(HTMLParser):
 
 
 def slug(url):
-    path = url.replace("https://abstraxn.com", "").strip("/")
+    path = re.sub(r"^https://[^/]+", "", url).strip("/")
     return path.replace("/", "__") or "home"
 
 
@@ -73,7 +73,12 @@ def meta(s, name):
 
 
 def main():
-    urls = (OUT / "sitemap-urls.txt").read_text().split()
+    import sys
+    global OUT
+    if len(sys.argv) > 2:
+        OUT = ROOT / sys.argv[2]
+    urls = (Path(sys.argv[1]) if len(sys.argv) > 1 else OUT / "sitemap-urls.txt").read_text().split()
+    urls = list(dict.fromkeys(u.rstrip("/") or u for u in urls))
     (OUT / "pages").mkdir(exist_ok=True)
     (OUT / "raw").mkdir(exist_ok=True)
     index, assets = [], set()
@@ -85,7 +90,7 @@ def main():
             raw_path.write_bytes(urllib.request.urlopen(req, timeout=60).read())
             time.sleep(0.5)
         s = raw_path.read_text(encoding="utf8", errors="replace")
-        body = re.search(r"<main[^>]*>(.*)</main>", s, re.S)
+        body = re.search(r"<article[^>]*>(.*)</article>", s, re.S) or re.search(r"<main[^>]*>(.*)</main>", s, re.S)
         p = ToMarkdown()
         p.feed(body.group(1) if body else s)
         p.flush()

@@ -26,6 +26,7 @@ The SAP film is a feature tour with no conflict. Ours has a turn: a "we've chang
 | 12 | 0:53-0:56 | The agent drafts a $9,800 payment to the NEW account; the cursor moves toward release | The agent bites. | UI |
 | 13 | 0:56-1:01 | KYI gate: **DENY** · rule: bank_change. Everything freezes and the amount fades to grey. Silence for one beat | KYI doesn't. The money never moves. | "The money never moves." |
 | 14 | 1:01-1:07 | The receipt card rises: decision: deny · rule: bank_change · passed: supplier, amount, invoice · version: 1 · receipt: 0x2b91…4e08. A signature line draws | Every decision is signed. The no's included. | UI |
+| 14b | 0:59-1:02 | **Dark interlude 2:** the receipts drop in as leaves, hash up a Merkle tree, the deny receipt's proof path lights leaf to root, and the root is published to ReceiptLog on-chain ("confirmed") | Then anchored on-chain. | node labels |
 | 15 | 1:07-1:12 | Footage: an auditor checks the receipt on a laptop and nods | So your auditor can verify it without taking your word for it. Or ours. | caption |
 | 16 | 1:12-1:19 | Human payoff: faces to camera, a cut per phrase | You write the rules. Your agent runs the payables. KYI keeps the receipts. | captions, key word in green |
 | 17 | 1:19-1:25 | **Sign-off.** #0A0A0A, a mark-tile wipe, tagline, then logo + URL | (music) | "Know Your Intent." · Abstraxn logo · abstraxn.com |
@@ -43,3 +44,23 @@ The SAP film is a feature tour with no conflict. Ours has a turn: a "we've chang
 ## Notes
 - Version: the blog trace shows "version: 3", but this story locks the rules for the first time, so the film uses version 1, as the carousel does.
 - No em dashes on screen. Amounts in $ (as in Abstraxn's copy).
+
+## Animation map: each SAP move mapped to an Abstraxn mechanism (added 2026-10-15)
+| SAP Joule technique | In this film | Why it fits Abstraxn |
+|---|---|---|
+| Brand greeting card + parallelogram wipe | Mark builds from its tiles, then a triangle-shaped wipe | The mark is a triangle breaking into tiles |
+| Kinetic captions over live action | Same, keywords in brand green | |
+| Device in hands (tablet) | Green-screen phone (Priya approves) and laptop (auditor verifies) | Ask-a-human and offline receipt verification are real KYI flows |
+| 3D tilted UI with depth of field | All product scenes | |
+| Prompt box typing + send | Finance head briefs KYI in plain English | KYI rules are written in plain English |
+| "Working…" loader | "KYI is reading your brief" | Deterministic read-back step (docs: React quickstart "Readback") |
+| Table rows with filling bars | Invoice amounts filling against the $10,000 line | The limit rule |
+| Dark agent hierarchy built node by node | (1) AP agent -> KYI -> payment rails; (2) receipts -> Merkle tree -> ReceiptLog | Docs: receipts batched, root anchored on-chain |
+| Joule sparkle bursts | The mark's tiles burst at: rules locked, receipt signed, root confirmed, logo | Brand motif, only on "sealed" moments |
+| Success modal | Phone "Approved" screen | |
+| Whip between UI shots | Motion-blur whip on UI-to-UI cuts | |
+
+## Accuracy notes from docs.abstraxn.com
+- In the docs, KYI's first module is Warrant: the owner signs a mandate, the agent calls check(), and each decision returns an Ed25519-signed receipt that is Merkle-batched and anchored to ReceiptLog (Base Sepolia / Polygon Amoy today; Base mainnet "not enabled yet"). The film says "on-chain" without naming a chain.
+- The docs list ESCALATE (human review) as "future", while the AP carousel and blog present "ask a human" as working. The film follows the marketing copy; flag this to Abstraxn before publishing.
+- The auditor's laptop runs `npx warrant-verify receipt.json` (package @abstraxn/warrant-verifier). The checks shown are signature, Merkle proof and the on-chain anchor, as in the docs.

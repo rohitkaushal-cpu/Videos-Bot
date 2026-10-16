@@ -1,0 +1,14 @@
+/images/create-new-app-button.png
+/images/create-new-app-modal.png
+/images/create-wallet-modal.png
+/images/email-login-settings.png
+/images/passkey-settings.png
+/images/react1.png
+/images/react2.png
+/images/react3.png
+/images/react4.png
+/images/react5.png
+/images/security-settings.png
+/images/social-login-settings.png
+/images/wallet-api-key.png
+/images/wallets-page.png

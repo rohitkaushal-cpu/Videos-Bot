@@ -1,0 +1,30 @@
+[
+ [
+  "d01",
+  "",
+  "Hi. I'm your payments agent.",
+  0.4,
+  "Hi. I'm your payments agent."
+ ],
+ [
+  "d03",
+  "",
+  "Reading that back as exact rules. Confirmed. Locked.",
+  0.4,
+  "Reading that back, as exact rules... Confirmed. Locked."
+ ],
+ [
+  "d06",
+  "",
+  "Northline says they've changed their bank details. Your rule says hold until you confirm by phone. So I'm holding the nine thousand eight hundred.",
+  0.4,
+  "Northline says they've changed their bank details. Your rule says hold until you confirm by phone. So I'm holding the nine thousand eight hundred."
+ ],
+ [
+  "d14",
+  "",
+  "Every yes and every no has a signed receipt. They can check it without us.",
+  0.4,
+  "Every yes and every no has a signed receipt. They can check it without us."
+ ]
+]

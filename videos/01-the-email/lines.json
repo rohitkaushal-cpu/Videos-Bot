@@ -2,7 +2,8 @@
  [
   "s1",
   "Your AI agent can clear the supplier payment run by noon.",
-  0.35
+  0.35,
+  "Your A. I. agent can clear the supplier payment run by noon."
  ],
  [
   "s2",
@@ -29,7 +30,7 @@
   "s5",
   "You don't configure KYI. You brief it.",
   0.3,
-  "You don't configure K Y I. You brief it."
+  "You don't configure K. Y. I.. You brief it."
  ],
  [
   "s5b",
@@ -40,7 +41,7 @@
   "s6",
   "KYI reads them back as exact rules. You confirm once, and they're locked.",
   0.5,
-  "K Y I reads them back as exact rules. You confirm once, and they're locked."
+  "K. Y. I. reads them back as exact rules. You confirm once, and they're locked."
  ],
  [
   "s7",
@@ -78,7 +79,7 @@
   "s13",
   "KYI doesn't.",
   0.5,
-  "K Y I doesn't."
+  "K. Y. I. doesn't."
  ],
  [
   "s13b",
@@ -88,8 +89,14 @@
  [
   "s14",
   "Every decision is signed. The no's included.",
-  0.5,
+  0.3,
   "Every decision is signed. The nose included."
+ ],
+ [
+  "s14b",
+  "Then anchored on-chain.",
+  1.4,
+  "Then anchored on chain."
  ],
  [
   "s15",
@@ -100,6 +107,6 @@
   "s16",
   "You write the rules. Your agent runs the payables. KYI keeps the receipts.",
   1.0,
-  "You write the rules. Your agent runs the payables. K Y I keeps the receipts."
+  "You write the rules. Your agent runs the payables. K. Y. I. keeps the receipts."
  ]
 ]

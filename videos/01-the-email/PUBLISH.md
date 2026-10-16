@@ -1,6 +1,6 @@
 # 01 · The Email: YouTube publishing kit
 
-**File:** `renders/the-email.mp4` (1920x1080, 30 fps, H.264 + AAC 256k, -14 LUFS). Copied to `E:\Downloads\Abstraxn - The Email (KYI film).mp4`.
+**File:** `renders/the-email.mp4` (73 s, 1920x1080, 30 fps, H.264 + AAC 256k, -14 LUFS). Voice: Rohit's cloned Voice B. Copied to `E:\Downloads\Abstraxn - The Email (KYI film).mp4`.
 
 ## Title
 Your AI Agent Moved the Money. Can You Prove It Was Allowed To? | KYI by Abstraxn
@@ -20,11 +20,12 @@ Send us your payment rules and we'll show you KYI enforcing them: https://abstra
 
 0:00 Know Your Intent
 0:02 The agent is ready. Is the control?
-0:16 Brief it in plain English
-0:23 Read back, confirmed, locked
-0:33 Every payment asks first
-0:45 The email
-0:56 Every decision is signed
+0:15 Brief it in plain English
+0:21 Read back, confirmed, locked
+0:30 Every payment asks first
+0:40 The email
+0:51 Signed, then anchored on-chain
+0:57 Your auditor checks it
 
 #AgenticAI #AccountsPayable #KYI
 

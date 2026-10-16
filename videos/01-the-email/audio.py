@@ -43,14 +43,23 @@ def ramp(t0, t1, v0, v1):
 
 def main():
     voice = load(HERE / "audio" / "voice.wav")[:N]
+    # voice clarity: high-pass the rumble, lift presence (2-5 kHz) so consonants cut through, gentle compression
+    sos_hp = butter(2, 90, "high", fs=SR, output="sos")
+    sos_pr = butter(2, [2000, 5000], "band", fs=SR, output="sos")
+    voice = sosfilt(sos_hp, voice, axis=0)
+    voice = voice + 0.45 * sosfilt(sos_pr, voice, axis=0)
+    env_v = np.convolve(np.abs(voice[:, 0]), np.ones(int(.02 * SR)) / int(.02 * SR), mode="same")
+    thr = np.percentile(env_v[env_v > 1e-4], 70) if (env_v > 1e-4).any() else 1.0
+    gain = np.where(env_v > thr, (thr / np.maximum(env_v, 1e-9)) ** 0.5, 1.0)   # 2:1 above the threshold
+    voice = voice * np.convolve(gain, np.ones(int(.01 * SR)) / int(.01 * SR), mode="same")[:, None]
     voice = np.pad(voice, ((0, N - len(voice)), (0, 0)))
 
     music = load(HERE / "audio" / "music" / "34.mp3", MUSIC_OFFSET)[:N]
     music = np.pad(music, ((0, max(0, N - len(music))), (0, 0)))
 
     # --- music gain automation ---
-    g = np.full(N, db(-13.0))
-    a, b, v = ramp(0, .6, db(-30), db(-13)); g[a:b] = v                       # fade in under the brand open
+    g = np.full(N, db(-15.0))
+    a, b, v = ramp(0, .6, db(-30), db(-15)); g[a:b] = v                       # fade in under the brand open
     # ducking under the voice (smoothed envelope)
     env = np.abs(voice[:, 0])
     win = int(.12 * SR)
@@ -58,7 +67,7 @@ def main():
     duck = np.clip(env / (env.max() * .25), 0, 1)
     rel = int(.35 * SR)
     k = np.convolve(duck, np.ones(rel) / rel, mode="same")
-    g *= 1 - .45 * np.clip(k * 1.6, 0, 1)                                       # about -5 dB while she speaks
+    g *= 1 - .62 * np.clip(k * 1.6, 0, 1)                                       # about -8 dB while the voice speaks
     # the turn
     t_mail, t_hit, t_back = L["s11"]["s"] - .2, L["s13"]["s"], L["s13b"]["s"] - .15
     a, b, v = ramp(t_mail, t_mail + 1.2, 1, db(-7)); g[a:b] *= v; g[b:int(t_hit * SR)] *= db(-7)

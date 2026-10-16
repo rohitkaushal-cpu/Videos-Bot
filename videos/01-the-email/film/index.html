@@ -188,6 +188,25 @@ body { font-family: Figtree, sans-serif; color: var(--ink); -webkit-font-smoothi
 #sline .hl b { position: relative; color: #0A0A0A; }
 #slogo { position: absolute; left: 50%; top: 455px; transform: translateX(-50%); }
 #surl { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-family: JBM; font-size: 28px; color: var(--muted); letter-spacing: .06em; }
+#burst { position: absolute; inset: 0; pointer-events: none; z-index: 60; }
+#burst i { position: absolute; width: 14px; height: 14px; background: #3ECF8E; transform-origin: 50% 50%; opacity: 0; }
+#rload { position: absolute; left: 46px; top: 190px; font-family: JBM; font-size: 24px; color: var(--brand); display: flex; gap: 14px; align-items: center; }
+.lb { position: relative; height: 8px; width: 210px; border-radius: 4px; background: #232323; margin-top: 12px; }
+.lb i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--brand); }
+.lb b { position: absolute; top: -7px; bottom: -7px; width: 2px; background: #9A9A9A; left: 54%; }
+#anchor { background: radial-gradient(ellipse 80% 70% at 50% 50%, #0E1512 0%, #070908 60%, #030403 100%); perspective: 2000px; }
+#anchor .grid { position: absolute; inset: -300px; background-image: linear-gradient(rgba(114,227,173,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(114,227,173,.06) 1px, transparent 1px); background-size: 72px 72px; }
+#acam { position: absolute; left: 960px; top: 540px; transform-style: preserve-3d; }
+#acam svg { position: absolute; left: -960px; top: -540px; overflow: visible; }
+.mk-node { position: absolute; transform: translate(-50%, -50%); border-radius: 12px; background: #121614; border: 1.5px solid #2A3430; font-family: JBM; font-size: 22px; color: var(--muted); padding: 10px 14px; white-space: nowrap; }
+.mk-node.leaf { font-size: 18px; padding: 12px 14px; text-align: center; line-height: 1.35; }
+.mk-node.leaf b { display: block; font-size: 20px; }
+.mk-node.hot { border-color: var(--brand); color: var(--ink); box-shadow: 0 0 30px rgba(114,227,173,.25); }
+.mk-node.root { font-size: 28px; padding: 16px 22px; color: var(--ink); border-color: var(--brand); }
+#alog { position: absolute; left: 330px; top: -290px; width: 470px; padding: 24px 28px; border-radius: 18px; background: #121614; border: 1.5px solid var(--brand); box-shadow: 0 0 60px rgba(114,227,173,.15); }
+#alog .t { font-size: 36px; font-weight: 600; }
+#alog .s { font-family: JBM; font-size: 22px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+#alab { position: absolute; left: -840px; top: -400px; font-family: JBM; font-size: 22px; letter-spacing: .14em; color: var(--subtle); }
 #wipe { position: absolute; inset: 0; pointer-events: none; display: none; }
 #grain { position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay; }
 #dof { position: absolute; inset: 0; pointer-events: none; backdrop-filter: blur(7px); -webkit-mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, transparent 55%, #000 100%); display: none; }
@@ -251,6 +270,7 @@ body { font-family: Figtree, sans-serif; color: var(--ink); -webkit-font-smoothi
             <tr class="rr"><td class="k">BANK CHANGE</td><td>Hold until confirmed by phone</td><td class="s"></td></tr>
           </table>
           <div class="foot"><span class="note" id="rnote">5 rules from your brief</span><span class="btn" id="rbtn">Confirm rules</span></div>
+          <div id="rload"><span class="dots"><i></i><i></i><i></i></span>KYI is reading your brief</div>
           <div id="seal">CONFIRMED · LOCKED<br>VERSION 1</div>
           <div id="sheen"></div>
         </div>
@@ -264,8 +284,8 @@ body { font-family: Figtree, sans-serif; color: var(--ink); -webkit-font-smoothi
           <h2>Payment run <span class="chip ex">EXAMPLE DATA</span></h2>
           <table>
             <tr><th>INVOICE</th><th>SUPPLIER</th><th>AMOUNT</th><th>VERDICT</th></tr>
-            <tr id="sr1"><td class="m">INV-1042</td><td>Northline Packaging</td><td class="amt">$4,200</td><td><div class="v"></div><div class="rc">receipt 0x7c1e…a93f</div></td></tr>
-            <tr id="sr2"><td class="m">INV-1043</td><td>Kestrel Logistics</td><td class="amt">$18,500</td><td><div class="v"></div><div class="rc">routed to Priya · payments officer</div></td></tr>
+            <tr id="sr1"><td class="m">INV-1042</td><td>Northline Packaging</td><td class="amt">$4,200<div class="lb"><i></i><b></b></div></td><td><div class="v"></div><div class="rc">receipt 0x7c1e…a93f</div></td></tr>
+            <tr id="sr2"><td class="m">INV-1043</td><td>Kestrel Logistics</td><td class="amt">$18,500<div class="lb"><i></i><b></b></div></td><td><div class="v"></div><div class="rc">routed to Priya · payments officer</div></td></tr>
           </table>
         </div>
       </div>
@@ -356,6 +376,14 @@ body { font-family: Figtree, sans-serif; color: var(--ink); -webkit-font-smoothi
     </div>
   </div>
 
+  <div id="anchor" class="layer">
+    <div class="grid"></div>
+    <div id="acam"><svg id="aw" width="1920" height="1080" viewBox="-960 -540 1920 1080"></svg><div id="anodes"></div>
+      <div id="alab">RECEIPTS · BATCHED · EXAMPLE</div>
+      <div id="alog"><div class="t">ReceiptLog · on-chain</div><div class="s">merkle root published<br><span id="atx">tx 0x5e1d…c47a</span><br><span id="aconf" style="color:#72E3AD">● confirmed</span></div></div>
+    </div>
+  </div>
+  <div id="burst"></div>
   <svg id="wipe" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
   <canvas id="grain" width="480" height="270"></canvas>
 </div>
@@ -465,6 +493,20 @@ function cam(el, k, a, b) {
   el.style.transform = `translate3d(${v.x || 0}px,${v.y || 0}px,${v.z || 0}px) rotateX(${v.rx || 0}deg) rotateY(${v.ry || 0}deg) rotateZ(${v.rz || 0}deg) scale(${v.s || 1})`;
 }
 
+// ---- brand tile burst (the mark's own tiles; only on the 'sealed' moments) ----
+const BURST = $('#burst');
+for (let i = 0; i < 18; i++) BURST.appendChild(document.createElement('i'));
+function burst(t, t0, el, scale = 1) {
+  const p = (t - t0) / .75;
+  if (p < 0 || p > 1 || !el) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  [...BURST.children].forEach((x, i) => {
+    const a = i * 2.39996, d = eo(p) * (90 + (i * 37) % 120) * scale, sz = (8 + (i * 7) % 10) * scale;
+    Object.assign(x.style, { left: (cx + Math.cos(a) * d - sz / 2) + 'px', top: (cy + Math.sin(a) * d - sz / 2) + 'px', width: sz + 'px', height: sz + 'px',
+      opacity: (1 - p) * .9, transform: `rotate(${p * 90 + i * 20}deg)`, background: i % 3 ? '#3ECF8E' : '#68F4B5' });
+  });
+}
+
 // ---- scene renderers ----
 const R = {};
 let curImg = '';
@@ -531,7 +573,7 @@ function rulesPanel(c, t, locked) {
   ui(['pRules']);
   const rows = $$('#pRules .rr'), conf = W('s6', 'confirm').s + .15, lock = W('s6', 'locked.').s;
   rows.forEach((r, i) => {
-    const a = (locked ? -99 : LN.s6.s + .15 + i * .32), p = eo(prog(t, a, a + .35));
+    const a = (locked ? -99 : LN.s6.s + .4 + i * .28), p = eo(prog(t, a, a + .35));
     set(r, { opacity: p, transform: `translateX(${(1 - p) * -30}px)` });
     const s = r.querySelector('.s'), on = t > a + .35;
     s.innerHTML = t >= lock ? LOCK : (on ? OK : '');
@@ -543,6 +585,10 @@ function rulesPanel(c, t, locked) {
   btn.style.transform = `scale(${1 - .07 * Math.sin(prog(t, conf - .2, conf) * Math.PI)})`;
   const sp = prog(t, lock - .05, lock + .3);
   set($('#seal'), { opacity: sp > 0 ? clamp(sp * 3) : 0, transform: `rotate(-7deg) scale(${lerp(1.7, 1, back(sp))})` });
+  const rl = $('#rload'); rl.style.display = !locked && t < LN.s6.s + .45 ? 'flex' : 'none';
+  $('#pRules table').style.opacity = !locked && t < LN.s6.s + .4 ? 0 : 1;
+  $$('#rload .dots i').forEach((d, i) => { d.style.background = '#72E3AD'; d.style.opacity = .3 + .7 * (Math.sin(t * 9 - i) * .5 + .5); });
+  if (!locked) burst(t, lock + .05, $('#seal'));
   $('#rnote').innerHTML = locked ? `${LOCK}&nbsp; Locked · applied the same way, every time` : '5 rules from your brief';
   const sw = locked ? eio(prog(t, c.s + .5, c.s + 2.1)) : 0;
   $('#sheen').style.transform = `translateX(${lerp(-120, 120, sw)}%)`;
@@ -587,6 +633,10 @@ R.ui_stream = (c, t) => {
   const r1 = $('#sr1'), r2 = $('#sr2'), paid = W('s9', 'Paid.').s, over = W('s10', 'Over').s;
   const p1 = eo(prog(t, c.s, c.s + .4)), p2 = eo(prog(t, over - .1, over + .3));
   set(r1, { opacity: p1 }); set(r2, { opacity: p2, transform: `translateY(${(1 - p2) * 20}px)` });
+  const b1 = $('#sr1 .lb i'), b2 = $('#sr2 .lb i');
+  b1.style.width = (21 * eo(prog(t, c.s + .2, c.s + .8))) + '%';
+  const f2 = eo(prog(t, over + .05, over + .7)); b2.style.width = (92.5 * f2) + '%';
+  b2.style.background = 92.5 * f2 > 54 ? 'var(--ask)' : '';
   streamVerdict(r1, t < paid ? 'pending' : 'allow');
   streamVerdict(r2, t < over + .55 ? 'pending' : 'ask');
   $$('#sr1 .dots i, #sr2 .dots i').forEach((d, i) => d.style.opacity = .3 + .7 * (Math.sin(t * 9 - i % 3) * .5 + .5));
@@ -659,10 +709,53 @@ R.ui_receipt = (c, t) => {
   $('#rpre').innerHTML = html;
   const sp = $('#sigpath'), L = 420; sp.style.strokeDasharray = L; sp.style.strokeDashoffset = L * (1 - eio(prog(t, c.s + 1.6, c.s + 2.4)));
   $('#rsig').style.opacity = prog(t, c.s + 1.5, c.s + 1.7);
+  burst(t, c.s + 2.35, $('#rsig svg'), .9);
   const fan = eo(prog(t, W('s14', "no's").s - .5, W('s14', "no's").s + .2));
   set($('#mini1'), { opacity: fan * .9, transform: `translate(${-420 * fan}px, ${30 * fan}px) rotate(${-8 * fan}deg) scale(.86)` });
   set($('#mini2'), { opacity: fan * .9, transform: `translate(${420 * fan}px, ${30 * fan}px) rotate(${8 * fan}deg) scale(.86)` });
   cam($('#cam'), eio(prog(t, c.s, c.e)), { rx: 14, ry: -8, rz: 1, s: 1.42, x: 0, y: 90 }, { rx: 6, ry: 4, rz: 0, s: 1.58, x: 0, y: 60 });
+};
+
+// receipts -> merkle tree -> root -> ReceiptLog (docs.abstraxn.com/guides/kyi/how-it-works)
+const LEAVES = [['allow', '0x7c1e'], ['allow', '0x93ab'], ['ask_human', '0x41d0'], ['allow', '0x0f62'], ['deny', '0x2b91'], ['allow', '0xd4c8'], ['allow', '0x6e07'], ['deny', '0xa1f3']];
+const HOT = 4;
+(function buildAnchor() {
+  let html = '';
+  LEAVES.forEach(([v, hh], i) => html += `<div class="mk-node leaf${i === HOT ? ' hot' : ''}" id="lf${i}" style="left:${-735 + i * 210}px;top:300px"><b style="color:${v === 'deny' ? '#F2735E' : v === 'ask_human' ? '#F2C14E' : '#72E3AD'}">${v}</b>${hh}…</div>`);
+  for (let i = 0; i < 4; i++) html += `<div class="mk-node" id="l2_${i}" style="left:${-630 + i * 420}px;top:150px">h${i + 1}</div>`;
+  for (let i = 0; i < 2; i++) html += `<div class="mk-node" id="l3_${i}" style="left:${-420 + i * 840}px;top:10px">h${i + 5}</div>`;
+  html += `<div class="mk-node root" id="mroot" style="left:0px;top:-150px">merkle root · 0x8f3a…19c2</div>`;
+  $('#anodes').innerHTML = html;
+  let svg = '';
+  const P = (x1, y1, x2, y2, id) => svg += `<path id="${id}" d="M ${x1} ${y1} L ${x2} ${y2}" stroke="#2A3430" stroke-width="2.5" fill="none"/>`;
+  for (let i = 0; i < 8; i++) P(-735 + i * 210, 280, -630 + Math.floor(i / 2) * 420, 170, 'e1_' + i);
+  for (let i = 0; i < 4; i++) P(-630 + i * 420, 130, -420 + Math.floor(i / 2) * 840, 30, 'e2_' + i);
+  for (let i = 0; i < 2; i++) P(-420 + i * 840, -10, 0, -125, 'e3_' + i);
+  P(230, -150, 330, -200, 'e4');
+  $('#aw').innerHTML = svg;
+})();
+R.anchor = (c, t) => {
+  show($('#anchor'), 1);
+  const s0 = c.s - .12;
+  const step = (a, b) => eo(prog(t, s0 + a, s0 + b));
+  LEAVES.forEach((_, i) => { const p = step(i * .05, i * .05 + .3); set($('#lf' + i), { opacity: p, transform: `translate(-50%,-50%) translateY(${(1 - p) * 30}px)` }); });
+  for (let i = 0; i < 4; i++) set($('#l2_' + i), { opacity: step(.55, .8) });
+  for (let i = 0; i < 2; i++) set($('#l3_' + i), { opacity: step(.85, 1.1) });
+  const pr = back(prog(t, s0 + 1.15, s0 + 1.5)); set($('#mroot'), { opacity: clamp(pr * 2), transform: `translate(-50%,-50%) scale(${.85 + .15 * pr})` });
+  const edge = (id, a) => { $('#' + id).style.opacity = step(a, a + .3); };
+  for (let i = 0; i < 8; i++) edge('e1_' + i, .5);
+  for (let i = 0; i < 4; i++) edge('e2_' + i, .8);
+  for (let i = 0; i < 2; i++) edge('e3_' + i, 1.1);
+  const hot = step(1.5, 1.9) > 0;      // the proof path of our deny receipt lights up, leaf to root
+  ['e1_4', 'e2_2', 'e3_1'].forEach(id => $('#' + id).setAttribute('stroke', hot ? '#72E3AD' : '#2A3430'));
+  ['l2_2', 'l3_1'].forEach(id => $('#' + id).classList.toggle('hot', hot));
+  edge('e4', 1.9); $('#e4').setAttribute('stroke', '#72E3AD');
+  const lg = eo(prog(t, s0 + 1.95, s0 + 2.35)); set($('#alog'), { opacity: lg, transform: `translateX(${(1 - lg) * 60}px)` });
+  $('#aconf').style.opacity = prog(t, s0 + 2.5, s0 + 2.6);
+  burst(t, s0 + 2.55, $('#aconf'), .8);
+  set($('#alab'), { opacity: step(0, .4) });
+  const k = eio(prog(t, c.s, c.e));
+  $('#acam').style.transform = `rotateX(${lerp(16, 8, k)}deg) rotateY(${lerp(-8, 4, k)}deg) scale(${lerp(.97, 1.05, k)}) translateY(-20px)`;
 };
 
 R.brand_open = (c, t) => {
@@ -686,6 +779,7 @@ R.sign_off = (c, t) => {
   const lg = eo(prog(t, a + 2.8, a + 3.4)); set($('#slogo'), { opacity: lg, transform: `translateX(-50%) scale(${.94 + .06 * lg})` });
   $$('#slogo .st').forEach((s, i) => { const k = eo(prog(t, a + 2.8 + i * .02, a + 3.2 + i * .02)); s.style.opacity = k; });
   const u = eo(prog(t, a + 3.4, a + 3.9)); set($('#surl'), { opacity: u });
+  burst(t, a + 2.9, $('#slogo svg'), 1.3);
   const out = prog(t, F.end - .6, F.end); $('#sign').style.opacity = 1 - out;
 };
 
@@ -703,7 +797,16 @@ window.render = async (t) => {
   $('#dof').style.display = 'none'; $('#cap').innerHTML = '';
   const active = F.cuts.filter(c => t >= c.s && t < c.e);
   const main = active.filter(c => c.kind !== 'brand_open').pop() || active[0] || F.cuts[F.cuts.length - 1];
+  [...BURST.children].forEach(x => x.style.opacity = 0);
+  $('#cam').style.filter = '';
   if (main) R[main.kind](main, t);
+  if (main && main.kind.startsWith('ui_')) {      // whip between consecutive UI shots
+    const prev = F.cuts[F.cuts.indexOf(main) - 1];
+    if (prev && prev.kind.startsWith('ui_')) {
+      const k = eo(prog(t, main.s, main.s + .14));
+      if (k < 1) { $('#cam').style.filter = `blur(${(1 - k) * 12}px)`; $('#cam').style.transform += ` translateX(${(1 - k) * -140}px)`; }
+    }
+  }
   // the open: brand layer on top until the wipe clears it
   const bo = F.cuts[0];
   if (t < bo.e) {

@@ -1,0 +1,931 @@
+[
+  {
+    "url": "https://docs.abstraxn.com",
+    "file": "pages/home.md",
+    "title": "Welcome - Abstraxn Docs",
+    "description": "Abstraxn documentation for wallets, the agentic layer, and Web3 infra.",
+    "published": null,
+    "author": null,
+    "words": 234,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/smart-accounts/accounts",
+    "file": "pages/guides__accounts__smart-accounts__accounts.md",
+    "title": "Smart Accounts - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 364,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/smart-accounts/coinbase-smart-account",
+    "file": "pages/guides__accounts__smart-accounts__coinbase-smart-account.md",
+    "title": "Coinbase smart account - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 294,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/smart-accounts/ecdsa-kernel-smart-account",
+    "file": "pages/guides__accounts__smart-accounts__ecdsa-kernel-smart-account.md",
+    "title": "Ecdsa kernel smart account - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 121,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/smart-accounts/light-smart-account",
+    "file": "pages/guides__accounts__smart-accounts__light-smart-account.md",
+    "title": "Light smart account - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 119,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/smart-accounts/metamask-smart-account",
+    "file": "pages/guides__accounts__smart-accounts__metamask-smart-account.md",
+    "title": "Metamask smart account - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 166,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/smart-accounts/nexus-smart-contract",
+    "file": "pages/guides__accounts__smart-accounts__nexus-smart-contract.md",
+    "title": "Nexus smart contract - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 114,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/smart-accounts/safe-smart-account",
+    "file": "pages/guides__accounts__smart-accounts__safe-smart-account.md",
+    "title": "Safe smart account - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 119,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/smart-accounts/simple-smart-account",
+    "file": "pages/guides__accounts__smart-accounts__simple-smart-account.md",
+    "title": "Simple smart account - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 118,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/smart-accounts/solady-smart-account",
+    "file": "pages/guides__accounts__smart-accounts__solady-smart-account.md",
+    "title": "Solady smart account - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 243,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/smart-accounts/thirdweb",
+    "file": "pages/guides__accounts__smart-accounts__thirdweb.md",
+    "title": "Thirdweb - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 116,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/web-authn-account/createwebauthncredential",
+    "file": "pages/guides__accounts__web-authn-account__createwebauthncredential.md",
+    "title": "toWebAuthnAccount - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 232,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/accounts/web-authn-account/towebauthnaccount",
+    "file": "pages/guides__accounts__web-authn-account__towebauthnaccount.md",
+    "title": "toWebAuthnAccount - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 232,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/agent-kit-overview",
+    "file": "pages/guides__ai__agent-kit-overview.md",
+    "title": "Agentic Layer Overview - Abstraxn Docs",
+    "description": "End-to-end guide to Abstraxn Agent Kit — dashboard, SDK, MCP tools, server wallets, and x402 payments.",
+    "published": null,
+    "author": null,
+    "words": 726,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/app-integration",
+    "file": "pages/guides__ai__app-integration.md",
+    "title": "Full-Stack App Integration - Abstraxn Docs",
+    "description": "Build your agentic product with a backend API and web app — SDK, MCP chat, transfers, and x402, following Abstraxn's NestJS and Next.js samples.",
+    "published": null,
+    "author": null,
+    "words": 1086,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/autonomous-transactions",
+    "file": "pages/guides__ai__autonomous-transactions.md",
+    "title": "Autonomous Transactions - Abstraxn Docs",
+    "description": "Per-agent setting to auto-execute on-chain MCP intents in-app and queue delegated transactions for integrator backends via webhooks or polling.",
+    "published": null,
+    "author": null,
+    "words": 777,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/bitrefill-integration",
+    "file": "pages/guides__ai__bitrefill-integration.md",
+    "title": "Bitrefill Integration - Abstraxn Docs",
+    "description": "Enable Bitrefill gift card, eSIM, and mobile refill purchasing in Agent Kit — dashboard BYOK setup, bitrefill_search_products, bitrefill_get_product, bitrefill_buy_gift_card, and bitrefill_get_invoice MCP tools, x402 payment flow, and the Gift Cards & eSIMs specialist agent.",
+    "published": null,
+    "author": null,
+    "words": 478,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/cli",
+    "file": "pages/guides__ai__cli.md",
+    "title": "Abstraxn CLI - Abstraxn Docs",
+    "description": "Install @abstraxn/cli — login, chat with Agent Kit MCP tools, and manage agents from your terminal.",
+    "published": null,
+    "author": null,
+    "words": 927,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/coingecko-integration",
+    "file": "pages/guides__ai__coingecko-integration.md",
+    "title": "CoinGecko Integration - Abstraxn Docs",
+    "description": "Enable CoinGecko market and on-chain analytics in Agent Kit — dashboard BYOK setup, data_and_analytics MCP tool, and the Portfolio & Price specialist agent.",
+    "published": null,
+    "author": null,
+    "words": 576,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/credentials",
+    "file": "pages/guides__ai__credentials.md",
+    "title": "Credentials Cheat Sheet - Abstraxn Docs",
+    "description": "Application API key, per-agent API key, wallet accessKey, and MCP env vars — when to use each and where to store them.",
+    "published": null,
+    "author": null,
+    "words": 485,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/dashboard-setup",
+    "file": "pages/guides__ai__dashboard-setup.md",
+    "title": "Dashboard Setup - Abstraxn Docs",
+    "description": "From account signup to Agentic Stack — API key, MCP URL, agents list, and tools catalog.",
+    "published": null,
+    "author": null,
+    "words": 756,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/erc-8004-identity",
+    "file": "pages/guides__ai__erc-8004-identity.md",
+    "title": "ERC-8004 Agent Identity - Abstraxn Docs",
+    "description": "What ERC-8004 is, how Abstraxn registers agent identity on-chain, and how to use Identity and Activity in the dashboard and your app.",
+    "published": null,
+    "author": null,
+    "words": 1320,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/external-agents",
+    "file": "pages/guides__ai__external-agents.md",
+    "title": "Connect ChatGPT, Claude & Any LLM - Abstraxn Docs",
+    "description": "Connect Agent Kit MCP to ChatGPT, Claude Web, Claude Code, or any LLM via OAuth, API keys, or the @abstraxn/mcp-client SDK.",
+    "published": null,
+    "author": null,
+    "words": 980,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/external-wallet",
+    "file": "pages/guides__ai__external-wallet.md",
+    "title": "External Wallet - Abstraxn Docs",
+    "description": "Bring your own EVM or Solana address to Agent Kit — no server wallet or access key.",
+    "published": null,
+    "author": null,
+    "words": 627,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/external-wallet/api-reference",
+    "file": "pages/guides__ai__external-wallet__api-reference.md",
+    "title": "External wallet API reference - Abstraxn Docs",
+    "description": "Agent Kit client config, methods, and types for external wallet mode.",
+    "published": null,
+    "author": null,
+    "words": 140,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/external-wallet/identity",
+    "file": "pages/guides__ai__external-wallet__identity.md",
+    "title": "ERC-8004 identity (external wallet) - Abstraxn Docs",
+    "description": "Register ERC-8004 agent identity using your own EVM wallet signer — no accessKey required.",
+    "published": null,
+    "author": null,
+    "words": 382,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/firecrawl-integration",
+    "file": "pages/guides__ai__firecrawl-integration.md",
+    "title": "Firecrawl Integration - Abstraxn Docs",
+    "description": "Enable Firecrawl web scraping and ecommerce price comparison in Agent Kit — dashboard BYOK setup, firecrawl_scrape and ecommerce_price_compare MCP tools, and specialist agents.",
+    "published": null,
+    "author": null,
+    "words": 310,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/interaction-policies",
+    "file": "pages/guides__ai__interaction-policies.md",
+    "title": "Off-Chain Interaction Policies - Abstraxn Docs",
+    "description": "Per-agent guardrails enforced before every MCP tool call — contract/method whitelists, recipient blacklist, and amount limits.",
+    "published": null,
+    "author": null,
+    "words": 853,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/jupiter-integration",
+    "file": "pages/guides__ai__jupiter-integration.md",
+    "title": "Jupiter Integration - Abstraxn Docs",
+    "description": "Enable Jupiter Solana swaps in Agent Kit — dashboard setup, jupiter_swap_quote MCP tool, and the Jupiter specialist chat flow.",
+    "published": null,
+    "author": null,
+    "words": 290,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/lifi-integration",
+    "file": "pages/guides__ai__lifi-integration.md",
+    "title": "LiFi Integration - Abstraxn Docs",
+    "description": "Enable LiFi cross-chain swaps and bridges in Agent Kit — dashboard setup, lifi_swap_quote MCP tool, and the LiFi specialist chat flow.",
+    "published": null,
+    "author": null,
+    "words": 337,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/mcp-integration",
+    "file": "pages/guides__ai__mcp-integration.md",
+    "title": "MCP in Cursor & IDEs - Abstraxn Docs",
+    "description": "Connect Cursor, Claude Code, or Claude Desktop to Agent Kit MCP using your dashboard API key.",
+    "published": null,
+    "author": null,
+    "words": 455,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/mcp-tools-reference",
+    "file": "pages/guides__ai__mcp-tools-reference.md",
+    "title": "MCP Tools Reference - Abstraxn Docs",
+    "description": "Discover and call Agent Kit MCP tools via tools/list — auth, scopes, agent_id, and x402 patterns.",
+    "published": null,
+    "author": null,
+    "words": 807,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/oneinch-integration",
+    "file": "pages/guides__ai__oneinch-integration.md",
+    "title": "1inch Integration - Abstraxn Docs",
+    "description": "Enable 1inch EVM aggregator swaps in Agent Kit — dashboard setup, oneinch_swap_quote MCP tool, and the 1inch specialist chat flow.",
+    "published": null,
+    "author": null,
+    "words": 213,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/sdk-quickstart",
+    "file": "pages/guides__ai__sdk-quickstart.md",
+    "title": "SDK Quickstart - Abstraxn Docs",
+    "description": "Install @abstraxn/agent-kit, create agents with server wallets, and store secrets for autonomous signing.",
+    "published": null,
+    "author": null,
+    "words": 687,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/smoke-test",
+    "file": "pages/guides__ai__smoke-test.md",
+    "title": "5-Minute Smoke Test - Abstraxn Docs",
+    "description": "Verify your dashboard API key and Agent Kit MCP with curl — tools/list and an optional tools/call.",
+    "published": null,
+    "author": null,
+    "words": 388,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/swap-confirmation",
+    "file": "pages/guides__ai__swap-confirmation.md",
+    "title": "Swap Confirmation - Abstraxn Docs",
+    "description": "User-confirmed Uniswap swaps in chat — pending swap flow, REST API, and sample web app UI.",
+    "published": null,
+    "author": null,
+    "words": 260,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/third-party-integrations",
+    "file": "pages/guides__ai__third-party-integrations.md",
+    "title": "Third-Party Integrations - Abstraxn Docs",
+    "description": "Bring your own API keys for vendor tools — dashboard setup, encrypted storage, validation, and MCP tool gating.",
+    "published": null,
+    "author": null,
+    "words": 462,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/troubleshooting",
+    "file": "pages/guides__ai__troubleshooting.md",
+    "title": "Troubleshooting & FAQ - Abstraxn Docs",
+    "description": "Common Agent Kit errors — MCP 401, agent_id, x402 payment required, interaction policy -32404, funding, and signing.",
+    "published": null,
+    "author": null,
+    "words": 1133,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/uniswap-integration",
+    "file": "pages/guides__ai__uniswap-integration.md",
+    "title": "Uniswap Integration - Abstraxn Docs",
+    "description": "Enable Uniswap swaps in Agent Kit — dashboard API key setup, uniswap_swap_quote MCP tool, and the Uniswap specialist chat flow.",
+    "published": null,
+    "author": null,
+    "words": 280,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/ai/x402-payments",
+    "file": "pages/guides__ai__x402-payments.md",
+    "title": "x402 Payments - Abstraxn Docs",
+    "description": "How agents discover, pay for, and call x402 APIs via MCP — discover_services, paid_fetch, and signing with the server wallet.",
+    "published": null,
+    "author": null,
+    "words": 800,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/bundler/estimate-gas",
+    "file": "pages/guides__bundler__estimate-gas.md",
+    "title": "Gas estimation - Abstraxn Docs",
+    "description": "Estimate gas limits for a UserOperation before submission.",
+    "published": null,
+    "author": null,
+    "words": 1555,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/bundler/get-chain-id",
+    "file": "pages/guides__bundler__get-chain-id.md",
+    "title": "getChainID - Abstraxn Docs",
+    "description": "Strategic chain identification framework for bundler connectivity within the Abstraxn ecosystem",
+    "published": null,
+    "author": null,
+    "words": 282,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/bundler/get-supported-entry-points",
+    "file": "pages/guides__bundler__get-supported-entry-points.md",
+    "title": "getSupportedEntryPoints - Abstraxn Docs",
+    "description": "Comprehensive EntryPoint discovery and validation framework for bundler compatibility within the Abstraxn ecosystem",
+    "published": null,
+    "author": null,
+    "words": 309,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/bundler/get-user-operation",
+    "file": "pages/guides__bundler__get-user-operation.md",
+    "title": "getUserOperation - Abstraxn Docs",
+    "description": "Strategic User Operation intelligence retrieval and analysis framework within the Abstraxn ecosystem",
+    "published": null,
+    "author": null,
+    "words": 355,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/bundler/get-user-operation-reciept",
+    "file": "pages/guides__bundler__get-user-operation-reciept.md",
+    "title": "getUserOperationReciept - Abstraxn Docs",
+    "description": "Advanced User Operation receipt retrieval and transaction verification framework within the Abstraxn ecosystem",
+    "published": null,
+    "author": null,
+    "words": 395,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/bundler/prepare-user-operation",
+    "file": "pages/guides__bundler__prepare-user-operation.md",
+    "title": "prepareUserOperation - Abstraxn Docs",
+    "description": "Comprehensive User Operation preparation and optimization framework for seamless execution within the Abstraxn ecosystem",
+    "published": null,
+    "author": null,
+    "words": 1783,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/bundler/send-user-operation",
+    "file": "pages/guides__bundler__send-user-operation.md",
+    "title": "sendUserOperation - Abstraxn Docs",
+    "description": "Strategic User Operation broadcasting and execution framework for seamless bundler integration within the Abstraxn ecosystem",
+    "published": null,
+    "author": null,
+    "words": 1759,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/bundler/user-operation-reciept",
+    "file": "pages/guides__bundler__user-operation-reciept.md",
+    "title": "userOperationReciept - Abstraxn Docs",
+    "description": "Advanced User Operation confirmation monitoring and receipt retrieval framework within the Abstraxn ecosystem",
+    "published": null,
+    "author": null,
+    "words": 536,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/eip7702/overview",
+    "file": "pages/guides__eip7702__overview.md",
+    "title": "EIP-7702 Overview - Abstraxn Docs",
+    "description": "What EIP-7702 is and why it matters for Abstraxn",
+    "published": null,
+    "author": null,
+    "words": 279,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/eip7702/quickstart",
+    "file": "pages/guides__eip7702__quickstart.md",
+    "title": "EIP-7702 Quickstart - Abstraxn Docs",
+    "description": "Try EIP-7702 with Abstraxn — send a delegated transaction from your own EOA",
+    "published": null,
+    "author": null,
+    "words": 530,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/getting-started",
+    "file": "pages/guides__getting-started.md",
+    "title": "Abstraxn Overview - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 657,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/kyi/agent-kit-integration",
+    "file": "pages/guides__kyi__agent-kit-integration.md",
+    "title": "Agent Kit + Warrant - Abstraxn Docs",
+    "description": "Gate Agent Kit MCP tools with Warrant check() before transfers run.",
+    "published": null,
+    "author": null,
+    "words": 463,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/kyi/api-reference",
+    "file": "pages/guides__kyi__api-reference.md",
+    "title": "API Reference - Abstraxn Docs",
+    "description": "Warrant HTTP API — base URL, auth, and main endpoints.",
+    "published": null,
+    "author": null,
+    "words": 244,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/kyi/dashboard-setup",
+    "file": "pages/guides__kyi__dashboard-setup.md",
+    "title": "Dashboard Setup - Abstraxn Docs",
+    "description": "Enable KYI Framework and Warrant in the Abstraxn Dashboard.",
+    "published": null,
+    "author": null,
+    "words": 321,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/kyi/how-it-works",
+    "file": "pages/guides__kyi__how-it-works.md",
+    "title": "How It Works - Abstraxn Docs",
+    "description": "Simple end-to-end flow — mandate, check, receipt, on-chain anchor, verification.",
+    "published": null,
+    "author": null,
+    "words": 459,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/kyi/on-chain",
+    "file": "pages/guides__kyi__on-chain.md",
+    "title": "On-Chain Anchoring - Abstraxn Docs",
+    "description": "Supported chains, contracts, and gas credits for Warrant on-chain records.",
+    "published": null,
+    "author": null,
+    "words": 292,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/kyi/overview",
+    "file": "pages/guides__kyi__overview.md",
+    "title": "KYI Framework Overview - Abstraxn Docs",
+    "description": "What KYI Framework and Warrant are, and when to use them for agent authorization.",
+    "published": null,
+    "author": null,
+    "words": 412,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/kyi/quickstart",
+    "file": "pages/guides__kyi__quickstart.md",
+    "title": "Quick Start - Abstraxn Docs",
+    "description": "Copy-paste env vars and run your first Warrant integration in minutes.",
+    "published": null,
+    "author": null,
+    "words": 372,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/kyi/react-quickstart",
+    "file": "pages/guides__kyi__react-quickstart.md",
+    "title": "React Quickstart - Abstraxn Docs",
+    "description": "MandateForm and Readback — structured mandate UI with deterministic English readback.",
+    "published": null,
+    "author": null,
+    "words": 488,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/kyi/sdk-quickstart",
+    "file": "pages/guides__kyi__sdk-quickstart.md",
+    "title": "SDK Quickstart - Abstraxn Docs",
+    "description": "Install @abstraxn/warrant, create a mandate, and gate an action with check().",
+    "published": null,
+    "author": null,
+    "words": 449,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/kyi/verify-receipts",
+    "file": "pages/guides__kyi__verify-receipts.md",
+    "title": "Verify Receipts - Abstraxn Docs",
+    "description": "How auditors verify Warrant decision receipts without an Abstraxn account.",
+    "published": null,
+    "author": null,
+    "words": 388,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/paymaster/dashboard-setup",
+    "file": "pages/guides__paymaster__dashboard-setup.md",
+    "title": "Dashboard Setup - Abstraxn Docs",
+    "description": "Dashboard setup flow for Paymaster v2",
+    "published": null,
+    "author": null,
+    "words": 327,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/paymaster/paymaster",
+    "file": "pages/guides__paymaster__paymaster.md",
+    "title": "Welcome - Abstraxn Docs",
+    "description": "Abstraxn documentation for wallets, the agentic layer, and Web3 infra.",
+    "published": null,
+    "author": null,
+    "words": 234,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/paymaster/paymaster-address-and-supported-chains",
+    "file": "pages/guides__paymaster__paymaster-address-and-supported-chains.md",
+    "title": "Paymaster address and supported chains - Abstraxn Docs",
+    "description": "Paymaster v2 address and supported chains",
+    "published": null,
+    "author": null,
+    "words": 157,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/paymaster/paymaster-integration",
+    "file": "pages/guides__paymaster__paymaster-integration.md",
+    "title": "Integration - Abstraxn Docs",
+    "description": "End-to-end Paymaster integration (Sponsor + ERC20 token mode)",
+    "published": null,
+    "author": null,
+    "words": 640,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/paymaster/supported-tokens",
+    "file": "pages/guides__paymaster__supported-tokens.md",
+    "title": "Supported Tokens - Abstraxn Docs",
+    "description": "Paymaster v2 supported token addresses for token mode",
+    "published": null,
+    "author": null,
+    "words": 88,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/pricing",
+    "file": "pages/guides__pricing.md",
+    "title": "Pricing Plans - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 263,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/relayer",
+    "file": "pages/guides__relayer.md",
+    "title": "Relayer (EVM) - Abstraxn Docs",
+    "description": "Submit gasless and meta-transactions on EVM chains",
+    "published": null,
+    "author": null,
+    "words": 2065,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/solana-relayer",
+    "file": "pages/guides__solana-relayer.md",
+    "title": "Relayer (Solana) - Abstraxn Docs",
+    "description": "Solana Relayer SDK for gasless native, SPL-token, and custom program transactions",
+    "published": null,
+    "author": null,
+    "words": 1441,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/supported-chains",
+    "file": "pages/guides__supported-chains.md",
+    "title": "Supported Chains - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 163,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/get-started/react/from-scratch/app-integration",
+    "file": "pages/guides__wallets__get-started__react__from-scratch__app-integration.md",
+    "title": "App Integration - Abstraxn Docs",
+    "description": "Integrate Abstraxn Smart Wallets into your Next.js application",
+    "published": null,
+    "author": null,
+    "words": 670,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/get-started/react/from-scratch/dashboard-customization",
+    "file": "pages/guides__wallets__get-started__react__from-scratch__dashboard-customization.md",
+    "title": "Dashboard Customization - Abstraxn Docs",
+    "description": "Learn how to customize your wallet dashboard settings including email templates, social login, and security",
+    "published": null,
+    "author": null,
+    "words": 1210,
+    "images": [
+      {
+        "src": "/images/email-login-settings.png",
+        "alt": "Email Login customization settings page"
+      },
+      {
+        "src": "/images/social-login-settings.png",
+        "alt": "Social Login configuration page showing Google, X (Twitter), and Discord providers"
+      },
+      {
+        "src": "/images/passkey-settings.png",
+        "alt": "Passkey authentication settings page"
+      },
+      {
+        "src": "/images/security-settings.png",
+        "alt": "Security settings page showing Origin Whitelist configuration"
+      }
+    ]
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/get-started/react/from-scratch/environment-setup",
+    "file": "pages/guides__wallets__get-started__react__from-scratch__environment-setup.md",
+    "title": "Environment Setup - Abstraxn Docs",
+    "description": "How to set up Abstraxn Smart Wallets using the Abstraxn Dashboard.",
+    "published": null,
+    "author": null,
+    "words": 574,
+    "images": [
+      {
+        "src": "/images/create-new-app-button.png",
+        "alt": "Apps page with Create New App button"
+      },
+      {
+        "src": "/images/create-new-app-modal.png",
+        "alt": "Create New App modal form"
+      },
+      {
+        "src": "/images/wallets-page.png",
+        "alt": "Wallets page with Add Wallets button"
+      },
+      {
+        "src": "/images/create-wallet-modal.png",
+        "alt": "Create New Wallet modal form"
+      },
+      {
+        "src": "/images/wallet-api-key.png",
+        "alt": "Wallet details page showing API Key"
+      }
+    ]
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/get-started/react/from-scratch/hooks",
+    "file": "pages/guides__wallets__get-started__react__from-scratch__hooks.md",
+    "title": "Hooks - Abstraxn Docs",
+    "description": "Comprehensive guide to using React hooks from the Abstraxn Wallet SDK",
+    "published": null,
+    "author": null,
+    "words": 3276,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/get-started/react/from-scratch/initialization",
+    "file": "pages/guides__wallets__get-started__react__from-scratch__initialization.md",
+    "title": "Initialization - Abstraxn Docs",
+    "description": "Build Abstraxn Smart Wallets in a new app",
+    "published": null,
+    "author": null,
+    "words": 655,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/get-started/react/from-scratch/mfa",
+    "file": "pages/guides__wallets__get-started__react__from-scratch__mfa.md",
+    "title": "Welcome - Abstraxn Docs",
+    "description": "Abstraxn documentation for wallets, the agentic layer, and Web3 infra.",
+    "published": null,
+    "author": null,
+    "words": 234,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/get-started/react/from-scratch/solana",
+    "file": "pages/guides__wallets__get-started__react__from-scratch__solana.md",
+    "title": "Welcome - Abstraxn Docs",
+    "description": "Abstraxn documentation for wallets, the agentic layer, and Web3 infra.",
+    "published": null,
+    "author": null,
+    "words": 234,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/get-started/react/from-scratch/ui-customization",
+    "file": "pages/guides__wallets__get-started__react__from-scratch__ui-customization.md",
+    "title": "UI Customization - Abstraxn Docs",
+    "description": "Learn how to customize the login UI for smart wallets",
+    "published": null,
+    "author": null,
+    "words": 568,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/get-started/react/quickstart",
+    "file": "pages/guides__wallets__get-started__react__quickstart.md",
+    "title": "React Quickstart - Abstraxn Docs",
+    "description": "React Quickstart guide for integrating the Abstraxn SDK",
+    "published": null,
+    "author": null,
+    "words": 500,
+    "images": [
+      {
+        "src": "/images/react1.png",
+        "alt": "Abstraxn Smart Wallets React Quickstart preview"
+      },
+      {
+        "src": "/images/react3.png",
+        "alt": "Initial app screen with connect wallet button"
+      },
+      {
+        "src": "/images/react2.png",
+        "alt": "OTP verification code entry screen"
+      },
+      {
+        "src": "/images/react5.png",
+        "alt": "Connected wallet interface showing status, address, and action buttons"
+      },
+      {
+        "src": "/images/react4.png",
+        "alt": "Abstraxn wallet modal with full wallet management interface"
+      }
+    ]
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/quickstart",
+    "file": "pages/guides__wallets__quickstart.md",
+    "title": "Wallets API Quickstart (SDK) - Abstraxn Docs",
+    "description": "Quickstart guide for integrating the Abstraxn SDK",
+    "published": null,
+    "author": null,
+    "words": 513,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/server-wallet/authentication",
+    "file": "pages/guides__wallets__server-wallet__authentication.md",
+    "title": "Authentication - Abstraxn Docs",
+    "description": "Server Wallet authentication model, token lifecycle, and access key management",
+    "published": null,
+    "author": null,
+    "words": 575,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/server-wallet/export-and-security",
+    "file": "pages/guides__wallets__server-wallet__export-and-security.md",
+    "title": "Export & Security - Abstraxn Docs",
+    "description": "Export server wallet private keys, handle errors, and follow security best practices",
+    "published": null,
+    "author": null,
+    "words": 562,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/server-wallet/gasless-relayer",
+    "file": "pages/guides__wallets__server-wallet__gasless-relayer.md",
+    "title": "Gasless Relayer - Abstraxn Docs",
+    "description": "Use Server Wallet with the EVM Relayer for gasless meta-transactions",
+    "published": null,
+    "author": null,
+    "words": 525,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/server-wallet/quickstart",
+    "file": "pages/guides__wallets__server-wallet__quickstart.md",
+    "title": "Server Wallet Quickstart - Abstraxn Docs",
+    "description": "Get started with Abstraxn Server Wallet SDK for backend signing and transactions",
+    "published": null,
+    "author": null,
+    "words": 398,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/server-wallet/transactions-and-signing",
+    "file": "pages/guides__wallets__server-wallet__transactions-and-signing.md",
+    "title": "Transactions & Signing - Abstraxn Docs",
+    "description": "Server Wallet transaction flow, message signing, typed data, and raw payload signing",
+    "published": null,
+    "author": null,
+    "words": 428,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/wallets/wallet-policies",
+    "file": "pages/guides__wallets__wallet-policies.md",
+    "title": "Welcome - Abstraxn Docs",
+    "description": "Abstraxn documentation for wallets, the agentic layer, and Web3 infra.",
+    "published": null,
+    "author": null,
+    "words": 234,
+    "images": []
+  },
+  {
+    "url": "https://docs.abstraxn.com/guides/why-us",
+    "file": "pages/guides__why-us.md",
+    "title": "Why Choose Abstraxn? - Abstraxn Docs",
+    "description": null,
+    "published": null,
+    "author": null,
+    "words": 515,
+    "images": []
+  }
+]

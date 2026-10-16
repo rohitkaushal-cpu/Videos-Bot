@@ -35,12 +35,20 @@ import numpy as np
 import soundfile as sf
 import torch
 
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"   # CPU works (slower) on machines without a free NVIDIA GPU
+
 HERE = Path(__file__).parent
 REF = HERE / "roheit-ref.wav"
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 LEAD, GAP_IN, GAP_SCENE, GAP_OUTRO = 0.45, 0.32, 0.6, 0.9
 SPEED = 1.12   # playback speed of the finished voice (pitch kept); Rohit picked 1.12 on 2026-10-13
 SAY = {"Web3": "वेब थ्री"}
+
+
+def audio16k(fn):
+    """Decoded 16 kHz mono float32 for Whisper (passing a path breaks on newer PyAV)."""
+    raw = subprocess.run([FF, "-loglevel", "error", "-i", str(fn), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
 
 # ---- rough Devanagari -> Roman, so recognised Hindi can be compared with the Roman script ----
 CONS = dict(zip("कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह", ["k", "kh", "g", "gh", "n", "ch", "chh", "j", "jh", "n", "t", "th", "d", "dh", "n", "t", "th", "d", "dh", "n", "p", "ph", "b", "bh", "m", "y", "r", "l", "v", "sh", "sh", "s", "h"]))
@@ -156,7 +164,7 @@ def numbers_heard_ok(show, heard):
 
 def generate(L, redo, takes, asr, gen=None, clarity=False):
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
-    tts = ChatterboxMultilingualTTS.from_pretrained(device="cuda")
+    tts = ChatterboxMultilingualTTS.from_pretrained(device=DEVICE)
     gen = gen or dict(exaggeration=0.5, cfg_weight=0.5, temperature=0.75)
     os.makedirs("cl", exist_ok=True)
     for li, row in enumerate(L):
@@ -171,7 +179,7 @@ def generate(L, redo, takes, asr, gen=None, clarity=False):
             wav = tts.generate(text, language_id="en" if english else "hi", audio_prompt_path=str(REF), **gen)
             a = wav.squeeze(0).cpu().numpy().astype(np.float32)
             fn = os.path.join(tempfile.gettempdir(), "roheit_take.wav"); sf.write(fn, a, tts.sr)
-            segs, _ = asr.transcribe(fn, language="en" if english else "hi", beam_size=3)
+            segs, _ = asr.transcribe(audio16k(fn), language="en" if english else "hi", beam_size=3)
             segs = list(segs); heard = " ".join(s.text for s in segs)
             match = max(sim(t1, nz(heard)), sim(t2, nz(heard)))
             # clarity: how sure the recogniser is of every word (mean avg_logprob, ~-0.05 clear .. -0.2 mumbled)
@@ -230,7 +238,7 @@ def assemble(L, asr, vmax, pauses=False):
         a = np.load(f"cl/line_{li:02d}.npy").astype(np.float32); dur = len(a) / SR
         fn = os.path.join(tempfile.gettempdir(), "roheit_clip.wav"); sf.write(fn, a, SR)
         _, english = spoken(sc, say, show)
-        segs, _ = asr.transcribe(fn, language="en" if english else "hi", word_timestamps=True, beam_size=5, initial_prompt=show)
+        segs, _ = asr.transcribe(audio16k(fn), language="en" if english else "hi", word_timestamps=True, beam_size=5, initial_prompt=show)
         heard = [{"w": w.word.strip(), "s": w.start, "e": w.end} for s in segs for w in s.words]
         if heard:
             c0 = max(0.0, heard[0]["s"] - 0.08); c1 = min(dur, heard[-1]["e"] + 0.18)
@@ -271,7 +279,7 @@ if __name__ == "__main__":
     ap.add_argument("--exag", type=float, default=0.55); ap.add_argument("--cfg", type=float, default=0.4); ap.add_argument("--temp", type=float, default=0.7)
     o = ap.parse_args()
     from faster_whisper import WhisperModel
-    asr = WhisperModel("large-v3", device="cuda", compute_type="float16")
+    asr = WhisperModel("large-v3", device="cuda", compute_type="float16") if DEVICE == "cuda" else WhisperModel("medium", device="cpu", compute_type="int8")
     L = json.load(open("lines.json", encoding="utf-8"))
     if not o.assemble:
         generate(L, {int(x) for x in o.redo.split(",") if x}, o.takes, asr,

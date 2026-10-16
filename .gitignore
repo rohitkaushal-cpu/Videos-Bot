@@ -26,3 +26,4 @@ references/*/frames/
 references/*/ref.mp4
 references/*/audio16k.wav
 videos/*/audio/mix.wav
+.venv-voice/
