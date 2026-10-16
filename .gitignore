@@ -27,3 +27,9 @@ references/*/ref.mp4
 references/*/audio16k.wav
 videos/*/audio/mix.wav
 .venv-voice/
+videos/*/renders/cuts/
+videos/*/mascot/test_shots/
+videos/*/qa/
+videos/*/audio/mix_raw.wav
+videos/*/audio/mix.wav
+videos/*/audio/dialogue.wav
