@@ -1,1 +1,6 @@
 loaded PerthNet (Implicit) at step 250,000
+ 0 match 1.00 clarity -0.364 num 0/0  Hi. I'm your payments agent.  |  Hi, I'm your payments agent.
+ 1 match 1.00 clarity -0.330 num 0/0  Reading that back as exact rules. Confirmed. Locke  |  reading that back as exact rules confirmed locked.
+ 2 match 0.87 clarity -0.298 num 0/0  Northline says they've changed their bank details.  |  Northline says they've changed their bank details, your rule says hold until you confirm  by phone.  So I'm holding the 9800.
+ 3 match 1.00 clarity -0.230 num 0/0  Every yes and every no has a signed receipt. They   |  every yes and every no has a signed receipt, they can check it without us.
+matched 52/52; voice 18.38s (x1.120); last word ends 17.95s

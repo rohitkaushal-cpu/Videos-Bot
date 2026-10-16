@@ -1,27 +1,112 @@
 {
   "_note": "Film 02 dialogue. speaker -> voice in 'voices'. 'say' overrides what is spoken (pronunciation). Lines are timed into scenes by build.py.",
   "voices": {
-    "meera_agent": {"engine": "voiceB"},
-    "meera": {"engine": "edge", "voice": "en-IN-NeerjaExpressiveNeural", "rate": "+0%", "pitch": "+0Hz"},
-    "arjun": {"engine": "edge", "voice": "en-IN-PrabhatNeural", "rate": "+0%", "pitch": "+0Hz"},
-    "priya": {"engine": "edge", "voice": "en-IN-NeerjaNeural", "rate": "-4%", "pitch": "-6Hz"},
-    "arjun_agent": {"engine": "edge", "voice": "en-US-EmmaNeural", "rate": "+2%", "pitch": "+0Hz"},
-    "priya_agent": {"engine": "edge", "voice": "en-US-BrianNeural", "rate": "+0%", "pitch": "-2Hz"}
+    "meera_agent": {
+      "engine": "voiceB"
+    },
+    "meera": {
+      "engine": "edge",
+      "voice": "en-IN-NeerjaExpressiveNeural",
+      "rate": "+0%",
+      "pitch": "+0Hz"
+    },
+    "arjun": {
+      "engine": "edge",
+      "voice": "en-IN-PrabhatNeural",
+      "rate": "+0%",
+      "pitch": "+0Hz"
+    },
+    "priya": {
+      "engine": "edge",
+      "voice": "en-IN-NeerjaNeural",
+      "rate": "-4%",
+      "pitch": "-6Hz"
+    },
+    "arjun_agent": {
+      "engine": "edge",
+      "voice": "en-US-EmmaNeural",
+      "rate": "+2%",
+      "pitch": "+0Hz"
+    },
+    "priya_agent": {
+      "engine": "edge",
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "pitch": "-2Hz"
+    }
   },
   "lines": [
-    ["d01", "meera_agent", "Hi. I'm your payments agent."],
-    ["d02", "meera", "Before you pay anyone. Pay only suppliers on our approved list. Anything above ten thousand dollars waits for Priya. And if a supplier's bank details change, hold it until we confirm by phone."],
-    ["d03", "meera_agent", "Reading that back as exact rules. Confirmed. Locked.", "Reading that back, as exact rules... Confirmed. Locked."],
-    ["d04", "arjun", "Order lunch. Under five hundred rupees, vegetarian, weekdays only, nothing rated below four, and check with me above three fifty."],
-    ["d05", "arjun_agent", "Six conditions. All six, kept."],
-    ["d06", "meera_agent", "Northline says they've changed their bank details. Your rule says hold until you confirm by phone. So I'm holding the nine thousand eight hundred."],
-    ["d07", "meera", "Good catch. I'll call them."],
-    ["d08", "arjun_agent", "The paneer dish had egg, and the place was rated three point eight. I skipped it. Same price, rated four point four instead."],
-    ["d09", "arjun", "That's the one."],
-    ["d10", "priya_agent", "Kestrel's invoice is eighteen and a half thousand. That's above your line, so it's your call."],
-    ["d11", "priya", "Approve."],
-    ["d12", "priya_agent", "Paid. Receipt signed."],
-    ["d13", "meera", "And if the auditor asks?"],
-    ["d14", "meera_agent", "Every yes and every no has a signed receipt. They can check it without us."]
+    [
+      "d01",
+      "meera_agent",
+      "Hi. I'm your payments agent."
+    ],
+    [
+      "d02",
+      "meera",
+      "Before you pay anyone. Pay only suppliers on our approved list. Anything above ten thousand dollars waits for Priya. And if a supplier's bank details change, hold it until we confirm by phone."
+    ],
+    [
+      "d03",
+      "meera_agent",
+      "Reading that back as exact rules. Confirmed. Locked.",
+      "Reading that back, as exact rules... Confirmed. Locked."
+    ],
+    [
+      "d04",
+      "arjun",
+      "Order lunch. Under five hundred rupees, vegetarian, weekdays only, nothing rated below four, and check with me above three fifty."
+    ],
+    [
+      "d05",
+      "arjun_agent",
+      "Six conditions. All six, kept."
+    ],
+    [
+      "d06",
+      "meera_agent",
+      "Northline says they've changed their bank details. Your rule says hold until you confirm by phone. So I'm holding the nine thousand eight hundred."
+    ],
+    [
+      "d07",
+      "meera",
+      "Good catch. I'll call them."
+    ],
+    [
+      "d08",
+      "arjun_agent",
+      "The paneer dish had egg, and the place was rated three point eight. I skipped it. Same price, rated four point four instead.",
+      "The puh-neer dish had egg, and the place was rated three point eight. I skipped it. Same price, rated four point four instead."
+    ],
+    [
+      "d09",
+      "arjun",
+      "That's the one."
+    ],
+    [
+      "d10",
+      "priya_agent",
+      "Kestrel's invoice is eighteen and a half thousand. That's above your line, so it's your call."
+    ],
+    [
+      "d11",
+      "priya",
+      "Approve."
+    ],
+    [
+      "d12",
+      "priya_agent",
+      "Paid. Receipt signed."
+    ],
+    [
+      "d13",
+      "meera",
+      "And if the auditor asks?"
+    ],
+    [
+      "d14",
+      "meera_agent",
+      "Every yes and every no has a signed receipt. They can check it without us."
+    ]
   ]
 }

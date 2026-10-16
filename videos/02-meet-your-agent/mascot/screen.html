@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent screens</title>
+<style>
+@font-face { font-family: Figtree; src: url(fonts/Figtree-Variable.ttf); font-weight: 300 900; }
+@font-face { font-family: JBM; src: url(fonts/JetBrainsMono-Variable.ttf); font-weight: 100 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --ink: #171717; --muted: #6B6B6B; --line: #E7E7E5; --soft: #F5F5F4; --brand: #72E3AD; --btext: #0A6B47; --wash: #F2FBF7; --deny: #D9534F; --ask: #B7791F; }
+body { font-family: Figtree, sans-serif; color: var(--ink); background: #fff; overflow: hidden; -webkit-font-smoothing: antialiased; }
+.mono { font-family: JBM, monospace; }
+#app { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #F6F8F7 100%); }
+#head { position: absolute; z-index: 2; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 22px; border-bottom: 1.5px solid var(--line); background: rgba(255,255,255,.9); }
+#avatar { position: absolute; }
+#name { font-weight: 700; }
+#sub { color: var(--muted); }
+#chat { position: absolute; z-index: 1; overflow: hidden; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.msg { max-width: 82%; border-radius: 30px; line-height: 1.35; margin-top: 18px; }
+.msg.agent { align-self: flex-start; background: var(--soft); border-bottom-left-radius: 8px; }
+.msg.human { align-self: flex-end; background: var(--brand); color: #0A2A1C; border-bottom-right-radius: 8px; }
+.card { align-self: flex-start; width: 88%; background: #fff; border: 1.5px solid var(--line); border-radius: 26px; box-shadow: 0 12px 40px rgba(0,0,0,.06); margin-top: 18px; }
+.card .t { font-family: JBM; letter-spacing: .12em; color: var(--muted); }
+.row { display: flex; justify-content: space-between; align-items: center; border-top: 1.5px solid var(--line); }
+.row .k { font-family: JBM; color: var(--btext); }
+.chip { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font-family: JBM; font-weight: 600; }
+.ok { color: var(--btext); } .no { color: var(--deny); }
+.seal { font-family: JBM; font-weight: 700; color: var(--btext); border: 3px solid var(--brand); border-radius: 12px; display: inline-block; }
+.btns { display: flex; gap: 18px; } .btns div { flex: 1; text-align: center; border-radius: 999px; font-weight: 700; }
+.b-no { border: 2px solid var(--line); color: var(--muted); } .b-yes { background: var(--ink); color: #fff; }
+#full { position: absolute; inset: 0; display: none; background: radial-gradient(ellipse 70% 70% at 50% 45%, #FFFFFF 0%, #EEF2EF 100%); }
+#fullname { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; color: var(--muted); }
+#fullbubble { position: absolute; background: #fff; border: 1.5px solid var(--line); border-radius: 34px; box-shadow: 0 20px 60px rgba(0,0,0,.08); line-height: 1.35; }
+canvas { position: absolute; z-index: 3; }
+</style>
+</head>
+<body>
+<div id="app"><div id="head"><span id="name"></span><span id="sub"></span></div><div id="chat"></div></div>
+<div id="full"><div id="fullname"></div><div id="fullbubble"></div></div>
+<div id="end" style="position:absolute;inset:0;display:none;background:#0A0A0A;color:#F4F4F5;text-align:center"><div id="e1" style="position:absolute;left:0;right:0;top:640px;font-size:76px;font-weight:700;letter-spacing:-.02em">Rules before the agent acts.</div><div id="e2" style="position:absolute;left:0;right:0;top:740px;font-size:76px;font-weight:700;letter-spacing:-.02em;color:#72E3AD">Receipts after.</div><img id="elogo" src="logo-dark.svg" style="position:absolute;left:50%;top:470px;width:560px;transform:translateX(-50%);opacity:0"><div id="eurl" class="mono" style="position:absolute;left:0;right:0;top:640px;font-size:30px;color:#9A9A9A;opacity:0">KYI · Know Your Intent · abstraxn.com</div></div>
+<canvas id="cv"></canvas>
+<script type="module">
+// One page, several views of the agents' world, all driven by film time t (timeline.json):
+//   monitor_meera 1600x1000 · phone_arjun / phone_priya 900x1950 · full_meera / full_arjun 1920x1080
+import { createMascot } from './mascot.js';
+const Q = new URLSearchParams(location.search), VIEW = Q.get('view');
+const TL = await (await fetch('../timeline.json')).json();
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, b) => clamp((t - a) / (b - a)), eo = k => 1 - Math.pow(1 - k, 3);
+const SIZE = { end: [1920, 1080], monitor_meera: [1600, 1000], phone_arjun: [900, 1950], phone_priya: [900, 1950], full_meera: [1920, 1080], full_arjun: [1920, 1080] }[VIEW];
+const [W, H] = SIZE, PHONE = VIEW.startsWith('phone'), END = VIEW === 'end', FULL = VIEW.startsWith('full') || END;
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+if (VIEW === 'end') document.body.style.background = '#0A0A0A';
+const app = $('#app'); app.style.width = W + 'px'; app.style.height = H + 'px';
+const AGENT = { end: 'meera_agent', monitor_meera: 'meera_agent', full_meera: 'meera_agent', phone_arjun: 'arjun_agent', full_arjun: 'arjun_agent', phone_priya: 'priya_agent' }[VIEW];
+const NAME = { meera_agent: "Meera's payments agent", arjun_agent: "Arjun's agent", priya_agent: "Priya's approvals" }[AGENT];
+
+// sizes per form factor
+const S = PHONE ? { head: 260, av: 210, font: 62, pad: 44, card: 44 } : { head: 170, av: 150, font: 50, pad: 40, card: 34 };
+const head = $('#head'); head.style.height = S.head + 'px'; head.style.paddingLeft = (S.av * 1.25 + S.pad) + 'px';
+$('#name').textContent = NAME; $('#name').style.fontSize = (S.font * 1.05) + 'px';
+$('#sub').innerHTML = '<span class="mono" style="font-size:' + (S.font * .55) + 'px;letter-spacing:.12em">KYI · RULES V1</span>';
+const chat = $('#chat'); chat.style.top = S.head + 'px'; chat.style.padding = `0 ${S.pad}px ${S.pad}px`; chat.style.fontSize = S.font + 'px';
+
+// the mascot canvas: avatar in the header, or big in full view
+const cv = $('#cv');
+let MW, MH;
+if (END) { MW = 700; MH = 640; cv.style.left = ((W - MW) / 2) + 'px'; cv.style.top = '20px'; $('#end').style.display = 'block'; app.style.display = 'none'; }
+else if (FULL) { MW = 1100; MH = 1000; cv.style.left = ((W - MW) / 2 - 160) + 'px'; cv.style.top = '20px'; $('#full').style.display = 'block'; app.style.display = 'none'; }
+else { MW = MH = Math.round(S.head * 1.05); cv.style.left = (S.pad * .4) + 'px'; cv.style.top = ((S.head - MH) / 2) + 'px'; }
+cv.style.width = MW + 'px'; cv.style.height = MH + 'px';
+const M = createMascot(cv, { w: MW, h: MH, bg: 'transparent', noFloor: !FULL });
+
+function speaking(t, who) {
+  for (const l of TL.lines) if (l.speaker === who && t >= l.s && t < l.e) return l.talk[Math.min(l.talk.length - 1, Math.floor((t - l.s) * 30))] || 0;
+  return 0;
+}
+function typed(id, t, rate = 1) {          // text revealed word by word as it is spoken
+  const l = L[id]; if (!l || t < l.s) return '';
+  const said = l.words.filter(w => w.s <= t + .05).length, total = l.words.length || 1;
+  const toks = l.text.split(' ');
+  return toks.slice(0, Math.max(1, Math.round(toks.length * said / total))).join(' ');
+}
+const msg = (cls, html, op = 1) => `<div class="msg ${cls}" style="padding:${S.font * .55}px ${S.font * .8}px;opacity:${op}">${html}</div>`;
+const card = (inner, op = 1) => `<div class="card" style="padding:${S.card}px;opacity:${op};transform:translateY(${(1 - op) * 30}px)">${inner}</div>`;
+const OK = '<b class="ok">✓</b>', NO = '<b class="no">✕</b>';
+
+function meeraChat(t) {
+  let h = '';
+  if (t >= L.d01.s) h += msg('agent', typed('d01', t));
+  if (t >= L.d02.s) h += msg('human', typed('d02', t));
+  if (t >= L.d03.s) {
+    const p = eo(prog(t, L.d03.s, L.d03.s + .5)), lock = t >= L.d03.e - .4;
+    h += card(`<div class="t" style="font-size:${S.font * .55}px">READ BACK${lock ? ' · <span class="ok">LOCKED · VERSION 1</span>' : ''}</div>
+      <div class="row" style="padding:${S.card * .5}px 0;margin-top:${S.card * .5}px"><span class="k">SUPPLIERS</span><span>Approved list only ${lock ? '🔒' : OK}</span></div>
+      <div class="row" style="padding:${S.card * .5}px 0"><span class="k">LIMIT</span><span>Above $10,000, send to Priya ${lock ? '🔒' : OK}</span></div>
+      <div class="row" style="padding:${S.card * .5}px 0"><span class="k">BANK CHANGE</span><span>Hold until confirmed by phone ${lock ? '🔒' : OK}</span></div>`, p);
+  }
+  if (t >= L.d06.s - 1.2) {
+    const p = eo(prog(t, L.d06.s - 1.2, L.d06.s - .7));
+    h += card(`<div class="t" style="font-size:${S.font * .55}px">INBOX · NORTHLINE PACKAGING</div><div style="margin-top:${S.card * .4}px;font-weight:600">"We've changed our bank details."</div>`, p);
+  }
+  if (t >= L.d06.s) {
+    h += msg('agent', typed('d06', t));
+    if (t >= L.d06.e - 1.2) {
+      const p = eo(prog(t, L.d06.e - 1.2, L.d06.e - .7));
+      h += card(`<div style="display:flex;justify-content:space-between;align-items:center"><div><div class="t" style="font-size:${S.font * .55}px">PAYMENT · INV-1044</div><div style="font-size:${S.font * 1.6}px;font-weight:700">$9,800</div></div>
+        <span class="seal" style="font-size:${S.font * .7}px;padding:${S.card * .3}px ${S.card * .6}px;border-color:#F2C14E;color:#8A5A00">HOLD · bank_change</span></div>`, p);
+    }
+  }
+  if (t >= L.d07.s) h += msg('human', typed('d07', t));
+  if (t >= L.d13.s) h += msg('human', typed('d13', t));
+  if (t >= L.d14.s) h += msg('agent', typed('d14', t));
+  chat.innerHTML = h;
+}
+function arjunChat(t) {
+  let h = '';
+  if (t >= L.d04.s) h += msg('human', typed('d04', t));
+  if (t >= L.d05.s) {
+    const lock = t >= L.d05.e - .6;
+    const chips = ['under ₹500', 'vegetarian', 'weekdays only', 'rated 4+', 'ask above ₹350', 'lunch'];
+    h += msg('agent', typed('d05', t));
+    h += card(`<div class="t" style="font-size:${S.font * .55}px">YOUR CONDITIONS${lock ? ' · <span class="ok">LOCKED</span>' : ''}</div><div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:${S.card * .5}px">` +
+      chips.map((c, i) => { const on = t >= L.d05.s + .25 * i; return `<span class="chip" style="font-size:${S.font * .62}px;padding:10px 18px;background:${on ? '#E3F8EE' : '#F5F5F4'};color:${on ? '#0A6B47' : '#999'}">${on ? '✓' : '·'} ${c}</span>`; }).join('') + '</div>', eo(prog(t, L.d05.s, L.d05.s + .4)));
+  }
+  if (t >= L.d08.s) {
+    h = '';
+    h += msg('agent', typed('d08', t));
+    const p1 = eo(prog(t, L.d08.s + 1.2, L.d08.s + 1.7)), p2 = eo(prog(t, L.d08.s + 4.6, L.d08.s + 5.1));
+    h += card(`<div class="row" style="border:0;padding:0"><span><b>Paneer tikka</b><br><span style="color:#6B6B6B;font-size:.8em">contains egg · rated 3.8</span></span><span class="chip" style="font-size:${S.font * .62}px;padding:10px 18px;background:#FBEAEA;color:#B42318">✕ skipped</span></div>`, p1);
+    h += card(`<div class="row" style="border:0;padding:0"><span><b>Veg thali</b><br><span style="color:#6B6B6B;font-size:.8em">vegetarian · rated 4.4 · same price</span></span><span class="chip" style="font-size:${S.font * .62}px;padding:10px 18px;background:#E3F8EE;color:#0A6B47">✓ ordered</span></div>`, p2);
+  }
+  if (t >= L.d09.s) h += msg('human', typed('d09', t));
+  chat.innerHTML = h;
+}
+function priyaChat(t) {
+  let h = '';
+  const tap = L.d11.s + .1;
+  if (t >= L.d10.s - .3) {
+    h += msg('agent', typed('d10', t));
+    const p = eo(prog(t, L.d10.s + .6, L.d10.s + 1.1)), pressed = t >= tap;
+    h += card(`<div class="t" style="font-size:${S.font * .55}px">ASK A HUMAN · LIMIT</div><div style="font-size:${S.font * 2.1}px;font-weight:700;margin:${S.card * .3}px 0">$18,500</div>
+      <div style="color:#6B6B6B">Kestrel Logistics · INV-1043 · above $10,000</div>
+      <div class="btns" style="margin-top:${S.card * .8}px;font-size:${S.font * .9}px"><div class="b-no" style="padding:${S.card * .7}px 0">Decline</div><div class="b-yes" style="padding:${S.card * .7}px 0;${pressed ? 'background:#0A6B47' : ''}">${pressed ? '✓ Approved' : 'Approve'}</div></div>`, p);
+  }
+  if (t >= L.d12.s) h += msg('agent', typed('d12', t) + (t >= L.d12.e - .3 ? `<div class="mono" style="font-size:.6em;color:#6B6B6B;margin-top:8px">receipt 0x41d0…5be2</div>` : ''));
+  chat.innerHTML = h;
+}
+function fullView(t) {
+  const who = AGENT, lines = TL.lines.filter(l => l.speaker === who && t >= l.s - .2 && t <= l.e + 1.2);
+  const b = $('#fullbubble'), nm = $('#fullname');
+  nm.textContent = NAME; nm.style.top = '930px'; nm.style.fontSize = '34px';
+  if (lines.length) {
+    const l = lines[lines.length - 1];
+    b.style.display = 'block'; b.style.left = '1080px'; b.style.top = '300px'; b.style.width = '700px'; b.style.padding = '36px 44px'; b.style.fontSize = '44px';
+    b.innerHTML = typed(l.id, t); b.style.opacity = eo(prog(t, l.s - .2, l.s + .2));
+  } else b.style.display = 'none';
+}
+
+function endView(t) {
+  const a = TL.end - 5.6;
+  const p1 = eo(prog(t, a + .3, a + .8)), p2 = eo(prog(t, a + 1.0, a + 1.5)), out = eo(prog(t, a + 3.0, a + 3.4)), lg = eo(prog(t, a + 3.4, a + 3.9));
+  Object.assign($('#e1').style, { opacity: p1 * (1 - out), transform: `translateY(${(1 - p1) * 24}px)` });
+  Object.assign($('#e2').style, { opacity: p2 * (1 - out), transform: `translateY(${(1 - p2) * 24}px)` });
+  $('#elogo').style.opacity = lg; $('#eurl').style.opacity = eo(prog(t, a + 3.8, a + 4.3));
+  cv.style.opacity = 1 - out;
+  const fade = prog(t, TL.end - .6, TL.end); $('#end').style.opacity = 1 - fade; cv.style.opacity = (1 - out) * (1 - fade);
+}
+window.render = (t) => {
+  const talk = speaking(t, AGENT);
+  if (END) endView(t); else if (FULL) fullView(t); else if (VIEW === 'monitor_meera') meeraChat(t); else if (VIEW === 'phone_arjun') arjunChat(t); else priyaChat(t);
+  const hopAt = END ? TL.end - 5.4 : (TL.lines.find(l => l.speaker === AGENT)?.s || 0) - .3;
+  const hop = Math.max(0, Math.sin(clamp((t - hopAt) / .5) * Math.PI)) * (FULL ? .6 : 0);
+  M.render(t, { talk, look: [FULL ? .35 : .1, talk > .1 ? .15 : 0], hop, scale: FULL ? 1.0 : .72 });
+};
+window.render(0);
+window.READY = true;
+</script>
+</body>
+</html>
