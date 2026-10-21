@@ -1,0 +1,212 @@
+[
+ [
+  "n00",
+  "",
+  "Right now, your agents are at work, paying your suppliers, buying the data they need,",
+  0.3,
+  "Right now, your agents are at work, paying your suppliers, buying the data they need,"
+ ],
+ [
+  "n01",
+  "",
+  "moving real money on your behalf, thousands of decisions every day, and nobody is checking each one.",
+  0.3,
+  "moving real money on your behalf, thousands of decisions every day, and nobody is checking each one."
+ ],
+ [
+  "n02",
+  "",
+  "Then one payment goes wrong, and the agent can't tell you why.",
+  0.3,
+  "Then one payment goes wrong, and the agent can't tell you why."
+ ],
+ [
+  "n03",
+  "",
+  "So the questions come straight to you.",
+  0.3,
+  "So the questions come straight to you."
+ ],
+ [
+  "n04",
+  "",
+  "Who authorized this?",
+  0.3,
+  "Who authorized this?"
+ ],
+ [
+  "n05",
+  "",
+  "Know your customer checks who the person is.",
+  0.3,
+  "Know your customer checks who the person is."
+ ],
+ [
+  "n06",
+  "",
+  "Know your agent checks the agent and who it works for.",
+  0.3,
+  "Know your agent checks the agent and who it works for."
+ ],
+ [
+  "n07",
+  "",
+  "Know your transaction checks if a payment is risky.",
+  0.3,
+  "Know your transaction checks if a payment is risky."
+ ],
+ [
+  "n08",
+  "",
+  "Know your intent checks if it's what you actually asked for.",
+  0.3,
+  "Know your intent checks if it's what you actually asked for."
+ ],
+ [
+  "n09",
+  "",
+  "This is Know Your Intent, the check that was missing.",
+  0.3,
+  "This is Know Your Intent, the check that was missing."
+ ],
+ [
+  "n10",
+  "",
+  "Set your rules once, like briefing a person.",
+  0.3,
+  "Set your rules once, like briefing a person."
+ ],
+ [
+  "n11",
+  "",
+  "In plain words, approved suppliers only.",
+  0.3,
+  "In plain words, approved suppliers only."
+ ],
+ [
+  "n12",
+  "",
+  "Nothing over $10,000 without me.",
+  0.3,
+  "Nothing over ten thousand dollars without me."
+ ],
+ [
+  "n13",
+  "",
+  "Every payment your agent tries is checked against them, automatically, before any money leaves.",
+  0.3,
+  "Every payment your agent tries is checked against them, automatically, before any money leaves."
+ ],
+ [
+  "n14",
+  "",
+  "$2,400 to Northline.",
+  0.3,
+  "twenty-four hundred dollars to Northline."
+ ],
+ [
+  "n15",
+  "",
+  "Approved supplier, inside your limit.",
+  0.3,
+  "Approved supplier, inside your limit."
+ ],
+ [
+  "n16",
+  "",
+  "It goes through.",
+  0.3,
+  "It goes through."
+ ],
+ [
+  "n17",
+  "",
+  "QuickParts isn't on your list.",
+  0.3,
+  "QuickParts isn't on your list."
+ ],
+ [
+  "n18",
+  "",
+  "Stopped before a cent is sent.",
+  0.3,
+  "Stopped before a cent is sent."
+ ],
+ [
+  "n19",
+  "",
+  "$14,600 is over your limit.",
+  0.3,
+  "fourteen thousand six hundred dollars is over your limit."
+ ],
+ [
+  "n20",
+  "",
+  "So it waits for your yes.",
+  0.3,
+  "So it waits for your yes."
+ ],
+ [
+  "n21",
+  "",
+  "Every approval, every refusal, each one signed and kept on record.",
+  0.3,
+  "Every approval, every refusal, each one signed and kept on record."
+ ],
+ [
+  "n22",
+  "",
+  "So when someone asks, who authorized this?",
+  0.3,
+  "So when someone asks, who authorized this?"
+ ],
+ [
+  "n23",
+  "",
+  "It's on file.",
+  0.3,
+  "It's on file."
+ ],
+ [
+  "n24",
+  "",
+  "You did, and here's the receipt.",
+  0.3,
+  "You did, and here's the receipt."
+ ],
+ [
+  "n25",
+  "",
+  "Your agents keep working at full speed.",
+  0.3,
+  "Your agents keep working at full speed."
+ ],
+ [
+  "n26",
+  "",
+  "And you can finally switch off.",
+  0.3,
+  "And you can finally switch off."
+ ],
+ [
+  "n27",
+  "",
+  "Know your intent.",
+  0.3,
+  "Know your intent."
+ ],
+ [
+  "n28",
+  "",
+  "Authority you can prove.",
+  0.3,
+  "Authority you can prove."
+ ],
+ [
+  "n29",
+  "",
+  "Abstraxn.",
+  0.3,
+  "Abstraction."
+ ]
+]

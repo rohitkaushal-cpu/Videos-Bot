@@ -33,3 +33,6 @@ videos/*/qa/
 videos/*/audio/mix_raw.wav
 videos/*/audio/mix.wav
 videos/*/audio/dialogue.wav
+videos/03-cowork-v8/src/
+videos/03-cowork-v8/audio/*.wav
+videos/03-cowork-v8/renders/

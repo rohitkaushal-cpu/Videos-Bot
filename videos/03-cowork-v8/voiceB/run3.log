@@ -1,0 +1,29 @@
+loaded PerthNet (Implicit) at step 250,000
+ 3 match 1.00 clarity -0.289 num 0/0  So the questions come straight to you.  |  So the questions come straight to you.
+ 4 match 1.00 clarity -0.478 num 0/0  Who authorized this?  |  Who authorized this?
+ 5 match 1.00 clarity -0.349 num 0/0  Know your customer checks who the person is.  |  Know your customer checks who the person is.
+ 6 match 1.00 clarity -0.217 num 0/0  Know your agent checks the agent and who it works   |  Know your agent, checks the agent and who it works for.
+ 7 match 1.00 clarity -0.243 num 0/0  Know your transaction checks if a payment is risky  |  Know your transaction checks if a payment is risky.
+ 8 match 1.00 clarity -0.196 num 0/0  Know your intent checks if it's what you actually   |  Know your intent checks if it's what you actually asked for.
+ 9 match 1.00 clarity -0.319 num 0/0  This is Know Your Intent, the check that was missi  |  This is know your intent, the check that was missing.
+10 match 1.00 clarity -0.279 num 0/0  Set your rules once, like briefing a person.  |  Set your rules once like briefing a person.
+11 match 1.00 clarity -0.348 num 0/0  In plain words, approved suppliers only.  |  In plain words, approved suppliers only.
+12 match 1.00 clarity -0.350 num 1/1  Nothing over $10,000 without me.  |  Nothing over $10,000 without me.
+13 match 1.00 clarity -0.231 num 0/0  Every payment your agent tries is checked against   |  Every payment your agent tries is checked against them automatically before any money leaves.
+14 match 1.00 clarity -0.419 num 1/1  $2,400 to Northline.  |  $2,400 to Northline.
+15 match 1.00 clarity -0.303 num 0/0  Approved supplier, inside your limit.  |  approved supplier inside your limit.
+16 match 1.00 clarity -0.339 num 0/0  It goes through.  |  It goes through
+17 match 1.00 clarity -0.262 num 0/0  QuickParts isn't on your list.  |  Quick parts isn't on your list.
+18 match 0.91 clarity -0.324 num 0/0  Stopped before a cent is sent.  |  stop before a scent is sent.
+19 match 1.00 clarity -0.282 num 1/1  $14,600 is over your limit.  |  $14,600 is over your limit.
+20 match 1.00 clarity -0.313 num 0/0  So it waits for your yes.  |  So it waits for your yes?
+21 match 1.00 clarity -0.198 num 0/0  Every approval, every refusal, each one signed and  |  Every approval, every refusal, each one signed and kept on record.
+22 match 1.00 clarity -0.432 num 0/0  So when someone asks, who authorized this?  |  So when someone asks, who authorized this?
+23 match 1.00 clarity -0.395 num 0/0  It's on file.  |  It's on file.
+24 match 1.00 clarity -0.355 num 0/0  You did, and here's the receipt.  |  You did and here's the receipt.
+25 match 1.00 clarity -0.215 num 0/0  Your agents keep working at full speed.  |  Your agents keep working at full speed.
+26 match 1.00 clarity -0.347 num 0/0  And you can finally switch off.  |  and you can finally switch off.
+27 match 1.00 clarity -0.445 num 0/0  Know your intent.  |  Know your intent.
+28 match 1.00 clarity -0.284 num 0/0  Authority you can prove.  |  authority you can prove.
+29 match 1.00 clarity -0.605 num 0/0  Abstraxn.  |  abstraction
+matched 217/217; voice 85.99s (x1.120); last word ends 85.56s

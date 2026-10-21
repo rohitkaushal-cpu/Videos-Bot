@@ -1,0 +1,212 @@
+[
+ {
+  "id": "n00",
+  "s": 0.0,
+  "e": 6.4,
+  "text": "Right now, your agents are at work, paying your suppliers, buying the data they need,",
+  "say": "Right now, your agents are at work, paying your suppliers, buying the data they need,"
+ },
+ {
+  "id": "n01",
+  "s": 7.26,
+  "e": 14.58,
+  "text": "moving real money on your behalf, thousands of decisions every day, and nobody is checking each one.",
+  "say": "moving real money on your behalf, thousands of decisions every day, and nobody is checking each one."
+ },
+ {
+  "id": "n02",
+  "s": 16.44,
+  "e": 19.94,
+  "text": "Then one payment goes wrong, and the agent can't tell you why.",
+  "say": "Then one payment goes wrong, and the agent can't tell you why."
+ },
+ {
+  "id": "n03",
+  "s": 21.18,
+  "e": 22.74,
+  "text": "So the questions come straight to you.",
+  "say": "So the questions come straight to you."
+ },
+ {
+  "id": "n04",
+  "s": 22.92,
+  "e": 24.06,
+  "text": "Who authorized this?",
+  "say": "Who authorized this?"
+ },
+ {
+  "id": "n05",
+  "s": 26.74,
+  "e": 29.08,
+  "text": "Know your customer checks who the person is.",
+  "say": "Know your customer checks who the person is."
+ },
+ {
+  "id": "n06",
+  "s": 29.38,
+  "e": 31.98,
+  "text": "Know your agent checks the agent and who it works for.",
+  "say": "Know your agent checks the agent and who it works for."
+ },
+ {
+  "id": "n07",
+  "s": 32.28,
+  "e": 34.96,
+  "text": "Know your transaction checks if a payment is risky.",
+  "say": "Know your transaction checks if a payment is risky."
+ },
+ {
+  "id": "n08",
+  "s": 35.32,
+  "e": 38.38,
+  "text": "Know your intent checks if it's what you actually asked for.",
+  "say": "Know your intent checks if it's what you actually asked for."
+ },
+ {
+  "id": "n09",
+  "s": 40.26,
+  "e": 42.56,
+  "text": "This is Know Your Intent, the check that was missing.",
+  "say": "This is Know Your Intent, the check that was missing."
+ },
+ {
+  "id": "n10",
+  "s": 43.72,
+  "e": 46.4,
+  "text": "Set your rules once, like briefing a person.",
+  "say": "Set your rules once, like briefing a person."
+ },
+ {
+  "id": "n11",
+  "s": 46.72,
+  "e": 48.98,
+  "text": "In plain words, approved suppliers only.",
+  "say": "In plain words, approved suppliers only."
+ },
+ {
+  "id": "n12",
+  "s": 49.48,
+  "e": 51.74,
+  "text": "Nothing over $10,000 without me.",
+  "say": "Nothing over ten thousand dollars without me."
+ },
+ {
+  "id": "n13",
+  "s": 52.74,
+  "e": 57.92,
+  "text": "Every payment your agent tries is checked against them, automatically, before any money leaves.",
+  "say": "Every payment your agent tries is checked against them, automatically, before any money leaves."
+ },
+ {
+  "id": "n14",
+  "s": 59.04,
+  "e": 60.6,
+  "text": "$2,400 to Northline.",
+  "say": "twenty-four hundred dollars to Northline."
+ },
+ {
+  "id": "n15",
+  "s": 60.94,
+  "e": 63.0,
+  "text": "Approved supplier, inside your limit.",
+  "say": "Approved supplier, inside your limit."
+ },
+ {
+  "id": "n16",
+  "s": 63.5,
+  "e": 64.22,
+  "text": "It goes through.",
+  "say": "It goes through."
+ },
+ {
+  "id": "n17",
+  "s": 64.62,
+  "e": 65.82,
+  "text": "QuickParts isn't on your list.",
+  "say": "QuickParts isn't on your list."
+ },
+ {
+  "id": "n18",
+  "s": 66.22,
+  "e": 67.8,
+  "text": "Stopped before a cent is sent.",
+  "say": "Stopped before a cent is sent."
+ },
+ {
+  "id": "n19",
+  "s": 68.1,
+  "e": 70.52,
+  "text": "$14,600 is over your limit.",
+  "say": "fourteen thousand six hundred dollars is over your limit."
+ },
+ {
+  "id": "n20",
+  "s": 70.52,
+  "e": 72.0,
+  "text": "So it waits for your yes.",
+  "say": "So it waits for your yes."
+ },
+ {
+  "id": "n21",
+  "s": 73.8,
+  "e": 77.78,
+  "text": "Every approval, every refusal, each one signed and kept on record.",
+  "say": "Every approval, every refusal, each one signed and kept on record."
+ },
+ {
+  "id": "n22",
+  "s": 78.82,
+  "e": 81.08,
+  "text": "So when someone asks, who authorized this?",
+  "say": "So when someone asks, who authorized this?"
+ },
+ {
+  "id": "n23",
+  "s": 81.12,
+  "e": 81.94,
+  "text": "It's on file.",
+  "say": "It's on file."
+ },
+ {
+  "id": "n24",
+  "s": 82.28,
+  "e": 83.84,
+  "text": "You did, and here's the receipt.",
+  "say": "You did, and here's the receipt."
+ },
+ {
+  "id": "n25",
+  "s": 85.66,
+  "e": 88.06,
+  "text": "Your agents keep working at full speed.",
+  "say": "Your agents keep working at full speed."
+ },
+ {
+  "id": "n26",
+  "s": 89.18,
+  "e": 90.84,
+  "text": "And you can finally switch off.",
+  "say": "And you can finally switch off."
+ },
+ {
+  "id": "n27",
+  "s": 92.54,
+  "e": 93.56,
+  "text": "Know your intent.",
+  "say": "Know your intent."
+ },
+ {
+  "id": "n28",
+  "s": 93.9,
+  "e": 94.98,
+  "text": "Authority you can prove.",
+  "say": "Authority you can prove."
+ },
+ {
+  "id": "n29",
+  "s": 96.3,
+  "e": 96.88,
+  "text": "Abstraxn.",
+  "say": "Abstraction."
+ }
+]
