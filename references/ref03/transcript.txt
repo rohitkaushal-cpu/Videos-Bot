@@ -1,0 +1,42 @@
+   0.4-   4.4 Organizations are under pressure to move faster,
+   4.4-  12.4 yet too many business processes remain fragmented across teams, systems, and manual handoffs.
+  12.4-  18.4 Jewel assistants and jewel agents help close that gap by coordinating work across the enterprise
+  18.4-  23.4 and automating complex business processes from end to end,
+  23.4-  29.4 all with the oversight, governance, and business context organizations can trust.
+  30.4-  35.4 Grounded in more than 50 years of SAP business process expertise,
+  35.4-  40.4 jewel assistants and jewel agents are built on a unique foundation.
+  40.4-  45.4 Powered by SAP Knowledge Graph and SAP Business Data Cloud,
+  45.4-  53.4 they understand how enterprise data, processes, people, and systems connect across the business.
+  54.4-  58.4 Jewel assistants are aligned to specific business roles and processes
+  58.4-  66.4 and understand business context to coordinate the right agents in the right sequence to get work done.
+  66.4-  69.4 Jewel agents then execute the work.
+  69.4-  75.4 They connect data, applications, and workflows across SAP and third-party systems
+  75.4-  79.4 to complete multi-step tasks reliably.
+  79.4-  86.7 They can securely collaborate with external agents and tools,
+  86.7-  91.7 enabling seamless cross-system execution without vendor lock-in.
+  91.7-  96.7 Together, assistants and agents can reduce time spent on complex workflows,
+  96.7- 104.7 helping teams accelerate execution, increase productivity, and focus on higher value work.
+ 104.7- 110.7 They can help teams speed up billing issue resolution by up to 90%,
+ 110.7- 115.7 reduce manufacturing scrap and defect rates by 19%,
+ 115.7- 120.7 and help reduce total cost of ownership by up to 15%.
+ 120.7- 126.7 Let's look at how this works across procurement, supply chain, and finance.
+ 126.7- 132.7 A sudden surge in demand creates a supply constraint, putting production at risk.
+ 132.7- 138.7 The procurement director engages the sourcing assistant to identify alternative suppliers,
+ 138.7- 143.7 drawing on business data, supplier information, and sourcing processes.
+ 143.7- 146.7 The assistant coordinates the sourcing event agent
+ 146.7- 154.7 to create and distribute an RFP through SAP Ariba with the appropriate approvals and controls in place.
+ 154.7- 157.7 As supplier responses are received,
+ 157.7- 164.7 the bid analysis agent evaluates the proposals against business objectives and recommends the best option.
+ 164.7- 175.9 With the supply issue resolved, the supply chain manager is notified and engages the manufacturing assistant.
+ 175.9- 179.9 The assistant coordinates the production planning and operations agent
+ 179.9- 186.9 to release previously constrained production orders, helping keep operations running smoothly.
+ 186.9- 190.9 At the same time, finance can continue downstream execution.
+ 190.9- 193.9 An invoice clerk engages the billing assistant,
+ 193.9- 200.9 which coordinates the billing creation agent to prioritize billing due lists.
+ 200.9- 203.9 The assistant orchestrates the billing anomaly agent,
+ 203.9- 210.9 which detects unusual charges or tax anomalies and flags them for review.
+ 210.9- 215.9 It can also call on the billing posting agent to identify posting errors,
+ 215.9- 222.9 explain them in plain language, and recommend corrections with human approval.
+ 223.9- 226.9 And this is just one example.
+ 226.9- 234.9 Dual assistants and dual agents connect insights, decisions, and execution across every business function,
+ 234.9- 238.9 turning fragmented work into real business outcomes.
