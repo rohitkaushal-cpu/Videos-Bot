@@ -80,7 +80,8 @@ async def page_tests(film, spec):
         report("brand fonts loaded (Figtree, JetBrains Mono)", f1 and f2, f"Figtree {f1}, JBM {f2}")
 
         # T6-T8 sampled every 0.25 s: safe area, overlaps, clipped UI text, script UI strings present
-        safe_bad, overlap_bad, clip_bad = [], [], []
+        safe_bad, overlap_bad, clip_bad, on_card = [], [], [], []
+        cropped = {}
         seen_ui = {}
         t = 0.0
         while t < end:
@@ -96,7 +97,9 @@ async def page_tests(film, spec):
               const lightOn = +getComputedStyle(document.getElementById('light')).opacity > .5;
               const txt = [...document.querySelectorAll(lightOn ? '#light *' : '#dark *')].filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
                   && vis(el)).map(el => el.innerText.trim());
-              return {lines, clipped, txt};
+              const boxes = [...document.querySelectorAll('.card, .win, .node, .tile, #gate')].filter(el => vis(el) && +getComputedStyle(document.getElementById('light')).opacity > .5)
+                .map(el => { const r = el.getBoundingClientRect(); return {id: el.id || el.className, x0: r.left, x1: r.right, y0: r.top, y1: r.bottom, w: r.width}; });
+              return {lines, clipped, txt, boxes};
             })()""")
             for L in info["lines"]:
                 if L["x0"] < 60 or L["x1"] > 1860 or L["y0"] < 40 or L["y1"] > 1050:
@@ -107,6 +110,15 @@ async def page_tests(film, spec):
                     a, c = ls[i], ls[j]
                     if a["x0"] < c["x1"] and c["x0"] < a["x1"] and a["y0"] < c["y1"] - 8 and c["y0"] < a["y1"] - 8:
                         overlap_bad.append(f"{t:.2f}s '{a['txt']}' overlaps '{c['txt']}'")
+            for L in info["lines"]:
+                for bx in info["boxes"]:
+                    if L["x0"] < bx["x1"] and bx["x0"] < L["x1"] and L["y0"] + 6 < bx["y1"] and bx["y0"] < L["y1"] - 6:
+                        on_card.append(f"{t:.2f}s '{L['txt']}' over {bx['id']}")
+            for bx in info["boxes"]:
+                inside = bx["x0"] >= -1 and bx["x1"] <= 1921 and bx["y0"] >= -1 and bx["y1"] <= 1081
+                onscreen = bx["x1"] > 0 and bx["x0"] < 1920 and bx["y1"] > 0 and bx["y0"] < 1080
+                if onscreen and not inside and bx["w"] < 1150:
+                    cropped.setdefault(bx["id"], []).append(t)
             for c in info["clipped"]:
                 clip_bad.append(f"{t:.2f}s '{c}'")
             for s in info["txt"]:
@@ -115,6 +127,16 @@ async def page_tests(film, spec):
         report("value lines inside the safe area", not safe_bad, "; ".join(sorted(set(safe_bad))[:8]))
         report("no overlapping text lines", not overlap_bad, "; ".join(sorted(set(overlap_bad))[:8]))
         report("no clipped UI text", not clip_bad, "; ".join(sorted(set(clip_bad))[:8]))
+        report("no text drawn over UI cards", not on_card, "; ".join(sorted(set(on_card))[:8]))
+        long_crop = []
+        for k, ts in cropped.items():               # a card cut by the frame edge for more than 1 s while static
+            run = 1
+            for ta, tb in zip(ts, ts[1:]):
+                run = run + 1 if abs(tb - ta - .25) < .01 else 1
+                if run * .25 > 1.0:
+                    long_crop.append(f"{k} cut by frame edge around {tb:.2f}s")
+                    break
+        report("no card left cut off by the frame edge (>1 s)", not long_crop, "; ".join(long_crop[:8]), warn=True)
         missing = []
         for sc in spec["scenes"]:
             for u in sc.get("ui", []):

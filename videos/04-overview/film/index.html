@@ -51,7 +51,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 .tier .cs{position:absolute;left:34px;bottom:26px;display:flex;gap:12px}
 .tier .chip{font-size:21px;padding:9px 16px;transition:none}
 #cursor{position:absolute;left:0;top:0;width:46px;height:46px;opacity:0;z-index:60}
-#pill{position:absolute;left:56px;top:44px;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid var(--bd);box-shadow:0 10px 30px -14px rgba(10,60,40,.35);font-size:22px;font-weight:600;opacity:0}
+#pill{position:absolute;left:56px;top:982px;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid var(--bd);box-shadow:0 10px 30px -14px rgba(10,60,40,.35);font-size:22px;font-weight:600;opacity:0}
 #pill b{width:12px;height:12px;border-radius:50%;background:var(--g);display:block}
 </style></head>
 <body>
@@ -109,7 +109,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
     <div class="win" style="left:210px;top:120px;width:1500px;height:840px">
       <div class="side"><i style="top:34px;background:none"><svg width="28" height="28" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg></i><i class="on" style="top:110px"></i><i style="top:166px"></i><i style="top:222px"></i></div>
       <div class="abs" style="left:116px;top:34px;font-size:24px;font-weight:600">Agent Interface</div>
-      <div class="abs" style="left:116px;top:70px;font-size:19px;color:var(--sub)">Studio Ivy · ops agent</div>
+      
       <!-- empty heading -->
       <div id="r_head" class="abs" style="left:76px;right:0;top:250px;text-align:center;font-size:44px;font-weight:300">What should your agent be allowed to do?</div>
       <!-- prompt -->
@@ -119,7 +119,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
       </div>
       <!-- sent bubble -->
       <div id="r_bubble" class="abs" style="right:60px;top:130px;width:880px;padding:22px 28px;border-radius:22px 22px 6px 22px;background:#F2F3F1;font-size:22px;line-height:1.45;color:#333;opacity:0"></div>
-      <div id="r_reply" class="abs" style="left:136px;top:350px;font-size:26px;color:var(--ink);opacity:0">Reading that back as exact rules.</div>
+      <div id="r_reply" class="abs" style="left:136px;top:350px;font-size:26px;color:var(--ink);opacity:0">Here is what I will enforce.</div>
       <div id="r_rules" class="abs" style="left:136px;top:410px;width:1300px;height:260px"></div>
       <div id="r_seal" class="btn" style="left:136px;top:690px;width:250px;height:66px;background:var(--ink);color:#fff;opacity:0">Confirm &amp; seal</div>
       <!-- sealed mandate -->
@@ -127,7 +127,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
         <div class="abs" style="left:30px;top:28px;display:flex;align-items:center;gap:16px">
           <svg width="34" height="34" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="#0A6B47"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#0A6B47" stroke-width="2.4" fill="none"/></svg>
           <span style="font-size:30px;font-weight:700;color:#0B3B27">KYI mandate · sealed</span></div>
-        <div class="abs mono" style="left:30px;top:90px;font-size:21px;color:#2C6B50">5 rules · precept 0x91c4…e07a</div>
+        <div class="abs mono" style="left:30px;top:90px;font-size:21px;color:#2C6B50">6 rules · precept 0x91c4…e07a</div>
       </div>
     </div>
   </div>
@@ -135,7 +135,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
   <!-- S7-S10: discover > check > pay > settle (one continuous move) -->
   <div id="s710" class="scene" style="width:3200px;height:2400px">
     <!-- discovery panel -->
-    <div class="win" style="left:120px;top:150px;width:840px;height:780px">
+    <div id="disc" class="win" style="left:120px;top:150px;width:840px;height:780px">
       <div class="abs" style="left:40px;top:34px;font-size:24px;font-weight:600">Discovery</div>
       <div class="abs" style="left:40px;top:96px;width:760px;height:72px;border:2px solid var(--bd);border-radius:16px">
         <svg class="abs" style="left:22px;top:22px" width="26" height="26" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#9A9A9A" stroke-width="2.4" fill="none"/><path d="M15 15l6 6" stroke="#9A9A9A" stroke-width="2.4"/></svg>
@@ -157,7 +157,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
       <div id="g_stamp" class="stamp" style="left:44px;top:560px;background:var(--g);color:#06301F;opacity:0">ALLOW</div>
     </div>
     <div id="p_chip" class="abs chip" style="left:1430px;top:960px;font-size:25px;padding:14px 24px;background:#fff;border:1px solid var(--bd);opacity:0"><span class="tick" style="width:28px;height:28px;font-size:16px">✓</span>Paid 0.03 USDC via x402</div>
-    <div id="p_quote" class="abs card" style="left:520px;top:1010px;width:440px;height:120px;padding:26px 30px;opacity:0">
+    <div id="p_quote" class="abs card" style="left:160px;top:790px;width:760px;height:110px;padding:26px 30px;opacity:0">
       <div style="font-size:24px;font-weight:600">Quote received</div><div style="font-size:20px;color:var(--mut);margin-top:8px">Rotterdam · 40 kg</div></div>
     <!-- rail -->
     <div id="rail" class="abs" style="left:1638px;top:1060px;width:4px;height:1060px;background:var(--bds);border-radius:2px">
@@ -178,8 +178,8 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
         <div class="lbl">Approval needed</div>
         <div style="font-size:32px;font-weight:700;margin-top:16px">Papercraft Pro</div>
         <div style="font-size:27px;margin-top:8px">$49/month</div>
-        <div class="chip" style="margin-top:18px;font-size:19px;padding:7px 14px;background:#FFF5E8;color:#8A5200">Recurring</div>
-        <div style="font-size:19px;color:var(--mut);margin-top:20px">Rule: Recurring: ask first</div>
+        <div class="chip" style="margin-top:18px;font-size:19px;padding:7px 14px;background:#F3F4F2;color:#333">Recurring</div>
+        <div style="font-size:19px;color:var(--mut);margin-top:20px">Rule · Recurring, ask first</div>
         <div style="display:flex;gap:14px;margin-top:28px">
           <div style="flex:1;height:64px;border-radius:16px;border:1px solid var(--bd);display:grid;place-items:center;font-size:23px;font-weight:600">Decline</div>
           <div id="ph_ok" style="flex:1;height:64px;border-radius:16px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:23px;font-weight:600">Approve</div>
@@ -193,29 +193,29 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
   <!-- S12: decision stream (hero) -->
   <div id="s12" class="scene">
     <div class="win" style="left:340px;top:150px;width:1240px;height:780px">
-      <div class="abs" style="left:40px;top:34px;display:flex;align-items:center;gap:14px"><b id="live" style="width:12px;height:12px;border-radius:50%;background:var(--g);display:block"></b><span style="font-size:24px;font-weight:600">Decisions</span><span style="font-size:21px;color:var(--sub)">Studio Ivy · ops agent</span></div>
+      <div class="abs" style="left:40px;top:34px;display:flex;align-items:center;gap:14px"><b id="live" style="width:12px;height:12px;border-radius:50%;background:var(--g);display:block"></b><span style="font-size:24px;font-weight:600">Decisions</span></div>
       <div class="abs" style="left:0;right:0;top:100px;height:1px;background:var(--bds)"></div>
       <div id="rows" class="abs" style="left:0;top:101px;width:1240px;height:680px;overflow:hidden"></div>
     </div>
-    <div id="rcpt" class="card" style="left:1180px;top:190px;width:620px;height:430px;padding:36px 40px;opacity:0">
+    <div id="rcpt" class="card" style="left:500px;top:900px;width:920px;padding:30px 40px 30px;opacity:0;border-color:#F3C4BB">
       <div class="lbl">Signed decision receipt</div>
-      <div style="font-size:30px;font-weight:700;margin-top:16px">Northline Supply · $96.20</div>
+      <div style="font-size:30px;font-weight:700;margin-top:12px">Northline Supply · $96.20</div>
       <div style="display:flex;gap:12px;margin-top:20px"><span class="chip" style="background:var(--coralw);color:#9B2F1F;font-weight:700;font-size:20px;padding:8px 14px">HELD</span><span class="chip" style="font-size:20px;padding:8px 14px">Rule: New payout address: hold</span></div>
-      <div class="mono" style="font-size:19px;color:var(--mut);margin-top:26px">sig 0x4be1…9a07 · precept 0x91c4…e07a</div>
-      <div id="rc_ver" style="display:flex;align-items:center;gap:12px;margin-top:30px;font-size:25px;font-weight:600;opacity:0"><span class="tick">✓</span>Verified</div>
+      <div class="mono" style="font-size:20px;color:var(--mut);margin-top:18px">sig 0x4be1…9a07 · precept 0x91c4…e07a</div>
+      <div id="rc_ver" style="display:flex;align-items:center;gap:12px;margin-top:18px;font-size:24px;font-weight:600;opacity:0"><span class="tick">✓</span>Signature verified</div>
     </div>
   </div>
 
   <!-- S13: the stack -->
   <div id="s13" class="scene">
     <div id="stack" class="abs" style="left:820px;top:170px;width:980px;height:760px">
-      <div id="t_agent" class="tier" style="top:0;height:220px"><div class="t">Agent layer</div><div class="cs"><span class="chip">Agent Interface</span><span class="chip">Identity</span><span class="chip">Discovery</span></div></div>
-      <div id="t_gate" class="abs" style="left:150px;top:290px;width:680px;height:120px;border-radius:60px;border:2px solid var(--g);background:var(--gw);display:flex;align-items:center;justify-content:flex-start;padding-left:64px;gap:16px">
+      <div id="t_agent" class="tier" style="top:60px;height:160px"><div class="t">Agent layer</div><div class="cs"><span class="chip">Agent Interface</span><span class="chip">Identity</span><span class="chip">Discovery</span></div></div>
+      <div id="t_gate" class="abs" style="left:150px;top:280px;width:680px;height:110px;border-radius:55px;border:2px solid var(--g);background:var(--gw);display:flex;align-items:center;justify-content:flex-start;padding-left:64px;gap:16px">
         <svg width="34" height="34" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg>
         <span style="font-size:28px;font-weight:700;color:#0B3B27">Know Your Intent</span>
-        <span id="t_stamp" class="abs" style="right:-150px;top:34px;padding:8px 16px;border-radius:10px;background:var(--g);color:#06301F;font-weight:800;letter-spacing:.1em;font-size:20px;opacity:0">ALLOW</span></div>
-      <div id="t_settle" class="tier" style="top:480px;height:220px"><div class="t">Settlement layer</div><div class="cs"><span class="chip">Payments (x402)</span><span class="chip">Embedded Wallets</span><span class="chip">Bundler</span><span class="chip">Paymaster</span><span class="chip">Relayer</span></div></div>
-      <div id="sdot" class="abs" style="left:660px;top:-60px;width:32px;height:32px;border-radius:50%;background:var(--g);box-shadow:0 0 0 10px rgba(114,227,173,.25);opacity:0"></div>
+        <span id="t_stamp" class="abs" style="right:26px;top:31px;padding:8px 16px;border-radius:10px;background:var(--g);color:#06301F;font-weight:800;letter-spacing:.1em;font-size:20px;opacity:0">ALLOW</span></div>
+      <div id="t_settle" class="tier" style="top:450px;height:160px"><div class="t">Settlement layer</div><div class="cs"><span class="chip">Payments (x402)</span><span class="chip">Embedded Wallets</span><span class="chip">Bundler</span><span class="chip">Paymaster</span><span class="chip">Relayer</span></div></div>
+      <div id="sdot" class="abs" style="left:560px;top:-60px;width:32px;height:32px;border-radius:50%;background:var(--g);box-shadow:0 0 0 10px rgba(114,227,173,.25);opacity:0"></div>
     </div>
   </div>
 
@@ -267,11 +267,11 @@ const TEXTS = [
   {s: 4,  L: 'l', x: 150, y: 412, t0: 10.45, t1: 12.9, txt: 'it can prove.', size: 70},
   {s: 5,  L: 'g', x: 150, y: 380, t0: 13.5, t1: 15.95, txt: 'It can pay now.'},
   {s: 5,  L: 'g', x: 150, y: 466, t0: 14.5, t1: 15.95, txt: 'For what, exactly?'},
-  {s: 6,  L: 'c', y: 985, t0: 16.5, t1: 19.15, txt: "Say what's allowed."},
-  {s: 6,  L: 'c', y: 985, t0: 19.45, t1: 21.95, txt: 'Once. In plain English.'},
+  {s: 6,  L: 'c', y: 985, t0: 18.95, t1: 20.45, txt: "Say what's allowed."},
+  {s: 6,  L: 'c', y: 985, t0: 20.65, t1: 22.0, txt: 'Once. In plain English.'},
   {s: 7,  L: 'c', y: 985, t0: 22.5, t1: 25.85, txt: 'Finds what it needs.'},
   {s: 8,  L: 'c', y: 985, t0: 26.4, t1: 28.85, txt: 'Checked first.'},
-  {s: 9,  L: 'c', y: 985, t0: 29.3, t1: 31.85, txt: 'Pays per call. In cents.'},
+  {s: 9,  L: 'c', y: 985, t0: 29.65, t1: 31.85, txt: 'Pays per call. In cents.'},
   {s: 10, L: 'c', y: 985, t0: 32.4, t1: 34.3,  txt: 'Settled on-chain.'},
   {s: 10, L: 'c', y: 985, t0: 34.6, t1: 36.9,  txt: 'No gas to manage.'},
   {s: 11, L: 'l', x: 150, y: 380, t0: 37.5, t1: 39.9, txt: 'It asks when', size: 76},
@@ -282,9 +282,9 @@ const TEXTS = [
   {s: 13, L: 'l', x: 150, y: 410, t0: 49.7, t1: 53.0, txt: 'One checkpoint.', size: 66},
   {s: 13, L: 'l', x: 150, y: 530, t0: 51.0, t1: 53.0, txt: 'One stack for the', size: 50},
   {s: 13, L: 'l', x: 150, y: 590, t0: 51.15, t1: 53.0, txt: 'agent economy.', size: 50},
-  {s: 14, L: 'd', y: 520, t0: 54.3, t1: 56.75, txt: 'Your agent spends.'},
-  {s: 14, L: 'd', y: 610, t0: 55.2, t1: 56.75, txt: 'You keep the last word.'},
-  {s: 14, L: 'd', y: 640, t0: 57.4, t1: 60.0, txt: 'Build your agent · abstraxn.com', size: 34, w: 400, fill: 0},
+  {s: 14, L: 'd', y: 520, t0: 54.1, t1: 57.35, txt: 'Your agent spends.'},
+  {s: 14, L: 'd', y: 610, t0: 54.75, t1: 57.35, txt: 'You keep the last word.'},
+  {s: 14, L: 'd', y: 640, t0: 57.95, t1: 60.0, txt: 'Build your agent · abstraxn.com', size: 34, w: 400, fill: 0},
 ];
 window.TEXTS = TEXTS;
 const host = {d: $('dtext'), l: $('ltext'), c: $('ltext'), g: $('gtext')};
@@ -328,11 +328,11 @@ function drawText(t) {
 /* ---------------- cursor ---------------- */
 // [time, x, y, pressed]
 const CUR = [
-  [6.45, 1760, 780, 0], [6.95, 1426, 561, 0], [7.05, 1426, 561, 1], [7.2, 1426, 561, 0], [7.5, 1520, 680, 0],
-  [18.15, 1700, 880, 0], [18.55, 1608, 746, 0], [18.65, 1608, 746, 1], [18.8, 1608, 746, 0], [19.1, 1700, 860, 0],
+  [6.6, 1760, 780, 0], [7.0, 1505, 578, 0], [7.08, 1505, 578, 1], [7.2, 1505, 578, 0], [7.5, 1560, 690, 0],
+  [18.15, 1700, 880, 0], [18.55, 1608, 746, 0], [18.65, 1608, 746, 1], [18.8, 1608, 746, 0], [19.1, 1560, 800, 0],
   [20.05, 760, 980, 0], [20.5, 465, 849, 0], [20.6, 465, 849, 1], [20.75, 465, 849, 0], [21.1, 560, 960, 0],
 ];
-const CUR_VIS = [[6.4, 7.7], [18.1, 19.2], [20.0, 21.2]];
+const CUR_VIS = [[6.6, 7.7], [18.1, 19.2], [20.0, 21.2]];
 function drawCursor(t) {
   const c = $('cursor');
   const vis = CUR_VIS.find(([a, b]) => t >= a && t <= b);
@@ -380,7 +380,7 @@ function drawDots(t) {
 }
 
 /* ---------------- build dynamic UI ---------------- */
-const RULES = [['amount', '≤ $200 per order'], ['merchant', 'Northline, Papercraft'], ['category', 'Data services under $1'], ['commitment', 'Recurring: ask first'], ['payee', 'New payout address: hold']];
+const RULES = [['amount', '≤ $200 per order'], ['merchant', 'Northline, Papercraft'], ['category', 'Data services under $1'], ['schedule', 'Mondays'], ['commitment', 'Recurring: ask first'], ['payee · always on', 'New payout address: hold']];
 RULES.forEach(([k, v], i) => {
   const d = document.createElement('div'); d.className = 'rule'; d.style.left = ((i % 3) * 416) + 'px'; d.style.top = (Math.floor(i / 3) * 134) + 'px';
   d.innerHTML = `<div class="k">${k}</div><div class="v">${v}</div>`; $('r_rules').appendChild(d);
@@ -391,7 +391,7 @@ TILES.forEach(([n, pr], i) => {
   st(d, {left: (i % 2) * 380 + 'px', top: Math.floor(i / 2) * 190 + 'px'});
   d.innerHTML = `<div class="n">${n}</div><div class="p">${pr}</div>`; $('d_tiles').appendChild(d);
 });
-const GROWS = [['Amount', '0.03 USDC, under $1'], ['Merchant', 'Data service'], ['Schedule', 'Within the mandate']];
+const GROWS = [['Amount', '0.03 USDC, under $1'], ['Merchant', 'Freight quotes, a data service'], ['Schedule', 'Monday run']];
 GROWS.forEach(([k, v], i) => {
   const d = document.createElement('div');
   st(d, {position: 'absolute', left: 0, top: i * 84 + 'px', width: '612px', height: '70px', display: 'flex', alignItems: 'center', gap: '18px', fontSize: '24px', borderBottom: '1px solid #EFEFED'});
@@ -405,7 +405,7 @@ NODES.forEach(([n, d2], i) => {
   $('nodes').appendChild(d);
 });
 const ROWS = [['Freight quotes', '0.03 USDC', 'Data service', 'ALLOW'], ['Papercraft', '$38.40', 'Studio supplies', 'ALLOW'], ['Weather data', '0.01 USDC', 'Data service', 'ALLOW'],
-  ['Papercraft Pro', '$49/month', 'Recurring, approved', 'APPROVED'], ['Northline Supply', '$112.00', 'Studio supplies', 'ALLOW'], ['Route planner', '0.08 USDC', 'Data service', 'ALLOW'],
+  ['Papercraft Pro', '$49/month', 'Recurring, approved', 'APPROVED'], ['Papercraft', '$112.00', 'Studio supplies', 'ALLOW'], ['Route planner', '0.08 USDC', 'Data service', 'ALLOW'],
   ['Northline Supply', '$96.20', 'Studio supplies', 'ALLOW']];
 ROWS.forEach(([m, a, r, s], i) => {
   const d = document.createElement('div'); d.className = 'row'; d.style.top = (i * 92) + 'px'; d.style.height = '92px';
@@ -434,10 +434,10 @@ window.render = async (t) => {
   $('glow').style.opacity = t < 6.2 ? p(t, 1, 3) : 1;
   // tiers collapse into the mark
   const tc = p(t, 53.5, 54.6);
-  st($('tiers_d'), {opacity: t > 53.3 && t < 54.8 ? (1 - io(p(t, 54.2, 54.7))) * oE(p(t, 53.3, 53.6)) : 0, transform: `scale(${lerp(1, .18, io(tc))}) translateY(${lerp(0, -260, io(tc))}px)`});
-  const mk = oE(p(t, 54.25, 54.9)), mkOut = io(p(t, 56.75, 57.15));
-  st($('mark'), {opacity: mk * (1 - mkOut), transform: `scale(${lerp(.6, 1, mk)})`});
-  const lg = oE(p(t, 56.95, 57.7));
+  st($('tiers_d'), {opacity: 0, transform: `scale(${lerp(1, .18, io(tc))}) translateY(${lerp(0, -260, io(tc))}px)`});
+  const mk = oE(p(t, 53.55, 54.2)), mkOut = io(p(t, 57.2, 57.55));
+  st($('mark'), {opacity: mk * (1 - mkOut), transform: `scale(${lerp(1.5, 1, mk)})`, filter: `blur(${(1 - mk) * 10}px)`});
+  const lg = oE(p(t, 57.4, 58.1));
   st($('logo'), {opacity: lg, transform: `translateY(${(1 - lg) * 20}px)`, filter: `blur(${(1 - lg) * 8}px)`});
 
   /* scene windows (light) */
@@ -448,9 +448,9 @@ window.render = async (t) => {
   /* S3-S4 wallet + identity */
   if (sc.s34 > 0) {
     cam($('s34'), [[6.0, 1180, 420, 1.3], [9.6, 1180, 410, 1.24], [10.2, 1180, 480, 1.16], [16.1, 1180, 480, 1.2]], t);
-    const ca = oE(p(t, 6.05, 6.8));
+    const ca = oE(p(t, 6.55, 7.0));
     st($('acard'), {transform: `translateY(${(1 - ca) * 50}px)`, opacity: ca, height: lerp(300, 460, io(p(t, 10.1, 10.6))) + 'px'});
-    $('w_btn').style.transform = `scale(${t > 7.03 && t < 7.2 ? .95 : 1})`;
+    $('w_btn').style.transform = `scale(${t > 7.06 && t < 7.2 ? .95 : 1})`;
     $('w_empty').style.opacity = 1 - p(t, 7.15, 7.35);
     $('w_face').style.opacity = win(t, 7.25, 8.6, .2);
     $('w_ring').setAttribute('stroke-dashoffset', 270 * (1 - io(p(t, 7.4, 8.3))));
@@ -473,8 +473,9 @@ window.render = async (t) => {
     const tp = p(t, 16.65, 18.45), n = Math.round(TYPED.length * tp);
     const caret = (t < 18.6 && Math.floor(t * 2.4) % 2 === 0) ? '<span style="color:#0A6B47">|</span>' : '';
     $('r_typed').innerHTML = TYPED.slice(0, n) + caret;
-    const sent = p(t, 18.68, 19.05);
+    const sent = p(t, 18.68, 18.9);
     $('r_head').style.opacity = 1 - p(t, 16.4, 16.7);
+    $('r_typed').style.opacity = 1 - p(t, 18.66, 18.72);
     st($('r_box'), {opacity: 1 - io(sent), transform: `translateY(${-io(sent) * 30}px)`, borderColor: t > 16.6 ? '#72E3AD' : '#E7E7E5'});
     $('r_send').style.background = n === TYPED.length ? '#171717' : '#EDEEEC';
     $('r_bubble').textContent = TYPED;
@@ -494,18 +495,20 @@ window.render = async (t) => {
 
   /* S7-S10 continuous move */
   if (sc.s710 > 0) {
-    cam($('s710'), [[22.0, 560, 560, 1.18], [24.9, 540, 540, 1.1], [26.3, 1640, 540, 1.08], [29.0, 1640, 560, 1.08], [30.4, 1180, 720, .8], [31.5, 1180, 740, .8], [32.4, 1720, 1250, .9], [35.6, 1920, 1620, .86], [37.2, 1920, 1650, .88]], t);
+    cam($('s710'), [[22.0, 560, 560, 1.18], [24.9, 540, 540, 1.1], [26.3, 1640, 540, 1.08], [29.0, 1640, 560, 1.08], [30.4, 1120, 700, .9], [31.5, 1120, 720, .9], [32.5, 1900, 1500, .86], [35.6, 1920, 1640, .86], [37.2, 1920, 1660, .88]], t);
     const sp = p(t, 22.35, 23.2), n = Math.round(SEARCH.length * sp);
     $('d_typed').innerHTML = SEARCH.slice(0, n) + (t < 23.4 && Math.floor(t * 2.4) % 2 === 0 ? '<span style="color:#0A6B47">|</span>' : '');
     [...$('d_tiles').children].forEach((d, i) => {
       const k = oE(p(t, 23.3 + i * .1, 23.8 + i * .1));
       const pick = i === 0 ? oE(p(t, 24.3, 24.7)) : 0, dim = i > 0 ? p(t, 24.4, 24.8) : 0;
-      st(d, {opacity: k * (1 - .6 * dim) * (i === 0 ? 1 - p(t, 25.0, 25.15) : 1), transform: `translateY(${(1 - k) * 24}px) scale(${1 + .03 * pick})`, borderColor: pick > 0 ? '#72E3AD' : '#E7E7E5', borderWidth: pick > 0 ? '2px' : '1px', background: pick > .5 ? '#F7FDFA' : '#fff'});
+      st(d, {opacity: k * (1 - .6 * dim) * 1, transform: `translateY(${(1 - k) * 24}px) scale(${1 + .03 * pick})`, borderColor: pick > 0 ? '#72E3AD' : '#E7E7E5', borderWidth: pick > 0 ? '2px' : '1px', background: pick > .5 ? '#F7FDFA' : '#fff'});
     });
     // request travels discovery -> gate (25.0 -> 26.4), then sits in gate
     const tr = io(p(t, 25.0, 26.4));
-    const rx = lerp(160, 1334, tr), ry = lerp(360, 350, tr) + Math.sin(tr * Math.PI) * -60;
+    const rx = lerp(160, 1334, tr), ry = lerp(410, 350, tr) + Math.sin(tr * Math.PI) * -40;
     st($('d_req'), {left: rx + 'px', top: ry + 'px', opacity: (t > 24.95 && t < 26.45) ? 1 : 0});
+    const gk = oE(p(t, 25.5, 26.2));
+    st($('gate'), {opacity: gk * (1 - p(t, 31.7, 32.2)), transform: `translateX(${(1 - gk) * 160}px)`});
     $('g_in').style.opacity = oE(p(t, 26.35, 26.6));
     [...$('g_rows').children].forEach((d, i) => {
       const k = p(t, 26.75 + i * .38, 26.95 + i * .38), tk = d.firstChild;
@@ -515,9 +518,11 @@ window.render = async (t) => {
     const sa = oE(p(t, 27.95, 28.3));
     st($('g_stamp'), {opacity: sa, transform: `scale(${lerp(1.7, 1, sa)}) rotate(${lerp(-6, -2, sa)}deg)`});
     const pc = oE(p(t, 29.05, 29.5));
-    st($('p_chip'), {opacity: pc, transform: `translateY(${(1 - pc) * -30}px)`});
+    st($('p_chip'), {transform: `translateY(${(1 - pc) * -30}px)`});
     const q = io(p(t, 29.9, 30.8));
-    st($('p_quote'), {opacity: oE(p(t, 29.9, 30.2)), transform: `translateX(${(1 - q) * 520}px)`});
+    st($('p_quote'), {opacity: oE(p(t, 29.9, 30.2)) * (1 - p(t, 31.7, 32.2)), transform: `translateX(${(1 - q) * 60}px)`});
+    $('disc').style.opacity = Math.min(1 - p(t, 26.0, 26.5) + p(t, 29.5, 29.9), 1 - p(t, 31.7, 32.2));
+    $('p_chip').style.opacity = oE(p(t, 29.05, 29.5)) * (1 - p(t, 31.7, 32.2));
     // payment drops down the rail
     const fall = io(p(t, 32.0, 35.4));
     const dy = lerp(1050, 2020, fall);
@@ -547,15 +552,15 @@ window.render = async (t) => {
 
   /* S12 decision stream */
   if (sc.s12 > 0) {
-    cam($('s12'), [[40.0, 960, 560, 1.0], [43.4, 960, 560, 1.0], [44.4, 1080, 600, 1.08], [45.5, 1100, 610, 1.11]], t);
+    cam($('s12'), [[40.0, 960, 560, 1.0], [42.5, 960, 560, 1.0], [43.3, 960, 665, .95], [45.5, 960, 670, .97]], t);
     $('live').style.opacity = .5 + .5 * Math.abs(Math.sin(t * 3));
     [...$('rows').children].forEach((d, i) => {
-      const a = 40.25 + i * .42, k = oE(p(t, a, a + .4));
+      const a = 40.2 + i * .3, k = oE(p(t, a, a + .4));
       st(d, {opacity: k, transform: `translateY(${(1 - k) * -30}px)`});
       const s = d.querySelector('.s');
       const pend = t < a + .3;
       if (i === 6) {
-        const c = p(t, 43.25, 43.5);
+        const c = p(t, 42.4, 42.65);
         if (c > 0) {
           s.textContent = 'HELD'; s.style.background = '#FDEEEB'; s.style.color = '#9B2F1F';
           d.querySelector('.r').textContent = 'Payment held · payout address changed 14 hours ago';
@@ -564,9 +569,9 @@ window.render = async (t) => {
         } else { s.textContent = '…'; s.style.background = '#F3F4F2'; s.style.color = '#6B6B6B'; d.querySelector('.r').textContent = 'Studio supplies'; d.querySelector('.r').style.color = ''; d.style.background = ''; d.style.boxShadow = ''; }
       } else s.style.opacity = pend ? 0 : 1;
     });
-    const rc = oE(p(t, 44.2, 44.8));
-    st($('rcpt'), {opacity: rc, transform: `translateX(${(1 - rc) * 120}px)`});
-    $('rc_ver').style.opacity = oE(p(t, 44.85, 45.1));
+    const rc = oE(p(t, 42.9, 43.5));
+    st($('rcpt'), {opacity: rc, transform: `translateY(${(1 - rc) * -40}px)`});
+    $('rc_ver').style.opacity = oE(p(t, 43.7, 44.0));
   }
 
   /* S13 stack */
@@ -578,17 +583,17 @@ window.render = async (t) => {
     });
     // dot falls: agent (49.8-50.4) -> gate (50.6 pause) -> settlement (51.4-52.2)
     let dy;
-    if (t < 50.6) dy = lerp(-60, 330, io(p(t, 49.7, 50.6)));
-    else if (t < 51.3) dy = 330;
-    else dy = lerp(330, 640, io(p(t, 51.3, 52.0)));
+    if (t < 50.6) dy = lerp(-20, 319, io(p(t, 49.7, 50.6)));
+    else if (t < 51.3) dy = 319;
+    else dy = lerp(319, 478, io(p(t, 51.3, 52.0)));
     st($('sdot'), {opacity: win(t, 49.6, 53.0, .25), top: dy + 'px'});
     const lit = (el, on) => { el.style.borderColor = on ? '#72E3AD' : '#E7E7E5'; };
-    lit($('t_agent'), dy > 0 && dy < 230);
+    lit($('t_agent'), dy > 40 && dy < 230);
     [...$('t_agent').querySelectorAll('.chip')].forEach((c, i) => { const on = t > 49.9 + i * .12 && dy < 230; c.style.background = on ? '#EAF8F1' : '#F3F4F2'; c.style.color = on ? '#0A6B47' : '#333'; });
     const ts = oE(p(t, 50.75, 51.05));
     st($('t_stamp'), {opacity: ts, transform: `scale(${lerp(1.6, 1, ts)})`});
     $('t_gate').style.boxShadow = t > 50.6 && t < 51.4 ? '0 0 0 10px rgba(114,227,173,.25)' : 'none';
-    lit($('t_settle'), dy > 470);
+    lit($('t_settle'), dy > 430);
     [...$('t_settle').querySelectorAll('.chip')].forEach((c, i) => { const on = t > 51.75 + i * .1; c.style.background = on ? '#EAF8F1' : '#F3F4F2'; c.style.color = on ? '#0A6B47' : '#333'; });
   }
 
@@ -598,15 +603,15 @@ window.render = async (t) => {
 
 /* sound cues for audio.py: [time, sfx name, gain dB] */
 window.CUES = [
-  [0.2, 'start', -18], [5.85, 'whoosh', -20], [7.05, 'click', -14], [8.5, 'confirm', -18], [10.9, 'pop', -16],
+  [0.2, 'start', -18], [5.85, 'whoosh', -20], [7.08, 'click', -14], [8.5, 'confirm', -18], [10.9, 'pop', -16],
   [18.65, 'click', -14], [19.4, 'pop', -24], [20.6, 'click', -14], [21.15, 'chime', -18],
   [24.35, 'pop', -20], [26.35, 'sweep', -24], [26.8, 'click_tone', -24], [27.18, 'click_tone', -24], [27.56, 'click_tone', -24], [27.95, 'approve', -16],
   [29.05, 'pop', -18], [33.1, 'click_tone', -26], [33.95, 'click_tone', -26], [34.85, 'click_tone', -26], [35.5, 'confirm', -16],
-  [38.7, 'click', -14], [38.9, 'approve', -18], [43.25, 'deny_tone', -14], [44.9, 'chime', -16],
+  [38.7, 'click', -14], [38.9, 'approve', -18], [42.4, 'deny_tone', -14], [43.7, 'chime', -16],
   [45.4, 'whoosh_cine', -18], [48.1, 'whoosh', -22], [50.75, 'approve', -18], [53.4, 'whoosh_cine', -18],
 ];
 /* music plan: plays, ducks to silence for the freeze beat, cuts fully at the hold, returns on the stack */
-window.MUSIC = {cuts: [[13.1, 14.7], [43.25, 48.05]]};
+window.MUSIC = {cuts: [[13.1, 14.7], [42.4, 48.05]]};
 window.render(0);
 </script>
 </body></html>

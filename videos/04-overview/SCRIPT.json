@@ -8,20 +8,20 @@
     {"n": 3,  "start": 6,  "end": 10, "text": ["Give it a wallet.", "One tap."], "ui": ["Studio Ivy · ops agent", "Wallet ready", "No seed phrase"]},
     {"n": 4,  "start": 10, "end": 13, "text": ["And an identity it can prove."], "ui": ["ivy-ops.agent", "Studio Ivy", "ERC-8004"]},
     {"n": 5,  "start": 13, "end": 16, "text": ["It can pay now.", "For what, exactly?"]},
-    {"n": 6,  "start": 16, "end": 22, "text": ["Say what's allowed.", "Once. In plain English."], "ui": ["≤ $200 per order", "Northline, Papercraft", "Data services under $1", "Recurring: ask first", "New payout address: hold", "Confirm & seal", "KYI mandate · sealed"]},
+    {"n": 6,  "start": 16, "end": 22, "text": ["Say what's allowed.", "Once. In plain English."], "ui": ["≤ $200 per order", "Northline, Papercraft", "Data services under $1", "Recurring: ask first", "New payout address: hold", "Mondays", "Confirm & seal", "KYI mandate · sealed"]},
     {"n": 7,  "start": 22, "end": 26, "text": ["Finds what it needs."], "ui": ["Freight quotes", "0.03 USDC per call"]},
     {"n": 8,  "start": 26, "end": 29, "text": ["Checked first."], "ui": ["Know Your Intent", "Amount", "Merchant", "Schedule", "ALLOW"]},
     {"n": 9,  "start": 29, "end": 32, "text": ["Pays per call. In cents."], "ui": ["Paid 0.03 USDC via x402", "Quote received"]},
     {"n": 10, "start": 32, "end": 37, "text": ["Settled on-chain.", "No gas to manage."], "ui": ["Bundler", "Paymaster", "Relayer", "Confirmed"]},
     {"n": 11, "start": 37, "end": 40, "text": ["It asks when it should."], "ui": ["Papercraft Pro", "$49/month", "Recurring", "Approve"]},
-    {"n": 12, "start": 40, "end": 48, "text": ["Held.", "Before a cent moved."], "ui": ["Northline Supply", "$96.20", "Payment held · payout address changed 14 hours ago", "Verified"]},
+    {"n": 12, "start": 40, "end": 48, "text": ["Held.", "Before a cent moved."], "ui": ["Northline Supply", "$96.20", "Payment held · payout address changed 14 hours ago", "Signature verified"]},
     {"n": 13, "start": 48, "end": 53, "text": ["Every payment.", "One checkpoint.", "One stack for the agent economy."], "ui": ["Agent layer", "Know Your Intent", "Settlement layer", "Payments (x402)", "Embedded Wallets"]},
     {"n": 14, "start": 53, "end": 60, "text": ["Your agent spends.", "You keep the last word.", "Build your agent · abstraxn.com"]}
   ],
   "typed_sentence": "Restock studio supplies every Monday. Up to $200 an order, only from Northline or Papercraft. Paid data services under $1 are fine. Ask me before anything recurring.",
   "persistent_label": {"text": "Studio Ivy · ops agent", "from": 6.6},
   "allowed_black": [[0, 0.5]],
-  "music_cuts": [[13.1, 14.7], [43.25, 48.05]],
+  "music_cuts": [[13.1, 14.7], [42.4, 48.05]],
   "brand": {"fonts": ["Figtree", "JBM"], "colors": ["#72E3AD", "#0A6B47", "#171717", "#E8705F"]},
   "to_confirm_with_abstraxn": ["Payout-address hold (Scene 12)", "Recurring approval on phone (Scene 11)", "Bundler, Paymaster, Relayer labels (Scene 10)"]
 }
