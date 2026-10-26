@@ -151,7 +151,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
     <div class="abs chip ltag" style="left:1290px;top:114px;background:var(--gw);color:var(--gd);border:1px solid var(--g)">Intent layer</div>
     <div class="abs chip ltag" style="left:1700px;top:1150px;background:#fff;border:1px solid var(--bd)">Settlement layer</div>
     <!-- travelling request -->
-    <div id="d_req" class="abs" style="left:0;top:0;padding:16px 24px;border-radius:999px;background:#fff;border:2px solid var(--g);font-size:24px;font-weight:600;white-space:nowrap;box-shadow:0 20px 40px -20px rgba(10,60,40,.4);opacity:0">Freight quotes · 0.03 USDC</div>
+    <div id="d_req" class="abs" style="z-index:6;left:0;top:0;padding:10px 20px;border-radius:999px;background:#fff;border:2px solid var(--g);font-size:21px;font-weight:600;white-space:nowrap;box-shadow:0 20px 40px -20px rgba(10,60,40,.4);opacity:0">Freight quotes · 0.03 USDC</div>
     <!-- KYI gate -->
     <div id="gate" class="card" style="left:1290px;top:180px;width:700px;height:720px">
       <div class="abs" style="left:0;right:0;top:0;height:10px;border-radius:20px 20px 0 0;background:var(--g)"></div>
@@ -334,9 +334,9 @@ function drawText(t) {
 /* ---------------- cursor ---------------- */
 // [time, x, y, pressed]
 const CUR = [
-  [6.6, 1760, 780, 0], [7.0, 1505, 578, 0], [7.08, 1505, 578, 1], [7.2, 1505, 578, 0], [7.5, 1560, 690, 0],
-  [18.15, 1700, 880, 0], [18.55, 1608, 746, 0], [18.65, 1608, 746, 1], [18.8, 1608, 746, 0], [19.1, 1560, 800, 0],
-  [20.05, 760, 980, 0], [20.5, 465, 849, 0], [20.6, 465, 849, 1], [20.75, 465, 849, 0], [21.1, 560, 960, 0],
+  [6.6, 1760, 780, 0], [7.0, 1480, 556, 0], [7.08, 1480, 556, 1], [7.2, 1480, 556, 0], [7.5, 1560, 690, 0],
+  [18.15, 1700, 880, 0], [18.55, 1607, 662, 0], [18.65, 1607, 662, 1], [18.8, 1607, 662, 0], [19.1, 1600, 760, 0],
+  [20.05, 760, 980, 0], [20.5, 545, 846, 0], [20.6, 545, 846, 1], [20.75, 545, 846, 0], [21.1, 560, 960, 0],
 ];
 const CUR_VIS = [[6.6, 7.7], [18.1, 19.2], [20.0, 21.2]];
 function drawCursor(t) {
@@ -455,7 +455,7 @@ window.render = async (t) => {
   st($('logo'), {opacity: lg, transform: `translateY(${(1 - lg) * 20}px)`, filter: `blur(${(1 - lg) * 8}px)`});
 
   /* scene windows (light) */
-  const sc = {s34: win(t, 6.0, 16.1, .5), s6: win(t, 15.9, 22.15, .4), s710: win(t, 22.0, 37.15, .4), s11: win(t, 37.0, 40.15, .4), s12: win(t, 40.0, 45.5, .4), s13: win(t, 48.1, 53.5, .4)};
+  const sc = {s34: win(t, 6.0, 15.95, .35), s6: win(t, 15.95, 22.15, .4), s710: win(t, 22.0, 37.15, .4), s11: win(t, 37.0, 40.15, .4), s12: win(t, 40.0, 45.5, .4), s13: win(t, 48.1, 53.5, .4)};
   for (const k in sc) st($(k), {opacity: sc[k]});
   st($('pill'), {opacity: (t < 47 ? win(t, 6.6, 45.35, .5) : win(t, 48.2, 53.35, .4)) * (1 - .7 * fr0(t))});
 
@@ -483,7 +483,7 @@ window.render = async (t) => {
 
   /* S6 rules */
   if (sc.s6 > 0) {
-    cam($('s6'), [[15.9, 960, 560, 1.0], [16.5, 1000, 470, 1.32], [18.5, 1000, 470, 1.36], [19.0, 960, 556, .96], [22.2, 960, 556, .96]], t);
+    cam($('s6'), [[15.9, 960, 560, 1.0], [16.5, 1000, 565, 1.42], [18.5, 1000, 565, 1.42], [19.0, 960, 556, .96], [22.2, 960, 556, .96]], t);
     const tp = p(t, 16.65, 18.45), n = Math.round(TYPED.length * tp);
     const caret = (t < 18.6 && Math.floor(t * 2.4) % 2 === 0) ? '<span style="color:#0A6B47">|</span>' : '';
     setH($('r_typed'), TYPED.slice(0, n) + caret);
@@ -509,7 +509,7 @@ window.render = async (t) => {
 
   /* S7-S10 continuous move */
   if (sc.s710 > 0) {
-    cam($('s710'), [[22.0, 550, 548, 1.12], [24.9, 550, 548, 1.12], [26.3, 1640, 550, 1.08], [29.0, 1640, 550, 1.08], [30.4, 1120, 710, .9], [31.5, 1120, 710, .9], [32.5, 1900, 1500, .86], [35.6, 1920, 1640, .86], [37.2, 1920, 1660, .86]], t);
+    cam($('s710'), [[22.0, 540, 540, 1.0], [24.9, 540, 540, 1.0], [26.3, 1640, 550, 1.08], [29.0, 1640, 550, 1.08], [30.4, 1120, 680, .9], [31.5, 1120, 680, .9], [32.5, 1900, 1500, .86], [35.6, 1920, 1640, .86], [37.2, 1920, 1660, .86]], t);
     const sp = p(t, 22.35, 23.2), n = Math.round(SEARCH.length * sp);
     setH($('d_typed'), SEARCH.slice(0, n) + (t < 23.4 && Math.floor(t * 2.4) % 2 === 0 ? '<span style="color:#0A6B47">|</span>' : ''));
     [...$('d_tiles').children].forEach((d, i) => {
@@ -519,14 +519,14 @@ window.render = async (t) => {
     });
     // request travels discovery -> gate (25.0 -> 26.4), then sits in gate
     const tr = io(p(t, 25.0, 26.4));
-    const rx = lerp(160, 1334, tr), ry = lerp(410, 350, tr) + Math.sin(tr * Math.PI) * -40;
+    const rx = lerp(160, 1334, tr), ry = lerp(345, 345, tr);
     st($('d_req'), {left: rx + 'px', top: ry + 'px', opacity: (t > 24.95 && t < 26.45) ? 1 : 0});
     const gk = oE(p(t, 25.5, 26.2));
     st($('gate'), {opacity: gk * (1 - p(t, 31.7, 32.2)), transform: `translateX(${(1 - gk) * 160}px)`});
     st($('g_in'), {opacity: oE(p(t, 26.35, 26.6))});
     const tags = document.querySelectorAll('#s710 .ltag');
-    st(tags[0], {opacity: Math.min(oE(p(t, 22.2, 22.6)), 1 - p(t, 26.0, 26.5) + p(t, 29.5, 29.9), 1 - p(t, 31.7, 32.2))});
-    st(tags[1], {opacity: gk * (1 - p(t, 31.7, 32.2))});
+    st(tags[0], {opacity: Math.min(oE(p(t, 22.2, 22.6)), 1 - p(t, 26.0, 26.5))});
+    st(tags[1], {opacity: gk * (1 - p(t, 29.4, 29.8))});
     st(tags[2], {opacity: oE(p(t, 31.8, 32.3))});
     [...$('g_rows').children].forEach((d, i) => {
       const k = p(t, 26.75 + i * .38, 26.95 + i * .38), tk = d.firstChild;
@@ -570,7 +570,7 @@ window.render = async (t) => {
 
   /* S12 decision stream */
   if (sc.s12 > 0) {
-    cam($('s12'), [[40.0, 960, 560, 1.0], [42.5, 960, 560, 1.0], [43.3, 960, 668, .96], [45.5, 960, 668, .96]], t);
+    cam($('s12'), [[40.0, 960, 560, 1.0], [42.5, 960, 560, 1.0], [43.3, 960, 650, .92], [45.5, 960, 650, .92]], t);
     st($('live'), {opacity: .5 + .5 * Math.abs(Math.sin(t * 3))});
     [...$('rows').children].forEach((d, i) => {
       const a = 40.2 + i * .3, k = oE(p(t, a, a + .4));
