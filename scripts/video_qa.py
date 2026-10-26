@@ -94,10 +94,11 @@ async def page_tests(film, spec):
                   return {txt: el.innerText, x0: Math.min(...ws.map(q => q.left)), x1: Math.max(...ws.map(q => q.right)), y0: r.top, y1: r.bottom}; });
               const clipped = [...document.querySelectorAll('.rule .v, .tile .n, .tile .p, .chip, .row .r, .node .n, .node .d, .btn')]
                 .filter(el => vis(el) && el.scrollWidth > el.clientWidth + 2).map(el => el.innerText.slice(0, 40));
-              const lightOn = +getComputedStyle(document.getElementById('light')).opacity > .5;
-              const txt = [...document.querySelectorAll(lightOn ? '#light *' : '#dark *')].filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+              const scope = document.getElementById('light') ? (+getComputedStyle(document.getElementById('light')).opacity > .5 ? '#light *' : '#dark *') : '#stage *';
+              const txt = [...document.querySelectorAll(scope)].filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
                   && vis(el)).map(el => el.innerText.trim());
-              const boxes = [...document.querySelectorAll('.card, .win, .node, .tile, #gate')].filter(el => vis(el) && +getComputedStyle(document.getElementById('light')).opacity > .5)
+              const lightEl = document.getElementById('light');
+              const boxes = [...document.querySelectorAll('.card, .win, .node, .tile, #gate')].filter(el => vis(el) && (!lightEl || +getComputedStyle(lightEl).opacity > .5))
                 .map(el => { const r = el.getBoundingClientRect(); return {id: el.id || el.className, x0: r.left, x1: r.right, y0: r.top, y1: r.bottom, w: r.width}; });
               return {lines, clipped, txt, boxes};
             })()""")
@@ -154,7 +155,7 @@ async def page_tests(film, spec):
             gaps = []
             for tt in [x / 2 for x in range(int(lab["from"] * 2) + 1, int(end * 2))]:
                 await pg.evaluate(f"window.render({tt})")
-                st = await pg.evaluate("({light: +getComputedStyle(document.getElementById('light')).opacity, pill: +document.getElementById('pill').style.opacity})")
+                st = await pg.evaluate(f"({{light: window.LIGHT_AT ? (window.LIGHT_AT({tt}) ? 1 : 0) : +getComputedStyle(document.getElementById('light')).opacity, pill: +document.getElementById('pill').style.opacity}})")
                 if st["light"] > .9 and st["pill"] < .25 and not any(a <= tt <= b for a, b in [(13.0, 16.1)]):
                     gaps.append(tt)
             report("'Studio Ivy · ops agent' label stays on screen in light scenes", not gaps, f"missing at {gaps[:10]}")

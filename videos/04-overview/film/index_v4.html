@@ -1,0 +1,738 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Abstraxn: One workflow, every layer</title>
+<style>
+@font-face{font-family:Figtree;src:url(../../../brand/fonts/Figtree-Variable.ttf);font-weight:300 900}
+@font-face{font-family:JBM;src:url(../../../brand/fonts/JetBrainsMono-Variable.ttf);font-weight:100 800}
+:root{--g:#72E3AD;--gd:#0A6B47;--gw:#EAF8F1;--ink:#171717;--mut:#6B6B6B;--sub:#9A9A9A;--bd:#D9E2DC;--bds:#EFEFED;--coral:#E8705F;--coralw:#FDEEEB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+#stage{position:absolute;inset:0;overflow:hidden}
+.layer{position:absolute;inset:0;overflow:hidden}
+#light{background:linear-gradient(118deg,#F4FBF7 0%,#DFF6EA 30%,#ABE9CB 62%,#5FD39F 100%);z-index:2}
+#fog{position:absolute;inset:-200px}
+.scene{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;opacity:0;will-change:transform,opacity}
+#dark{background:radial-gradient(ellipse 100% 90% at 20% 110%,#16945F 0%,#0B5236 34%,#063321 62%,#03200F 100%)}
+#dots{position:absolute;inset:0}
+.mono{font-family:JBM,monospace}
+/* text lines */
+.tl{position:absolute;white-space:nowrap;font-weight:340;letter-spacing:-.032em}
+.tl .w{display:inline-block;margin-right:.24em;will-change:transform,filter,opacity}
+.tl .w:last-child{margin-right:0}
+.vl{font-size:100px;line-height:1.08}
+.gt .w{background:linear-gradient(100deg,#0A5E3D 0%,#0E8754 45%,#22B572 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.cap{font-size:54px;left:0;width:1920px;text-align:center}
+.dk{color:#F4F4F5;font-size:84px;left:0;width:1920px;text-align:center}
+/* ui */
+.card{position:absolute;background:#fff;border:1px solid var(--bd);border-radius:20px;box-shadow:0 34px 80px -26px rgba(8,58,38,.38),0 3px 10px rgba(8,40,26,.08)}
+.win{position:absolute;background:#fff;border:1px solid var(--bd);border-radius:22px;box-shadow:0 50px 120px -36px rgba(8,58,38,.45),0 3px 12px rgba(8,40,26,.09);overflow:hidden}
+.side{position:absolute;left:0;top:0;bottom:0;width:76px;border-right:1px solid var(--bds);background:#FBFBFA}
+.side i{position:absolute;left:24px;width:28px;height:28px;border-radius:8px;background:#ECEDEB}
+.side i.on{background:var(--gw);outline:2px solid var(--g)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#F3F4F2;font-size:22px;color:#333;white-space:nowrap}
+.tick{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g);color:#06301F;font-size:18px;font-weight:800}
+.lbl{font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);font-weight:600}
+.btn{position:absolute;display:grid;place-items:center;border-radius:14px;font-weight:600;font-size:24px}
+.stamp{position:absolute;padding:10px 26px;border-radius:12px;font-weight:800;letter-spacing:.12em;font-size:30px}
+.rule{position:absolute;top:0;width:400px;height:118px;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:20px 20px;box-shadow:0 16px 40px -24px rgba(10,60,40,.35)}
+.rule .k{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);font-weight:600;font-family:JBM}
+.rule .v{font-size:25px;font-weight:600;margin-top:12px;line-height:1.2;white-space:nowrap}
+.tile{position:absolute;width:330px;height:150px;background:#FAFBFA;border:1px solid var(--bd);border-radius:18px;padding:24px}
+.tile .n{font-size:26px;font-weight:600}
+.tile .p{font-size:22px;color:var(--mut);margin-top:12px}
+.row{position:absolute;left:0;width:1240px;height:76px;border-bottom:1px solid var(--bds);display:flex;align-items:center;padding:0 40px;font-size:25px}
+.row .m{width:260px;font-weight:600}.row .a{width:170px;color:#333}.row .r{flex:1;color:var(--mut);font-size:21px;white-space:nowrap}
+.row .s{padding:7px 16px;border-radius:9px;font-weight:800;letter-spacing:.1em;font-size:18px}
+.node{position:absolute;width:520px;height:118px;background:#fff;border:1px solid var(--bd);border-radius:18px;box-shadow:0 24px 50px -26px rgba(8,58,38,.38);display:flex;align-items:center;padding:0 30px;gap:22px}
+.node .o{width:44px;height:44px;border-radius:50%;border:2px solid var(--bd);display:grid;place-items:center}
+.node .n{font-size:28px;font-weight:600}.node .d{font-size:22px;color:var(--mut);margin-top:4px}
+.tier{position:absolute;left:0;width:980px;border-radius:22px;background:#fff;border:1px solid var(--bd);box-shadow:0 34px 76px -28px rgba(8,58,38,.4),0 3px 10px rgba(8,40,26,.08)}
+.tier .t{position:absolute;left:34px;top:26px;font-size:20px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--sub)}
+.tier .cs{position:absolute;left:34px;bottom:26px;display:flex;gap:12px}
+.tier .chip{font-size:21px;padding:9px 16px;transition:none}
+#cursor{position:absolute;left:0;top:0;width:46px;height:46px;opacity:0;z-index:60}
+#pill{position:absolute;left:56px;top:990px;transform:scale(.8);transform-origin:0 100%;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid var(--bd);box-shadow:0 10px 30px -14px rgba(10,60,40,.35);font-size:22px;font-weight:600;opacity:0}
+.chrome{position:absolute;height:58px;background:#F1F3F2;border:1px solid var(--bd);border-bottom:none;border-radius:22px 22px 0 0;display:flex;align-items:center;gap:9px;padding:0 22px;box-shadow:0 -2px 10px rgba(8,40,26,.04)}
+.chrome i{width:13px;height:13px;border-radius:50%;background:#D5DAD7;display:block}
+.chrome .tab{margin-left:18px;display:flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px 12px 0 0;background:#fff;font-size:17px;font-weight:600;align-self:flex-end}
+.chrome{flex-wrap:nowrap}
+.chrome .tab b{font-weight:400;color:#9AA39E;margin-left:14px}
+.chrome .tab.ghost{background:transparent;width:120px;margin-left:0}
+.chrome .tab.ghost em{display:block;width:70px;height:10px;border-radius:5px;background:#DDE2DF}
+.chrome .nav{display:flex;gap:14px;margin-left:18px}
+.chrome .url{display:flex;align-items:center;gap:10px;flex:1;max-width:46%;margin-left:16px;font-size:16px;color:#5E6662;background:#fff;border-radius:999px;padding:7px 18px;font-family:JBM}
+.chrome .tools{margin-left:auto;display:flex;align-items:center;gap:14px}
+.chrome .tools em{font-style:normal;width:28px;height:28px;border-radius:50%;background:#0D8052;color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
+#hud{position:absolute;left:120px;top:52px;z-index:5;display:flex;gap:10px;opacity:0}
+#hud span{padding:8px 16px;border-radius:999px;font-size:18px;font-weight:600;background:rgba(255,255,255,.55);color:#5E6B64;border:1px solid rgba(255,255,255,.7)}
+#hud span.on{background:#fff;color:#0A6B47;border-color:#72E3AD;box-shadow:0 10px 26px -14px rgba(8,58,38,.45)}
+.pane{position:absolute;background:linear-gradient(140deg,rgba(255,255,255,.5) 0%,rgba(110,224,170,.7) 45%,rgba(16,140,90,.6) 100%);filter:blur(30px);transform-origin:50% 50%}
+#pill b{width:12px;height:12px;border-radius:50%;background:var(--g);display:block}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- ================= LIGHT ================= -->
+<div id="light" class="layer">
+  <div id="fog"></div>
+
+  <!-- S3-S4: wallet + identity -->
+  <div id="s34" class="scene">
+    <div id="acard" class="card" style="left:1020px;top:250px;width:660px;height:300px">
+      <div class="abs" style="left:34px;top:30px;display:flex;align-items:center;gap:16px">
+        <div style="width:52px;height:52px;border-radius:14px;background:var(--gw);display:grid;place-items:center"><svg width="30" height="30" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg></div>
+        <div id="a_name"><div style="font-size:28px;font-weight:600">Studio Ivy · ops agent</div><div style="font-size:19px;color:var(--sub);margin-top:2px">Agent</div></div>
+      </div>
+      <div class="abs" style="left:34px;right:34px;top:118px;height:1px;background:var(--bds)"></div>
+      <!-- empty state -->
+      <div id="w_empty" class="abs" style="left:34px;top:146px;right:34px;height:120px">
+        <div class="abs" style="left:0;top:2px"><div class="lbl">Sign-in</div><div style="font-size:23px;margin-top:6px;font-weight:600">Passkey</div></div>
+        <div class="abs" style="left:190px;top:2px"><div class="lbl">Chain</div><div style="font-size:23px;margin-top:6px;font-weight:600">Base</div></div>
+        <div id="w_btn" class="btn" style="right:0;top:6px;width:210px;height:64px;background:var(--ink);color:#fff">Create wallet</div>
+      </div>
+      <!-- face id -->
+      <div id="w_face" class="abs" style="left:0;right:0;top:128px;height:150px;opacity:0">
+        <svg class="abs" style="left:285px;top:12px" width="92" height="92" viewBox="0 0 92 92">
+          <g fill="none" stroke="#171717" stroke-width="4" stroke-linecap="round">
+            <path d="M6 26V14a8 8 0 0 1 8-8h12M66 6h12a8 8 0 0 1 8 8v12M86 66v12a8 8 0 0 1-8 8H66M26 86H14a8 8 0 0 1-8-8V66"/>
+            <path d="M32 34v6M60 34v6M46 36v16l-5 2M34 62c7 6 17 6 24 0"/>
+          </g>
+          <circle id="w_ring" cx="46" cy="46" r="43" fill="none" stroke="#72E3AD" stroke-width="5" stroke-dasharray="270" stroke-dashoffset="270" stroke-linecap="round" transform="rotate(-90 46 46)"/>
+        </svg>
+        <div class="abs" style="left:0;right:0;top:116px;text-align:center;font-size:20px;color:var(--mut)">Face ID</div>
+      </div>
+      <!-- wallet ready -->
+      <div id="w_ready" class="abs" style="left:34px;right:34px;top:146px;height:120px;opacity:0">
+        <div style="display:flex;align-items:center;gap:14px"><span class="tick">✓</span><span style="font-size:30px;font-weight:600">Wallet ready</span></div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:20px">
+          <span class="mono" style="font-size:22px;color:#444">0x7a3F…c41E</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A948F" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+          <span class="chip" style="font-size:19px;padding:7px 14px;background:var(--gw);color:var(--gd)">No seed phrase</span>
+        </div>
+      </div>
+      <!-- identity -->
+      <div id="w_id" class="abs" style="left:34px;right:34px;top:300px;height:150px;opacity:0">
+        <div class="abs" style="left:0;right:0;top:0;height:1px;background:var(--bds)"></div>
+        <div class="abs" style="left:0;top:30px"><div class="lbl">Agent ID</div><div class="mono" style="font-size:24px;margin-top:8px">ivy-ops.agent</div></div>
+        <div class="abs" style="left:270px;top:30px"><div class="lbl">Owner</div><div style="font-size:24px;margin-top:8px;font-weight:600">Studio Ivy</div></div>
+        <div id="w_badge" class="abs mono" style="right:0;top:34px;padding:12px 16px;border-radius:12px;border:2px solid var(--g);color:var(--gd);font-size:20px;font-weight:700;background:var(--gw)">ERC-8004</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6: rules in plain English -->
+  <div id="s6" class="scene">
+    <div id="rwin" class="win" data-url="dashboard.abstraxn.com/agents/ivy-ops" style="left:210px;top:150px;width:1500px;height:810px">
+      <div class="side"><i style="top:34px;background:none"><svg width="28" height="28" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg></i><i class="on" style="top:110px"></i><i style="top:166px"></i><i style="top:222px"></i></div>
+      <div class="abs" style="left:116px;top:34px;font-size:24px;font-weight:600">Agent Interface</div>
+      
+      <!-- empty heading -->
+      <div id="r_head" class="abs" style="left:76px;right:0;top:250px;text-align:center;font-size:44px;font-weight:300">What should your agent be allowed to do?</div>
+      <!-- prompt -->
+      <div id="r_box" class="abs" style="left:256px;top:350px;width:1060px;height:200px;border:2px solid var(--bd);border-radius:20px;background:#fff">
+        <div id="r_typed" class="abs" style="left:30px;top:24px;right:30px;font-size:27px;line-height:1.45;color:var(--ink)"></div>
+        <div id="r_send" class="abs" style="right:20px;bottom:18px;width:52px;height:52px;border-radius:14px;background:#EDEEEC;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 12l15-7-5 16-3-7z" fill="#fff"/></svg></div>
+      </div>
+      <!-- sent bubble -->
+      <div id="r_bubble" class="abs" style="right:60px;top:130px;width:880px;padding:22px 28px;border-radius:22px 22px 6px 22px;background:#F2F3F1;font-size:22px;line-height:1.45;color:#333;opacity:0"></div>
+      <div id="r_reply" class="abs" style="left:136px;top:350px;font-size:26px;color:var(--ink);opacity:0">Here is what I will enforce.</div>
+      <div id="r_rules" class="abs" style="left:136px;top:410px;width:1300px;height:260px"></div>
+      <div id="r_seal" class="btn" style="left:136px;top:690px;width:250px;height:66px;background:var(--ink);color:#fff;opacity:0">Confirm &amp; seal</div>
+      <!-- sealed mandate -->
+      <div id="r_mandate" class="abs" style="left:136px;top:404px;width:760px;height:150px;border-radius:18px;border:2px solid var(--g);background:var(--gw);opacity:0">
+        <div class="abs" style="left:30px;top:28px;display:flex;align-items:center;gap:16px">
+          <svg width="34" height="34" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="#0A6B47"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#0A6B47" stroke-width="2.4" fill="none"/></svg>
+          <span style="font-size:30px;font-weight:700;color:#0B3B27">KYI mandate · sealed</span></div>
+        <div class="abs mono" style="left:30px;top:90px;font-size:21px;color:#2C6B50">6 rules · precept 0x91c4…e07a</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S7-S10: discover > check > pay > settle (one continuous move) -->
+  <div id="s710" class="scene" style="width:3200px;height:2400px">
+    <!-- discovery panel -->
+    <div id="disc" class="win" data-url="dashboard.abstraxn.com/discover" style="left:120px;top:180px;width:840px;height:750px">
+      <div class="abs" style="left:40px;top:34px;font-size:24px;font-weight:600">Discovery</div>
+      <div class="abs" style="left:40px;top:96px;width:760px;height:72px;border:2px solid var(--bd);border-radius:16px">
+        <svg class="abs" style="left:22px;top:22px" width="26" height="26" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#9A9A9A" stroke-width="2.4" fill="none"/><path d="M15 15l6 6" stroke="#9A9A9A" stroke-width="2.4"/></svg>
+        <div id="d_typed" class="abs" style="left:64px;top:19px;font-size:26px"></div>
+      </div>
+      <div class="abs" style="left:40px;top:188px;font-size:19px;color:#6B6B6B">6 paid services · priced per call</div>
+      <div id="d_tiles" class="abs" style="left:40px;top:232px;width:760px;height:540px"></div>
+    </div>
+    <!-- travelling request -->
+    <div id="d_req" class="abs" style="z-index:6;left:0;top:0;padding:10px 20px;border-radius:999px;background:#fff;border:2px solid var(--g);font-size:21px;font-weight:600;white-space:nowrap;box-shadow:0 20px 40px -20px rgba(10,60,40,.4);opacity:0">Freight quotes · 0.03 USDC</div>
+    <!-- KYI gate -->
+    <div id="gate" class="card" style="left:1290px;top:180px;width:700px;height:650px">
+      <div class="abs" style="left:0;right:0;top:0;height:10px;border-radius:20px 20px 0 0;background:var(--g)"></div>
+      <div class="abs" style="left:44px;top:46px;display:flex;align-items:center;gap:14px">
+        <svg width="34" height="34" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg>
+        <span style="font-size:30px;font-weight:700">Know Your Intent</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A6B47" stroke-width="2"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="abs" style="left:44px;top:100px;font-size:20px;color:var(--sub)">Checks every payment before money moves</div>
+      <div id="g_in" class="abs" style="left:44px;top:170px;width:612px;height:80px;border-radius:16px;background:#F5F6F4;display:flex;align-items:center;padding:0 24px;font-size:23px;font-weight:600;opacity:0">Freight quotes · 0.03 USDC</div>
+      <div id="g_rows" class="abs" style="left:44px;top:282px;width:612px"></div>
+      <div id="g_stamp" class="stamp" style="left:44px;top:560px;background:var(--g);color:#06301F;opacity:0">ALLOW</div>
+    </div>
+    <div id="p_chip" class="abs chip" style="left:1430px;top:880px;font-size:25px;padding:14px 24px;background:#fff;border:1px solid var(--bd);opacity:0"><span class="tick" style="width:28px;height:28px;font-size:16px">✓</span>Paid 0.03 USDC via x402</div>
+    <div id="p_quote" class="abs chip" style="left:1430px;top:956px;font-size:25px;padding:14px 24px;background:#fff;border:1px solid var(--bd);opacity:0"><span style="font-size:24px;color:#0A6B47">&#8617;</span>Quote received · Rotterdam, 40 kg</div>
+    <!-- rail -->
+    <div id="spanel" class="card" style="left:1560px;top:1110px;width:760px;height:1060px;opacity:0">
+      <div class="abs" style="left:120px;top:34px;font-size:26px;font-weight:700">Settlement</div>
+      <div class="abs mono" style="left:120px;top:76px;font-size:19px;color:#6B6B6B">Freight quotes · 0.03 USDC · Base</div>
+      <div class="abs" style="left:0;right:0;top:120px;height:1px;background:#EFEFED"></div>
+    </div>
+    <div id="rail" class="abs" style="left:1638px;top:1240px;width:4px;height:860px;background:var(--bds);border-radius:2px">
+      <div id="rail_fill" class="abs" style="left:0;top:0;width:4px;height:0;background:var(--g);border-radius:2px"></div></div>
+    <div id="pdot" class="abs" style="will-change:transform,opacity;left:1624px;top:1050px;width:32px;height:32px;border-radius:50%;background:var(--g);box-shadow:0 0 0 10px rgba(114,227,173,.25);opacity:0"></div>
+    <div id="nodes"></div>
+    <div id="p_conf" class="abs" style="left:1700px;top:2010px;display:flex;align-items:center;gap:16px;opacity:0">
+      <span class="tick" style="width:44px;height:44px;font-size:24px">✓</span>
+      <div><div style="font-size:30px;font-weight:700">Confirmed</div><div class="mono" style="font-size:20px;color:var(--mut);margin-top:4px">tx 0x5e2a…9b14</div></div></div>
+  </div>
+
+  <!-- S11: ask on phone -->
+  <div id="s11" class="scene">
+    <div id="phone" class="abs" style="left:1060px;top:90px;width:440px;height:900px;border-radius:64px;background:#fff;border:1px solid var(--bd);box-shadow:0 60px 120px -40px rgba(10,60,40,.4)">
+      <div class="abs" style="left:170px;top:22px;width:100px;height:28px;border-radius:14px;background:#111"></div>
+      <div class="abs mono" style="left:40px;top:24px;font-size:18px">9:41</div>
+      <div id="ph_card" class="abs" style="left:28px;right:28px;top:250px;border-radius:28px;border:1px solid var(--bd);background:#fff;padding:30px 28px 30px;box-shadow:0 20px 50px -24px rgba(10,60,40,.35)">
+        <div class="lbl">Approval needed</div>
+        <div style="font-size:32px;font-weight:700;margin-top:16px">Papercraft Pro</div>
+        <div style="font-size:27px;margin-top:8px">$49/month</div>
+        <div class="chip" style="margin-top:18px;font-size:19px;padding:7px 14px;background:#F3F4F2;color:#333">Recurring</div>
+        <div style="font-size:19px;color:var(--mut);margin-top:20px">Rule · Recurring, ask first</div>
+        <div style="display:flex;gap:14px;margin-top:28px">
+          <div style="flex:1;height:64px;border-radius:16px;border:1px solid var(--bd);display:grid;place-items:center;font-size:23px;font-weight:600">Decline</div>
+          <div id="ph_ok" style="flex:1;height:64px;border-radius:16px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:23px;font-weight:600">Approve</div>
+        </div>
+      </div>
+      <div class="abs" style="left:28px;right:28px;top:700px">
+        <div class="lbl" style="margin-bottom:12px">Earlier today</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #EFEFED;font-size:20px"><span style="font-weight:600">Freight quotes</span><span class="chip" style="font-size:15px;padding:5px 10px;background:#EAF8F1;color:#0A6B47;font-weight:800;letter-spacing:.08em">ALLOW</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #EFEFED;font-size:20px"><span style="font-weight:600">Papercraft · $38.40</span><span class="chip" style="font-size:15px;padding:5px 10px;background:#EAF8F1;color:#0A6B47;font-weight:800;letter-spacing:.08em">ALLOW</span></div>
+      </div>
+      <div id="ph_done" class="abs" style="left:28px;right:28px;top:640px;display:flex;align-items:center;gap:12px;justify-content:center;font-size:24px;font-weight:600;opacity:0"><span class="tick">✓</span>Approved</div>
+      <div id="ph_tap" class="abs" style="will-change:transform,opacity;left:0;top:0;width:70px;height:70px;border-radius:50%;background:rgba(23,23,23,.18);opacity:0"></div>
+    </div>
+  </div>
+
+  <!-- S12: decision stream (hero) -->
+  <div id="s12" class="scene">
+    <div id="dwin" class="win" data-url="dashboard.abstraxn.com/decisions" style="left:340px;top:170px;width:1240px;height:760px">
+      <div class="abs" style="left:40px;top:34px;display:flex;align-items:center;gap:14px"><b id="live" style="width:12px;height:12px;border-radius:50%;background:var(--g);display:block;will-change:opacity"></b><span style="font-size:24px;font-weight:600">Decisions</span></div>
+      <div class="abs" style="left:0;right:0;top:100px;height:1px;background:var(--bds)"></div>
+      <div id="rows" class="abs" style="left:0;top:101px;width:1240px;height:680px;overflow:hidden"></div>
+    </div>
+    <div id="rcpt" class="card" style="left:500px;top:900px;width:920px;padding:30px 40px 30px;opacity:0;border-color:#F3C4BB">
+      <div class="lbl">Signed decision receipt</div>
+      <div style="font-size:30px;font-weight:700;margin-top:12px">Northline Supply · $96.20</div>
+      <div style="display:flex;gap:12px;margin-top:20px"><span class="chip" style="background:var(--coralw);color:#9B2F1F;font-weight:700;font-size:20px;padding:8px 14px">HELD</span><span class="chip" style="font-size:20px;padding:8px 14px">Rule: New payout address: hold</span></div>
+      <div class="mono" style="font-size:20px;color:var(--mut);margin-top:18px">sig 0x4be1…9a07 · precept 0x91c4…e07a</div>
+      <div id="rc_ver" style="display:flex;align-items:center;gap:12px;margin-top:18px;font-size:24px;font-weight:600;opacity:0"><span class="tick">✓</span>Signature verified</div>
+    </div>
+  </div>
+
+  <!-- S13: the stack -->
+  <div id="s13" class="scene">
+    <div id="stack" class="abs" style="left:820px;top:170px;width:980px;height:760px">
+      <div id="t_agent" class="tier" style="top:60px;height:160px"><div class="t">Agent layer</div><div class="cs"><span class="chip">Agent Interface</span><span class="chip">Identity</span><span class="chip">Discovery</span></div></div>
+      <div id="t_gate" class="abs" style="left:150px;top:280px;width:680px;height:110px;border-radius:55px;border:2px solid var(--g);background:var(--gw);display:flex;align-items:center;justify-content:flex-start;padding-left:64px;gap:16px">
+        <svg width="34" height="34" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg>
+        <span style="font-size:28px;font-weight:700;color:#0B3B27">Know Your Intent</span>
+        <span id="t_stamp" class="abs" style="right:26px;top:31px;padding:8px 16px;border-radius:10px;background:var(--g);color:#06301F;font-weight:800;letter-spacing:.1em;font-size:20px;opacity:0">ALLOW</span></div>
+      <div id="t_settle" class="tier" style="top:450px;height:160px"><div class="t">Settlement layer</div><div class="cs"><span class="chip">Payments (x402)</span><span class="chip">Embedded Wallets</span><span class="chip">Bundler</span><span class="chip">Paymaster</span><span class="chip">Relayer</span></div></div>
+      <div id="sdot" class="abs" style="will-change:transform,opacity;left:560px;top:-60px;width:32px;height:32px;border-radius:50%;background:var(--g);box-shadow:0 0 0 10px rgba(114,227,173,.25);opacity:0"></div>
+    </div>
+  </div>
+
+  <div id="pill"><b></b>Studio Ivy · ops agent</div>
+  <div id="hud"><span>Agent layer</span><span>Intent layer</span><span>Settlement layer</span></div>
+  <div id="ltext"></div>
+  <div id="grey" class="layer" style="background:rgba(236,238,237,.6);opacity:0"></div>
+  <div id="gtext"></div>
+</div>
+
+<!-- ================= DARK ================= -->
+<div id="dark" class="layer">
+  <canvas id="dots" width="1920" height="1080"></canvas>
+  <div id="glow" class="layer" style="background:radial-gradient(ellipse 55% 60% at 50% 55%,rgba(114,227,173,.16),rgba(0,0,0,0) 70%)"></div>
+  <svg id="blob" class="abs" style="left:0;top:0;opacity:0;overflow:visible;will-change:transform,opacity" width="1100" height="1060" viewBox="-80 -80 720 694">
+    <defs>
+      <radialGradient id="bvol" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#46D795"/><stop offset=".45" stop-color="#16955F"/><stop offset="1" stop-color="#063D27"/></radialGradient>
+      <radialGradient id="bspec" cx=".3" cy=".22" r=".35"><stop offset="0" stop-color="#E6FFF3" stop-opacity=".55"/><stop offset="1" stop-color="#E6FFF3" stop-opacity="0"/></radialGradient>
+      <linearGradient id="brim" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9BF5CB" stop-opacity=".22"/><stop offset=".5" stop-color="#9BF5CB" stop-opacity="0"/></linearGradient>
+      <filter id="goo" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/><feGaussianBlur stdDeviation="1.2"/></filter>
+      <filter id="rim" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="20"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 26 -11" result="shp"/><feMorphology in="shp" operator="erode" radius="4" result="inn"/><feComposite in="shp" in2="inn" operator="out" result="ring"/><feFlood flood-color="#C9FFE6"/><feComposite in2="ring" operator="in"/><feGaussianBlur stdDeviation="1.6" result="r1"/><feGaussianBlur in="r1" stdDeviation="9" result="r2"/><feMerge><feMergeNode in="r2"/><feMergeNode in="r1"/></feMerge></filter>
+      <filter id="halo" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="70"/></filter>
+    </defs>
+    <path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="#2BCB86" opacity=".42" filter="url(#halo)"/>
+    <path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="url(#bvol)" filter="url(#goo)"/>
+    <path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="url(#brim)" filter="url(#goo)" style="mix-blend-mode:screen"/>
+    <path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="url(#bspec)" filter="url(#goo)" style="mix-blend-mode:screen"/>
+    <path id="brimpath" d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="#fff" filter="url(#rim)" opacity=".85"/>
+  </svg>
+  <svg id="blob2" class="abs" style="filter:blur(34px);left:0;top:0;opacity:0;overflow:visible;will-change:transform,opacity" width="1100" height="1060" viewBox="-80 -80 720 694">
+    <path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="url(#bvol)" filter="url(#goo)"/></svg>
+  <div id="tiers_d" class="abs" style="left:560px;top:300px;width:800px;height:480px;opacity:0">
+    <div class="abs tb" style="left:0;top:0;width:800px;height:120px;border-radius:20px;border:1.5px solid #3A3A3A;background:#141414"></div>
+    <div class="abs tb" style="left:140px;top:180px;width:520px;height:90px;border-radius:45px;border:1.5px solid #72E3AD;background:#0F1C17"></div>
+    <div class="abs tb" style="left:0;top:330px;width:800px;height:120px;border-radius:20px;border:1.5px solid #3A3A3A;background:#141414"></div>
+  </div>
+  <svg id="mark" class="abs" style="left:885px;top:300px;opacity:0" width="150" height="143" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-dark.svg" width="2127" height="534"/></svg>
+  <img id="logo" class="abs" src="../../../brand/logos/abstraxn-logo-dark.svg" style="left:660px;top:420px;width:600px;opacity:0">
+  <div id="dtext"></div>
+</div>
+
+<div id="sweep" class="layer" style="z-index:3;opacity:0;pointer-events:none"></div>
+<svg id="cursor" viewBox="0 0 32 32"><path d="M6 3l20 12-9 2-4 9z" fill="#171717" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+</div>
+
+<script>
+const FPS = 30;
+window.END = 60.0;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const oE = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);            // expo out
+const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = id => document.getElementById(id);
+// write a style only when it changes: an unchanged write still forces a repaint of the moving layer, and a repaint snaps text to whole pixels (visible shake)
+const st = (el, o) => { const c = el._c || (el._c = {}); for (const k in o) { const v = String(o[k]); if (c[k] !== v) { c[k] = v; el.style[k] = v; } } };
+const setA = (el, k, v) => { const c = el._a || (el._a = {}); v = String(v); if (c[k] !== v) { c[k] = v; el.setAttribute(k, v); } };
+const setH = (el, v) => { if (el._h !== v) { el._h = v; el.innerHTML = v; } };
+const win = (t, a, b, f = .4) => Math.min(oE(p(t, a, a + f)), 1 - io(p(t, b - f, b)));
+const fr0 = t => win(t, 13.05, 16.05, .35);
+
+/* ---------------- on-screen copy (from the script, Option 1) ---------------- */
+// layer: d = dark centre, l = light value line (left), c = light caption (bottom), g = over the grey freeze
+const TEXTS = [
+  {s: 1,  L: 'd', y: 490, t0: .7,   t1: 2.85, txt: 'Agents do the work.'},
+  {s: 2,  L: 'd', y: 490, t0: 3.2,  t1: 5.8,  txt: 'They pay for it, too.'},
+  {s: 3,  L: 'l', x: 120, y: 300, t0: 6.7,  t1: 9.85, txt: 'Give it'},
+  {s: 3,  L: 'l', x: 120, y: 408, t0: 6.82, t1: 9.85, txt: 'a wallet.'},
+  {s: 3,  L: 'l', x: 120, y: 560, t0: 7.6,  t1: 9.85, txt: 'One tap.'},
+  {s: 4,  L: 'l', x: 120, y: 270, t0: 10.3, t1: 12.9, txt: 'And an'},
+  {s: 4,  L: 'l', x: 120, y: 378, t0: 10.42, t1: 12.9, txt: 'identity it'},
+  {s: 4,  L: 'l', x: 120, y: 486, t0: 10.54, t1: 12.9, txt: 'can prove.'},
+  {s: 5,  L: 'g', x: 120, y: 270, t0: 13.5, t1: 15.95, txt: 'It can'},
+  {s: 5,  L: 'g', x: 120, y: 378, t0: 13.62, t1: 15.95, txt: 'pay now.'},
+  {s: 5,  L: 'g', x: 120, y: 530, t0: 14.5, t1: 15.95, txt: 'For what,'},
+  {s: 5,  L: 'g', x: 120, y: 638, t0: 14.62, t1: 15.95, txt: 'exactly?'},
+  {s: 6,  L: 'c', y: 975, t0: 18.95, t1: 20.45, txt: "Say what's allowed."},
+  {s: 6,  L: 'c', y: 975, t0: 20.65, t1: 22.0, txt: 'Once. In plain English.'},
+  {s: 7,  L: 'l', x: 120, y: 330, t0: 22.5, t1: 25.0, txt: 'Finds'},
+  {s: 7,  L: 'l', x: 120, y: 438, t0: 22.62, t1: 25.0, txt: 'what it'},
+  {s: 7,  L: 'l', x: 120, y: 546, t0: 22.74, t1: 25.0, txt: 'needs.'},
+  {s: 8,  L: 'l', x: 120, y: 384, t0: 26.4, t1: 28.85, txt: 'Checked'},
+  {s: 8,  L: 'l', x: 120, y: 492, t0: 26.52, t1: 28.85, txt: 'first.'},
+  {s: 9,  L: 'l', x: 120, y: 300, t0: 29.65, t1: 31.85, txt: 'Pays'},
+  {s: 9,  L: 'l', x: 120, y: 408, t0: 29.77, t1: 31.85, txt: 'per call.'},
+  {s: 9,  L: 'l', x: 120, y: 560, t0: 30.3, t1: 31.85, txt: 'In cents.'},
+  {s: 10, L: 'l', x: 120, y: 384, t0: 32.4, t1: 34.62, txt: 'Settled'},
+  {s: 10, L: 'l', x: 120, y: 492, t0: 32.52, t1: 34.62, txt: 'on-chain.'},
+  {s: 10, L: 'l', x: 120, y: 384, t0: 34.66, t1: 36.9, txt: 'No gas to'},
+  {s: 10, L: 'l', x: 120, y: 492, t0: 34.78, t1: 36.9, txt: 'manage.'},
+  {s: 11, L: 'l', x: 120, y: 330, t0: 37.5, t1: 39.9, txt: 'It asks'},
+  {s: 11, L: 'l', x: 120, y: 438, t0: 37.62, t1: 39.9, txt: 'when it'},
+  {s: 11, L: 'l', x: 120, y: 546, t0: 37.74, t1: 39.9, txt: 'should.'},
+  {s: 12, L: 'd', y: 400, t0: 45.7, t1: 47.7, txt: 'Held.', size: 132, w: 380},
+  {s: 12, L: 'd', y: 572, t0: 46.35, t1: 47.7, txt: 'Before a cent moved.'},
+  {s: 13, L: 'l', x: 120, y: 200, t0: 48.7, t1: 53.0, txt: 'Every'},
+  {s: 13, L: 'l', x: 120, y: 308, t0: 48.82, t1: 53.0, txt: 'payment.'},
+  {s: 13, L: 'l', x: 120, y: 446, t0: 49.7, t1: 53.0, txt: 'One'},
+  {s: 13, L: 'l', x: 120, y: 554, t0: 49.82, t1: 53.0, txt: 'checkpoint.'},
+  {s: 13, L: 'l', x: 120, y: 712, t0: 51.0, t1: 53.0, txt: 'One stack for the', size: 48},
+  {s: 13, L: 'l', x: 120, y: 770, t0: 51.15, t1: 53.0, txt: 'agent economy.', size: 48},
+  {s: 14, L: 'd', y: 510, t0: 54.0, t1: 57.0, txt: 'Your agent spends.'},
+  {s: 14, L: 'd', y: 614, t0: 54.6, t1: 57.0, txt: 'You keep the last word.'},
+  {s: 14, L: 'd', y: 640, t0: 57.45, t1: 60.0, txt: 'Build your agent · abstraxn.com', size: 34, w: 400, fill: 0},
+];
+window.TEXTS = TEXTS;
+const host = {d: $('dtext'), l: $('ltext'), c: $('ltext'), g: $('gtext')};
+for (const T of TEXTS) {
+  const el = document.createElement('div');
+  el.className = 'tl ' + (T.L === 'l' || T.L === 'g' ? 'vl' : T.L === 'c' ? 'cap' : 'dk') + (T.L === 'l' || T.L === 'c' ? ' gt' : '');
+  if (T.L === 'g') { st(el, {color: '#171717'}); }
+  st(el, {top: T.y + 'px'});
+  if (T.x != null) st(el, {left: T.x + 'px'});
+  if (T.size) st(el, {fontSize: T.size + 'px'});
+  if (T.w) st(el, {fontWeight: T.w});
+  el.innerHTML = T.txt.split(' ').map(w => `<span class="w">${w}</span>`).join('');
+  T.el = el; T.ws = [...el.children];
+  host[T.L].appendChild(el);
+}
+function drawText(t) {
+  for (const T of TEXTS) {
+    const vis = t > T.t0 - .05 && t < T.t1 + .05;
+    st(T.el, {display: vis ? 'block' : 'none'});
+    if (!vis) continue;
+    const dark = T.L === 'd';
+    { const z = oE(p(t, T.t0 - .1, T.t0 + 1.3)); st(T.el, dark ? {transformOrigin: '50% 50%', transform: `scale(${lerp(T.ws.length <= 2 ? 1.32 : 1.12, 1, z)})`} : {transformOrigin: '0% 50%', transform: `scale(${lerp(1.03, 1, z) * (1 + .035 * oE(p(t, T.t0 + .6, T.t1)))})`}); }
+    const n = T.ws.length, ex = io(p(t, T.t1 - .38, T.t1));
+    T.ws.forEach((w, i) => {
+      const a = T.t0 + i * .075, k = oE(p(t, a, a + .75));
+      const grad = T.L === 'l' || T.L === 'c';                 // gradient-filled statements (Joule fills its type with brand colour)
+      const col = dark ? '244,244,245' : '23,23,23';
+      let ghost = 1;
+      if (i === n - 1 && n > 1 && T.fill !== 0) {            // last word lands ghosted, then fills
+        const f = io(p(t, a + .45, a + .95));
+        ghost = lerp(.34, 1, f);
+        if (!grad) st(w, {color: f < 1 ? `rgba(${dark ? '114,227,173' : '62,207,142'},${lerp(.42, 1, f)})` : `rgb(${col})`});
+      } else if (!grad) st(w, {color: `rgb(${col})`});
+      st(w, {opacity: k * (1 - ex) * (grad ? ghost : 1)});
+      st(w, {transform: `translateY(${(1 - k) * 22 - ex * 10}px)`});
+      st(w, {filter: `blur(${(1 - k) * 9 + ex * 6}px)`});
+    });
+  }
+}
+
+/* ---------------- cursor ---------------- */
+// [time, x, y, pressed]
+// [time, x | element id, y | [fx, fy] inside the element, pressed]
+const CUR = [
+  [6.6, 1840, 860, 0], [7.0, 'w_btn', [.78, .6], 0], [7.08, 'w_btn', [.78, .6], 1], [7.2, 'w_btn', [.78, .6], 0], [7.5, 1700, 900, 0],
+  [18.15, 1760, 900, 0], [18.55, 'r_send', [.5, .5], 0], [18.65, 'r_send', [.5, .5], 1], [18.8, 'r_send', [.5, .5], 0], [19.1, 1700, 860, 0],
+  [20.05, 900, 1000, 0], [20.5, 'r_seal', [.76, .55], 0], [20.6, 'r_seal', [.76, .55], 1], [20.75, 'r_seal', [.76, .55], 0], [21.1, 760, 980, 0],
+];
+const curPt = K => { if (typeof K[1] === 'number') return [K[1], K[2]]; const r = $(K[1]).getBoundingClientRect(); return [r.left + r.width * K[2][0], r.top + r.height * K[2][1]]; };
+const CUR_VIS = [[6.6, 7.7], [18.1, 19.2], [20.0, 21.2]];
+function drawCursor(t) {
+  const c = $('cursor');
+  const vis = CUR_VIS.find(([a, b]) => t >= a && t <= b);
+  if (!vis) { st(c, {opacity: 0}); return; }
+  let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= t) i++;
+  const A = CUR[i], B = CUR[Math.min(i + 1, CUR.length - 1)];
+  const k = B[0] > A[0] ? io(p(t, A[0], B[0])) : 0;
+  const pa = curPt(A), pb = curPt(B);
+  const x = lerp(pa[0], pb[0], k), y = lerp(pa[1], pb[1], k);
+  const pr = (A[A.length - 1] && t < B[0]) ? .82 : 1;
+  st(c, {opacity: win(t, vis[0], vis[1], .2), transform: `translate(${x}px,${y}px) scale(${pr})`});
+}
+
+/* ---------------- camera ---------------- */
+// keys: [t, cx, cy, scale]; world point (cx,cy) sits at screen centre
+// br = [t0, t1, amount]: Joule's camera never sits still; holds breathe with a slow, continuous zoom
+// br: list of [t0, t1, amount, focusX, focusY] holds. Each hold pushes in by `amount` with an expo-out ease (Joule:
+// ~30-60 px of travel at the frame edge), zooming about the subject on screen, then eases back during the next move.
+function breath(br, t) {
+  for (const [t0, t1, amt, fx, fy] of br || []) {
+    if (t >= t0 && t <= t1 + .9) { const x = p(t, t0, t1); return [1 + amt * (1 - (1 - x) * (1 - x)) * (1 - io(p(t, t1, t1 + .9))), fx, fy]; }   // eases across the whole hold
+  }
+  return [1, 960, 540];
+}
+function cam(el, keys, t, br) {
+  let i = 0; while (i < keys.length - 1 && keys[i + 1][0] <= t) i++;
+  const A = keys[i], B = keys[Math.min(i + 1, keys.length - 1)];
+  const k = B[0] > A[0] ? io(p(t, A[0], B[0])) : 0;
+  const cx = lerp(A[1], B[1], k), cy = lerp(A[2], B[2], k), s = lerp(A[3], B[3], k);
+  const [b, fx, fy] = breath(br, t);
+  st(el, {transform: `translate(${fx + b * (960 - cx * s - fx)}px,${fy + b * (540 - cy * s - fy)}px) scale(${s * b})`});
+}
+
+/* ---------------- dark dot grid ---------------- */
+const ctx = $('dots').getContext('2d');
+const hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+function drawDots(t) {
+  ctx.clearRect(0, 0, 1920, 1080);
+  const on = p(t, .1, 2.2), mult = p(t, 3.0, 4.6), out = 1 - p(t, 5.6, 6.1);
+  if (out <= 0 || t > 6.2) return;
+  const g = 40;
+  for (let pass = 0; pass < 2; pass++) {
+    const sp = pass ? g / 2 : g, off = pass ? g / 4 : 0;
+    if (pass && mult <= 0) continue;
+    for (let y = off + 10; y < 1080; y += sp) for (let x = off + 10; x < 1920; x += sp) {
+      const d = Math.hypot(x - 960, y - 540) / 1100;
+      let a = clamp((on * 1.4 - d) * 2.5) * .55;
+      if (pass) a = clamp((mult * 1.5 - d) * 2.5) * .5;
+      if (a <= 0) continue;
+      const h = hash(x, y);
+      const fl = t > 3.0 ? .35 + .65 * Math.abs(Math.sin(t * (6 + h * 10) + h * 40)) : 1;
+      ctx.fillStyle = `rgba(114,227,173,${.55 * a * fl * out * (.55 + .45 * h)})`;
+      ctx.beginPath(); ctx.arc(x, y, pass ? 1.6 : 2.1, 0, 7); ctx.fill();
+    }
+  }
+}
+
+/* ---------------- browser frame on app windows ---------------- */
+document.querySelectorAll('.win[data-url]').forEach(w => {
+  const c = document.createElement('div'); c.className = 'chrome';
+  c.style.left = w.style.left; c.style.width = w.style.width; c.style.top = (parseFloat(w.style.top) - 58) + 'px';
+  const ico = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A948F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  c.innerHTML = `<i></i><i></i><i></i><span class="tab"><svg width="16" height="16" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg>Abstraxn<b>×</b></span><span class="tab ghost"><em></em></span>`
+    + `<span class="nav">${ico('<path d="M15 18l-6-6 6-6"/>')}${ico('<path d="M9 18l6-6-6-6"/>')}${ico('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>')}</span>`
+    + `<span class="url">${ico('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')}${w.dataset.url}</span>`
+    + `<span class="tools">${ico('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>')}<em>S</em></span>`;
+  w.parentNode.insertBefore(c, w); w.style.borderTopLeftRadius = w.style.borderTopRightRadius = '0';
+  w._chrome = c;
+});
+/* ---------------- depth panes (Joule sets a translucent brand-colour pane behind its windows) ---------------- */
+const PANES = ['acard', 'rwin', 'disc', 'gate', 'spanel', 'phone', 'dwin'].map(id => {
+  const src = $(id), pane = document.createElement('div');
+  pane.className = 'pane';
+  const r = id === 'phone' ? 70 : 28, off = id === 'phone' ? 54 : 46;
+  st(pane, {left: (parseFloat(src.style.left) + off) + 'px', top: (parseFloat(src.style.top) + off) + 'px', width: src.style.width, height: src.style.height, borderRadius: r + 'px'});
+  src.parentNode.insertBefore(pane, src);
+  return [pane, src];
+});
+const syncPanes = () => PANES.forEach(([pane, src]) => st(pane, {opacity: (src.style.opacity === '' ? 1 : +src.style.opacity) * .9, transform: (src.style.transform || '') + ' scale(.94)', height: src.style.height}));
+/* ---------------- build dynamic UI ---------------- */
+const RULES = [['amount', '≤ $200 per order'], ['merchant', 'Northline, Papercraft'], ['category', 'Data services under $1'], ['schedule', 'Mondays'], ['commitment', 'Recurring: ask first'], ['payee · always on', 'New payout address: hold']];
+RULES.forEach(([k, v], i) => {
+  const d = document.createElement('div'); d.className = 'rule'; st(d, {left: ((i % 3) * 416) + 'px'}); st(d, {top: (Math.floor(i / 3) * 134) + 'px'});
+  d.innerHTML = `<div class="k">${k}</div><div class="v">${v}</div>`; $('r_rules').appendChild(d);
+});
+const TILES = [['Freight quotes', '0.03 USDC per call'], ['Route planner', '0.08 USDC per call'], ['Customs lookup', '0.02 USDC per call'], ['Carrier rates', '0.05 USDC per call'], ['Port schedules', '0.04 USDC per call'], ['Weather data', '0.01 USDC per call']];
+TILES.forEach(([n, pr], i) => {
+  const d = document.createElement('div'); d.className = 'tile';
+  st(d, {left: (i % 2) * 380 + 'px', top: Math.floor(i / 2) * 170 + 'px', height: '140px'});
+  d.innerHTML = `<div class="n">${n}</div><div class="p">${pr}</div>`; $('d_tiles').appendChild(d);
+});
+const GROWS = [['Amount', '0.03 USDC, under $1'], ['Merchant', 'Freight quotes, a data service'], ['Schedule', 'Monday run']];
+GROWS.forEach(([k, v], i) => {
+  const d = document.createElement('div');
+  st(d, {position: 'absolute', left: 0, top: i * 84 + 'px', width: '612px', height: '70px', display: 'flex', alignItems: 'center', gap: '18px', fontSize: '24px', borderBottom: '1px solid #EFEFED'});
+  d.innerHTML = `<span class="tick" style="background:#EEE;color:#EEE">✓</span><span style="width:170px;font-weight:600">${k}</span><span style="color:#6B6B6B">${v}</span>`;
+  $('g_rows').appendChild(d);
+});
+const NODES = [['Bundler', 'Packs it'], ['Paymaster', 'Covers gas'], ['Relayer', 'Sends it on-chain']];
+NODES.forEach(([n, d2], i) => {
+  const d = document.createElement('div'); d.className = 'node'; st(d, {left: '1690px', top: (1250 + i * 250) + 'px', width: '590px', boxShadow: 'none', background: 'transparent', border: 'none', borderRadius: '0', borderBottom: '1px solid #EFEFED'});
+  d.innerHTML = `<div class="o"><span style="width:16px;height:16px;border-radius:50%;background:#E7E7E5;display:block"></span></div><div><div class="n">${n}</div><div class="d">${d2}</div></div><div class="stt" style="margin-left:auto;text-align:right;opacity:0"><div style="font-size:20px;font-weight:700;color:#0A6B47">${['Packed', 'Gas covered', 'Sent'][i]}</div><div class="mono" style="font-size:17px;color:#9AA39E;margin-top:4px">${['09:02:04', '09:02:04', '09:02:05'][i]}</div></div>`;
+  $('nodes').appendChild(d);
+});
+const ROWS = [['Freight quotes', '0.03 USDC', 'Data service', 'ALLOW'], ['Papercraft', '$38.40', 'Studio supplies', 'ALLOW'], ['Weather data', '0.01 USDC', 'Data service', 'ALLOW'],
+  ['Papercraft Pro', '$49/month', 'Recurring, approved', 'APPROVED'], ['Papercraft', '$112.00', 'Studio supplies', 'ALLOW'], ['Route planner', '0.08 USDC', 'Data service', 'ALLOW'],
+  ['Northline Supply', '$96.20', 'Studio supplies', 'ALLOW']];
+const TIMES = ['09:02', '09:05', '09:11', '09:14', '09:20', '09:26', '09:31'];
+ROWS.forEach(([m, a, r, s], i) => {
+  const d = document.createElement('div'); d.className = 'row'; st(d, {top: (i * 92) + 'px'}); st(d, {height: '92px'});
+  const gl = r.startsWith('Data') ? '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>' : r.startsWith('Recurring') ? '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>' : '<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/>';
+  d.innerHTML = `<span class="mono" style="width:100px;font-size:19px;color:#9AA39E">${TIMES[i]}</span><span style="width:52px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="1.8" stroke-linejoin="round">${gl}</svg></span><span class="m">${m}</span><span class="a">${a}</span><span class="r">${r}</span><span class="s" style="background:#EAF8F1;color:#0A6B47">${s}</span>`;
+  $('rows').appendChild(d);
+});
+
+/* ---------------- render ---------------- */
+const TYPED = 'Restock studio supplies every Monday. Up to $200 an order, only from Northline or Papercraft. Paid data services under $1 are fine. Ask me before anything recurring.';
+const SEARCH = 'freight quote, 40 kg to Rotterdam';
+window.UI_TEXT = {TYPED, SEARCH, RULES, TILES, ROWS};
+
+window.render = async (t) => {
+  /* layer mix: dark 0-6, light 6-45.4, dark 45.4-48.2, light 48.2-53.4, dark 53.4-60 */
+  const lightA = Math.min(oE(p(t, 5.92, 6.3)), 1 - p(t, 45.86, 45.9)) + oE(p(t, 48.02, 48.38)) * (1 - p(t, 53.76, 53.8));
+  // light sweep: a soft diagonal edge wipes the UI to reveal the dark scene (Joule 0:27)
+  const sw = t > 45.0 && t < 45.95 ? io(p(t, 45.1, 45.85)) : t > 52.9 && t < 53.85 ? io(p(t, 53.0, 53.75)) : -1;
+  if (sw >= 0) { const X = lerp(125, -25, sw); st($('light'), {webkitMaskImage: `linear-gradient(118deg,#000 ${X - 18}%,rgba(0,0,0,0) ${X}%)`, maskImage: `linear-gradient(118deg,#000 ${X - 18}%,rgba(0,0,0,0) ${X}%)`});
+    st($('sweep'), {opacity: Math.sin(Math.PI * sw), background: `linear-gradient(118deg,rgba(255,255,255,0) ${X - 26}%,rgba(225,255,240,.75) ${X - 9}%,rgba(114,227,173,.35) ${X - 2}%,rgba(255,255,255,0) ${X + 6}%)`}); }
+  else { st($('light'), {webkitMaskImage: 'none', maskImage: 'none'}); st($('sweep'), {opacity: 0}); }
+  st($('light'), {opacity: clamp(lightA)});
+  st($('dark'), {opacity: 1});
+  /* fog drift */
+  st($('fog'), {background: `radial-gradient(ellipse 45% 55% at ${70 + 5 * Math.sin(t * .09)}% 18%,rgba(64,196,190,.26),rgba(64,196,190,0) 70%),radial-gradient(ellipse 55% 60% at ${92 - 4 * Math.sin(t * .12)}% ${-6 + 4 * Math.sin(t * .1)}%,rgba(62,207,142,.38),rgba(62,207,142,0) 72%),radial-gradient(ellipse 50% 45% at ${20 + 6 * Math.sin(t * .15)}% 112%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),radial-gradient(ellipse 40% 50% at 0% 40%,rgba(255,255,255,.45),rgba(255,255,255,0) 70%)`});
+
+  /* dark: dots, blob, end */
+  drawDots(t);
+  // glossy mark: large, partly off-frame, slow float (Joule's 3D star treatment)
+  const blobA = Math.max(win(t, .15, 6.4, .3) * .92, win(t, 45.3, 48.45, .3) * .95, win(t, 53.3, 60.5, .6) * .5);
+  // the shape: flies in from a corner turning (0:27), pulls back with the words (0:13), then zooms through to open the app (0:58)
+  const ei = x => x * x * x;
+  let cx0, cy0, bs, br;
+  if (t < 7) { const f = oE(p(t, .15, 1.9)); cx0 = lerp(-260, 960, f); cy0 = lerp(1320, 560, f); bs = lerp(.4, 1, f); br = lerp(-70, -8, f); }
+  else if (t < 50) { const f = oE(p(t, 45.35, 46.6)); cx0 = lerp(-240, 960, f); cy0 = lerp(1260, 520, f); bs = lerp(.45, 1.08, f); br = lerp(-60, 14, f); }
+  else { const f = oE(p(t, 53.45, 54.7)); cx0 = lerp(960, 1420, f); cy0 = lerp(470, 300, f); bs = lerp(1.9, .82, f); br = lerp(-30, -6, f); }
+  const through = 1 + (t < 6.5 ? 7 * ei(p(t, 5.4, 6.12)) : 0) + (t > 47 && t < 48.6 ? 7 * ei(p(t, 47.5, 48.18)) : 0);   // grows to fill the frame
+  st($('blob'), {transformOrigin: '542px 443px', opacity: blobA, transform: `translate(${cx0 - 542 + 18 * Math.sin(t * .45)}px,${cy0 - 443 + 12 * Math.cos(t * .37)}px) rotate(${br + 2.4 * Math.sin(t * .3)}deg) scale(${bs * through * (1 + .025 * Math.sin(t * .8))})`});
+  // a big out-of-focus shape drifting close to camera (foreground depth)
+  st($('blob2'), {transformOrigin: '542px 443px', opacity: blobA * .5, transform: `translate(${(t < 50 ? 1700 : 260) - 542 + 60 * Math.sin(t * .22)}px,${(t < 50 ? -60 : 1060) - 443 + 30 * Math.cos(t * .2)}px) rotate(${30 + t * 2.5}deg) scale(1.9)`});
+  st($('glow'), {opacity: t < 6.2 ? p(t, 1, 3) : 1});
+  // tiers collapse into the mark
+  const tc = p(t, 53.5, 54.6);
+  st($('tiers_d'), {opacity: 0, transform: `scale(${lerp(1, .18, io(tc))}) translateY(${lerp(0, -260, io(tc))}px)`});
+  const mk = oE(p(t, 53.45, 54.0)), mkOut = io(p(t, 56.85, 57.2));
+  st($('mark'), {opacity: mk * (1 - mkOut), transform: `scale(${lerp(.55, 1, mk)})`, filter: `blur(${(1 - mk) * 6}px)`});
+  const lg = oE(p(t, 56.95, 57.6));
+  st($('logo'), {opacity: lg, transform: `translateY(${(1 - lg) * 20}px)`, filter: `blur(${(1 - lg) * 8}px)`});
+
+  /* scene windows (light) */
+  const sc = {s34: win(t, 6.0, 15.95, .35), s6: win(t, 15.95, 22.15, .4), s710: win(t, 22.0, 37.15, .4), s11: win(t, 37.0, 40.15, .4), s12: win(t, 40.0, 45.5, .4), s13: win(t, 47.95, 53.5, .3)};
+  for (const k in sc) st($(k), {opacity: sc[k]});
+  st($('pill'), {opacity: (t < 47 ? win(t, 6.6, 45.85, .25) : win(t, 48.2, 53.75, .25)) * (1 - .7 * fr0(t))});
+
+  /* S3-S4 wallet + identity */
+  if (sc.s34 > 0) {
+    if (t < 6.95) { const z = lerp(4.4, 1.55, oE(p(t, 6.0, 6.95))); st($('s34'), {transform: `translate(${934 - 1080 * z}px,${394 - 306 * z}px) scale(${z})`}); }
+    else cam($('s34'), [[6.95, 1097, 400, 1.55], [9.9, 1097, 400, 1.55], [10.4, 1097, 480, 1.55], [16.1, 1097, 480, 1.55]], t, [[6.95, 9.9, .045, 1350, 470], [10.45, 16.0, .05, 1350, 520]]);
+    const ca = oE(p(t, 5.95, 6.2));
+    st($('acard'), {transform: `translateY(${(1 - ca) * 0}px)`, opacity: ca, height: lerp(300, 460, io(p(t, 10.1, 10.6))) + 'px'});
+    st($('w_btn'), {transform: `scale(${t > 7.06 && t < 7.2 ? .95 : 1})`});
+    st($('w_empty'), {opacity: 1 - p(t, 7.15, 7.35)});
+    { const nm = oE(p(t, 6.25, 6.6)); st($('a_name'), {opacity: nm, transform: `translateX(${(1 - nm) * 24}px)`}); }
+    [...$('w_empty').children].forEach((c, i) => { const q = oE(p(t, 6.45 + i * .12, 6.8 + i * .12)); st(c, {opacity: q, transform: `translateY(${(1 - q) * 14}px) scale(${i === 2 ? lerp(.85, 1, q) : 1})`}); });
+    st($('w_face'), {opacity: win(t, 7.25, 8.6, .2)});
+    setA($('w_ring'), 'stroke-dashoffset', 270 * (1 - io(p(t, 7.4, 8.3))));
+    const wr = oE(p(t, 8.55, 9.1));
+    st($('w_ready'), {opacity: wr, transform: `translateY(${(1 - wr) * 14}px)`});
+    const idk = oE(p(t, 10.45, 10.95));
+    st($('w_id'), {opacity: idk, transform: `scale(${lerp(1.08, 1, idk)})`});
+    const bd = oE(p(t, 10.9, 11.35));
+    st($('w_badge'), {opacity: bd, transform: `scale(${lerp(1.6, 1, bd)}) rotate(${lerp(-8, 0, bd)}deg)`});
+  }
+
+  /* S5 freeze grey (13.1 - 16.0) */
+  const fr = win(t, 13.05, 16.05, .35);
+  st($('grey'), {opacity: fr});
+  st($('light'), {filter: fr > 0 ? `grayscale(${fr}) brightness(${1 - .04 * fr})` : 'none'});
+
+  /* S6 rules */
+  if (sc.s6 > 0) {
+    cam($('s6'), [[15.9, 1000, 590, 1.25], [16.5, 1000, 590, 1.45], [18.5, 1000, 590, 1.45], [19.0, 980, 560, 1.02], [22.2, 980, 560, 1.02]], t, [[19.0, 22.2, .06, 960, 600]]);
+    const tp = p(t, 16.65, 18.45), n = Math.round(TYPED.length * tp);
+    const caret = (t < 18.6 && Math.floor(t * 2.4) % 2 === 0) ? '<span style="color:#0A6B47">|</span>' : '';
+    setH($('r_typed'), TYPED.slice(0, n) + caret);
+    const sent = p(t, 18.68, 18.9);
+    st($('r_head'), {opacity: 1 - p(t, 18.55, 18.75)});
+    st($('r_typed'), {opacity: 1 - p(t, 18.66, 18.72)});
+    st($('r_box'), {opacity: 1 - io(sent), transform: `translateY(${-io(sent) * 30}px)`, borderColor: t > 16.6 ? '#72E3AD' : '#D9E2DC', boxShadow: t > 16.6 ? '0 0 0 6px rgba(114,227,173,.22),0 18px 40px -18px rgba(8,58,38,.35)' : 'none'});
+    st($('r_send'), {background: n === TYPED.length ? '#171717' : '#EDEEEC'});
+    if ($('r_bubble').textContent !== TYPED) $('r_bubble').textContent = TYPED;
+    const bb = oE(p(t, 18.75, 19.3)), merge = io(p(t, 20.75, 21.3));
+    st($('r_bubble'), {opacity: bb, transform: `translateY(${(1 - bb) * 40}px)`});
+    st($('r_reply'), {opacity: oE(p(t, 19.15, 19.5)) * (1 - merge)});
+    [...$('r_rules').children].forEach((d, i) => {
+      const k = oE(p(t, 19.35 + i * .11, 19.85 + i * .11));
+      const tx = -((i % 3) * 416) * .8 * merge, ty = -(Math.floor(i / 3) * 134) * merge;
+      st(d, {opacity: k * (1 - p(t, 21.0, 21.3)), transform: `translate(${tx}px,${(1 - k) * 30 + ty}px) scale(${lerp(1, .8, merge)})`});
+    });
+    const sb = oE(p(t, 20.0, 20.3));
+    st($('r_seal'), {opacity: sb * (1 - merge), transform: `scale(${t > 20.58 && t < 20.75 ? .95 : 1})`});
+    const md = oE(p(t, 21.1, 21.6));
+    st($('r_mandate'), {opacity: md, transform: `scale(${lerp(.92, 1, md)})`, left: '136px'});
+  }
+
+  /* S7-S10 continuous move */
+  if (sc.s710 > 0) {
+    cam($('s710'), [[22.0, 232, 520, 1.22], [25.0, 232, 520, 1.22], [26.3, 1373, 540, 1.17], [29.0, 1373, 540, 1.17], [29.6, 1373, 620, 1.08], [31.6, 1373, 620, 1.08], [32.4, 1700, 1440, .94], [35.6, 1700, 1640, .94], [37.2, 1700, 1640, .94]], t, [[22.0, 24.95, .06, 1340, 560], [26.3, 28.95, .06, 1270, 520], [29.6, 31.6, .05, 1270, 600], [35.6, 37.2, .035, 1290, 540]]);
+    const sp = p(t, 22.35, 23.2), n = Math.round(SEARCH.length * sp);
+    setH($('d_typed'), SEARCH.slice(0, n) + (t < 23.4 && Math.floor(t * 2.4) % 2 === 0 ? '<span style="color:#0A6B47">|</span>' : ''));
+    [...$('d_tiles').children].forEach((d, i) => {
+      const k = oE(p(t, 22.95 + i * .07, 23.4 + i * .07));
+      const pick = i === 0 ? oE(p(t, 24.3, 24.7)) : 0, dim = i > 0 ? p(t, 24.4, 24.8) : 0;
+      st(d, {opacity: k * (1 - .6 * dim) * 1, transform: `translateY(${(1 - k) * 24}px) scale(${1 + .03 * pick})`, borderColor: pick > 0 ? '#72E3AD' : '#E7E7E5', borderWidth: pick > 0 ? '2px' : '1px', background: pick > .5 ? '#F7FDFA' : '#fff'});
+    });
+    // request travels discovery -> gate (25.0 -> 26.4), then sits in gate
+    const tr = io(p(t, 25.0, 26.4));
+    const rx = lerp(160, 1334, tr), ry = lerp(345, 345, tr);
+    st($('d_req'), {left: rx + 'px', top: ry + 'px', opacity: (t > 24.95 && t < 26.45) ? 1 : 0});
+    const gk = oE(p(t, 25.5, 26.2));
+    st($('gate'), {opacity: gk * (1 - p(t, 31.7, 32.2)), transform: `translateX(${(1 - gk) * 160}px)`});
+    st($('g_in'), {opacity: oE(p(t, 26.35, 26.6))});
+    [...$('g_rows').children].forEach((d, i) => {
+      const k = p(t, 26.75 + i * .38, 26.95 + i * .38), tk = d.firstChild;
+      st(tk, {background: k > 0 ? '#72E3AD' : '#EEE'}); st(tk, {color: k > 0 ? '#06301F' : '#EEE'});
+      st(tk, {transform: `scale(${1 + .35 * Math.sin(Math.PI * k)})`});
+    });
+    const sa = oE(p(t, 27.95, 28.3));
+    st($('g_stamp'), {opacity: sa, transform: `scale(${lerp(1.7, 1, sa)}) rotate(${lerp(-6, -2, sa)}deg)`});
+    const pc = oE(p(t, 29.05, 29.5));
+    st($('p_chip'), {transform: `translateY(${(1 - pc) * -30}px)`});
+    const q = io(p(t, 29.9, 30.8));
+    st($('p_quote'), {opacity: oE(p(t, 29.9, 30.2)) * (1 - p(t, 31.7, 32.2)), transform: `translateX(${(1 - q) * 120}px)`});
+    { const o = 1 - p(t, 25.9, 26.4); st($('disc'), {opacity: o}); st($('disc')._chrome, {opacity: o}); }
+    st($('p_chip'), {opacity: oE(p(t, 29.05, 29.5)) * (1 - p(t, 31.7, 32.2))});
+    // payment drops down the rail
+    st($('rail'), {opacity: oE(p(t, 31.8, 32.3))});
+    st($('spanel'), {opacity: oE(p(t, 31.7, 32.3))});
+    const fall = io(p(t, 32.0, 35.4));
+    const dy = lerp(1236, 2020, fall);
+    st($('pdot'), {opacity: win(t, 31.9, 37.3, .25), top: dy + 'px'});
+    st($('rail_fill'), {height: clamp(dy - 1240, 0, 860) + 'px'});
+    [...$('nodes').children].forEach((d, i) => {
+      const ny = 1250 + i * 250 + 59, k = clamp((dy - ny + 40) / 60);
+      st(d.querySelector('.stt'), {opacity: k});
+      st(d, {opacity: oE(p(t, 31.6 + i * .12, 32.1 + i * .12))});
+      const dot = d.querySelector('.o span'); st(dot, {background: k > 0 ? '#72E3AD' : '#E7E7E5'});
+    });
+    const cf = oE(p(t, 35.5, 35.9));
+    st($('p_conf'), {opacity: cf, transform: `scale(${lerp(.85, 1, cf)})`});
+  }
+
+  /* S11 phone */
+  if (sc.s11 > 0) {
+    cam($('s11'), [[37.0, 1029, 600, 1.3], [40.2, 1029, 600, 1.3]], t, [[37.0, 40.2, .07, 1430, 560]]);
+    const tap = p(t, 38.55, 38.95);
+    st($('ph_tap'), {opacity: t > 38.5 && t < 39.0 ? Math.sin(Math.PI * tap) : 0, left: '273px', top: '532px', transform: `scale(${lerp(.4, 1.3, tap)})`});
+    st($('ph_ok'), {background: t > 38.7 ? '#0A6B47' : '#171717'});
+    const dn = oE(p(t, 38.85, 39.2));
+    st($('ph_done'), {opacity: dn, transform: `translateY(${(1 - dn) * 10}px)`});
+  }
+
+  /* S12 decision stream */
+  if (sc.s12 > 0) {
+    cam($('s12'), [[40.0, 960, 560, 1.08], [42.5, 960, 560, 1.08], [43.3, 1000, 880, 1.25], [45.5, 1000, 880, 1.25]], t, [[40.0, 42.45, .05, 960, 560], [43.3, 45.5, .07, 960, 600]]);
+    st($('live'), {opacity: .5 + .5 * Math.abs(Math.sin(t * 3))});
+    [...$('rows').children].forEach((d, i) => {
+      const a = 40.2 + i * .3, k = oE(p(t, a, a + .4));
+      st(d, {opacity: k, transform: `translateY(${(1 - k) * -30}px)`});
+      const s = d.querySelector('.s');
+      const pend = t < a + .3;
+      if (i === 6) {
+        const c = p(t, 42.4, 42.65);
+        if (c > 0) {
+          if (s.textContent !== 'HELD') s.textContent = 'HELD'; st(s, {background: '#FDEEEB', color: '#9B2F1F'});
+          const rr = d.querySelector('.r'); if (rr.textContent !== 'Payment held · payout address changed 14 hours ago') rr.textContent = 'Payment held · payout address changed 14 hours ago';
+          st(rr, {color: '#9B2F1F'});
+          st(d, {background: `rgba(253,238,235,${c})`}); st(d, {boxShadow: `inset 4px 0 0 rgba(232,112,95,${c})`});
+        } else { if (s.textContent !== '…') s.textContent = '…'; st(s, {background: '#F3F4F2', color: '#6B6B6B'}); const rr = d.querySelector('.r'); if (rr.textContent !== 'Studio supplies') rr.textContent = 'Studio supplies'; st(rr, {color: ''}); st(d, {background: '', boxShadow: ''}); }
+      } else st(s, {opacity: pend ? 0 : 1});
+    });
+    const rc = oE(p(t, 42.9, 43.5));
+    st($('rcpt'), {opacity: rc, transform: `translateY(${(1 - rc) * -40}px)`});
+    st($('rc_ver'), {opacity: oE(p(t, 43.7, 44.0))});
+  }
+
+  /* S13 stack */
+  if (sc.s13 > 0) {
+    cam($('s13'), [[48.0, 1310, 505, 3.4], [49.05, 953, 505, 1.2], [53.5, 953, 505, 1.2]], t, [[49.05, 52.9, .06, 1300, 540]]);
+    const col = io(p(t, 52.85, 53.6));
+    st($('stack'), {transform: `translate(${-357 * col}px,${-141 * col}px) scale(${lerp(1, .12, col)})`, opacity: 1 - .85 * p(t, 53.2, 53.6)});
+    ['t_agent', 't_gate', 't_settle'].forEach((id, i) => {
+      const k = i === 1 ? 1 : oE(p(t, 48.45 + i * .1, 48.95 + i * .1));
+      st($(id), {opacity: k, transform: `translateY(${(1 - k) * 30}px)`});
+    });
+    // dot falls: agent (49.8-50.4) -> gate (50.6 pause) -> settlement (51.4-52.2)
+    let dy;
+    if (t < 50.6) dy = lerp(-20, 319, io(p(t, 49.7, 50.6)));
+    else if (t < 51.3) dy = 319;
+    else dy = lerp(319, 478, io(p(t, 51.3, 52.0)));
+    st($('sdot'), {opacity: win(t, 49.6, 53.0, .25), top: dy + 'px'});
+    const lit = (el, on) => { st(el, {borderColor: on ? '#72E3AD' : '#E7E7E5'}); };
+    lit($('t_agent'), dy > 40 && dy < 230);
+    [...$('t_agent').querySelectorAll('.chip')].forEach((c, i) => { const on = t > 49.9 + i * .12 && dy < 230; st(c, {background: on ? '#EAF8F1' : '#F3F4F2'}); st(c, {color: on ? '#0A6B47' : '#333'}); });
+    const ts = oE(p(t, 50.75, 51.05));
+    st($('t_stamp'), {opacity: ts, transform: `scale(${lerp(1.6, 1, ts)})`});
+    st($('t_gate'), {boxShadow: t > 50.6 && t < 51.4 ? '0 0 0 10px rgba(114,227,173,.25)' : 'none'});
+    lit($('t_settle'), dy > 430);
+    [...$('t_settle').querySelectorAll('.chip')].forEach((c, i) => { const on = t > 51.75 + i * .1; st(c, {background: on ? '#EAF8F1' : '#F3F4F2'}); st(c, {color: on ? '#0A6B47' : '#333'}); });
+  }
+
+  { const h = $('hud'); st(h, {opacity: win(t, 22.15, 37.0, .4)}); const on = t < 25.7 ? 0 : t < 31.95 ? 1 : 2;
+    [...h.children].forEach((c, i) => { const cls = i === on ? 'on' : ''; if (c.className !== cls) c.className = cls; }); }
+  syncPanes();
+  setA($('brimpath'), 'opacity', t > 53 ? .3 : .85);
+  drawText(t);
+  drawCursor(t);
+};
+
+/* sound cues for audio.py: [time, sfx name, gain dB] */
+window.CUES = [
+  [0.2, 'start', -18], [5.85, 'whoosh', -20], [7.08, 'click', -14], [8.5, 'confirm', -18], [10.9, 'pop', -16],
+  [18.65, 'click', -14], [19.4, 'pop', -24], [20.6, 'click', -14], [21.15, 'chime', -18],
+  [24.35, 'pop', -20], [26.35, 'sweep', -24], [26.8, 'click_tone', -24], [27.18, 'click_tone', -24], [27.56, 'click_tone', -24], [27.95, 'approve', -16],
+  [29.05, 'pop', -18], [33.1, 'click_tone', -26], [33.95, 'click_tone', -26], [34.85, 'click_tone', -26], [35.5, 'confirm', -16],
+  [38.7, 'click', -14], [38.9, 'approve', -18], [42.4, 'deny_tone', -14], [43.7, 'chime', -16],
+  [45.4, 'whoosh_cine', -18], [48.1, 'whoosh', -22], [50.75, 'approve', -18], [53.4, 'whoosh_cine', -18],
+];
+/* music plan: plays, ducks to silence for the freeze beat, cuts fully at the hold, returns on the stack */
+window.MUSIC = {cuts: [[13.1, 14.7], [42.4, 48.05]]};
+window.render(0);
+</script>
+</body></html>
