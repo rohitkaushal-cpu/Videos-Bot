@@ -66,6 +66,8 @@ async def main():
         else:
             frames = list(range(int(math.ceil(end * FPS))))
             out = HERE / "renders" / "frames"
+            for f in out.glob("*.jpg"):          # workers skip existing frames: a full render must start clean
+                f.unlink()
         out.mkdir(parents=True, exist_ok=True)
         # contiguous blocks, never interleaved: each browser rasterises text slightly differently, so alternating
         # workers frame by frame makes text shimmer. One worker per block keeps consecutive frames identical in raster.

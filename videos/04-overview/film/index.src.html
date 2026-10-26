@@ -24,7 +24,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 .tl .w{display:inline-block;margin-right:.24em;will-change:transform,filter,opacity}
 .tl .w:last-child{margin-right:0}
 .vl{font-size:104px;line-height:1.06;font-weight:380}
-.fld{font-size:96px;left:0;width:1920px;text-align:center;font-weight:450}
+.fld{font-size:96px;left:0;width:1920px;text-align:center;font-weight:450;text-shadow:0 4px 30px rgba(2,20,12,.55)}
 .cap{font-size:58px;left:0;width:1920px;text-align:center;font-weight:420}
 .gt .w{background:linear-gradient(100deg,#0A5E3D 0%,#0E8754 45%,#22B572 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
 /* ui */
@@ -47,7 +47,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 .conn{position:absolute;fill:none;stroke:#F1FFF7;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .ntag{position:absolute;font-size:24px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:rgba(170,245,210,.7)}
 .rule{position:absolute;width:440px;height:150px;border-radius:24px;background:linear-gradient(170deg,#fff,#F2F5F3);box-shadow:0 26px 50px -26px rgba(8,58,38,.45);padding:26px 30px}
-.rule .k{font-family:JBM;font-size:19px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:600}
+.rule .k{font-family:JBM;font-size:21px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:600}
 .rule .v{font-size:31px;font-weight:600;margin-top:14px;white-space:nowrap;color:#24312C}
 .tile{position:absolute;width:520px;height:190px;border-radius:24px;background:linear-gradient(170deg,#fff,#F3F6F4);box-shadow:0 22px 44px -24px rgba(8,58,38,.4);padding:32px 36px}
 .tile .n{font-size:38px;font-weight:600;color:#24312C}.tile .p{font-size:28px;color:var(--mut);margin-top:14px}
@@ -55,7 +55,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 .row .t{width:130px;font-family:JBM;font-size:24px;color:#9AA39E}.row .m{width:360px;font-weight:600}.row .a{width:230px}.row .r{flex:1;color:var(--mut);font-size:28px;white-space:nowrap}
 .row .s{padding:10px 20px;border-radius:12px;font-weight:800;letter-spacing:.1em;font-size:22px;background:#EAF8F1;color:#0A6B47}
 #cursor{position:absolute;left:0;top:0;width:56px;height:56px;opacity:0;z-index:60}
-#pill{position:absolute;left:52px;top:996px;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 10px 30px -14px rgba(10,60,40,.35);font-size:19px;font-weight:600;opacity:0}
+#pill{position:absolute;left:52px;top:996px;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 10px 30px -14px rgba(10,60,40,.35);font-size:22px;font-weight:600;opacity:0}
 #pill b{width:11px;height:11px;border-radius:50%;background:#3ECF8E;display:block}
 </style></head>
 <body>
@@ -90,12 +90,9 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
         <div style="padding:22px 0;border-bottom:1px solid #E7ECE9;font-size:26px;font-weight:600">Studio Ivy · ops agent</div>
         <div style="padding:22px 0;border-bottom:1px solid #E7ECE9;font-size:26px;color:#9AA39E">Support agent</div>
         <div style="padding:22px 0;border-bottom:1px solid #E7ECE9;font-size:26px;color:#9AA39E">Research agent</div>
-        <div style="margin-top:330px;font-size:22px;letter-spacing:.07em;text-transform:uppercase;color:#9AA39E;font-weight:600">Activity</div>
-        <div style="padding:20px 0;border-bottom:1px solid #E7ECE9;font-size:24px;color:#6B7772;display:flex;justify-content:space-between"><span>Agent created</span><span class="mono" style="font-size:20px">09:00</span></div>
-        <div style="padding:20px 0;border-bottom:1px solid #E7ECE9;font-size:24px;color:#6B7772;display:flex;justify-content:space-between"><span>Owner verified</span><span class="mono" style="font-size:20px">09:00</span></div>
       </div>
     </div>
-    <div id="acard" class="card" style="left:600px;top:240px;width:900px;height:420px">
+    <div id="acard" class="card" style="left:600px;top:240px;width:900px;height:390px">
       <div class="abs" style="left:48px;top:44px;display:flex;align-items:center;gap:24px">
         <div id="aav" style="width:84px;height:84px;border-radius:22px;background:#E4F7EE;display:grid;place-items:center"><svg width="50" height="50" viewBox="0 0 560 540"><use href="#mark"/></svg></div>
         <div id="aname"><div style="font-size:42px;font-weight:700">Studio Ivy · ops agent</div><div style="font-size:26px;color:#9AA39E;margin-top:4px">Agent</div></div>
@@ -249,14 +246,14 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
   <img id="logo" class="abs" src="../../../brand/logos/abstraxn-logo-dark.svg" style="left:660px;top:430px;width:600px;opacity:0">
 </div>
 
-<!-- SC13 48-53.4: one stack, isometric -->
+<!-- SC13 48-53.4: one stack, near-frontal 3D (layers float at different depths; text stays horizontal and readable) -->
 <div id="sc13" class="scene light">
   <div class="stage3d"><div id="p13" class="plane">
-    <div id="iso" class="abs" style="left:770px;top:140px;width:1040px;height:800px;transform-style:preserve-3d">
-      <div id="lA" class="card" style="left:0;top:0;width:1040px;height:220px"><div class="abs lbl" style="left:44px;top:36px">Agent layer</div><div class="abs" style="left:44px;top:96px;display:flex;gap:14px"><span class="ch">Agent Interface</span><span class="ch">Identity</span><span class="ch">Discovery</span></div></div>
-      <div id="lK" class="abs" style="left:150px;top:290px;width:860px;height:130px;border-radius:65px;background:linear-gradient(110deg,#B8FFE0,#5BE3A6 45%,#1E9E66);box-shadow:0 30px 70px -30px rgba(8,58,38,.6);display:flex;align-items:center;gap:20px;padding-left:70px;font-size:42px;font-weight:700;color:#06301F"><svg width="50" height="50" viewBox="0 0 560 540"><use href="#mark"/></svg>Know Your Intent<span id="kAllow" style="margin-left:auto;margin-right:34px;padding:10px 18px;border-radius:12px;background:#fff;color:#0A6B47;font-size:24px;letter-spacing:.1em;opacity:0">ALLOW</span></div>
-      <div id="lS" class="card" style="left:0;top:490px;width:1040px;height:220px"><div class="abs lbl" style="left:44px;top:36px">Settlement layer</div><div class="abs" style="left:44px;top:96px;display:flex;gap:12px;flex-wrap:nowrap"><span class="ch">Payments (x402)</span><span class="ch">Embedded Wallets</span><span class="ch">Bundler</span><span class="ch">Paymaster</span><span class="ch">Relayer</span></div></div>
-      <div id="sdot" class="abs" style="left:742px;top:-90px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E6FFF3,#3ECF8E 55%,#0E8754);box-shadow:0 0 0 14px rgba(114,227,173,.25),0 0 40px rgba(62,207,142,.8);opacity:0"></div>
+    <div id="iso" class="abs" style="left:790px;top:180px;width:1040px;height:800px;transform-style:preserve-3d">
+      <div id="lA" class="card" style="left:0;top:0;width:1040px;height:200px"><div class="abs lbl" style="left:44px;top:34px;font-size:22px;color:#4E5B55">Agent layer</div><div class="abs" style="left:44px;top:94px;display:flex;gap:14px"><span class="ch">Agent Interface</span><span class="ch">Identity</span><span class="ch">Discovery</span></div></div>
+      <div id="lK" class="abs" style="left:90px;top:250px;width:860px;height:130px;border-radius:65px;background:linear-gradient(110deg,#B8FFE0,#5BE3A6 45%,#1E9E66);box-shadow:0 30px 70px -30px rgba(8,58,38,.6);display:flex;align-items:center;gap:22px;padding-left:104px;font-size:42px;font-weight:700;color:#06301F"><svg width="50" height="50" viewBox="0 0 560 540"><use href="#mark"/></svg>Know Your Intent<span id="kAllow" style="margin-left:auto;margin-right:34px;padding:10px 18px;border-radius:12px;background:#fff;color:#0A6B47;font-size:24px;letter-spacing:.1em;opacity:0">ALLOW</span></div>
+      <div id="lS" class="card" style="left:0;top:430px;width:1040px;height:276px"><div class="abs lbl" style="left:44px;top:34px;font-size:22px;color:#4E5B55">Settlement layer</div><div class="abs" style="left:44px;top:94px;right:44px;display:flex;gap:14px;flex-wrap:wrap;row-gap:14px"><span class="ch">Payments (x402)</span><span class="ch">Embedded Wallets</span><span class="ch">Bundler</span><span class="ch">Paymaster</span><span class="ch">Relayer</span></div></div>
+      <div id="sdot" class="abs" style="left:682px;top:-90px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E6FFF3,#3ECF8E 55%,#0E8754);box-shadow:0 0 0 14px rgba(114,227,173,.25),0 0 40px rgba(62,207,142,.8);opacity:0"></div>
     </div>
   </div></div>
 </div>
@@ -278,7 +275,13 @@ const st = (el, o) => { const c = el._c || (el._c = {}); for (const k in o) { co
 const setA = (el, k, v) => { const c = el._a || (el._a = {}); v = String(v); if (c[k] !== v) { c[k] = v; el.setAttribute(k, v); } };
 const setH = (el, v) => { if (el._h !== v) { el._h = v; el.innerHTML = v; } };
 const win = (t, a, b, f = .4) => Math.min(oE(p(t, a, a + f)), 1 - io(p(t, b - f, b)));
-window.END = 60.0;
+// Scene 8 ("Checked first.") was too fast (6 nodes, 0.44 s apart). Film time stretches engine 26.0-29.15 by K,
+// so nodes land ~0.75 s apart like scene 10; everything after moves SHIFT s later. All animation code stays in engine time.
+const STR_A = 26.0, STR_B = 29.15, SHIFT = 2.2, K = (STR_B - STR_A + SHIFT) / (STR_B - STR_A);
+const ENG = T => T <= STR_A ? T : T <= STR_B + SHIFT ? STR_A + (T - STR_A) / K : T - SHIFT;
+const FILM = t => t <= STR_A ? t : t <= STR_B ? STR_A + (t - STR_A) * K : t + SHIFT;
+window.FILM = FILM;
+window.END = 60.0 + SHIFT;
 document.fonts.load('400 20px JBM'); document.fonts.load('700 20px JBM'); document.fonts.load('400 40px Figtree'); document.fonts.load('700 40px Figtree');
 
 /* 3D camera: keys [t, {x,y,z,rx,ry,rz,s}], eased; plus a breathing push over each hold (Joule's camera never sits still) */
@@ -336,7 +339,7 @@ const TEXTS = [
   {s: 14, L: 'f', y: 608, t0: 54.6, t1: 57.0, txt: 'You keep the last word.', size: 84, col: 'w'},
   {s: 14, L: 'f', y: 640, t0: 57.45, t1: 60.0, txt: 'Build your agent · abstraxn.com', size: 34, w: 400, fill: 0, col: 'w'},
 ];
-window.TEXTS = TEXTS;
+window.TEXTS = TEXTS.map(T => ({...T, t0: +FILM(T.t0).toFixed(3), t1: +FILM(T.t1).toFixed(3)}));
 for (const T of TEXTS) {
   const el = document.createElement('div');
   const cls = {f: 'fld', v: 'vl gt', vd: 'vl', c: 'cap gt', g: 'vl'}[T.L];
@@ -428,7 +431,7 @@ const ROWS = [['09:02', 'Freight quotes', '0.03 USDC', 'Data service', 'ALLOW'],
   ['09:14', 'Papercraft Pro', '$49/month', 'Recurring, approved', 'APPROVED'], ['09:20', 'Papercraft', '$112.00', 'Studio supplies', 'ALLOW'], ['09:31', 'Northline Supply', '$96.20', 'Studio supplies', 'ALLOW']];
 ROWS.forEach((r, i) => { const d = document.createElement('div'); d.className = 'row'; d.style.top = i * 118 + 'px';
   d.innerHTML = `<span class="t">${r[0]}</span><span class="m">${r[1]}</span><span class="a">${r[2]}</span><span class="r">${r[3]}</span><span class="s">${r[4]}</span>`; $('rows').appendChild(d); });
-document.querySelectorAll('.ch').forEach(c => c.style.cssText = 'display:inline-flex;align-items:center;height:60px;padding:0 22px;border-radius:999px;background:#EEF2F0;font-size:27px;font-weight:600;color:#33403B;white-space:nowrap');
+document.querySelectorAll('.ch').forEach(c => c.style.cssText = 'display:inline-flex;align-items:center;height:62px;padding:0 22px;border-radius:999px;background:#EEF2F0;font-size:28px;font-weight:600;color:#1F2A25;white-space:nowrap');
 const TYPED = 'Restock studio supplies every Monday. Up to $200 an order, only from Northline or Papercraft. Paid data services under $1 are fine. Ask me before anything recurring.';
 const SEARCH = 'freight quote, 40 kg to Rotterdam';
 window.UI_TEXT = {TYPED, SEARCH, RULES, TILES, ROWS};
@@ -455,9 +458,10 @@ function drawDots(t) {
 
 /* ---------------- render ---------------- */
 const ORDER = ['sc1', 'sc2', 'sc3', 'sc6', 'sc7', 'sc8', 'sc9', 'sc10', 'sc11', 'sc12', 'scD', 'sc13'];
-const SC = {sc1: [0, 3.15], sc2: [3.0, 6.15], sc3: [5.95, 16.1], sc6: [15.95, 22.15], sc7: [22.0, 26.15], sc8: [26.0, 29.15], sc9: [29.0, 32.15], sc10: [32.0, 37.15], sc11: [37.0, 40.15], sc12: [40.0, 45.85], scD: [45.25, 60.5], sc13: [47.95, 53.6]};
-window.LIGHT_AT = t => (t > 6.4 && t < 13.1) || (t > 16.1 && t < 22) || (t > 22.3 && t < 26) || (t > 29.3 && t < 32) || (t > 37.3 && t < 40) || (t > 40.3 && t < 45.1) || (t > 48.3 && t < 53.2);
-window.render = async (t) => {
+const SC = {sc1: [0, 3.15], sc2: [3.0, 6.15], sc3: [5.95, 16.1], sc6: [15.95, 22.15], sc7: [22.0, 26.15], sc8: [26.0, 29.15], sc9: [29.0, 32.15], sc10: [32.0, 37.15], sc11: [37.0, 40.15], sc12: [40.0, 45.3], scD: [45.25, 60.5], sc13: [47.95, 53.6]};
+const LIGHT_E = t => (t > 6.4 && t < 13.1) || (t > 16.1 && t < 22) || (t > 22.3 && t < 26) || (t > 29.3 && t < 32) || (t > 37.3 && t < 40) || (t > 40.3 && t < 45.1) || (t > 48.3 && t < 53.2);
+window.LIGHT_AT = T => LIGHT_E(ENG(T));
+const renderCore = async (t) => {
   // each scene fades in over the previous one, which holds full until covered: no dips to black or grey between scenes
   ORDER.forEach((id, n) => { const [a, b0] = SC[id], nx = ORDER[n + 1], b = nx ? Math.max(b0, SC[nx][0] + .3) : b0;
     st($(id), {opacity: t < a || t > b ? 0 : oE(p(t, a, a + .06)), display: t < a - .1 || t > b + .1 ? 'none' : 'block', zIndex: n + 1}); });
@@ -466,7 +470,7 @@ window.render = async (t) => {
   /* SC1: tiles pop in on a diagonal stagger, field drifts, then dims for the line */
   [...$('tiles').children].forEach(s => { const k = oE(p(t, .05 + s._d, .75 + s._d)); st(s, {opacity: k * (s._flip ? .95 : .8), transform: `translateY(${(1 - k) * 60}px) rotate(${(1 - k) * -24}deg) scale(${(s._flip ? 1 : -1) * lerp(.6, 1, k)},${lerp(.6, 1, k)})`}); });
   st($('tiles'), {transform: `translate(${-40 * oQ(p(t, 0, 3.2))}px,${-20 * oQ(p(t, 0, 3.2))}px) scale(${1 + .08 * oQ(p(t, 0, 3.2))})`});
-  st($('sc1dim'), {opacity: oE(p(t, 1.0, 1.5))});
+  st($('sc1dim'), {opacity: .9 * oE(p(t, 1.0, 1.5))});
 
   /* SC2: dots, then zoom through into the light */
   if (t > 2.9 && t < 6.3) { const m3 = oE(p(t, 3.0, 3.4)) * (1 - p(t, 3.6, 4.3)); st($('mk3'), {opacity: m3, transform: `scale(${lerp(.85, 1.25, p(t, 3.0, 4.3))})`}); drawDots(t); st($('dots'), {transform: `scale(${1 + 6 * Math.pow(p(t, 5.3, 6.1), 3)})`, opacity: 1 - p(t, 5.9, 6.15)}); }
@@ -483,7 +487,7 @@ window.render = async (t) => {
     st($('wbtn'), {transform: `scale(${t > 7.1 && t < 7.25 ? .95 : 1})`});
     st($('wface'), {opacity: win(t, 7.3, 8.65, .2)}); setA($('wring'), 'stroke-dashoffset', 270 * (1 - io(p(t, 7.45, 8.3))));
     { const r = oE(p(t, 8.6, 9.1)); st($('wready'), {opacity: r, transform: `translateY(${(1 - r) * 16}px)`}); }
-    st($('acard'), {height: lerp(420, 640, io(p(t, 10.1, 10.6))) + 'px'});
+    st($('acard'), {height: lerp(390, 640, io(p(t, 10.1, 10.6))) + 'px'});
     { const k = oE(p(t, 10.45, 10.95)); st($('wid'), {opacity: k}); const b = oE(p(t, 10.85, 11.3)); st($('wbadge'), {opacity: b, transform: `scale(${lerp(1.7, 1, b)}) rotate(${lerp(-9, 0, b)}deg)`}); }
     const fr = win(t, 13.05, 16.05, .35); st($('frz'), {opacity: fr}); st($('sc3'), {filter: fr > 0 ? `grayscale(${fr})` : 'none'});
   }
@@ -572,41 +576,35 @@ window.render = async (t) => {
   /* dark field: Held (mark flies in, then zoom through), end (mark small, lock-up) */
   if (t > 45.2) {
     let x, y, s, r, o;
-    if (t < 50) { const f = oE(p(t, 45.35, 46.6)); x = lerp(-700, -420, f); y = lerp(1100, 470, f); s = lerp(.5, 1, f) * (1 + (t < 48.3 ? 7 * Math.pow(p(t, 47.5, 48.15), 3) : 0)); r = lerp(-50, -10, f); o = 1; }
-    else { const f = oE(p(t, 53.45, 54.8)); x = lerp(300, 1180, f); y = lerp(-200, -330, f); s = lerp(1.6, .55, f); r = lerp(-30, -8, f); o = .55; }
+    if (t < 50) { const f = oE(p(t, 45.35, 46.6)); x = lerp(-900, -700, f); y = lerp(1100, 560, f); s = lerp(.5, 1, f) * (1 + (t < 48.3 ? 7 * Math.pow(p(t, 47.5, 48.15), 3) : 0)); r = lerp(-50, -10, f); o = 1; }
+    else { const f = oE(p(t, 53.2, 54.6)); x = lerp(300, 1180, f); y = lerp(-200, -330, f); s = lerp(1.6, .55, f); r = lerp(-30, -8, f); o = .55 * oE(p(t, 53.2, 53.55)); }
     st($('mk1'), {opacity: o, transform: `translate(${x + 16 * Math.sin(t * .45)}px,${y + 12 * Math.cos(t * .37)}px) rotate(${r + 2 * Math.sin(t * .3)}deg) scale(${s})`});
     st($('mk2'), {transform: `translate(${(t < 50 ? 1520 : 120) + 40 * Math.sin(t * .22)}px,${(t < 50 ? -160 : 780) + 20 * Math.cos(t * .2)}px) rotate(${18 + t * 2}deg) scale(1.3)`});
-    const mk = oE(p(t, 53.6, 54.2)), mkOut = io(p(t, 56.85, 57.2)); st($('mklogo'), {opacity: mk * (1 - mkOut), transform: `scale(${lerp(.55, 1, mk)})`});
-    const lg = oE(p(t, 56.95, 57.6)); st($('logo'), {opacity: lg, transform: `translateY(${(1 - lg) * 20}px)`, filter: `blur(${(1 - lg) * 8}px)`});
+    const mk = oE(p(t, 53.3, 53.85)), mkOut = io(p(t, 56.85, 57.2)); st($('mklogo'), {opacity: mk * (1 - mkOut), transform: `scale(${lerp(.55, 1, mk)})`});
+    const lg = oE(p(t, 56.95, 57.6)); st($('logo'), {opacity: lg, transform: `translateY(${(1 - lg) * 20}px) scale(${1 + .05 * oQ(p(t, 57.3, 60))})`, filter: `blur(${(1 - lg) * 8}px)`});
   }
 
   /* SC13: isometric stack; seed pull-out from the KYI gate; dot falls through; collapse */
   if (t > 47.9 && t < 53.7) {
-    view($('p13'), [[48.0, {x: -600, y: 140, z: 1300, rx: 0, ry: 0, rz: 0}], [49.05, {x: -20, y: 30, z: 200, rx: 44, ry: 0, rz: -24}, 'o'], [52.85, {x: -20, y: 30, z: 200, rx: 44, ry: 0, rz: -24}],
-      [53.5, {x: 0, y: -100, z: -1400, rx: 46, ry: 0, rz: -26}]], t, [[49.05, 52.85, .025]]);
-    ['lA', 'lK', 'lS'].forEach((id, i) => { const k = i === 1 ? 1 : oE(p(t, 48.45 + i * .1, 48.95 + i * .1)); st($(id), {opacity: k, transform: `translateZ(${(1 - i) * 90 * k}px)`}); });
-    let dy; if (t < 50.6) dy = lerp(-90, 330, io(p(t, 49.7, 50.6))); else if (t < 51.3) dy = 330; else dy = lerp(330, 560, io(p(t, 51.3, 52.0)));
+    view($('p13'), [[48.0, {x: -600, y: 140, z: 1300, rx: 0, ry: 0, rz: 0}], [49.05, {x: -70, y: 0, z: 0, rx: 14, ry: -12, rz: 0}, 'o'], [52.85, {x: -80, y: -10, z: 30, rx: 13, ry: -14, rz: 0}],
+      [53.5, {x: 0, y: -100, z: -1400, rx: 16, ry: -14, rz: 0}]], t, [[49.05, 52.85, .025]]);
+    ['lA', 'lK', 'lS'].forEach((id, i) => { const k = i === 1 ? 1 : oE(p(t, 48.45 + i * .1, 48.95 + i * .1)); st($(id), {opacity: k, transform: `translateZ(${(1 - i) * 120 * k}px)`}); });
+    let dy; if (t < 50.6) dy = lerp(-90, 291, io(p(t, 49.7, 50.6))); else if (t < 51.3) dy = 291; else dy = lerp(291, 470, io(p(t, 51.3, 52.0)));
     st($('sdot'), {opacity: win(t, 49.6, 53.0, .25), top: dy + 'px'});
     st($('kAllow'), {opacity: oE(p(t, 50.75, 51.05))});
     st($('lK'), {boxShadow: t > 50.6 && t < 51.4 ? '0 0 0 14px rgba(114,227,173,.35),0 30px 70px -30px rgba(8,58,38,.6)' : '0 30px 70px -30px rgba(8,58,38,.6)'});
     document.querySelectorAll('#lA .ch').forEach((c, i) => st(c, {background: t > 49.9 + i * .1 && t < 50.6 ? '#DDF5E9' : '#EEF2F0'}));
-    document.querySelectorAll('#lS .ch').forEach((c, i) => st(c, {background: t > 51.75 + i * .08 ? '#DDF5E9' : '#EEF2F0'}));
+    document.querySelectorAll('#lS .ch').forEach((c, i) => st(c, {background: t > 51.75 + i * .22 ? '#DDF5E9' : '#EEF2F0'}));
   }
 
-  st($('pill'), {opacity: LIGHT_AT(t) ? 1 : 0});
+  st($('pill'), {opacity: LIGHT_E(t) ? 1 : 0});
   drawText(t);
   drawCursor(t);
 };
 
-window.CUES = [
-  [0.1, 'start', -18], [1.2, 'sweep', -24], [2.95, 'whoosh', -22], [5.4, 'whoosh_cine', -18], [7.12, 'click', -14], [8.55, 'confirm', -18], [10.9, 'pop', -16],
-  [18.6, 'click', -14], [19.4, 'pop', -24], [20.6, 'click', -14], [21.15, 'chime', -18], [24.25, 'click', -16],
-  [26.15, 'sweep', -24], [26.6, 'click_tone', -26], [27.4, 'click_tone', -26], [27.85, 'click_tone', -26], [28.25, 'approve', -16],
-  [29.3, 'pop', -18], [30.45, 'pop', -22], [32.9, 'click_tone', -26], [33.65, 'click_tone', -26], [34.4, 'click_tone', -26], [35.15, 'confirm', -16],
-  [38.7, 'click', -14], [38.9, 'approve', -18], [42.4, 'deny_tone', -14], [43.7, 'chime', -16],
-  [45.4, 'whoosh_cine', -18], [47.6, 'whoosh', -20], [50.75, 'approve', -18], [53.3, 'whoosh_cine', -18],
-];
-window.MUSIC = {cuts: [[13.1, 14.7], [42.4, 48.05]]};
+// sound cues live in music/sfx.py (timed to the p(t, a, b) windows above)
+window.MUSIC = {cuts: [[13.1, 14.7], [42.4, 48.05]].map(([a, b]) => [FILM(a), FILM(b)])};
+window.render = T => renderCore(ENG(T));
 window.render(0);
 </script>
 </body></html>

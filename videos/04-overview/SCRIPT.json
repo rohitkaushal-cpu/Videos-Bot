@@ -1,29 +1,259 @@
 {
-  "_source": "Abstraxn Brand Film Script (Corrected), 16 Oct 2026, Option 1: One workflow, every layer. Rohit picked Option 1 on 2026-10-26.",
-  "_change": "Rohit approved adding 'Paid data services under $1 are fine.' to the Scene 6 sentence and a 'Data services under $1' rule card, so the Scene 7-8 freight-quote ALLOW is consistent with the rules.",
-  "end": 60.0,
-  "scenes": [
-    {"n": 1,  "start": 0,  "end": 3,  "text": ["Agents do the work."]},
-    {"n": 2,  "start": 3,  "end": 6,  "text": ["They pay for it, too."]},
-    {"n": 3,  "start": 6,  "end": 10, "text": ["Give it a wallet.", "One tap."], "ui": ["Studio Ivy · ops agent", "Wallet ready", "No seed phrase"]},
-    {"n": 4,  "start": 10, "end": 13, "text": ["And an identity it can prove."], "ui": ["ivy-ops.agent", "Studio Ivy", "ERC-8004"]},
-    {"n": 5,  "start": 13, "end": 16, "text": ["It can pay now.", "For what, exactly?"]},
-    {"n": 6,  "start": 16, "end": 22, "text": ["Say what's allowed.", "Once. In plain English."], "ui": ["≤ $200 per order", "Northline, Papercraft", "Data services under $1", "Recurring: ask first", "New payout address: hold", "Mondays", "Confirm & seal", "KYI mandate · sealed"]},
-    {"n": 7,  "start": 22, "end": 26, "text": ["Finds what it needs."], "ui": ["Freight quotes", "0.03 USDC per call"]},
-    {"n": 8,  "start": 26, "end": 29, "text": ["Checked first."], "ui": ["Know Your Intent", "Amount", "Merchant", "Schedule", "ALLOW"]},
-    {"n": 9,  "start": 29, "end": 32, "text": ["Pays per call. In cents."], "ui": ["Paid 0.03 USDC via x402", "Quote received"]},
-    {"n": 10, "start": 32, "end": 37, "text": ["Settled on-chain.", "No gas to manage."], "ui": ["Bundler", "Paymaster", "Relayer", "Confirmed"]},
-    {"n": 11, "start": 37, "end": 40, "text": ["It asks when it should."], "ui": ["Papercraft Pro", "$49/month", "Recurring", "Approve"]},
-    {"n": 12, "start": 40, "end": 48, "text": ["Held.", "Before a cent moved."], "ui": ["Northline Supply", "$96.20", "Payment held · payout address changed 14 hours ago", "Signature verified"]},
-    {"n": 13, "start": 48, "end": 53, "text": ["Every payment.", "One checkpoint.", "One stack for the agent economy."], "ui": ["Agent layer", "Know Your Intent", "Settlement layer", "Payments (x402)", "Embedded Wallets"]},
-    {"n": 14, "start": 53, "end": 60, "text": ["Your agent spends.", "You keep the last word.", "Build your agent · abstraxn.com"]}
+ "_source": "Abstraxn Brand Film Script (Corrected), 16 Oct 2026, Option 1: One workflow, every layer. Rohit picked Option 1 on 2026-10-26.",
+ "_change": "Rohit approved adding 'Paid data services under $1 are fine.' to the Scene 6 sentence and a 'Data services under $1' rule card, so the Scene 7-8 freight-quote ALLOW is consistent with the rules.",
+ "end": 62.2,
+ "scenes": [
+  {
+   "n": 1,
+   "start": 0,
+   "end": 3,
+   "text": [
+    "Agents do the work."
+   ]
+  },
+  {
+   "n": 2,
+   "start": 3,
+   "end": 6,
+   "text": [
+    "They pay for it, too."
+   ]
+  },
+  {
+   "n": 3,
+   "start": 6,
+   "end": 10,
+   "text": [
+    "Give it a wallet.",
+    "One tap."
+   ],
+   "ui": [
+    "Studio Ivy · ops agent",
+    "Wallet ready",
+    "No seed phrase"
+   ]
+  },
+  {
+   "n": 4,
+   "start": 10,
+   "end": 13,
+   "text": [
+    "And an identity it can prove."
+   ],
+   "ui": [
+    "ivy-ops.agent",
+    "Studio Ivy",
+    "ERC-8004"
+   ]
+  },
+  {
+   "n": 5,
+   "start": 13,
+   "end": 16,
+   "text": [
+    "It can pay now.",
+    "For what, exactly?"
+   ]
+  },
+  {
+   "n": 6,
+   "start": 16,
+   "end": 22,
+   "text": [
+    "Say what's allowed.",
+    "Once. In plain English."
+   ],
+   "ui": [
+    "≤ $200 per order",
+    "Northline, Papercraft",
+    "Data services under $1",
+    "Recurring: ask first",
+    "New payout address: hold",
+    "Mondays",
+    "Confirm & seal",
+    "KYI mandate · sealed"
+   ]
+  },
+  {
+   "n": 7,
+   "start": 22,
+   "end": 26,
+   "text": [
+    "Finds what it needs."
+   ],
+   "ui": [
+    "Freight quotes",
+    "0.03 USDC per call"
+   ]
+  },
+  {
+   "n": 8,
+   "start": 26,
+   "end": 31.1,
+   "text": [
+    "Checked first."
+   ],
+   "ui": [
+    "Know Your Intent",
+    "Amount",
+    "Merchant",
+    "Schedule",
+    "ALLOW"
+   ]
+  },
+  {
+   "n": 9,
+   "start": 31.1,
+   "end": 34.2,
+   "text": [
+    "Pays per call. In cents."
+   ],
+   "ui": [
+    "Paid 0.03 USDC via x402",
+    "Quote received"
+   ]
+  },
+  {
+   "n": 10,
+   "start": 34.2,
+   "end": 39.2,
+   "text": [
+    "Settled on-chain.",
+    "No gas to manage."
+   ],
+   "ui": [
+    "Bundler",
+    "Paymaster",
+    "Relayer",
+    "Confirmed"
+   ]
+  },
+  {
+   "n": 11,
+   "start": 39.2,
+   "end": 42.2,
+   "text": [
+    "It asks when it should."
+   ],
+   "ui": [
+    "Papercraft Pro",
+    "$49/month",
+    "Recurring",
+    "Approve"
+   ]
+  },
+  {
+   "n": 12,
+   "start": 42.2,
+   "end": 50.2,
+   "text": [
+    "Held.",
+    "Before a cent moved."
+   ],
+   "ui": [
+    "Northline Supply",
+    "$96.20",
+    "Payment held · payout address changed 14 hours ago",
+    "Signature verified"
+   ]
+  },
+  {
+   "n": 13,
+   "start": 50.2,
+   "end": 55.2,
+   "text": [
+    "Every payment.",
+    "One checkpoint.",
+    "One stack for the agent economy."
+   ],
+   "ui": [
+    "Agent layer",
+    "Know Your Intent",
+    "Settlement layer",
+    "Payments (x402)",
+    "Embedded Wallets"
+   ]
+  },
+  {
+   "n": 14,
+   "start": 55.2,
+   "end": 62.2,
+   "text": [
+    "Your agent spends.",
+    "You keep the last word.",
+    "Build your agent · abstraxn.com"
+   ]
+  }
+ ],
+ "typed_sentence": "Restock studio supplies every Monday. Up to $200 an order, only from Northline or Papercraft. Paid data services under $1 are fine. Ask me before anything recurring.",
+ "persistent_label": {
+  "text": "Studio Ivy · ops agent",
+  "from": 6.6
+ },
+ "allowed_black": [
+  [
+   0,
+   0.5
+  ]
+ ],
+ "allowed_holds": [
+  [
+   45.4,
+   47.4
+  ]
+ ],
+ "smooth_motion_windows": [
+  [
+   12.0,
+   12.8
   ],
-  "typed_sentence": "Restock studio supplies every Monday. Up to $200 an order, only from Northline or Papercraft. Paid data services under $1 are fine. Ask me before anything recurring.",
-  "persistent_label": {"text": "Studio Ivy · ops agent", "from": 6.6},
-  "allowed_black": [[0, 0.5]],
-  "allowed_holds": [[43.2, 45.2]],
-  "smooth_motion_windows": [[12.0, 12.8], [21.65, 22.0], [39.2, 40.0], [44.1, 45.1], [52.1, 52.7], [30.9, 31.6]],
-  "music_cuts": [[13.1, 14.7], [42.4, 48.05]],
-  "brand": {"fonts": ["Figtree", "JBM"], "colors": ["#72E3AD", "#0A6B47", "#171717", "#E8705F"]},
-  "to_confirm_with_abstraxn": ["Payout-address hold (Scene 12)", "Recurring approval on phone (Scene 11)", "Bundler, Paymaster, Relayer labels (Scene 10)"]
+  [
+   21.65,
+   22.0
+  ],
+  [
+   41.4,
+   42.2
+  ],
+  [
+   46.3,
+   47.3
+  ],
+  [
+   54.3,
+   54.9
+  ],
+  [
+   33.1,
+   33.8
+  ]
+ ],
+ "music_cuts": [
+  [
+   13.1,
+   14.7
+  ],
+  [
+   44.6,
+   50.25
+  ]
+ ],
+ "brand": {
+  "fonts": [
+   "Figtree",
+   "JBM"
+  ],
+  "colors": [
+   "#72E3AD",
+   "#0A6B47",
+   "#171717",
+   "#E8705F"
+  ]
+ },
+ "to_confirm_with_abstraxn": [
+  "Payout-address hold (Scene 12)",
+  "Recurring approval on phone (Scene 11)",
+  "Bundler, Paymaster, Relayer labels (Scene 10)"
+ ],
+ "_timing": "2026-10-26: Rohit asked to slow scene 8 ('Checked first.'); film is 62.2 s, scene 8 stretched x1.70, later scenes +2.2 s."
 }

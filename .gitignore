@@ -43,3 +43,7 @@ references/*/beats/
 references/*/*.vtt
 videos/*/renders/qa/
 videos/*/renders/*.mp4
+audio_lib/
+videos/*/music/*.wav
+references/*/a22.wav
+references/*/zoom/*.wav

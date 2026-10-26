@@ -1,0 +1,10 @@
+{
+ "name": "Abstraxn Core Agent Infra thumbnails",
+ "id": "abx-core-agent-infra-thumbs",
+ "api": "1.0.0",
+ "main": "code.js",
+ "editorType": [
+  "figma"
+ ],
+ "documentAccess": "dynamic-page"
+}
