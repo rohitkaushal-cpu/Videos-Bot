@@ -36,3 +36,10 @@ videos/*/audio/dialogue.wav
 videos/03-cowork-v8/src/
 videos/03-cowork-v8/audio/*.wav
 videos/03-cowork-v8/renders/
+references/*/video.mp4
+references/*/a16k.wav
+references/*/sheet/
+references/*/beats/
+references/*/*.vtt
+videos/*/renders/qa/
+videos/*/renders/*.mp4
