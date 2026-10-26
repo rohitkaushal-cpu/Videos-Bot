@@ -108,7 +108,7 @@ async def page_tests(film, spec):
             for i in range(len(ls)):
                 for j in range(i + 1, len(ls)):
                     a, c = ls[i], ls[j]
-                    if a["x0"] < c["x1"] and c["x0"] < a["x1"] and a["y0"] < c["y1"] - 8 and c["y0"] < a["y1"] - 8:
+                    if a["x0"] < c["x1"] and c["x0"] < a["x1"] and a["y0"] < c["y1"] - 14 and c["y0"] < a["y1"] - 14:   # 14 px: gradient text carries padding below the glyphs
                         overlap_bad.append(f"{t:.2f}s '{a['txt']}' overlaps '{c['txt']}'")
             for L in info["lines"]:
                 for bx in info["boxes"]:

@@ -13,7 +13,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 #light{background:linear-gradient(118deg,#F4FBF7 0%,#DFF6EA 30%,#ABE9CB 62%,#5FD39F 100%);z-index:2}
 #fog{position:absolute;inset:-200px}
 .scene{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;opacity:0;will-change:transform,opacity}
-#dark{background:radial-gradient(ellipse 95% 85% at 18% 112%,#0E5A3B 0%,#06291B 42%,#020A06 82%)}
+#dark{background:radial-gradient(ellipse 100% 90% at 20% 110%,#16945F 0%,#0B5236 34%,#063321 62%,#03200F 100%)}
 #dots{position:absolute;inset:0}
 .mono{font-family:JBM,monospace}
 /* text lines */
@@ -67,6 +67,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 #hud{position:absolute;left:120px;top:52px;z-index:5;display:flex;gap:10px;opacity:0}
 #hud span{padding:8px 16px;border-radius:999px;font-size:18px;font-weight:600;background:rgba(255,255,255,.55);color:#5E6B64;border:1px solid rgba(255,255,255,.7)}
 #hud span.on{background:#fff;color:#0A6B47;border-color:#72E3AD;box-shadow:0 10px 26px -14px rgba(8,58,38,.45)}
+.pane{position:absolute;background:linear-gradient(140deg,rgba(255,255,255,.5) 0%,rgba(110,224,170,.7) 45%,rgba(16,140,90,.6) 100%);filter:blur(30px);transform-origin:50% 50%}
 #pill b{width:12px;height:12px;border-radius:50%;background:var(--g);display:block}
 </style></head>
 <body>
@@ -81,7 +82,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
     <div id="acard" class="card" style="left:1020px;top:250px;width:660px;height:300px">
       <div class="abs" style="left:34px;top:30px;display:flex;align-items:center;gap:16px">
         <div style="width:52px;height:52px;border-radius:14px;background:var(--gw);display:grid;place-items:center"><svg width="30" height="30" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg></div>
-        <div><div style="font-size:28px;font-weight:600">Studio Ivy · ops agent</div><div style="font-size:19px;color:var(--sub);margin-top:2px">Agent</div></div>
+        <div id="a_name"><div style="font-size:28px;font-weight:600">Studio Ivy · ops agent</div><div style="font-size:19px;color:var(--sub);margin-top:2px">Agent</div></div>
       </div>
       <div class="abs" style="left:34px;right:34px;top:118px;height:1px;background:var(--bds)"></div>
       <!-- empty state -->
@@ -121,7 +122,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 
   <!-- S6: rules in plain English -->
   <div id="s6" class="scene">
-    <div class="win" data-url="dashboard.abstraxn.com/agents/ivy-ops" style="left:210px;top:150px;width:1500px;height:810px">
+    <div id="rwin" class="win" data-url="dashboard.abstraxn.com/agents/ivy-ops" style="left:210px;top:150px;width:1500px;height:810px">
       <div class="side"><i style="top:34px;background:none"><svg width="28" height="28" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg></i><i class="on" style="top:110px"></i><i style="top:166px"></i><i style="top:222px"></i></div>
       <div class="abs" style="left:116px;top:34px;font-size:24px;font-weight:600">Agent Interface</div>
       
@@ -191,7 +192,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 
   <!-- S11: ask on phone -->
   <div id="s11" class="scene">
-    <div class="abs" style="left:1060px;top:90px;width:440px;height:900px;border-radius:64px;background:#fff;border:1px solid var(--bd);box-shadow:0 60px 120px -40px rgba(10,60,40,.4)">
+    <div id="phone" class="abs" style="left:1060px;top:90px;width:440px;height:900px;border-radius:64px;background:#fff;border:1px solid var(--bd);box-shadow:0 60px 120px -40px rgba(10,60,40,.4)">
       <div class="abs" style="left:170px;top:22px;width:100px;height:28px;border-radius:14px;background:#111"></div>
       <div class="abs mono" style="left:40px;top:24px;font-size:18px">9:41</div>
       <div id="ph_card" class="abs" style="left:28px;right:28px;top:250px;border-radius:28px;border:1px solid var(--bd);background:#fff;padding:30px 28px 30px;box-shadow:0 20px 50px -24px rgba(10,60,40,.35)">
@@ -217,7 +218,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 
   <!-- S12: decision stream (hero) -->
   <div id="s12" class="scene">
-    <div class="win" data-url="dashboard.abstraxn.com/decisions" style="left:340px;top:170px;width:1240px;height:760px">
+    <div id="dwin" class="win" data-url="dashboard.abstraxn.com/decisions" style="left:340px;top:170px;width:1240px;height:760px">
       <div class="abs" style="left:40px;top:34px;display:flex;align-items:center;gap:14px"><b id="live" style="width:12px;height:12px;border-radius:50%;background:var(--g);display:block;will-change:opacity"></b><span style="font-size:24px;font-weight:600">Decisions</span></div>
       <div class="abs" style="left:0;right:0;top:100px;height:1px;background:var(--bds)"></div>
       <div id="rows" class="abs" style="left:0;top:101px;width:1240px;height:680px;overflow:hidden"></div>
@@ -260,15 +261,17 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
       <radialGradient id="bvol" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#46D795"/><stop offset=".45" stop-color="#16955F"/><stop offset="1" stop-color="#063D27"/></radialGradient>
       <radialGradient id="bspec" cx=".3" cy=".22" r=".35"><stop offset="0" stop-color="#E6FFF3" stop-opacity=".55"/><stop offset="1" stop-color="#E6FFF3" stop-opacity="0"/></radialGradient>
       <linearGradient id="brim" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9BF5CB" stop-opacity=".22"/><stop offset=".5" stop-color="#9BF5CB" stop-opacity="0"/></linearGradient>
-      <filter id="goo" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="goo" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/><feGaussianBlur stdDeviation="1.2"/></filter>
+      <filter id="rim" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="20"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 26 -11" result="shp"/><feMorphology in="shp" operator="erode" radius="4" result="inn"/><feComposite in="shp" in2="inn" operator="out" result="ring"/><feFlood flood-color="#C9FFE6"/><feComposite in2="ring" operator="in"/><feGaussianBlur stdDeviation="1.6" result="r1"/><feGaussianBlur in="r1" stdDeviation="9" result="r2"/><feMerge><feMergeNode in="r2"/><feMergeNode in="r1"/></feMerge></filter>
       <filter id="halo" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="70"/></filter>
     </defs>
     <path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="#2BCB86" opacity=".42" filter="url(#halo)"/>
     <path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="url(#bvol)" filter="url(#goo)"/>
     <path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="url(#brim)" filter="url(#goo)" style="mix-blend-mode:screen"/>
     <path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="url(#bspec)" filter="url(#goo)" style="mix-blend-mode:screen"/>
+    <path id="brimpath" d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="#fff" filter="url(#rim)" opacity=".85"/>
   </svg>
-  <svg id="blob2" class="abs" style="filter:blur(22px);left:0;top:0;opacity:0;overflow:visible;will-change:transform,opacity" width="1100" height="1060" viewBox="-80 -80 720 694">
+  <svg id="blob2" class="abs" style="filter:blur(34px);left:0;top:0;opacity:0;overflow:visible;will-change:transform,opacity" width="1100" height="1060" viewBox="-80 -80 720 694">
     <path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0Z" fill="url(#bvol)" filter="url(#goo)"/></svg>
   <div id="tiers_d" class="abs" style="left:560px;top:300px;width:800px;height:480px;opacity:0">
     <div class="abs tb" style="left:0;top:0;width:800px;height:120px;border-radius:20px;border:1.5px solid #3A3A3A;background:#141414"></div>
@@ -280,6 +283,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
   <div id="dtext"></div>
 </div>
 
+<div id="sweep" class="layer" style="z-index:3;opacity:0;pointer-events:none"></div>
 <svg id="cursor" viewBox="0 0 32 32"><path d="M6 3l20 12-9 2-4 9z" fill="#171717" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
 </div>
 
@@ -331,8 +335,8 @@ const TEXTS = [
   {s: 11, L: 'l', x: 120, y: 330, t0: 37.5, t1: 39.9, txt: 'It asks'},
   {s: 11, L: 'l', x: 120, y: 438, t0: 37.62, t1: 39.9, txt: 'when it'},
   {s: 11, L: 'l', x: 120, y: 546, t0: 37.74, t1: 39.9, txt: 'should.'},
-  {s: 12, L: 'd', y: 400, t0: 45.7, t1: 48.05, txt: 'Held.', size: 132, w: 380},
-  {s: 12, L: 'd', y: 572, t0: 46.6, t1: 48.05, txt: 'Before a cent moved.'},
+  {s: 12, L: 'd', y: 400, t0: 45.7, t1: 47.7, txt: 'Held.', size: 132, w: 380},
+  {s: 12, L: 'd', y: 572, t0: 46.35, t1: 47.7, txt: 'Before a cent moved.'},
   {s: 13, L: 'l', x: 120, y: 200, t0: 48.7, t1: 53.0, txt: 'Every'},
   {s: 13, L: 'l', x: 120, y: 308, t0: 48.82, t1: 53.0, txt: 'payment.'},
   {s: 13, L: 'l', x: 120, y: 446, t0: 49.7, t1: 53.0, txt: 'One'},
@@ -363,6 +367,7 @@ function drawText(t) {
     st(T.el, {display: vis ? 'block' : 'none'});
     if (!vis) continue;
     const dark = T.L === 'd';
+    { const z = oE(p(t, T.t0 - .1, T.t0 + 1.3)); st(T.el, dark ? {transformOrigin: '50% 50%', transform: `scale(${lerp(T.ws.length <= 2 ? 1.32 : 1.12, 1, z)})`} : {transformOrigin: '0% 50%', transform: `scale(${lerp(1.03, 1, z) * (1 + .035 * oE(p(t, T.t0 + .6, T.t1)))})`}); }
     const n = T.ws.length, ex = io(p(t, T.t1 - .38, T.t1));
     T.ws.forEach((w, i) => {
       const a = T.t0 + i * .075, k = oE(p(t, a, a + .75));
@@ -406,12 +411,22 @@ function drawCursor(t) {
 
 /* ---------------- camera ---------------- */
 // keys: [t, cx, cy, scale]; world point (cx,cy) sits at screen centre
-function cam(el, keys, t) {
+// br = [t0, t1, amount]: Joule's camera never sits still; holds breathe with a slow, continuous zoom
+// br: list of [t0, t1, amount, focusX, focusY] holds. Each hold pushes in by `amount` with an expo-out ease (Joule:
+// ~30-60 px of travel at the frame edge), zooming about the subject on screen, then eases back during the next move.
+function breath(br, t) {
+  for (const [t0, t1, amt, fx, fy] of br || []) {
+    if (t >= t0 && t <= t1 + .9) { const x = p(t, t0, t1); return [1 + amt * (1 - (1 - x) * (1 - x)) * (1 - io(p(t, t1, t1 + .9))), fx, fy]; }   // eases across the whole hold
+  }
+  return [1, 960, 540];
+}
+function cam(el, keys, t, br) {
   let i = 0; while (i < keys.length - 1 && keys[i + 1][0] <= t) i++;
   const A = keys[i], B = keys[Math.min(i + 1, keys.length - 1)];
   const k = B[0] > A[0] ? io(p(t, A[0], B[0])) : 0;
   const cx = lerp(A[1], B[1], k), cy = lerp(A[2], B[2], k), s = lerp(A[3], B[3], k);
-  st(el, {transform: `translate(${960 - cx * s}px,${540 - cy * s}px) scale(${s})`});
+  const [b, fx, fy] = breath(br, t);
+  st(el, {transform: `translate(${fx + b * (960 - cx * s - fx)}px,${fy + b * (540 - cy * s - fy)}px) scale(${s * b})`});
 }
 
 /* ---------------- dark dot grid ---------------- */
@@ -450,6 +465,16 @@ document.querySelectorAll('.win[data-url]').forEach(w => {
   w.parentNode.insertBefore(c, w); w.style.borderTopLeftRadius = w.style.borderTopRightRadius = '0';
   w._chrome = c;
 });
+/* ---------------- depth panes (Joule sets a translucent brand-colour pane behind its windows) ---------------- */
+const PANES = ['acard', 'rwin', 'disc', 'gate', 'spanel', 'phone', 'dwin'].map(id => {
+  const src = $(id), pane = document.createElement('div');
+  pane.className = 'pane';
+  const r = id === 'phone' ? 70 : 28, off = id === 'phone' ? 54 : 46;
+  st(pane, {left: (parseFloat(src.style.left) + off) + 'px', top: (parseFloat(src.style.top) + off) + 'px', width: src.style.width, height: src.style.height, borderRadius: r + 'px'});
+  src.parentNode.insertBefore(pane, src);
+  return [pane, src];
+});
+const syncPanes = () => PANES.forEach(([pane, src]) => st(pane, {opacity: (src.style.opacity === '' ? 1 : +src.style.opacity) * .9, transform: (src.style.transform || '') + ' scale(.94)', height: src.style.height}));
 /* ---------------- build dynamic UI ---------------- */
 const RULES = [['amount', '≤ $200 per order'], ['merchant', 'Northline, Papercraft'], ['category', 'Data services under $1'], ['schedule', 'Mondays'], ['commitment', 'Recurring: ask first'], ['payee · always on', 'New payout address: hold']];
 RULES.forEach(([k, v], i) => {
@@ -493,7 +518,12 @@ window.UI_TEXT = {TYPED, SEARCH, RULES, TILES, ROWS};
 
 window.render = async (t) => {
   /* layer mix: dark 0-6, light 6-45.4, dark 45.4-48.2, light 48.2-53.4, dark 53.4-60 */
-  const lightA = Math.min(oE(p(t, 5.75, 6.35)), 1 - io(p(t, 45.25, 45.6))) + oE(p(t, 48.0, 48.5)) * (1 - io(p(t, 53.15, 53.6)));
+  const lightA = Math.min(oE(p(t, 5.92, 6.3)), 1 - p(t, 45.86, 45.9)) + oE(p(t, 48.02, 48.38)) * (1 - p(t, 53.76, 53.8));
+  // light sweep: a soft diagonal edge wipes the UI to reveal the dark scene (Joule 0:27)
+  const sw = t > 45.0 && t < 45.95 ? io(p(t, 45.1, 45.85)) : t > 52.9 && t < 53.85 ? io(p(t, 53.0, 53.75)) : -1;
+  if (sw >= 0) { const X = lerp(125, -25, sw); st($('light'), {webkitMaskImage: `linear-gradient(118deg,#000 ${X - 18}%,rgba(0,0,0,0) ${X}%)`, maskImage: `linear-gradient(118deg,#000 ${X - 18}%,rgba(0,0,0,0) ${X}%)`});
+    st($('sweep'), {opacity: Math.sin(Math.PI * sw), background: `linear-gradient(118deg,rgba(255,255,255,0) ${X - 26}%,rgba(225,255,240,.75) ${X - 9}%,rgba(114,227,173,.35) ${X - 2}%,rgba(255,255,255,0) ${X + 6}%)`}); }
+  else { st($('light'), {webkitMaskImage: 'none', maskImage: 'none'}); st($('sweep'), {opacity: 0}); }
   st($('light'), {opacity: clamp(lightA)});
   st($('dark'), {opacity: 1});
   /* fog drift */
@@ -502,11 +532,17 @@ window.render = async (t) => {
   /* dark: dots, blob, end */
   drawDots(t);
   // glossy mark: large, partly off-frame, slow float (Joule's 3D star treatment)
-  const blobA = Math.max(win(t, .4, 6.0, .9) * .9, win(t, 45.3, 48.3, .5) * .95, win(t, 53.3, 60.5, .6) * .5);
-  // centred behind the words, slow float and turn; a small echo drifts in a corner
-  const [cx0, cy0, bs, br] = t < 7 ? [960, 560, 1.0, -8] : t < 50 ? [960, 520, 1.08, 14] : [960, 470, .62, -6];
-  st($('blob'), {transformOrigin: '542px 443px', opacity: blobA, transform: `translate(${cx0 - 542 + 18 * Math.sin(t * .45)}px,${cy0 - 443 + 12 * Math.cos(t * .37)}px) rotate(${br + 2.4 * Math.sin(t * .3)}deg) scale(${bs * (1 + .025 * Math.sin(t * .8))})`});
-  st($('blob2'), {transformOrigin: '542px 443px', opacity: blobA * .55, transform: `translate(${1560 - 542 + 20 * Math.sin(t * .3)}px,${(t < 50 ? 120 : 900) - 443 + 14 * Math.cos(t * .33)}px) rotate(${40 + t * 3}deg) scale(.3)`});
+  const blobA = Math.max(win(t, .15, 6.4, .3) * .92, win(t, 45.3, 48.45, .3) * .95, win(t, 53.3, 60.5, .6) * .5);
+  // the shape: flies in from a corner turning (0:27), pulls back with the words (0:13), then zooms through to open the app (0:58)
+  const ei = x => x * x * x;
+  let cx0, cy0, bs, br;
+  if (t < 7) { const f = oE(p(t, .15, 1.9)); cx0 = lerp(-260, 960, f); cy0 = lerp(1320, 560, f); bs = lerp(.4, 1, f); br = lerp(-70, -8, f); }
+  else if (t < 50) { const f = oE(p(t, 45.35, 46.6)); cx0 = lerp(-240, 960, f); cy0 = lerp(1260, 520, f); bs = lerp(.45, 1.08, f); br = lerp(-60, 14, f); }
+  else { const f = oE(p(t, 53.45, 54.7)); cx0 = lerp(960, 1420, f); cy0 = lerp(470, 300, f); bs = lerp(1.9, .82, f); br = lerp(-30, -6, f); }
+  const through = 1 + (t < 6.5 ? 7 * ei(p(t, 5.4, 6.12)) : 0) + (t > 47 && t < 48.6 ? 7 * ei(p(t, 47.5, 48.18)) : 0);   // grows to fill the frame
+  st($('blob'), {transformOrigin: '542px 443px', opacity: blobA, transform: `translate(${cx0 - 542 + 18 * Math.sin(t * .45)}px,${cy0 - 443 + 12 * Math.cos(t * .37)}px) rotate(${br + 2.4 * Math.sin(t * .3)}deg) scale(${bs * through * (1 + .025 * Math.sin(t * .8))})`});
+  // a big out-of-focus shape drifting close to camera (foreground depth)
+  st($('blob2'), {transformOrigin: '542px 443px', opacity: blobA * .5, transform: `translate(${(t < 50 ? 1700 : 260) - 542 + 60 * Math.sin(t * .22)}px,${(t < 50 ? -60 : 1060) - 443 + 30 * Math.cos(t * .2)}px) rotate(${30 + t * 2.5}deg) scale(1.9)`});
   st($('glow'), {opacity: t < 6.2 ? p(t, 1, 3) : 1});
   // tiers collapse into the mark
   const tc = p(t, 53.5, 54.6);
@@ -517,17 +553,20 @@ window.render = async (t) => {
   st($('logo'), {opacity: lg, transform: `translateY(${(1 - lg) * 20}px)`, filter: `blur(${(1 - lg) * 8}px)`});
 
   /* scene windows (light) */
-  const sc = {s34: win(t, 6.0, 15.95, .35), s6: win(t, 15.95, 22.15, .4), s710: win(t, 22.0, 37.15, .4), s11: win(t, 37.0, 40.15, .4), s12: win(t, 40.0, 45.5, .4), s13: win(t, 48.1, 53.5, .4)};
+  const sc = {s34: win(t, 6.0, 15.95, .35), s6: win(t, 15.95, 22.15, .4), s710: win(t, 22.0, 37.15, .4), s11: win(t, 37.0, 40.15, .4), s12: win(t, 40.0, 45.5, .4), s13: win(t, 47.95, 53.5, .3)};
   for (const k in sc) st($(k), {opacity: sc[k]});
-  st($('pill'), {opacity: (t < 47 ? win(t, 6.6, 45.35, .5) : win(t, 48.2, 53.35, .4)) * (1 - .7 * fr0(t))});
+  st($('pill'), {opacity: (t < 47 ? win(t, 6.6, 45.85, .25) : win(t, 48.2, 53.75, .25)) * (1 - .7 * fr0(t))});
 
   /* S3-S4 wallet + identity */
   if (sc.s34 > 0) {
-    cam($('s34'), [[6.0, 1097, 400, 1.55], [9.9, 1097, 400, 1.55], [10.4, 1097, 480, 1.55], [16.1, 1097, 480, 1.55]], t);
-    const ca = oE(p(t, 6.55, 7.0));
-    st($('acard'), {transform: `translateY(${(1 - ca) * 50}px)`, opacity: ca, height: lerp(300, 460, io(p(t, 10.1, 10.6))) + 'px'});
+    if (t < 6.95) { const z = lerp(4.4, 1.55, oE(p(t, 6.0, 6.95))); st($('s34'), {transform: `translate(${934 - 1080 * z}px,${394 - 306 * z}px) scale(${z})`}); }
+    else cam($('s34'), [[6.95, 1097, 400, 1.55], [9.9, 1097, 400, 1.55], [10.4, 1097, 480, 1.55], [16.1, 1097, 480, 1.55]], t, [[6.95, 9.9, .045, 1350, 470], [10.45, 16.0, .05, 1350, 520]]);
+    const ca = oE(p(t, 5.95, 6.2));
+    st($('acard'), {transform: `translateY(${(1 - ca) * 0}px)`, opacity: ca, height: lerp(300, 460, io(p(t, 10.1, 10.6))) + 'px'});
     st($('w_btn'), {transform: `scale(${t > 7.06 && t < 7.2 ? .95 : 1})`});
     st($('w_empty'), {opacity: 1 - p(t, 7.15, 7.35)});
+    { const nm = oE(p(t, 6.25, 6.6)); st($('a_name'), {opacity: nm, transform: `translateX(${(1 - nm) * 24}px)`}); }
+    [...$('w_empty').children].forEach((c, i) => { const q = oE(p(t, 6.45 + i * .12, 6.8 + i * .12)); st(c, {opacity: q, transform: `translateY(${(1 - q) * 14}px) scale(${i === 2 ? lerp(.85, 1, q) : 1})`}); });
     st($('w_face'), {opacity: win(t, 7.25, 8.6, .2)});
     setA($('w_ring'), 'stroke-dashoffset', 270 * (1 - io(p(t, 7.4, 8.3))));
     const wr = oE(p(t, 8.55, 9.1));
@@ -545,12 +584,12 @@ window.render = async (t) => {
 
   /* S6 rules */
   if (sc.s6 > 0) {
-    cam($('s6'), [[15.9, 1000, 600, 1.25], [16.5, 1000, 600, 1.5], [18.5, 1000, 600, 1.5], [19.0, 980, 560, 1.05], [22.2, 980, 560, 1.05]], t);
+    cam($('s6'), [[15.9, 1000, 590, 1.25], [16.5, 1000, 590, 1.45], [18.5, 1000, 590, 1.45], [19.0, 980, 560, 1.02], [22.2, 980, 560, 1.02]], t, [[19.0, 22.2, .06, 960, 600]]);
     const tp = p(t, 16.65, 18.45), n = Math.round(TYPED.length * tp);
     const caret = (t < 18.6 && Math.floor(t * 2.4) % 2 === 0) ? '<span style="color:#0A6B47">|</span>' : '';
     setH($('r_typed'), TYPED.slice(0, n) + caret);
     const sent = p(t, 18.68, 18.9);
-    st($('r_head'), {opacity: 1 - p(t, 16.4, 16.7)});
+    st($('r_head'), {opacity: 1 - p(t, 18.55, 18.75)});
     st($('r_typed'), {opacity: 1 - p(t, 18.66, 18.72)});
     st($('r_box'), {opacity: 1 - io(sent), transform: `translateY(${-io(sent) * 30}px)`, borderColor: t > 16.6 ? '#72E3AD' : '#D9E2DC', boxShadow: t > 16.6 ? '0 0 0 6px rgba(114,227,173,.22),0 18px 40px -18px rgba(8,58,38,.35)' : 'none'});
     st($('r_send'), {background: n === TYPED.length ? '#171717' : '#EDEEEC'});
@@ -571,11 +610,11 @@ window.render = async (t) => {
 
   /* S7-S10 continuous move */
   if (sc.s710 > 0) {
-    cam($('s710'), [[22.0, 232, 520, 1.25], [25.0, 232, 520, 1.25], [26.3, 1373, 540, 1.2], [29.0, 1373, 540, 1.2], [29.6, 1373, 620, 1.1], [31.6, 1373, 620, 1.1], [32.4, 1700, 1420, 1.0], [35.6, 1700, 1640, 1.0], [37.2, 1700, 1640, 1.0]], t);
+    cam($('s710'), [[22.0, 232, 520, 1.22], [25.0, 232, 520, 1.22], [26.3, 1373, 540, 1.17], [29.0, 1373, 540, 1.17], [29.6, 1373, 620, 1.08], [31.6, 1373, 620, 1.08], [32.4, 1700, 1440, .94], [35.6, 1700, 1640, .94], [37.2, 1700, 1640, .94]], t, [[22.0, 24.95, .06, 1340, 560], [26.3, 28.95, .06, 1270, 520], [29.6, 31.6, .05, 1270, 600], [35.6, 37.2, .035, 1290, 540]]);
     const sp = p(t, 22.35, 23.2), n = Math.round(SEARCH.length * sp);
     setH($('d_typed'), SEARCH.slice(0, n) + (t < 23.4 && Math.floor(t * 2.4) % 2 === 0 ? '<span style="color:#0A6B47">|</span>' : ''));
     [...$('d_tiles').children].forEach((d, i) => {
-      const k = oE(p(t, 23.3 + i * .1, 23.8 + i * .1));
+      const k = oE(p(t, 22.95 + i * .07, 23.4 + i * .07));
       const pick = i === 0 ? oE(p(t, 24.3, 24.7)) : 0, dim = i > 0 ? p(t, 24.4, 24.8) : 0;
       st(d, {opacity: k * (1 - .6 * dim) * 1, transform: `translateY(${(1 - k) * 24}px) scale(${1 + .03 * pick})`, borderColor: pick > 0 ? '#72E3AD' : '#E7E7E5', borderWidth: pick > 0 ? '2px' : '1px', background: pick > .5 ? '#F7FDFA' : '#fff'});
     });
@@ -618,7 +657,7 @@ window.render = async (t) => {
 
   /* S11 phone */
   if (sc.s11 > 0) {
-    cam($('s11'), [[37.0, 1029, 600, 1.3], [40.2, 1029, 600, 1.3]], t);
+    cam($('s11'), [[37.0, 1029, 600, 1.3], [40.2, 1029, 600, 1.3]], t, [[37.0, 40.2, .07, 1430, 560]]);
     const tap = p(t, 38.55, 38.95);
     st($('ph_tap'), {opacity: t > 38.5 && t < 39.0 ? Math.sin(Math.PI * tap) : 0, left: '273px', top: '532px', transform: `scale(${lerp(.4, 1.3, tap)})`});
     st($('ph_ok'), {background: t > 38.7 ? '#0A6B47' : '#171717'});
@@ -628,7 +667,7 @@ window.render = async (t) => {
 
   /* S12 decision stream */
   if (sc.s12 > 0) {
-    cam($('s12'), [[40.0, 960, 560, 1.1], [42.5, 960, 560, 1.1], [43.3, 1000, 880, 1.25], [45.5, 1000, 880, 1.25]], t);
+    cam($('s12'), [[40.0, 960, 560, 1.08], [42.5, 960, 560, 1.08], [43.3, 1000, 880, 1.25], [45.5, 1000, 880, 1.25]], t, [[40.0, 42.45, .05, 960, 560], [43.3, 45.5, .07, 960, 600]]);
     st($('live'), {opacity: .5 + .5 * Math.abs(Math.sin(t * 3))});
     [...$('rows').children].forEach((d, i) => {
       const a = 40.2 + i * .3, k = oE(p(t, a, a + .4));
@@ -652,12 +691,12 @@ window.render = async (t) => {
 
   /* S13 stack */
   if (sc.s13 > 0) {
-    cam($('s13'), [[48.1, 953, 505, 1.2], [53.5, 953, 505, 1.2]], t);
+    cam($('s13'), [[48.0, 1310, 505, 3.4], [49.05, 953, 505, 1.2], [53.5, 953, 505, 1.2]], t, [[49.05, 52.9, .06, 1300, 540]]);
     const col = io(p(t, 52.85, 53.6));
     st($('stack'), {transform: `translate(${-357 * col}px,${-141 * col}px) scale(${lerp(1, .12, col)})`, opacity: 1 - .85 * p(t, 53.2, 53.6)});
     ['t_agent', 't_gate', 't_settle'].forEach((id, i) => {
-      const k = oE(p(t, 48.3 + i * .18, 48.9 + i * .18));
-      st($(id), {opacity: k, transform: `translateY(${(1 - k) * 40}px)`});
+      const k = i === 1 ? 1 : oE(p(t, 48.45 + i * .1, 48.95 + i * .1));
+      st($(id), {opacity: k, transform: `translateY(${(1 - k) * 30}px)`});
     });
     // dot falls: agent (49.8-50.4) -> gate (50.6 pause) -> settlement (51.4-52.2)
     let dy;
@@ -677,6 +716,8 @@ window.render = async (t) => {
 
   { const h = $('hud'); st(h, {opacity: win(t, 22.15, 37.0, .4)}); const on = t < 25.7 ? 0 : t < 31.95 ? 1 : 2;
     [...h.children].forEach((c, i) => { const cls = i === on ? 'on' : ''; if (c.className !== cls) c.className = cls; }); }
+  syncPanes();
+  setA($('brimpath'), 'opacity', t > 53 ? .3 : .85);
   drawText(t);
   drawCursor(t);
 };
