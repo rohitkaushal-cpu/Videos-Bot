@@ -21,6 +21,8 @@
   "typed_sentence": "Restock studio supplies every Monday. Up to $200 an order, only from Northline or Papercraft. Paid data services under $1 are fine. Ask me before anything recurring.",
   "persistent_label": {"text": "Studio Ivy · ops agent", "from": 6.6},
   "allowed_black": [[0, 0.5]],
+  "allowed_holds": [[43.2, 45.2]],
+  "smooth_motion_windows": [[8.7, 9.4], [11.5, 12.8], [21.0, 22.0], [27.0, 28.6], [35.9, 36.9], [39.2, 40.0], [44.1, 45.1], [52.1, 52.7]],
   "music_cuts": [[13.1, 14.7], [42.4, 48.05]],
   "brand": {"fonts": ["Figtree", "JBM"], "colors": ["#72E3AD", "#0A6B47", "#171717", "#E8705F"]},
   "to_confirm_with_abstraxn": ["Payout-address hold (Scene 12)", "Recurring approval on phone (Scene 11)", "Bundler, Paymaster, Relayer labels (Scene 10)"]

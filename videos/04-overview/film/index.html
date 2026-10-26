@@ -3,16 +3,16 @@
 <style>
 @font-face{font-family:Figtree;src:url(../../../brand/fonts/Figtree-Variable.ttf);font-weight:300 900}
 @font-face{font-family:JBM;src:url(../../../brand/fonts/JetBrainsMono-Variable.ttf);font-weight:100 800}
-:root{--g:#72E3AD;--gd:#0A6B47;--gw:#EAF8F1;--ink:#171717;--mut:#6B6B6B;--sub:#9A9A9A;--bd:#E7E7E5;--bds:#EFEFED;--coral:#E8705F;--coralw:#FDEEEB}
+:root{--g:#72E3AD;--gd:#0A6B47;--gw:#EAF8F1;--ink:#171717;--mut:#6B6B6B;--sub:#9A9A9A;--bd:#D9E2DC;--bds:#EFEFED;--coral:#E8705F;--coralw:#FDEEEB}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
 body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 .abs{position:absolute}
 #stage{position:absolute;inset:0;overflow:hidden}
 .layer{position:absolute;inset:0;overflow:hidden}
-#light{background:#F6F7F6;z-index:2}
+#light{background:linear-gradient(115deg,#EEFAF4 0%,#D6F4E5 38%,#B4EBD0 72%,#93DFBA 100%);z-index:2}
 #fog{position:absolute;inset:-200px}
-.scene{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;opacity:0}
+.scene{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;opacity:0;will-change:transform,opacity}
 #dark{background:#060807}
 #dots{position:absolute;inset:0}
 .mono{font-family:JBM,monospace}
@@ -24,8 +24,8 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 .cap{font-size:46px;left:0;width:1920px;text-align:center}
 .dk{color:#F4F4F5;font-size:72px;left:0;width:1920px;text-align:center}
 /* ui */
-.card{position:absolute;background:#fff;border:1px solid var(--bd);border-radius:20px;box-shadow:0 30px 80px -30px rgba(10,60,40,.28),0 2px 6px rgba(0,0,0,.04)}
-.win{position:absolute;background:#fff;border:1px solid var(--bd);border-radius:22px;box-shadow:0 50px 120px -40px rgba(10,60,40,.35),0 2px 8px rgba(0,0,0,.05);overflow:hidden}
+.card{position:absolute;background:#fff;border:1px solid var(--bd);border-radius:20px;box-shadow:0 34px 80px -26px rgba(8,58,38,.38),0 3px 10px rgba(8,40,26,.08)}
+.win{position:absolute;background:#fff;border:1px solid var(--bd);border-radius:22px;box-shadow:0 50px 120px -36px rgba(8,58,38,.45),0 3px 12px rgba(8,40,26,.09);overflow:hidden}
 .side{position:absolute;left:0;top:0;bottom:0;width:76px;border-right:1px solid var(--bds);background:#FBFBFA}
 .side i{position:absolute;left:24px;width:28px;height:28px;border-radius:8px;background:#ECEDEB}
 .side i.on{background:var(--gw);outline:2px solid var(--g)}
@@ -37,21 +37,25 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 .rule{position:absolute;top:0;width:400px;height:118px;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:20px 20px;box-shadow:0 16px 40px -24px rgba(10,60,40,.35)}
 .rule .k{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);font-weight:600;font-family:JBM}
 .rule .v{font-size:25px;font-weight:600;margin-top:12px;line-height:1.2;white-space:nowrap}
-.tile{position:absolute;width:330px;height:150px;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:24px}
+.tile{position:absolute;width:330px;height:150px;background:#FAFBFA;border:1px solid var(--bd);border-radius:18px;padding:24px}
 .tile .n{font-size:26px;font-weight:600}
 .tile .p{font-size:22px;color:var(--mut);margin-top:12px}
 .row{position:absolute;left:0;width:1240px;height:76px;border-bottom:1px solid var(--bds);display:flex;align-items:center;padding:0 40px;font-size:25px}
 .row .m{width:330px;font-weight:600}.row .a{width:190px;color:#333}.row .r{flex:1;color:var(--mut);font-size:21px;white-space:nowrap}
 .row .s{padding:7px 16px;border-radius:9px;font-weight:800;letter-spacing:.1em;font-size:18px}
-.node{position:absolute;width:520px;height:118px;background:#fff;border:1px solid var(--bd);border-radius:18px;display:flex;align-items:center;padding:0 30px;gap:22px}
+.node{position:absolute;width:520px;height:118px;background:#fff;border:1px solid var(--bd);border-radius:18px;box-shadow:0 24px 50px -26px rgba(8,58,38,.38);display:flex;align-items:center;padding:0 30px;gap:22px}
 .node .o{width:44px;height:44px;border-radius:50%;border:2px solid var(--bd);display:grid;place-items:center}
 .node .n{font-size:28px;font-weight:600}.node .d{font-size:22px;color:var(--mut);margin-top:4px}
-.tier{position:absolute;left:0;width:980px;border-radius:22px;background:#fff;border:1px solid var(--bd);box-shadow:0 30px 70px -30px rgba(10,60,40,.3)}
+.tier{position:absolute;left:0;width:980px;border-radius:22px;background:#fff;border:1px solid var(--bd);box-shadow:0 34px 76px -28px rgba(8,58,38,.4),0 3px 10px rgba(8,40,26,.08)}
 .tier .t{position:absolute;left:34px;top:26px;font-size:20px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--sub)}
 .tier .cs{position:absolute;left:34px;bottom:26px;display:flex;gap:12px}
 .tier .chip{font-size:21px;padding:9px 16px;transition:none}
 #cursor{position:absolute;left:0;top:0;width:46px;height:46px;opacity:0;z-index:60}
 #pill{position:absolute;left:56px;top:982px;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid var(--bd);box-shadow:0 10px 30px -14px rgba(10,60,40,.35);font-size:22px;font-weight:600;opacity:0}
+.chrome{position:absolute;height:58px;background:#F1F3F2;border:1px solid var(--bd);border-bottom:none;border-radius:22px 22px 0 0;display:flex;align-items:center;gap:9px;padding:0 22px;box-shadow:0 -2px 10px rgba(8,40,26,.04)}
+.chrome i{width:13px;height:13px;border-radius:50%;background:#D5DAD7;display:block}
+.chrome .tab{margin-left:18px;display:flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px 12px 0 0;background:#fff;font-size:17px;font-weight:600;align-self:flex-end}
+.chrome .url{margin-left:auto;margin-right:auto;transform:translateX(-90px);font-size:16px;color:#6B6B6B;background:#fff;border-radius:999px;padding:7px 22px;font-family:JBM}
 #pill b{width:12px;height:12px;border-radius:50%;background:var(--g);display:block}
 </style></head>
 <body>
@@ -106,7 +110,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 
   <!-- S6: rules in plain English -->
   <div id="s6" class="scene">
-    <div class="win" style="left:210px;top:120px;width:1500px;height:840px">
+    <div class="win" data-url="dashboard.abstraxn.com/agents/ivy-ops" style="left:210px;top:150px;width:1500px;height:810px">
       <div class="side"><i style="top:34px;background:none"><svg width="28" height="28" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg></i><i class="on" style="top:110px"></i><i style="top:166px"></i><i style="top:222px"></i></div>
       <div class="abs" style="left:116px;top:34px;font-size:24px;font-weight:600">Agent Interface</div>
       
@@ -135,7 +139,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
   <!-- S7-S10: discover > check > pay > settle (one continuous move) -->
   <div id="s710" class="scene" style="width:3200px;height:2400px">
     <!-- discovery panel -->
-    <div id="disc" class="win" style="left:120px;top:150px;width:840px;height:780px">
+    <div id="disc" class="win" data-url="dashboard.abstraxn.com/discover" style="left:120px;top:180px;width:840px;height:750px">
       <div class="abs" style="left:40px;top:34px;font-size:24px;font-weight:600">Discovery</div>
       <div class="abs" style="left:40px;top:96px;width:760px;height:72px;border:2px solid var(--bd);border-radius:16px">
         <svg class="abs" style="left:22px;top:22px" width="26" height="26" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#9A9A9A" stroke-width="2.4" fill="none"/><path d="M15 15l6 6" stroke="#9A9A9A" stroke-width="2.4"/></svg>
@@ -143,6 +147,9 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
       </div>
       <div id="d_tiles" class="abs" style="left:40px;top:210px;width:760px;height:540px"></div>
     </div>
+    <div class="abs chip ltag" style="left:120px;top:62px;background:#fff;border:1px solid var(--bd)">Agent layer</div>
+    <div class="abs chip ltag" style="left:1290px;top:114px;background:var(--gw);color:var(--gd);border:1px solid var(--g)">Intent layer</div>
+    <div class="abs chip ltag" style="left:1700px;top:1150px;background:#fff;border:1px solid var(--bd)">Settlement layer</div>
     <!-- travelling request -->
     <div id="d_req" class="abs" style="left:0;top:0;padding:16px 24px;border-radius:999px;background:#fff;border:2px solid var(--g);font-size:24px;font-weight:600;white-space:nowrap;box-shadow:0 20px 40px -20px rgba(10,60,40,.4);opacity:0">Freight quotes · 0.03 USDC</div>
     <!-- KYI gate -->
@@ -162,7 +169,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
     <!-- rail -->
     <div id="rail" class="abs" style="left:1638px;top:1060px;width:4px;height:1060px;background:var(--bds);border-radius:2px">
       <div id="rail_fill" class="abs" style="left:0;top:0;width:4px;height:0;background:var(--g);border-radius:2px"></div></div>
-    <div id="pdot" class="abs" style="left:1624px;top:1050px;width:32px;height:32px;border-radius:50%;background:var(--g);box-shadow:0 0 0 10px rgba(114,227,173,.25);opacity:0"></div>
+    <div id="pdot" class="abs" style="will-change:transform,opacity;left:1624px;top:1050px;width:32px;height:32px;border-radius:50%;background:var(--g);box-shadow:0 0 0 10px rgba(114,227,173,.25);opacity:0"></div>
     <div id="nodes"></div>
     <div id="p_conf" class="abs" style="left:1700px;top:2010px;display:flex;align-items:center;gap:16px;opacity:0">
       <span class="tick" style="width:44px;height:44px;font-size:24px">✓</span>
@@ -186,14 +193,14 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
         </div>
       </div>
       <div id="ph_done" class="abs" style="left:28px;right:28px;top:640px;display:flex;align-items:center;gap:12px;justify-content:center;font-size:24px;font-weight:600;opacity:0"><span class="tick">✓</span>Approved</div>
-      <div id="ph_tap" class="abs" style="left:0;top:0;width:70px;height:70px;border-radius:50%;background:rgba(23,23,23,.18);opacity:0"></div>
+      <div id="ph_tap" class="abs" style="will-change:transform,opacity;left:0;top:0;width:70px;height:70px;border-radius:50%;background:rgba(23,23,23,.18);opacity:0"></div>
     </div>
   </div>
 
   <!-- S12: decision stream (hero) -->
   <div id="s12" class="scene">
-    <div class="win" style="left:340px;top:150px;width:1240px;height:780px">
-      <div class="abs" style="left:40px;top:34px;display:flex;align-items:center;gap:14px"><b id="live" style="width:12px;height:12px;border-radius:50%;background:var(--g);display:block"></b><span style="font-size:24px;font-weight:600">Decisions</span></div>
+    <div class="win" data-url="dashboard.abstraxn.com/decisions" style="left:340px;top:170px;width:1240px;height:760px">
+      <div class="abs" style="left:40px;top:34px;display:flex;align-items:center;gap:14px"><b id="live" style="width:12px;height:12px;border-radius:50%;background:var(--g);display:block;will-change:opacity"></b><span style="font-size:24px;font-weight:600">Decisions</span></div>
       <div class="abs" style="left:0;right:0;top:100px;height:1px;background:var(--bds)"></div>
       <div id="rows" class="abs" style="left:0;top:101px;width:1240px;height:680px;overflow:hidden"></div>
     </div>
@@ -215,13 +222,13 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
         <span style="font-size:28px;font-weight:700;color:#0B3B27">Know Your Intent</span>
         <span id="t_stamp" class="abs" style="right:26px;top:31px;padding:8px 16px;border-radius:10px;background:var(--g);color:#06301F;font-weight:800;letter-spacing:.1em;font-size:20px;opacity:0">ALLOW</span></div>
       <div id="t_settle" class="tier" style="top:450px;height:160px"><div class="t">Settlement layer</div><div class="cs"><span class="chip">Payments (x402)</span><span class="chip">Embedded Wallets</span><span class="chip">Bundler</span><span class="chip">Paymaster</span><span class="chip">Relayer</span></div></div>
-      <div id="sdot" class="abs" style="left:560px;top:-60px;width:32px;height:32px;border-radius:50%;background:var(--g);box-shadow:0 0 0 10px rgba(114,227,173,.25);opacity:0"></div>
+      <div id="sdot" class="abs" style="will-change:transform,opacity;left:560px;top:-60px;width:32px;height:32px;border-radius:50%;background:var(--g);box-shadow:0 0 0 10px rgba(114,227,173,.25);opacity:0"></div>
     </div>
   </div>
 
   <div id="pill"><b></b>Studio Ivy · ops agent</div>
   <div id="ltext"></div>
-  <div id="grey" class="layer" style="background:rgba(246,247,246,.55);opacity:0"></div>
+  <div id="grey" class="layer" style="background:rgba(236,238,237,.6);opacity:0"></div>
   <div id="gtext"></div>
 </div>
 
@@ -252,7 +259,10 @@ const oE = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);            // expo out
 const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const lerp = (a, b, k) => a + (b - a) * k;
 const $ = id => document.getElementById(id);
-const st = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+// write a style only when it changes: an unchanged write still forces a repaint of the moving layer, and a repaint snaps text to whole pixels (visible shake)
+const st = (el, o) => { const c = el._c || (el._c = {}); for (const k in o) { const v = String(o[k]); if (c[k] !== v) { c[k] = v; el.style[k] = v; } } };
+const setA = (el, k, v) => { const c = el._a || (el._a = {}); v = String(v); if (c[k] !== v) { c[k] = v; el.setAttribute(k, v); } };
+const setH = (el, v) => { if (el._h !== v) { el._h = v; el.innerHTML = v; } };
 const win = (t, a, b, f = .4) => Math.min(oE(p(t, a, a + f)), 1 - io(p(t, b - f, b)));
 const fr0 = t => win(t, 13.05, 16.05, .35);
 
@@ -282,20 +292,20 @@ const TEXTS = [
   {s: 13, L: 'l', x: 150, y: 410, t0: 49.7, t1: 53.0, txt: 'One checkpoint.', size: 66},
   {s: 13, L: 'l', x: 150, y: 530, t0: 51.0, t1: 53.0, txt: 'One stack for the', size: 50},
   {s: 13, L: 'l', x: 150, y: 590, t0: 51.15, t1: 53.0, txt: 'agent economy.', size: 50},
-  {s: 14, L: 'd', y: 520, t0: 54.1, t1: 57.35, txt: 'Your agent spends.'},
-  {s: 14, L: 'd', y: 610, t0: 54.75, t1: 57.35, txt: 'You keep the last word.'},
-  {s: 14, L: 'd', y: 640, t0: 57.95, t1: 60.0, txt: 'Build your agent · abstraxn.com', size: 34, w: 400, fill: 0},
+  {s: 14, L: 'd', y: 520, t0: 54.0, t1: 57.0, txt: 'Your agent spends.'},
+  {s: 14, L: 'd', y: 610, t0: 54.6, t1: 57.0, txt: 'You keep the last word.'},
+  {s: 14, L: 'd', y: 640, t0: 57.45, t1: 60.0, txt: 'Build your agent · abstraxn.com', size: 34, w: 400, fill: 0},
 ];
 window.TEXTS = TEXTS;
 const host = {d: $('dtext'), l: $('ltext'), c: $('ltext'), g: $('gtext')};
 for (const T of TEXTS) {
   const el = document.createElement('div');
   el.className = 'tl ' + (T.L === 'l' || T.L === 'g' ? 'vl' : T.L === 'c' ? 'cap' : 'dk');
-  if (T.L === 'g') { el.style.color = '#171717'; }
-  el.style.top = T.y + 'px';
-  if (T.x != null) el.style.left = T.x + 'px';
-  if (T.size) el.style.fontSize = T.size + 'px';
-  if (T.w) el.style.fontWeight = T.w;
+  if (T.L === 'g') { st(el, {color: '#171717'}); }
+  st(el, {top: T.y + 'px'});
+  if (T.x != null) st(el, {left: T.x + 'px'});
+  if (T.size) st(el, {fontSize: T.size + 'px'});
+  if (T.w) st(el, {fontWeight: T.w});
   el.innerHTML = T.txt.split(' ').map(w => `<span class="w">${w}</span>`).join('');
   T.el = el; T.ws = [...el.children];
   host[T.L].appendChild(el);
@@ -303,24 +313,20 @@ for (const T of TEXTS) {
 function drawText(t) {
   for (const T of TEXTS) {
     const vis = t > T.t0 - .05 && t < T.t1 + .05;
-    T.el.style.display = vis ? 'block' : 'none';
+    st(T.el, {display: vis ? 'block' : 'none'});
     if (!vis) continue;
     const dark = T.L === 'd';
     const n = T.ws.length, ex = io(p(t, T.t1 - .38, T.t1));
     T.ws.forEach((w, i) => {
       const a = T.t0 + i * .075, k = oE(p(t, a, a + .75));
-      let col = dark ? '244,244,245' : '23,23,23', al = 1;
+      const col = dark ? '244,244,245' : (T.L === 'g' ? '23,23,23' : '13,128,82');   // statements in brand green, like Joule's purple
       if (i === n - 1 && n > 1 && T.fill !== 0) {            // last word lands ghosted, then fills
         const f = io(p(t, a + .45, a + .95));
-        col = f < 1 ? (dark ? '114,227,173' : '10,107,71') : col;
-        al = lerp(.42, 1, f);
-        if (f >= 1) col = dark ? '244,244,245' : '23,23,23';
-        else w.style.color = `rgba(${dark ? '114,227,173' : '10,107,71'},${al})`;
-        if (f >= 1) w.style.color = `rgb(${col})`;
-      } else w.style.color = `rgb(${col})`;
-      w.style.opacity = k * (1 - ex);
-      w.style.transform = `translateY(${(1 - k) * 22 - ex * 10}px)`;
-      w.style.filter = `blur(${(1 - k) * 9 + ex * 6}px)`;
+        st(w, {color: f < 1 ? `rgba(${dark ? '114,227,173' : '62,207,142'},${lerp(.42, 1, f)})` : `rgb(${col})`});
+      } else st(w, {color: `rgb(${col})`});
+      st(w, {opacity: k * (1 - ex)});
+      st(w, {transform: `translateY(${(1 - k) * 22 - ex * 10}px)`});
+      st(w, {filter: `blur(${(1 - k) * 9 + ex * 6}px)`});
     });
   }
 }
@@ -336,7 +342,7 @@ const CUR_VIS = [[6.6, 7.7], [18.1, 19.2], [20.0, 21.2]];
 function drawCursor(t) {
   const c = $('cursor');
   const vis = CUR_VIS.find(([a, b]) => t >= a && t <= b);
-  if (!vis) { c.style.opacity = 0; return; }
+  if (!vis) { st(c, {opacity: 0}); return; }
   let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= t) i++;
   const A = CUR[i], B = CUR[Math.min(i + 1, CUR.length - 1)];
   const k = B[0] > A[0] ? io(p(t, A[0], B[0])) : 0;
@@ -352,7 +358,7 @@ function cam(el, keys, t) {
   const A = keys[i], B = keys[Math.min(i + 1, keys.length - 1)];
   const k = B[0] > A[0] ? io(p(t, A[0], B[0])) : 0;
   const cx = lerp(A[1], B[1], k), cy = lerp(A[2], B[2], k), s = lerp(A[3], B[3], k);
-  el.style.transform = `translate(${960 - cx * s}px,${540 - cy * s}px) scale(${s})`;
+  st(el, {transform: `translate(${960 - cx * s}px,${540 - cy * s}px) scale(${s})`});
 }
 
 /* ---------------- dark dot grid ---------------- */
@@ -379,10 +385,18 @@ function drawDots(t) {
   }
 }
 
+/* ---------------- browser frame on app windows ---------------- */
+document.querySelectorAll('.win[data-url]').forEach(w => {
+  const c = document.createElement('div'); c.className = 'chrome';
+  c.style.left = w.style.left; c.style.width = w.style.width; c.style.top = (parseFloat(w.style.top) - 58) + 'px';
+  c.innerHTML = `<i></i><i></i><i></i><span class="tab"><svg width="16" height="16" viewBox="0 0 560 534"><image href="../../../brand/logos/abstraxn-logo-light.svg" width="2127" height="534"/></svg>Abstraxn</span><span class="url">${w.dataset.url}</span>`;
+  w.parentNode.insertBefore(c, w); w.style.borderTopLeftRadius = w.style.borderTopRightRadius = '0';
+  w._chrome = c;
+});
 /* ---------------- build dynamic UI ---------------- */
 const RULES = [['amount', '≤ $200 per order'], ['merchant', 'Northline, Papercraft'], ['category', 'Data services under $1'], ['schedule', 'Mondays'], ['commitment', 'Recurring: ask first'], ['payee · always on', 'New payout address: hold']];
 RULES.forEach(([k, v], i) => {
-  const d = document.createElement('div'); d.className = 'rule'; d.style.left = ((i % 3) * 416) + 'px'; d.style.top = (Math.floor(i / 3) * 134) + 'px';
+  const d = document.createElement('div'); d.className = 'rule'; st(d, {left: ((i % 3) * 416) + 'px'}); st(d, {top: (Math.floor(i / 3) * 134) + 'px'});
   d.innerHTML = `<div class="k">${k}</div><div class="v">${v}</div>`; $('r_rules').appendChild(d);
 });
 const TILES = [['Freight quotes', '0.03 USDC per call'], ['Route planner', '0.08 USDC per call'], ['Customs lookup', '0.02 USDC per call'], ['Carrier rates', '0.05 USDC per call']];
@@ -408,7 +422,7 @@ const ROWS = [['Freight quotes', '0.03 USDC', 'Data service', 'ALLOW'], ['Paperc
   ['Papercraft Pro', '$49/month', 'Recurring, approved', 'APPROVED'], ['Papercraft', '$112.00', 'Studio supplies', 'ALLOW'], ['Route planner', '0.08 USDC', 'Data service', 'ALLOW'],
   ['Northline Supply', '$96.20', 'Studio supplies', 'ALLOW']];
 ROWS.forEach(([m, a, r, s], i) => {
-  const d = document.createElement('div'); d.className = 'row'; d.style.top = (i * 92) + 'px'; d.style.height = '92px';
+  const d = document.createElement('div'); d.className = 'row'; st(d, {top: (i * 92) + 'px'}); st(d, {height: '92px'});
   d.innerHTML = `<span class="m">${m}</span><span class="a">${a}</span><span class="r">${r}</span><span class="s" style="background:#EAF8F1;color:#0A6B47">${s}</span>`;
   $('rows').appendChild(d);
 });
@@ -421,39 +435,39 @@ window.UI_TEXT = {TYPED, SEARCH, RULES, TILES, ROWS};
 window.render = async (t) => {
   /* layer mix: dark 0-6, light 6-45.4, dark 45.4-48.2, light 48.2-53.4, dark 53.4-60 */
   const lightA = Math.min(oE(p(t, 5.75, 6.35)), 1 - io(p(t, 45.25, 45.6))) + oE(p(t, 48.0, 48.5)) * (1 - io(p(t, 53.15, 53.6)));
-  $('light').style.opacity = clamp(lightA);
-  $('dark').style.opacity = 1;
+  st($('light'), {opacity: clamp(lightA)});
+  st($('dark'), {opacity: 1});
   /* fog drift */
-  $('fog').style.background = `radial-gradient(ellipse 60% 45% at ${30 + 8 * Math.sin(t * .15)}% 108%,rgba(114,227,173,.42),rgba(114,227,173,0) 70%),radial-gradient(ellipse 45% 40% at ${78 - 6 * Math.sin(t * .12)}% 100%,rgba(104,244,181,.28),rgba(0,0,0,0) 70%),radial-gradient(ellipse 50% 40% at 85% -5%,rgba(114,227,173,.12),rgba(0,0,0,0) 70%)`;
+  st($('fog'), {background: `radial-gradient(ellipse 55% 60% at ${92 - 4 * Math.sin(t * .12)}% ${-6 + 4 * Math.sin(t * .1)}%,rgba(62,207,142,.38),rgba(62,207,142,0) 72%),radial-gradient(ellipse 50% 45% at ${20 + 6 * Math.sin(t * .15)}% 112%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),radial-gradient(ellipse 40% 50% at 0% 40%,rgba(255,255,255,.45),rgba(255,255,255,0) 70%)`});
 
   /* dark: dots, blob, end */
   drawDots(t);
   const blobA = Math.max(win(t, .3, 6.0, .8) * .45, win(t, 45.3, 48.3, .5) * .55, win(t, 53.3, 60.5, .6) * .5);
   const bx = t < 7 ? 380 : t < 50 ? -320 : 0, by = t < 7 ? 120 : t < 50 ? 140 : -40;
   st($('blob'), {opacity: blobA * .7, transform: `translate(${bx}px,${by}px) rotate(${t * 4}deg) scale(${1.15 + .06 * Math.sin(t * .7)})`});
-  $('glow').style.opacity = t < 6.2 ? p(t, 1, 3) : 1;
+  st($('glow'), {opacity: t < 6.2 ? p(t, 1, 3) : 1});
   // tiers collapse into the mark
   const tc = p(t, 53.5, 54.6);
   st($('tiers_d'), {opacity: 0, transform: `scale(${lerp(1, .18, io(tc))}) translateY(${lerp(0, -260, io(tc))}px)`});
-  const mk = oE(p(t, 53.55, 54.2)), mkOut = io(p(t, 57.2, 57.55));
-  st($('mark'), {opacity: mk * (1 - mkOut), transform: `scale(${lerp(1.5, 1, mk)})`, filter: `blur(${(1 - mk) * 10}px)`});
-  const lg = oE(p(t, 57.4, 58.1));
+  const mk = oE(p(t, 53.45, 54.0)), mkOut = io(p(t, 56.85, 57.2));
+  st($('mark'), {opacity: mk * (1 - mkOut), transform: `scale(${lerp(.55, 1, mk)})`, filter: `blur(${(1 - mk) * 6}px)`});
+  const lg = oE(p(t, 56.95, 57.6));
   st($('logo'), {opacity: lg, transform: `translateY(${(1 - lg) * 20}px)`, filter: `blur(${(1 - lg) * 8}px)`});
 
   /* scene windows (light) */
   const sc = {s34: win(t, 6.0, 16.1, .5), s6: win(t, 15.9, 22.15, .4), s710: win(t, 22.0, 37.15, .4), s11: win(t, 37.0, 40.15, .4), s12: win(t, 40.0, 45.5, .4), s13: win(t, 48.1, 53.5, .4)};
-  for (const k in sc) $(k).style.opacity = sc[k];
-  $('pill').style.opacity = (t < 47 ? win(t, 6.6, 45.35, .5) : win(t, 48.2, 53.35, .4)) * (1 - .7 * fr0(t));
+  for (const k in sc) st($(k), {opacity: sc[k]});
+  st($('pill'), {opacity: (t < 47 ? win(t, 6.6, 45.35, .5) : win(t, 48.2, 53.35, .4)) * (1 - .7 * fr0(t))});
 
   /* S3-S4 wallet + identity */
   if (sc.s34 > 0) {
-    cam($('s34'), [[6.0, 1180, 420, 1.3], [9.6, 1180, 410, 1.24], [10.2, 1180, 480, 1.16], [16.1, 1180, 480, 1.2]], t);
+    cam($('s34'), [[6.0, 1180, 430, 1.24], [9.6, 1180, 430, 1.24], [10.2, 1180, 480, 1.24], [16.1, 1180, 480, 1.24]], t);
     const ca = oE(p(t, 6.55, 7.0));
     st($('acard'), {transform: `translateY(${(1 - ca) * 50}px)`, opacity: ca, height: lerp(300, 460, io(p(t, 10.1, 10.6))) + 'px'});
-    $('w_btn').style.transform = `scale(${t > 7.06 && t < 7.2 ? .95 : 1})`;
-    $('w_empty').style.opacity = 1 - p(t, 7.15, 7.35);
-    $('w_face').style.opacity = win(t, 7.25, 8.6, .2);
-    $('w_ring').setAttribute('stroke-dashoffset', 270 * (1 - io(p(t, 7.4, 8.3))));
+    st($('w_btn'), {transform: `scale(${t > 7.06 && t < 7.2 ? .95 : 1})`});
+    st($('w_empty'), {opacity: 1 - p(t, 7.15, 7.35)});
+    st($('w_face'), {opacity: win(t, 7.25, 8.6, .2)});
+    setA($('w_ring'), 'stroke-dashoffset', 270 * (1 - io(p(t, 7.4, 8.3))));
     const wr = oE(p(t, 8.55, 9.1));
     st($('w_ready'), {opacity: wr, transform: `translateY(${(1 - wr) * 14}px)`});
     const idk = oE(p(t, 10.45, 10.95));
@@ -464,24 +478,24 @@ window.render = async (t) => {
 
   /* S5 freeze grey (13.1 - 16.0) */
   const fr = win(t, 13.05, 16.05, .35);
-  $('grey').style.opacity = fr;
-  $('light').style.filter = fr > 0 ? `grayscale(${fr}) brightness(${1 - .04 * fr})` : 'none';
+  st($('grey'), {opacity: fr});
+  st($('light'), {filter: fr > 0 ? `grayscale(${fr}) brightness(${1 - .04 * fr})` : 'none'});
 
   /* S6 rules */
   if (sc.s6 > 0) {
-    cam($('s6'), [[15.9, 960, 560, 1.0], [16.5, 1000, 470, 1.32], [18.5, 1000, 470, 1.36], [19.0, 960, 560, .95], [22.2, 960, 560, .97]], t);
+    cam($('s6'), [[15.9, 960, 560, 1.0], [16.5, 1000, 470, 1.32], [18.5, 1000, 470, 1.36], [19.0, 960, 556, .96], [22.2, 960, 556, .96]], t);
     const tp = p(t, 16.65, 18.45), n = Math.round(TYPED.length * tp);
     const caret = (t < 18.6 && Math.floor(t * 2.4) % 2 === 0) ? '<span style="color:#0A6B47">|</span>' : '';
-    $('r_typed').innerHTML = TYPED.slice(0, n) + caret;
+    setH($('r_typed'), TYPED.slice(0, n) + caret);
     const sent = p(t, 18.68, 18.9);
-    $('r_head').style.opacity = 1 - p(t, 16.4, 16.7);
-    $('r_typed').style.opacity = 1 - p(t, 18.66, 18.72);
-    st($('r_box'), {opacity: 1 - io(sent), transform: `translateY(${-io(sent) * 30}px)`, borderColor: t > 16.6 ? '#72E3AD' : '#E7E7E5'});
-    $('r_send').style.background = n === TYPED.length ? '#171717' : '#EDEEEC';
-    $('r_bubble').textContent = TYPED;
+    st($('r_head'), {opacity: 1 - p(t, 16.4, 16.7)});
+    st($('r_typed'), {opacity: 1 - p(t, 18.66, 18.72)});
+    st($('r_box'), {opacity: 1 - io(sent), transform: `translateY(${-io(sent) * 30}px)`, borderColor: t > 16.6 ? '#72E3AD' : '#D9E2DC', boxShadow: t > 16.6 ? '0 0 0 6px rgba(114,227,173,.22),0 18px 40px -18px rgba(8,58,38,.35)' : 'none'});
+    st($('r_send'), {background: n === TYPED.length ? '#171717' : '#EDEEEC'});
+    if ($('r_bubble').textContent !== TYPED) $('r_bubble').textContent = TYPED;
     const bb = oE(p(t, 18.75, 19.3)), merge = io(p(t, 20.75, 21.3));
     st($('r_bubble'), {opacity: bb, transform: `translateY(${(1 - bb) * 40}px)`});
-    $('r_reply').style.opacity = oE(p(t, 19.15, 19.5)) * (1 - merge);
+    st($('r_reply'), {opacity: oE(p(t, 19.15, 19.5)) * (1 - merge)});
     [...$('r_rules').children].forEach((d, i) => {
       const k = oE(p(t, 19.35 + i * .11, 19.85 + i * .11));
       const tx = -((i % 3) * 416) * .8 * merge, ty = -(Math.floor(i / 3) * 134) * merge;
@@ -495,9 +509,9 @@ window.render = async (t) => {
 
   /* S7-S10 continuous move */
   if (sc.s710 > 0) {
-    cam($('s710'), [[22.0, 560, 560, 1.18], [24.9, 540, 540, 1.1], [26.3, 1640, 540, 1.08], [29.0, 1640, 560, 1.08], [30.4, 1120, 700, .9], [31.5, 1120, 720, .9], [32.5, 1900, 1500, .86], [35.6, 1920, 1640, .86], [37.2, 1920, 1660, .88]], t);
+    cam($('s710'), [[22.0, 550, 548, 1.12], [24.9, 550, 548, 1.12], [26.3, 1640, 550, 1.08], [29.0, 1640, 550, 1.08], [30.4, 1120, 710, .9], [31.5, 1120, 710, .9], [32.5, 1900, 1500, .86], [35.6, 1920, 1640, .86], [37.2, 1920, 1660, .86]], t);
     const sp = p(t, 22.35, 23.2), n = Math.round(SEARCH.length * sp);
-    $('d_typed').innerHTML = SEARCH.slice(0, n) + (t < 23.4 && Math.floor(t * 2.4) % 2 === 0 ? '<span style="color:#0A6B47">|</span>' : '');
+    setH($('d_typed'), SEARCH.slice(0, n) + (t < 23.4 && Math.floor(t * 2.4) % 2 === 0 ? '<span style="color:#0A6B47">|</span>' : ''));
     [...$('d_tiles').children].forEach((d, i) => {
       const k = oE(p(t, 23.3 + i * .1, 23.8 + i * .1));
       const pick = i === 0 ? oE(p(t, 24.3, 24.7)) : 0, dim = i > 0 ? p(t, 24.4, 24.8) : 0;
@@ -509,11 +523,15 @@ window.render = async (t) => {
     st($('d_req'), {left: rx + 'px', top: ry + 'px', opacity: (t > 24.95 && t < 26.45) ? 1 : 0});
     const gk = oE(p(t, 25.5, 26.2));
     st($('gate'), {opacity: gk * (1 - p(t, 31.7, 32.2)), transform: `translateX(${(1 - gk) * 160}px)`});
-    $('g_in').style.opacity = oE(p(t, 26.35, 26.6));
+    st($('g_in'), {opacity: oE(p(t, 26.35, 26.6))});
+    const tags = document.querySelectorAll('#s710 .ltag');
+    st(tags[0], {opacity: Math.min(oE(p(t, 22.2, 22.6)), 1 - p(t, 26.0, 26.5) + p(t, 29.5, 29.9), 1 - p(t, 31.7, 32.2))});
+    st(tags[1], {opacity: gk * (1 - p(t, 31.7, 32.2))});
+    st(tags[2], {opacity: oE(p(t, 31.8, 32.3))});
     [...$('g_rows').children].forEach((d, i) => {
       const k = p(t, 26.75 + i * .38, 26.95 + i * .38), tk = d.firstChild;
-      tk.style.background = k > 0 ? '#72E3AD' : '#EEE'; tk.style.color = k > 0 ? '#06301F' : '#EEE';
-      tk.style.transform = `scale(${1 + .35 * Math.sin(Math.PI * k)})`;
+      st(tk, {background: k > 0 ? '#72E3AD' : '#EEE'}); st(tk, {color: k > 0 ? '#06301F' : '#EEE'});
+      st(tk, {transform: `scale(${1 + .35 * Math.sin(Math.PI * k)})`});
     });
     const sa = oE(p(t, 27.95, 28.3));
     st($('g_stamp'), {opacity: sa, transform: `scale(${lerp(1.7, 1, sa)}) rotate(${lerp(-6, -2, sa)}deg)`});
@@ -521,20 +539,20 @@ window.render = async (t) => {
     st($('p_chip'), {transform: `translateY(${(1 - pc) * -30}px)`});
     const q = io(p(t, 29.9, 30.8));
     st($('p_quote'), {opacity: oE(p(t, 29.9, 30.2)) * (1 - p(t, 31.7, 32.2)), transform: `translateX(${(1 - q) * 60}px)`});
-    $('disc').style.opacity = Math.min(1 - p(t, 26.0, 26.5) + p(t, 29.5, 29.9), 1 - p(t, 31.7, 32.2));
-    $('p_chip').style.opacity = oE(p(t, 29.05, 29.5)) * (1 - p(t, 31.7, 32.2));
+    { const o = Math.min(1 - p(t, 26.0, 26.5) + p(t, 29.5, 29.9), 1 - p(t, 31.7, 32.2)); st($('disc'), {opacity: o}); st($('disc')._chrome, {opacity: o}); }
+    st($('p_chip'), {opacity: oE(p(t, 29.05, 29.5)) * (1 - p(t, 31.7, 32.2))});
     // payment drops down the rail
     const fall = io(p(t, 32.0, 35.4));
     const dy = lerp(1050, 2020, fall);
     st($('pdot'), {opacity: win(t, 31.9, 37.3, .25), top: dy + 'px'});
-    $('rail_fill').style.height = clamp(dy - 1060, 0, 1060) + 'px';
+    st($('rail_fill'), {height: clamp(dy - 1060, 0, 1060) + 'px'});
     [...$('nodes').children].forEach((d, i) => {
       const ny = 1240 + i * 260 + 59, k = clamp((dy - ny + 40) / 60);
-      d.style.borderColor = k > 0 ? '#72E3AD' : '#E7E7E5';
-      d.style.boxShadow = k > 0 ? `0 20px 50px -24px rgba(10,60,40,${.45 * k})` : 'none';
-      d.style.opacity = oE(p(t, 31.6 + i * .12, 32.1 + i * .12));
-      const dot = d.querySelector('.o span'); dot.style.background = k > 0 ? '#72E3AD' : '#E7E7E5';
-      d.style.transform = `translateX(${(1 - k) * 0}px) scale(${1 + .03 * Math.sin(Math.PI * k)})`;
+      st(d, {borderColor: k > 0 ? '#72E3AD' : '#E7E7E5'});
+      st(d, {boxShadow: k > 0 ? `0 20px 50px -24px rgba(10,60,40,${.45 * k})` : 'none'});
+      st(d, {opacity: oE(p(t, 31.6 + i * .12, 32.1 + i * .12))});
+      const dot = d.querySelector('.o span'); st(dot, {background: k > 0 ? '#72E3AD' : '#E7E7E5'});
+      st(d, {transform: `translateX(${(1 - k) * 0}px) scale(${1 + .03 * Math.sin(Math.PI * k)})`});
     });
     const cf = oE(p(t, 35.5, 35.9));
     st($('p_conf'), {opacity: cf, transform: `scale(${lerp(.85, 1, cf)})`});
@@ -542,18 +560,18 @@ window.render = async (t) => {
 
   /* S11 phone */
   if (sc.s11 > 0) {
-    cam($('s11'), [[37.0, 1280, 560, 1.0], [40.2, 1280, 540, 1.06]], t);
+    cam($('s11'), [[37.0, 1280, 553, 1.03], [40.2, 1280, 553, 1.03]], t);
     const tap = p(t, 38.55, 38.95);
     st($('ph_tap'), {opacity: t > 38.5 && t < 39.0 ? Math.sin(Math.PI * tap) : 0, left: '273px', top: '532px', transform: `scale(${lerp(.4, 1.3, tap)})`});
-    $('ph_ok').style.background = t > 38.7 ? '#0A6B47' : '#171717';
+    st($('ph_ok'), {background: t > 38.7 ? '#0A6B47' : '#171717'});
     const dn = oE(p(t, 38.85, 39.2));
     st($('ph_done'), {opacity: dn, transform: `translateY(${(1 - dn) * 10}px)`});
   }
 
   /* S12 decision stream */
   if (sc.s12 > 0) {
-    cam($('s12'), [[40.0, 960, 560, 1.0], [42.5, 960, 560, 1.0], [43.3, 960, 665, .95], [45.5, 960, 670, .97]], t);
-    $('live').style.opacity = .5 + .5 * Math.abs(Math.sin(t * 3));
+    cam($('s12'), [[40.0, 960, 560, 1.0], [42.5, 960, 560, 1.0], [43.3, 960, 668, .96], [45.5, 960, 668, .96]], t);
+    st($('live'), {opacity: .5 + .5 * Math.abs(Math.sin(t * 3))});
     [...$('rows').children].forEach((d, i) => {
       const a = 40.2 + i * .3, k = oE(p(t, a, a + .4));
       st(d, {opacity: k, transform: `translateY(${(1 - k) * -30}px)`});
@@ -562,21 +580,23 @@ window.render = async (t) => {
       if (i === 6) {
         const c = p(t, 42.4, 42.65);
         if (c > 0) {
-          s.textContent = 'HELD'; s.style.background = '#FDEEEB'; s.style.color = '#9B2F1F';
-          d.querySelector('.r').textContent = 'Payment held · payout address changed 14 hours ago';
-          d.querySelector('.r').style.color = '#9B2F1F';
-          d.style.background = `rgba(253,238,235,${c})`; d.style.boxShadow = `inset 4px 0 0 rgba(232,112,95,${c})`;
-        } else { s.textContent = '…'; s.style.background = '#F3F4F2'; s.style.color = '#6B6B6B'; d.querySelector('.r').textContent = 'Studio supplies'; d.querySelector('.r').style.color = ''; d.style.background = ''; d.style.boxShadow = ''; }
-      } else s.style.opacity = pend ? 0 : 1;
+          if (s.textContent !== 'HELD') s.textContent = 'HELD'; st(s, {background: '#FDEEEB', color: '#9B2F1F'});
+          const rr = d.querySelector('.r'); if (rr.textContent !== 'Payment held · payout address changed 14 hours ago') rr.textContent = 'Payment held · payout address changed 14 hours ago';
+          st(rr, {color: '#9B2F1F'});
+          st(d, {background: `rgba(253,238,235,${c})`}); st(d, {boxShadow: `inset 4px 0 0 rgba(232,112,95,${c})`});
+        } else { if (s.textContent !== '…') s.textContent = '…'; st(s, {background: '#F3F4F2', color: '#6B6B6B'}); const rr = d.querySelector('.r'); if (rr.textContent !== 'Studio supplies') rr.textContent = 'Studio supplies'; st(rr, {color: ''}); st(d, {background: '', boxShadow: ''}); }
+      } else st(s, {opacity: pend ? 0 : 1});
     });
     const rc = oE(p(t, 42.9, 43.5));
     st($('rcpt'), {opacity: rc, transform: `translateY(${(1 - rc) * -40}px)`});
-    $('rc_ver').style.opacity = oE(p(t, 43.7, 44.0));
+    st($('rc_ver'), {opacity: oE(p(t, 43.7, 44.0))});
   }
 
   /* S13 stack */
   if (sc.s13 > 0) {
-    cam($('s13'), [[48.1, 1000, 560, 1.04], [53.5, 1000, 540, 1.0]], t);
+    cam($('s13'), [[48.1, 1000, 550, 1.02], [53.5, 1000, 550, 1.02]], t);
+    const col = io(p(t, 52.85, 53.6));
+    st($('stack'), {transform: `translate(${-310 * col}px,${-178 * col}px) scale(${lerp(1, .14, col)})`, opacity: 1 - .85 * p(t, 53.2, 53.6)});
     ['t_agent', 't_gate', 't_settle'].forEach((id, i) => {
       const k = oE(p(t, 48.3 + i * .18, 48.9 + i * .18));
       st($(id), {opacity: k, transform: `translateY(${(1 - k) * 40}px)`});
@@ -587,14 +607,14 @@ window.render = async (t) => {
     else if (t < 51.3) dy = 319;
     else dy = lerp(319, 478, io(p(t, 51.3, 52.0)));
     st($('sdot'), {opacity: win(t, 49.6, 53.0, .25), top: dy + 'px'});
-    const lit = (el, on) => { el.style.borderColor = on ? '#72E3AD' : '#E7E7E5'; };
+    const lit = (el, on) => { st(el, {borderColor: on ? '#72E3AD' : '#E7E7E5'}); };
     lit($('t_agent'), dy > 40 && dy < 230);
-    [...$('t_agent').querySelectorAll('.chip')].forEach((c, i) => { const on = t > 49.9 + i * .12 && dy < 230; c.style.background = on ? '#EAF8F1' : '#F3F4F2'; c.style.color = on ? '#0A6B47' : '#333'; });
+    [...$('t_agent').querySelectorAll('.chip')].forEach((c, i) => { const on = t > 49.9 + i * .12 && dy < 230; st(c, {background: on ? '#EAF8F1' : '#F3F4F2'}); st(c, {color: on ? '#0A6B47' : '#333'}); });
     const ts = oE(p(t, 50.75, 51.05));
     st($('t_stamp'), {opacity: ts, transform: `scale(${lerp(1.6, 1, ts)})`});
-    $('t_gate').style.boxShadow = t > 50.6 && t < 51.4 ? '0 0 0 10px rgba(114,227,173,.25)' : 'none';
+    st($('t_gate'), {boxShadow: t > 50.6 && t < 51.4 ? '0 0 0 10px rgba(114,227,173,.25)' : 'none'});
     lit($('t_settle'), dy > 430);
-    [...$('t_settle').querySelectorAll('.chip')].forEach((c, i) => { const on = t > 51.75 + i * .1; c.style.background = on ? '#EAF8F1' : '#F3F4F2'; c.style.color = on ? '#0A6B47' : '#333'; });
+    [...$('t_settle').querySelectorAll('.chip')].forEach((c, i) => { const on = t > 51.75 + i * .1; st(c, {background: on ? '#EAF8F1' : '#F3F4F2'}); st(c, {color: on ? '#0A6B47' : '#333'}); });
   }
 
   drawText(t);

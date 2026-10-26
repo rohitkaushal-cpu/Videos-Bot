@@ -14,10 +14,11 @@ from playwright.async_api import async_playwright
 HERE = Path(__file__).parent
 URL = (HERE / "film" / "index.html").resolve().as_uri()
 FPS = 30
+SS = 1          # 1x: GPU-layer scenes (will-change) give the smoothest sub-pixel motion; 2x measured worse
 
 
 async def worker(browser, frames, outdir, quality, done):
-    page = await browser.new_page(viewport={"width": 1920, "height": 1080})
+    page = await browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=SS)
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
     await page.goto(URL)
@@ -66,7 +67,10 @@ async def main():
             frames = list(range(int(math.ceil(end * FPS))))
             out = HERE / "renders" / "frames"
         out.mkdir(parents=True, exist_ok=True)
-        chunks = [frames[i::workers] for i in range(workers)]
+        # contiguous blocks, never interleaved: each browser rasterises text slightly differently, so alternating
+        # workers frame by frame makes text shimmer. One worker per block keeps consecutive frames identical in raster.
+        size = -(-len(frames) // workers)
+        chunks = [frames[i * size:(i + 1) * size] for i in range(workers)]
         done = [0]
         await asyncio.gather(*[worker(browser, c, out, 92, done) for c in chunks])
         print("rendered", len(frames), "frames, end", end)

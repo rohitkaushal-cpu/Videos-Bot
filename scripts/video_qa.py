@@ -184,11 +184,34 @@ def file_tests(mp4, spec):
     # frozen picture (beyond 1.5 s) and black frames
     fz = subprocess.run([FF, "-hide_banner", "-i", str(mp4), "-vf", "freezedetect=n=0.0008:d=1.5", "-map", "0:v", "-f", "null", "-"], capture_output=True, text=True).stderr
     fr = list(zip(re.findall(r"freeze_start: ([\d.]+)", fz), re.findall(r"freeze_end: ([\d.]+)", fz)))
+    fr = [x for x in fr if not any(float(x[0]) >= h0 - .1 and float(x[1]) <= h1 + .1 for h0, h1 in spec.get("allowed_holds", []))]
     report("no frozen stretches over 1.5 s", not fr, f"{fr}", warn=True)
     bk = subprocess.run([FF, "-hide_banner", "-i", str(mp4), "-vf", "blackdetect=d=0.3:pix_th=0.03:pic_th=0.995", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
     bl = re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", bk)
     bl = [x for x in bl if not any(float(x[0]) >= a - .05 and float(x[1]) <= b + .05 for a, b in spec.get("allowed_black", []))]
     report("no black frames", not bl, f"{bl}")
+    # text shake: in camera-only windows the frame-to-frame motion must be smooth (no pixel snapping)
+    wins = spec.get("smooth_motion_windows", [])
+    if wins:
+        import cv2
+        import numpy as np
+        cap = cv2.VideoCapture(str(mp4))
+        worst = []
+        for a, b in wins:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, int(a * 30))
+            F = []
+            for _ in range(int((b - a) * 30)):
+                ok, f = cap.read()
+                if not ok:
+                    break
+                F.append(cv2.cvtColor(f[60:1020, 60:1860], cv2.COLOR_BGR2GRAY).astype(np.float32))
+            w = cv2.createHanningWindow(F[0].shape[::-1], cv2.CV_32F)
+            sh = np.array([cv2.phaseCorrelate(F[i], F[i + 1], w)[0] for i in range(len(F) - 1)])
+            jit = float(np.std(np.diff(sh[:, 0])) + np.std(np.diff(sh[:, 1])))
+            worst.append((round(jit, 3), a, b))
+        bad = [x for x in worst if x[0] > .2]
+        report("no text shake (sub-pixel smooth motion)", not bad, f"jitter px per window {worst} (limit 0.2)")
+
     # contact sheets for the visual review
     out = mp4.parent / "qa"
     out.mkdir(exist_ok=True)
