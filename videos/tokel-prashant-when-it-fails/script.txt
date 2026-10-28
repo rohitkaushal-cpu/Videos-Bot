@@ -1,0 +1,17 @@
+Hi, I'm Prashant Hooda, and I lead delivery at Antier and Tokel. Anyone can show you a token working.
+Today, I want to show you what happens when it doesn't. Because that's how a platform should be judged.
+Let's start with the most common one. An investor loses access to their wallet.
+In most of crypto, that's the end. Lost keys, lost assets, forever.
+On Tokel, ownership is tied to a verified identity, not to a wallet. The investor re-verifies, the old wallet is frozen, and their tokens are recovered to a new, verified wallet.
+Every step is recorded on-chain. Losing your keys doesn't mean losing your asset. Ownership follows the person, not the wallet.
+Second. A court or a regulator orders assets to be frozen.
+People assume a blockchain is beyond the reach of the law. On Tokel, it isn't.
+Authorised agents can freeze a full or partial balance, or move tokens under a legal order.
+These actions need multi-party approval, and each one is recorded on-chain the moment it happens.
+The law reaches a Tokel token the same way it reaches a bank account.
+And finally, the hardest one. The issuer behind the asset runs into trouble. I'll be direct.
+Technology can't stop a business from failing. What it can do is make sure investors aren't the last to know, or the last to be paid.
+On Tokel, the asset is structured to sit in its own legal vehicle, separate from the issuer.
+Trading can be paused, so no one exits on inside information. And because every holder is on a live, exact register, any recovery can be shared fairly, in proportion to what each person holds.
+We can't promise an issuer won't fail. We can promise every holder is known, and treated equally if it does.
+Trust isn't built by systems that never fail. It's built by systems that fail safely, predictably, and in the open. That's Tokel.

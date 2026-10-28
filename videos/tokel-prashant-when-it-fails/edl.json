@@ -1,0 +1,236 @@
+{
+ "_about": "Rough cut of IMG_1042.MOV against the Tokel 'when it fails' script. Times are SOURCE seconds from work/islands.json. Framing: W = full 4K frame, M = 85% crop, C = 70% crop (v2: v1's 70/50% read as too zoomed). Each 'cut' changes framing at a sentence break; 'takes' are the source ranges actually used.",
+ "source": "F:/Antier YT Videos/Prashant Hooda/Raw Data/IMG_1042.MOV",
+ "takes": [
+  {
+   "in": 8.4,
+   "out": 22.04,
+   "why": "Intro through 'orders assets to be frozen.' (dead air trimmed to a breath)"
+  },
+  {
+   "in": 22.53,
+   "out": 51.7,
+   "why": "Intro through 'orders assets to be frozen.' (dead air trimmed to a breath)"
+  },
+  {
+   "in": 52.27,
+   "out": 56.82,
+   "why": "Intro through 'orders assets to be frozen.' (dead air trimmed to a breath)"
+  },
+  {
+   "in": 57.23,
+   "out": 61.83,
+   "why": "Intro through 'orders assets to be frozen.' (dead air trimmed to a breath)"
+  },
+  {
+   "in": 62.42,
+   "out": 66.0,
+   "why": "v7: ends before his lip-lick (66.03-66.25, visible on both cameras)"
+  },
+  {
+   "in": 66.27,
+   "out": 75.64,
+   "why": "v7: resumes after the lip-lick; the side->front angle change hides the join"
+  },
+  {
+   "in": 76.17,
+   "out": 84.42,
+   "why": "Pause after 'frozen.' trimmed from 1.04 s to 0.45 s (Rohit: 0:52-0:54) (dead air trimmed to a breath)"
+  },
+  {
+   "in": 84.87,
+   "out": 90.06,
+   "why": "Pause after 'frozen.' trimmed from 1.04 s to 0.45 s (Rohit: 0:52-0:54) (dead air trimmed to a breath)"
+  },
+  {
+   "in": 90.86,
+   "out": 101.62,
+   "why": "Pause after 'bank account.' trimmed from 1.32 s to 0.52 s (Rohit: 1:20-1:23) (dead air trimmed to a breath)"
+  },
+  {
+   "in": 101.91,
+   "out": 108.6,
+   "why": "Pause after 'bank account.' trimmed from 1.32 s to 0.52 s (Rohit: 1:20-1:23) (dead air trimmed to a breath)"
+  },
+  {
+   "in": 206.8,
+   "out": 245.2,
+   "why": "4th attempt of 'On Tokel, the asset is structured...' (the only complete one), runs on into the ending"
+  }
+ ],
+ "framing": {
+  "W": {
+   "w": 3840,
+   "h": 2160,
+   "x": 0,
+   "y": 0
+  },
+  "M": {
+   "w": 3264,
+   "h": 1836,
+   "x": 288,
+   "y": 170
+  },
+  "ML": {
+   "w": 3264,
+   "h": 1836,
+   "x": 0,
+   "y": 170
+  },
+  "C": {
+   "w": 2688,
+   "h": 1512,
+   "x": 576,
+   "y": 250
+  },
+  "CL": {
+   "w": 2688,
+   "h": 1512,
+   "x": 160,
+   "y": 250
+  },
+  "S": {
+   "src": "side",
+   "w": 3840,
+   "h": 2160,
+   "x": 0,
+   "y": 0
+  }
+ },
+ "cuts": [
+  [
+   8.4,
+   "W",
+   "Hi, I'm Prashant Hooda"
+  ],
+  [
+   13.31,
+   "ML",
+   "Anyone can show you a token working"
+  ],
+  [
+   22.53,
+   "C",
+   "Let's start with the most common one"
+  ],
+  [
+   30.03,
+   "ML",
+   "Lost keys, lost assets, forever"
+  ],
+  [
+   33.06,
+   "S",
+   "On Tokel, ownership is tied (side)"
+  ],
+  [
+   38.71,
+   "CL",
+   "The investor re-verifies"
+  ],
+  [
+   45.88,
+   "ML",
+   "Every step is recorded on-chain"
+  ],
+  [
+   48.61,
+   "S",
+   "Losing your keys (side)"
+  ],
+  [
+   52.27,
+   "CL",
+   "Ownership follows the person"
+  ],
+  [
+   55.73,
+   "W",
+   "Second."
+  ],
+  [
+   62.42,
+   "S",
+   "People assume a blockchain (side)"
+  ],
+  [
+   66.27,
+   "ML",
+   "On Tokel, it isn't (v7: front camera from 66.27, after the lip-lick)"
+  ],
+  [
+   76.17,
+   "CL",
+   "These actions need multi-party approval"
+  ],
+  [
+   84.87,
+   "ML",
+   "The law reaches a Tokel token"
+  ],
+  [
+   90.86,
+   "W",
+   "And finally, the hardest one"
+  ],
+  [
+   96.88,
+   "C",
+   "I'll be direct"
+  ],
+  [
+   98.19,
+   "S",
+   "Technology can't stop (side)"
+  ],
+  [
+   101.91,
+   "ML",
+   "What it can do"
+  ],
+  [
+   206.8,
+   "CL",
+   "On Tokel, the asset is structured (take 4)"
+  ],
+  [
+   213.39,
+   "ML",
+   "Trading can be paused"
+  ],
+  [
+   217.74,
+   "CL",
+   "And because every holder"
+  ],
+  [
+   227.61,
+   "S",
+   "We can't promise an issuer won't fail (side)"
+  ],
+  [
+   230.19,
+   "ML",
+   "We can promise"
+  ],
+  [
+   235.13,
+   "S",
+   "Trust isn't built by systems that never fail (side)"
+  ],
+  [
+   238.84,
+   "CL",
+   "It's built by a system that fails safely"
+  ]
+ ],
+ "_framing_offset": "ML/CL = the same crops pushed left so he sits right of centre and the left side carries callouts.",
+ "sources": {
+  "side": {
+   "path": "F:/Antier YT Videos/Prashant Hooda/Raw Data/20261026_200406.mp4",
+   "offset": 2.4815,
+   "why": "Rohit's side angle (Samsung, 4K SDR bt709). Synced to IMG_1042 by audio cross-correlation: side = front + 2.4815 s, drift 2 ms over the take. Picture only; the front phone's audio is 20 dB stronger."
+  }
+ },
+ "_gaps": "v3: sentence pauses over ~0.6 s trimmed to ~0.37 s of breath at the camera cuts (Rohit: check the small gaps)"
+}

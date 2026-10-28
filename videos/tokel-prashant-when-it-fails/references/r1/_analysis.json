@@ -1,0 +1,519 @@
+{
+ "duration": 167.4,
+ "fps": 25.0,
+ "n_shots": 30,
+ "avg_shot": 5.58,
+ "median_shot": 4.34,
+ "shots": [
+  {
+   "a": 0.0,
+   "b": 0.36,
+   "len": 0.36,
+   "motion": 0.0095
+  },
+  {
+   "a": 0.36,
+   "b": 0.8,
+   "len": 0.44,
+   "motion": 0.0796
+  },
+  {
+   "a": 0.8,
+   "b": 1.56,
+   "len": 0.76,
+   "motion": 0.0438
+  },
+  {
+   "a": 1.56,
+   "b": 5.56,
+   "len": 4.0,
+   "motion": 0.0045
+  },
+  {
+   "a": 5.56,
+   "b": 28.64,
+   "len": 23.08,
+   "motion": 0.0033
+  },
+  {
+   "a": 28.64,
+   "b": 35.72,
+   "len": 7.08,
+   "motion": 0.0026
+  },
+  {
+   "a": 35.72,
+   "b": 38.96,
+   "len": 3.24,
+   "motion": 0.0028
+  },
+  {
+   "a": 38.96,
+   "b": 44.2,
+   "len": 5.24,
+   "motion": 0.0042
+  },
+  {
+   "a": 44.2,
+   "b": 45.0,
+   "len": 0.8,
+   "motion": 0.0027
+  },
+  {
+   "a": 45.0,
+   "b": 52.08,
+   "len": 7.08,
+   "motion": 0.0025
+  },
+  {
+   "a": 52.08,
+   "b": 56.6,
+   "len": 4.52,
+   "motion": 0.0048
+  },
+  {
+   "a": 56.6,
+   "b": 57.36,
+   "len": 0.76,
+   "motion": 0.0298
+  },
+  {
+   "a": 57.36,
+   "b": 60.12,
+   "len": 2.76,
+   "motion": 0.0031
+  },
+  {
+   "a": 60.12,
+   "b": 64.48,
+   "len": 4.36,
+   "motion": 0.0047
+  },
+  {
+   "a": 64.48,
+   "b": 74.6,
+   "len": 10.12,
+   "motion": 0.002
+  },
+  {
+   "a": 74.6,
+   "b": 88.16,
+   "len": 13.56,
+   "motion": 0.0024
+  },
+  {
+   "a": 88.16,
+   "b": 88.6,
+   "len": 0.44,
+   "motion": 0.0003
+  },
+  {
+   "a": 88.6,
+   "b": 91.36,
+   "len": 2.76,
+   "motion": 0.0035
+  },
+  {
+   "a": 91.36,
+   "b": 105.28,
+   "len": 13.92,
+   "motion": 0.0024
+  },
+  {
+   "a": 105.28,
+   "b": 115.04,
+   "len": 9.76,
+   "motion": 0.0022
+  },
+  {
+   "a": 115.04,
+   "b": 115.48,
+   "len": 0.44,
+   "motion": 0.0003
+  },
+  {
+   "a": 115.48,
+   "b": 118.24,
+   "len": 2.76,
+   "motion": 0.0039
+  },
+  {
+   "a": 118.24,
+   "b": 123.48,
+   "len": 5.24,
+   "motion": 0.0059
+  },
+  {
+   "a": 123.48,
+   "b": 127.48,
+   "len": 4.0,
+   "motion": 0.0027
+  },
+  {
+   "a": 127.48,
+   "b": 137.84,
+   "len": 10.36,
+   "motion": 0.0027
+  },
+  {
+   "a": 137.84,
+   "b": 142.16,
+   "len": 4.32,
+   "motion": 0.0031
+  },
+  {
+   "a": 142.16,
+   "b": 146.76,
+   "len": 4.6,
+   "motion": 0.0028
+  },
+  {
+   "a": 146.76,
+   "b": 156.16,
+   "len": 9.4,
+   "motion": 0.0039
+  },
+  {
+   "a": 156.16,
+   "b": 157.88,
+   "len": 1.72,
+   "motion": 0.0014
+  },
+  {
+   "a": 157.88,
+   "b": 167.4,
+   "len": 9.52,
+   "motion": 0.0007
+  }
+ ],
+ "speech_seconds": 133.5,
+ "words": 342,
+ "wpm": 122.6,
+ "rms_db_per_s": [
+  -34.099998474121094,
+  -16.899999618530273,
+  -16.299999237060547,
+  -18.399999618530273,
+  -16.899999618530273,
+  -11.300000190734863,
+  -15.699999809265137,
+  -25.600000381469727,
+  -26.799999237060547,
+  -19.200000762939453,
+  -37.29999923706055,
+  -29.299999237060547,
+  -26.0,
+  -22.899999618530273,
+  -24.899999618530273,
+  -21.700000762939453,
+  -31.799999237060547,
+  -18.899999618530273,
+  -29.200000762939453,
+  -19.399999618530273,
+  -23.200000762939453,
+  -21.899999618530273,
+  -20.299999237060547,
+  -33.20000076293945,
+  -17.700000762939453,
+  -35.79999923706055,
+  -19.600000381469727,
+  -26.100000381469727,
+  -22.799999237060547,
+  -20.700000762939453,
+  -21.200000762939453,
+  -25.5,
+  -29.799999237060547,
+  -20.100000381469727,
+  -32.5,
+  -24.600000381469727,
+  -38.79999923706055,
+  -17.600000381469727,
+  -20.700000762939453,
+  -28.899999618530273,
+  -17.399999618530273,
+  -20.0,
+  -22.299999237060547,
+  -22.399999618530273,
+  -24.5,
+  -23.200000762939453,
+  -27.600000381469727,
+  -21.700000762939453,
+  -33.29999923706055,
+  -22.799999237060547,
+  -21.600000381469727,
+  -23.5,
+  -26.700000762939453,
+  -18.700000762939453,
+  -21.100000381469727,
+  -27.299999237060547,
+  -31.899999618530273,
+  -42.70000076293945,
+  -19.0,
+  -22.0,
+  -30.700000762939453,
+  -22.600000381469727,
+  -16.700000762939453,
+  -20.899999618530273,
+  -22.5,
+  -35.5,
+  -24.299999237060547,
+  -36.099998474121094,
+  -26.5,
+  -19.0,
+  -24.100000381469727,
+  -35.0,
+  -20.100000381469727,
+  -30.600000381469727,
+  -24.200000762939453,
+  -32.20000076293945,
+  -24.5,
+  -24.899999618530273,
+  -23.799999237060547,
+  -26.899999618530273,
+  -34.5,
+  -25.5,
+  -27.299999237060547,
+  -20.0,
+  -27.0,
+  -18.899999618530273,
+  -19.5,
+  -23.5,
+  -29.0,
+  -17.600000381469727,
+  -25.200000762939453,
+  -17.700000762939453,
+  -24.200000762939453,
+  -18.100000381469727,
+  -24.200000762939453,
+  -27.100000381469727,
+  -27.200000762939453,
+  -22.5,
+  -20.899999618530273,
+  -21.0,
+  -25.0,
+  -13.300000190734863,
+  -27.899999618530273,
+  -26.0,
+  -25.799999237060547,
+  -42.400001525878906,
+  -23.600000381469727,
+  -21.799999237060547,
+  -26.299999237060547,
+  -42.79999923706055,
+  -22.200000762939453,
+  -19.700000762939453,
+  -22.399999618530273,
+  -24.5,
+  -31.799999237060547,
+  -34.099998474121094,
+  -20.399999618530273,
+  -23.100000381469727,
+  -21.100000381469727,
+  -23.700000762939453,
+  -20.399999618530273,
+  -30.100000381469727,
+  -35.099998474121094,
+  -17.200000762939453,
+  -24.5,
+  -16.299999237060547,
+  -22.0,
+  -22.5,
+  -19.399999618530273,
+  -22.100000381469727,
+  -19.100000381469727,
+  -26.0,
+  -22.5,
+  -23.299999237060547,
+  -19.100000381469727,
+  -22.299999237060547,
+  -19.299999237060547,
+  -26.799999237060547,
+  -36.099998474121094,
+  -17.399999618530273,
+  -31.700000762939453,
+  -25.399999618530273,
+  -25.700000762939453,
+  -17.5,
+  -16.700000762939453,
+  -29.299999237060547,
+  -21.100000381469727,
+  -22.899999618530273,
+  -19.100000381469727,
+  -29.399999618530273,
+  -45.20000076293945,
+  -16.5,
+  -18.899999618530273,
+  -42.599998474121094,
+  -25.200000762939453,
+  -24.0,
+  -48.599998474121094,
+  -17.5,
+  -21.100000381469727,
+  -32.900001525878906,
+  -30.5,
+  -22.600000381469727,
+  -25.200000762939453,
+  -19.200000762939453,
+  -14.300000190734863,
+  -17.799999237060547,
+  -33.400001525878906,
+  -53.099998474121094
+ ],
+ "segments": [
+  {
+   "a": 5.58,
+   "b": 10.48,
+   "text": "Global organizations are facing a tidal wave of new regulatory requirements,"
+  },
+  {
+   "a": 10.64,
+   "b": 16.0,
+   "text": "from Europe's Corporate Sustainability Reporting Directive to California's Climate Disclosure Laws."
+  },
+  {
+   "a": 16.66,
+   "b": 19.92,
+   "text": "But the real compliance risk isn't just the sheer volume of regulations,"
+  },
+  {
+   "a": 20.42,
+   "b": 24.32,
+   "text": "it's that they use different definitions, metrics and reporting requirements."
+  },
+  {
+   "a": 25.2,
+   "b": 31.64,
+   "text": "Sustainability interoperability means organizations can align, compare and trust sustainability data"
+  },
+  {
+   "a": 31.64,
+   "b": 35.54,
+   "text": "regardless of the framework, system or value chain it comes from."
+  },
+  {
+   "a": 36.3,
+   "b": 42.3,
+   "text": "Many organizations assume these global standards will eventually harmonize into a single, simple metric."
+  },
+  {
+   "a": 42.92,
+   "b": 47.92,
+   "text": "But in reality, variations in definitions and methodologies are likely to persist."
+  },
+  {
+   "a": 48.86,
+   "b": 52.04,
+   "text": "Interoperability isn't about waiting for a universal framework,"
+  },
+  {
+   "a": 52.3,
+   "b": 56.58,
+   "text": "it's about building a data foundation that can translate and connect them seamlessly."
+  },
+  {
+   "a": 57.36,
+   "b": 64.36,
+   "text": "This is for organizations operating across multiple jurisdictions or managing complex global supply chains."
+  },
+  {
+   "a": 65.06,
+   "b": 70.8,
+   "text": "If you do business in Europe, import goods into regulated regions or report to international investors,"
+  },
+  {
+   "a": 71.24,
+   "b": 74.2,
+   "text": "you are already subject to overlapping compliance requirements."
+  },
+  {
+   "a": 74.98,
+   "b": 79.74,
+   "text": "That means you are often being asked to present the same operational activities in different ways"
+  },
+  {
+   "a": 79.74,
+   "b": 82.0,
+   "text": "using different accounting methodologies."
+  },
+  {
+   "a": 82.0,
+   "b": 88.06,
+   "text": "Meaning your data must be structured and consistent enough to satisfy reporting requirements at once."
+  },
+  {
+   "a": 88.88,
+   "b": 92.44,
+   "text": "Tracking these metrics in isolation or relying on manual data gathering"
+  },
+  {
+   "a": 92.44,
+   "b": 96.06,
+   "text": "can quickly put pressure on your sustainability and compliance strategy."
+  },
+  {
+   "a": 96.96,
+   "b": 100.42,
+   "text": "Without an interoperable foundation, you face duplication of effort,"
+  },
+  {
+   "a": 100.94,
+   "b": 104.8,
+   "text": "rising reporting costs and an increased risk of conflicting metrics."
+  },
+  {
+   "a": 105.58,
+   "b": 108.84,
+   "text": "And if your sustainability data lacks finance-grade integrity,"
+  },
+  {
+   "a": 108.84,
+   "b": 114.64,
+   "text": "it stops being useful for decision-making, and worse, it loses the trust of capital markets."
+  },
+  {
+   "a": 115.52,
+   "b": 121.66,
+   "text": "To solve this, you need to integrate sustainability metrics directly into your core financial and operational systems."
+  },
+  {
+   "a": 123.14,
+   "b": 127.2,
+   "text": "SAP Sustainability Solutions harmonize data across your entire value chain."
+  },
+  {
+   "a": 127.78,
+   "b": 133.42,
+   "text": "By unifying applications, sustainability data and enterprise information on a single foundation,"
+  },
+  {
+   "a": 133.42,
+   "b": 137.6,
+   "text": "you can automate reporting across multiple global frameworks simultaneously"
+  },
+  {
+   "a": 137.6,
+   "b": 141.62,
+   "text": "and transform raw data into decision-ready insights."
+  },
+  {
+   "a": 142.98,
+   "b": 146.44,
+   "text": "Regulated sustainability reporting isn't going away,"
+  },
+  {
+   "a": 146.76,
+   "b": 149.52,
+   "text": "but managing it shouldn't stall your business growth."
+  },
+  {
+   "a": 150.36,
+   "b": 155.66,
+   "text": "Build an interoperable data foundation today and turn compliance into a strategic advantage."
+  },
+  {
+   "a": 156.48,
+   "b": 159.8,
+   "text": "Visit sap.com slash sustainability to learn more."
+  }
+ ]
+}

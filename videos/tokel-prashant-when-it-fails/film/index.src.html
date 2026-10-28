@@ -1,0 +1,694 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:SG;src:url(data:font/woff2;base64,{{FONT}}) format('woff2');font-weight:300 700}
+@font-face{font-family:OF;src:url(data:font/woff2;base64,{{FONT_OUTFIT}}) format('woff2');font-weight:300 700}
+:root{--navy:#001489;--pale:#A6C2D3;--ink:#0B1433;--mute:#5B6785;--line:#E3E8F1;--soft:#F4F7FB;--ok:#0F7B53;--warn:#C10007}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:SG,sans-serif;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+span.a,span.t{display:block}span.a svg,span.t svg{height:100%;width:auto;display:block}
+.layer{position:absolute;inset:0;will-change:transform,opacity}
+/* corner marks */
+#bug{left:56px;top:46px;display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.93);border-radius:10px;padding:11px 18px;opacity:0}
+#bug .a{height:21px}#bug .t{height:27px}#bug .d{width:1px;height:22px;background:#C6D0DC}
+#url{right:56px;top:46px;background:rgba(255,255,255,.93);border-radius:10px;padding:10px 18px;color:var(--navy);font-size:21px;font-weight:500;letter-spacing:.01em;opacity:0}
+/* captions */
+#cap{left:0;right:0;bottom:62px;display:flex;justify-content:center}
+#cap span{background:rgba(5,10,40,.74);color:#fff;font-size:38px;font-weight:500;line-height:1.25;padding:9px 24px 11px;border-radius:10px;letter-spacing:.003em;opacity:0}
+/* lower third */
+#lt{left:112px;bottom:178px;background:var(--navy);border-radius:14px;padding:22px 34px 24px;opacity:0}
+#lt .n{color:#fff;font-size:46px;font-weight:700;line-height:1.05}
+#lt .r{color:var(--pale);font-size:27px;font-weight:400;margin-top:8px}
+/* statements */
+.st{left:112px;top:50%;width:max-content;background:var(--navy);border-radius:16px;padding:30px 40px 34px;opacity:0;will-change:transform,opacity,clip-path}
+.st div{color:#fff;font-size:56px;font-weight:600;line-height:1.1;letter-spacing:-.012em;white-space:nowrap;will-change:transform,opacity}
+.st div.hi{color:var(--pale)}
+/* section cards */
+.card{inset:0;visibility:hidden}
+.wp{position:absolute;inset:0;background:var(--pale);will-change:transform}
+.wn{position:absolute;inset:0;background:var(--navy);overflow:hidden;will-change:transform}
+.field{position:absolute;inset:0;background:radial-gradient(1300px 950px at 74% 46%,#0B2FB8 0%,#001489 48%,#000C66 100%)}
+.mk{position:absolute;right:-120px;top:50%;height:1180px;width:auto;opacity:.07;will-change:transform}
+.card .num{position:absolute;left:160px;top:250px;color:var(--pale);font-size:150px;font-weight:300;letter-spacing:-.02em;will-change:transform,opacity}
+.card .of{position:absolute;left:168px;top:430px;color:rgba(166,194,211,.7);font-size:26px;will-change:opacity}
+.card .ln{position:absolute;left:160px;top:500px;width:1380px;color:#fff;font-size:92px;font-weight:600;line-height:1.08;letter-spacing:-.018em}
+.card .ln span{display:inline-block;margin-right:.24em;opacity:0;will-change:transform,opacity}
+
+/* ---------- product UI ---------- */
+.scene{inset:0;visibility:hidden}
+.cam{position:absolute;left:50%;top:50%;width:1560px;height:880px;margin:-470px 0 0 -780px;transform-origin:50% 50%;will-change:transform;opacity:0}
+.win{position:absolute;inset:0;background:#fff;border-radius:22px;overflow:hidden;display:flex;
+  box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 60px 120px rgba(0,6,50,.55),0 18px 40px rgba(0,6,50,.35)}
+.side{width:230px;background:var(--soft);border-right:1px solid var(--line);padding:28px 22px;display:flex;flex-direction:column;gap:6px}
+.side .lg{height:34px;margin:0 0 30px 6px}.side .lg svg{height:100%;width:auto}
+.side .it{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:var(--mute);font-size:19px;font-weight:500}
+.side .it i{width:18px;height:18px;border-radius:5px;border:2px solid currentColor;opacity:.7}
+.side .it.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(10,20,60,.08)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 34px;gap:16px}
+.top .bc{color:var(--mute);font-size:18px}.top .bc b{color:var(--ink);font-weight:600}
+.top .sr{margin-left:auto;width:280px;height:42px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:#98A2B8;font-size:16px;display:flex;align-items:center;padding:0 16px}
+.top .av{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-size:16px;font-weight:600;display:grid;place-items:center}
+.body{flex:1;padding:30px 34px;display:grid;gap:24px;min-height:0}
+.pnl{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:0 1px 2px rgba(10,20,60,.04);will-change:transform,opacity}
+.pnl h4{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:.02em;margin-bottom:16px}
+.h{font-size:30px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.sub{font-size:18px;color:var(--mute);margin-top:6px}
+.mono{font-family:SG,monospace;letter-spacing:.02em}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:16px;font-weight:600;background:#EEF2FA;color:var(--navy)}
+.badge.ok{background:#E6F4EE;color:var(--ok)}.badge.bad{background:#FCEBEC;color:var(--warn)}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+/* stepper */
+.steps{display:flex;flex-direction:column}
+.stp{display:flex;gap:20px;padding:18px 0;position:relative}
+.stp .ic{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #CDD5E3;display:grid;place-items:center;background:#fff;position:relative;z-index:1}
+.stp .ic .ck{width:46px;height:46px;border-radius:50%;background:var(--navy);display:grid;place-items:center;transform:scale(0)}
+.stp .ic .ck svg{width:22px;height:22px}
+.stp .ic .pu{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--navy);opacity:0}
+.stp .tx .t1{font-size:24px;font-weight:600;color:var(--ink)}
+.stp .tx .t2{font-size:18px;color:var(--mute);margin-top:6px}
+.stp .rt{margin-left:auto;align-self:center}
+.stp:not(:last-child)::after{content:"";position:absolute;left:22px;top:64px;bottom:-18px;width:2px;background:#E3E8F1}
+.stp .fill{position:absolute;left:22px;top:64px;width:2px;height:0;background:var(--navy);z-index:0}
+/* misc controls */
+.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:5px;gap:4px;position:relative}
+.seg div{flex:1;text-align:center;padding:13px 0;font-size:19px;font-weight:600;color:var(--mute);border-radius:9px;position:relative;z-index:1}
+.seg .knob{position:absolute;top:5px;bottom:5px;border-radius:9px;background:var(--navy);z-index:0;will-change:transform}
+.bar{height:12px;border-radius:6px;background:#E8EDF5;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--navy);border-radius:6px}
+.row{display:flex;align-items:center;gap:16px}
+.ap{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ap:last-child{border-bottom:0}
+.ap .pa{width:44px;height:44px;border-radius:50%;background:#E8EDF7;color:var(--navy);display:grid;place-items:center;font-weight:600;font-size:16px}
+.ap .st2{margin-left:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:19px}
+.tbl th{text-align:left;color:var(--mute);font-weight:500;font-size:15px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.r,.tbl th.r{text-align:right}
+.toast{position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:max-content;background:var(--ink);color:#fff;border-radius:14px;padding:16px 22px;font-size:19px;display:flex;gap:14px;align-items:center;opacity:0;will-change:transform,opacity}
+.toast .ck2{width:28px;height:28px;border-radius:50%;background:#2BB673;display:grid;place-items:center}
+.box{border:2px solid var(--line);border-radius:16px;padding:22px 24px;background:#fff;will-change:transform,opacity}
+.box .k{font-size:15px;color:var(--mute);font-weight:500}.box .v{font-size:26px;font-weight:600;color:var(--ink);margin-top:6px}
+.tog{width:64px;height:36px;border-radius:18px;background:#2BB673;position:relative}.tog i{position:absolute;top:4px;left:32px;width:28px;height:28px;border-radius:50%;background:#fff;will-change:transform}
+
+/* v3 premium pass: tinted canvas so white panels lift, layered shadows, icons, identicons, gloss, light panes */
+.main{background:#F6F8FC}
+.top{background:#fff}
+.top .bc{font-size:19px}.top .bc b{font-size:22px}
+.top .bell{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;background:#fff}
+.top .bell svg{width:20px;height:20px}
+.av,.top .av{background:linear-gradient(135deg,#3D74FF 0%,#001489 100%) !important;color:#fff !important}
+.pnl{border-radius:18px;border:1px solid #E6EBF3;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(10,20,60,.04),0 12px 32px rgba(10,20,60,.07);will-change:transform,opacity,filter}
+.side,.top{will-change:filter}
+.side .it svg{width:20px;height:20px;flex:none}
+.side .it.on{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(0,20,137,.25)}
+.idn{width:30px;height:30px;border-radius:8px;flex:none;overflow:hidden;display:inline-block;vertical-align:middle}
+.idn svg{width:100%;height:100%;display:block}
+.gl{position:absolute;inset:-10% -40%;background:linear-gradient(100deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 58%);mix-blend-mode:soft-light;pointer-events:none;will-change:transform;z-index:5}
+.pane{position:absolute;border-radius:40px;background:radial-gradient(closest-side,rgba(166,194,211,.30),rgba(166,194,211,0));will-change:transform}
+.pane.p1{left:-6%;top:8%;width:52%;height:70%}.pane.p2{right:-8%;bottom:-6%;width:58%;height:64%;background:radial-gradient(closest-side,rgba(61,116,255,.30),rgba(61,116,255,0))}
+.stp .tx .t1{font-size:25px}
+
+/* v6: the real Tokel platform UI (Rohit's dashboard + primary market screens): Outfit, navy 001D6B on F4F7FE,
+   white sidebar with a right-edge active bar, borderless 24px cards, tinted pills, pill banners, pastel bars */
+.scene .win{font-family:OF,sans-serif;border-radius:24px;background:#F4F7FE}
+.scene .side{width:250px;background:#fff;border-right:0;padding:0;gap:0}
+.scene .side .lg{height:auto;margin:0;padding:24px 28px;border-bottom:1px solid #EEF1F8}
+.scene .side .lg svg{height:36px}
+.scene .side .nav{padding:30px 0 0;display:flex;flex-direction:column;gap:6px}
+.scene .side .it{position:relative;padding:13px 30px;border-radius:0;color:#A3AED0;font-size:19px;font-weight:500;gap:16px;background:none;box-shadow:none}
+.scene .side .it svg{width:22px;height:22px}
+.scene .side .it.on{background:none;color:#001D6B;font-weight:700;box-shadow:none}
+.scene .side .it.on::after{content:"";position:absolute;right:0;top:6px;bottom:6px;width:4px;border-radius:2px;background:#001D6B}
+.scene .side .lo{margin:auto 24px 24px;padding:13px 0;text-align:center;border-radius:999px;background:#FCECEA;color:#E63E32;font-size:19px;font-weight:500}
+.scene .main{background:#F4F7FE}
+.scene .top{height:82px;background:#F4F7FE;border-bottom:1px solid #E9EDF7;padding:0 32px;gap:14px}
+.scene .top .ttl{font-size:31px;font-weight:700;color:#001D6B;letter-spacing:-.01em}
+.scene .top .bell{margin-left:auto;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:#001D6B;box-shadow:0 6px 18px rgba(112,144,176,.16)}
+.scene .top .bell svg{width:22px;height:22px}
+.scene .top .av{width:50px;height:50px;font-size:17px;border:3px solid #fff;box-shadow:0 6px 18px rgba(112,144,176,.2)}
+.scene .body{padding:26px 30px 30px;display:flex;flex-direction:column;gap:22px}
+.scene .pnl{border:0;border-radius:24px;padding:26px 28px;box-shadow:0 18px 40px rgba(112,144,176,.12)}
+.scene .pnl h4{font-size:25px;font-weight:400;color:#001D6B;letter-spacing:0;margin-bottom:18px}
+.scene .h{color:#001D6B;font-weight:600}
+.scene .sub,.scene .k,.scene .box .k{color:#707EAE}
+.scene .box .v{color:#001D6B}
+.scene .badge{padding:8px 18px;font-size:16px;font-weight:500;background:#E5E8F0;color:#001D6B}
+.scene .badge.ok{background:#E5EFD9;color:#5E9426}.scene .badge.bad{background:#F7D6D6;color:#E63E32}
+.scene .mono{font-family:OF,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums}
+.scene .box{border:2px solid transparent;background:#F4F7FE;border-radius:18px}
+.scene .stp .ic{border-color:#D6DCEC}.scene .stp .ic .ck,.scene .stp .fill{background:#001D6B}.scene .stp .ic .pu{border-color:#001D6B}
+.scene .stp .tx .t1{font-weight:600;color:#001D6B}.scene .stp .tx .t2{color:#707EAE}
+.scene .stp:not(:last-child)::after{background:#E9EDF7}
+.scene .seg{background:#F4F7FE;border:0;border-radius:999px}
+.scene .seg div{border-radius:999px;color:#A3AED0;font-weight:500}
+.scene .seg .knob{border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px #001D6B inset}
+.scene .bar{background:#EEF1F8}.scene .bar i{background:#001D6B}
+.scene .tbl th{color:#A3AED0;font-weight:500;font-size:16px;border-color:#EEF1F8}
+.scene .tbl td{color:#001D6B;border-color:#EEF1F8}
+.scene .ap{border-color:#EEF1F8}.scene .ap b{color:#001D6B !important}
+.scene .toast{background:#001D6B;border-radius:999px;padding:14px 26px 14px 14px}
+.scene .toast .ck2{background:#7DB142}
+.ban{display:flex;align-items:center;gap:14px;border-radius:26px;padding:12px 12px 12px 14px;font-size:19px;font-weight:500;flex:none}
+.ban.red{background:#F3E4EA;color:#E63E32}.ban.grn{background:#E4EFEE;color:#001D6B}
+.ban .bi{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.ban .bi i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.ban .bi svg{width:13px;height:13px}
+.ban .bb{margin-left:auto;border-radius:999px;padding:12px 34px;color:#fff;font-size:16px;font-weight:500}
+.acard .ph{position:relative;height:236px;background-size:cover;background-position:center}
+.acard .tags{position:absolute;left:18px;top:18px;display:flex;gap:8px}
+.acard .tag{display:flex;align-items:center;gap:8px;padding:7px 18px 7px 8px;border-radius:999px;background:rgba(255,255,255,.82);color:#001D6B;font-size:16px;font-weight:500}
+.acard .tag.pl{padding-left:18px}
+.acard .tag i{width:26px;height:26px;border-radius:50%;background:#7C5CE0;display:grid;place-items:center}
+.acard .tag i b{width:12px;height:8px;border:2px solid #fff;border-radius:4px}
+.kv{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #EEF1F8}
+.kv .k{font-size:15px}.kv .v{font-size:19px;font-weight:600;color:#001D6B;margin-top:2px}.kv .r{text-align:right}
+.btn{margin-top:18px;border-radius:999px;background:#001D6B;color:#fff;text-align:center;padding:14px 0;font-size:16px;font-weight:500}
+.vb{display:flex;align-items:flex-end;justify-content:space-between;height:250px;gap:16px}
+.vb .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.vb .pc{font-size:17px;font-weight:600;color:#001D6B;margin-bottom:8px}
+.vb .b{width:100%;border-radius:40px 40px 6px 6px;height:0}
+.vb .l{font-size:17px;font-weight:500;color:#001D6B;margin-top:12px}
+
+/* ---------- intro + end ---------- */
+#intro{inset:0;visibility:hidden}
+#combo,#ecombo{left:50%;top:50%;display:flex;align-items:center;gap:44px;will-change:transform,opacity}
+#combo .a,#ecombo .a{height:62px}#combo .d,#ecombo .d{width:2px;height:70px;background:rgba(255,255,255,.35)}
+#combo svg.t,#ecombo svg.t2{height:82px;width:auto;overflow:visible}
+#ecombo{gap:64px}#ecombo .a{height:96px}#ecombo .d{height:108px}#ecombo svg.t2{height:126px}
+#title{left:160px;top:50%;will-change:transform,opacity}
+#title div{color:#fff;font-size:108px;font-weight:600;line-height:1.04;letter-spacing:-.022em;opacity:0;will-change:transform,opacity}
+#title div.hi{color:var(--pale)}
+#imk svg{position:absolute;right:-60px;top:50%;height:1240px;width:auto;opacity:.09;will-change:transform}
+#sweep{position:absolute;inset:-20%;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(166,194,211,.16) 50%,rgba(255,255,255,0) 60%);will-change:transform}
+.icam{position:absolute;left:50%;top:50%;width:1300px;height:520px;margin:-260px 0 0 -650px;will-change:transform,opacity;opacity:0}
+.tx-card{position:absolute;left:0;top:70px;width:720px;background:#fff;border-radius:22px;padding:34px 38px;box-shadow:0 50px 100px rgba(0,6,50,.5);will-change:transform,opacity}
+.alerts{position:absolute;left:760px;top:40px;width:520px;display:flex;flex-direction:column;gap:16px}
+.al{background:#fff;border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 30px 60px rgba(0,6,50,.45);opacity:0;will-change:transform,opacity}
+.al .ai{flex:none;width:44px;height:44px;border-radius:12px;background:#FCEBEC;display:grid;place-items:center}
+.al .ai i{width:12px;height:12px;border-radius:50%;background:var(--warn)}
+.al b{display:block;font-size:22px;color:var(--ink);font-weight:600}.al small{font-size:16px;color:var(--mute)}
+#end{inset:0;visibility:hidden}
+#eurl{left:0;right:0;top:61%;text-align:center;color:var(--pale);font-size:34px;font-weight:500;letter-spacing:.02em;will-change:transform,opacity}
+.ghost{position:absolute;background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 40px 80px rgba(0,6,50,.5);will-change:transform,opacity;opacity:0}
+.ghost b{display:block;font-size:22px;color:var(--ink)}.ghost small{font-size:16px;color:var(--mute)}
+#fade{inset:0;background:#000;opacity:0}
+/* v8 end card: bookends the intro (navy field, ghost mark, light sweep, the same lockup), carrying Rohit's content */
+#ecombo{gap:84px;top:37%}
+#combo{gap:64px}#combo .a{height:150px}#combo .d{height:128px}#combo svg.t{height:131px !important}   /* v8: intro uses the full Antier logo with its tagline (Rohit) */
+#ecombo .a{height:196px}
+#ecombo .d{display:block;width:2px;height:168px;background:rgba(166,194,211,.4);transform-origin:50% 50%}
+#ecombo .tk{position:relative;display:block}
+#ecombo svg.t2{height:172px;width:auto;display:block;overflow:visible}
+#eurl{position:absolute;left:44%;right:0;top:auto;bottom:-4px;text-align:center;color:var(--pale);font-size:25px;font-weight:500;letter-spacing:.02em;opacity:0;will-change:transform,opacity}
+#emk svg{position:absolute;right:-60px;top:50%;height:1240px;width:auto;opacity:.07;will-change:transform}
+#esweep{position:absolute;inset:-20%;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(166,194,211,.14) 50%,rgba(255,255,255,0) 60%);will-change:transform}
+#erule{left:50%;top:65.5%;width:1040px;height:1px;margin-left:-520px;background:rgba(166,194,211,.3);transform:scaleX(0);will-change:transform}
+#econ{left:0;right:0;top:69%;text-align:center}
+#econ b{display:block;color:#fff;font-size:38px;font-weight:600;letter-spacing:-.005em;margin-bottom:12px;opacity:0;will-change:transform,opacity}
+#econ .l1,#econ .l2{color:var(--pale);font-size:31px;font-weight:400;line-height:1.5;letter-spacing:.01em;opacity:0;will-change:transform,opacity}
+#econ .l1 i{display:inline-block;width:1px;height:26px;background:rgba(166,194,211,.5);margin:0 22px;vertical-align:-4px}
+</style></head>
+<body>
+<div id="bug" class="abs"><span class="a">{{ANTIER_NAVY}}</span><span class="d"></span><span class="t">{{TOKEL_NAVY}}</span></div>
+<div id="url" class="abs">www.tokel.org</div>
+<div id="stage" class="layer"></div>
+<div id="lt" class="abs"><div class="n"></div><div class="r"></div></div>
+<div id="cap" class="abs"><span></span></div>
+<div id="intro" class="layer">
+  <div class="field"></div><div id="imk">{{MARK_WHITE}}</div><div id="sweep"></div>
+  <div id="combo" class="abs"><span class="a">{{ANTIER_FULL_WHITE}}</span><span class="d"></span>{{TOKEL_WHITE}}</div>
+  <div class="wp" id="iwp"></div>
+</div>
+<div id="end" class="layer"><div class="wp" id="ewp"></div><div class="wn" id="ewn"><div class="field"></div><div id="emk">{{MARK_WHITE}}</div><div id="esweep"></div>
+  <div id="ecombo" class="abs"><span class="a">{{ANTIER_FULL_WHITE}}</span><span class="d"></span><span class="tk">{{TOKEL_WHITE2}}<span id="eurl">www.tokel.org</span></span></div>
+  <div id="erule" class="abs"></div>
+  <div id="econ" class="abs"><b>Connect with us</b><div class="l1">91-9599922746<i></i>91-9988446060</div><div class="l2">karan.bhai@antiersolutions.com</div></div></div>
+</div>
+<div id="fade" class="abs"></div>
+<script>
+const TL = {{TIMELINE}};
+const MARK = `{{MARK_WHITE}}`;
+const LOGO_NAVY = `{{TOKEL_NAVY}}`;
+const INTRO = TL.INTRO, IV = TL.INTRO_V, END = TL.END, endIn = END - TL.OUTRO_LEN;
+window.END = END;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eo5 = x => 1 - Math.pow(1 - x, 5);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const sio = x => -(Math.cos(Math.PI * x) - 1) / 2;            // sine in-out: the slow, soft transitions
+const cache = new WeakMap();
+function css(el, prop, v) {
+  let c = cache.get(el); if (!c) { c = {}; cache.set(el, c); }
+  if (c[prop] === v) return; c[prop] = v; el.style[prop] = v;
+}
+const op = (el, v) => css(el, 'opacity', (+v).toFixed(3));
+const vis = (el, on) => css(el, 'visibility', on ? 'visible' : 'hidden');
+const tf = (el, v) => css(el, 'transform', v);
+const txt = (el, v) => { if (el.textContent !== v) el.textContent = v; };
+const mk = (h, cls, parent) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = h; (parent || stage).appendChild(d); return d; };
+const stage = document.getElementById('stage');
+const $ = (r, s) => r.querySelector(s), $$ = (r, s) => [...r.querySelectorAll(s)];
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// a reveal: fade + rise over `d` seconds starting at `a`
+function rise(el, t, a, d = .7, dy = 18) { const q = eo(p(t, a, a + d)); op(el, q); tf(el, `translateY(${((1 - q) * dy).toFixed(2)}px)`); return q; }
+// the shared wipe: pale-blue leading edge, navy behind; in from the left, out to the right (slow, ~0.85 s each way)
+const WIPE = .85;
+function wipe(wp, wn, t, a, b) {
+  const i1 = sio(p(t, a, a + WIPE * .8)), i2 = sio(p(t, a + WIPE * .2, a + WIPE));
+  const o1 = sio(p(t, b - WIPE, b - WIPE * .2)), o2 = sio(p(t, b - WIPE * .8, b));
+  tf(wp, `translateX(${(-100 + 100 * i1 + 100 * o2).toFixed(3)}%)`);
+  tf(wn, `translateX(${(-100 + 100 * i2 + 100 * o1).toFixed(3)}%)`);
+}
+
+// ---------- build: cards + statements ----------
+const cards = TL.cards.map(c => {
+  const el = mk(`<div class="wp"></div><div class="wn"><div class="field"></div>${MARK.replace('<svg', '<svg class="mk"')}
+     <div class="num">${c.num}</div>
+     <div class="ln">${c.words.map(w => `<span>${w[0]}</span>`).join('')}</div></div>`, 'card abs');
+  return { c, el, wp: $(el, '.wp'), wn: $(el, '.wn'), mk: $(el, '.mk'), num: $(el, '.num'), ws: $$(el, '.ln span') };
+});
+const stmts = TL.statements.map(s => {
+  const el = mk(s.lines.map(l => `<div class="${l === s.hi ? 'hi' : ''}">${l}</div>`).join(''), 'st abs');
+  return { s, el, ls: [...el.children] };
+});
+const close = (() => {
+  const el = mk(TL.close.items.map(i => `<div class="${i[0] === 'In the open.' ? 'hi' : ''}">${i[0]}</div>`).join(''), 'st abs');
+  return { el, ls: [...el.children] };
+})();
+
+// ---------- build: product UI scenes (sample data is illustrative) ----------
+// v6: filled icons, as in the platform's sidebar
+const ICON = {
+  Dashboard: 'M4.5 3h5A1.5 1.5 0 0 1 11 4.5v5A1.5 1.5 0 0 1 9.5 11h-5A1.5 1.5 0 0 1 3 9.5v-5A1.5 1.5 0 0 1 4.5 3zM14.5 3h5A1.5 1.5 0 0 1 21 4.5v2A1.5 1.5 0 0 1 19.5 8h-5A1.5 1.5 0 0 1 13 6.5v-2A1.5 1.5 0 0 1 14.5 3zM14.5 10h5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-5a1.5 1.5 0 0 1-1.5-1.5v-8a1.5 1.5 0 0 1 1.5-1.5zM4.5 13h5a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 9.5 21h-5A1.5 1.5 0 0 1 3 19.5v-5A1.5 1.5 0 0 1 4.5 13z',
+  Portfolio: 'M11 2.05A10 10 0 1 0 21.95 13H11zM13 2.05V11h8.95A10 10 0 0 0 13 2.05z',
+  'Primary market': 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 10v4h2v-4zm4-6v10h2V7zm4 3v7h2v-7z',
+  Orders: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v2h10V7zm0 4v2h10v-2zm0 4v2h7v-2z',
+  Dividends: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm11.3 5.3L10 14.6l-2.3-2.3-1.4 1.4 3.7 3.7 7.7-7.7z',
+  Settings: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z',
+  Bell: 'M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z',
+};
+const ico = n => `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="${ICON[n]}"/></svg>`;
+const XMARK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+const HOUSE = '{{HOUSE1}}';
+// pill banner, as on the platform (red = action needed, green = done)
+const banner = (id, kind, text, btn) => `<div class="ban ${kind}" id="${id}"><span class="bi"><i style="background:${kind === 'red' ? '#E63E32' : '#7DB142'}">${kind === 'red' ? XMARK : CHECK}</i></span><span class="bx">${text}</span><span class="bb" style="background:${kind === 'red' ? '#E63E32' : '#7DB142'}">${btn}</span></div>`;
+function idn(seed) {          // wallet identicon: 5x5 mirrored blocks, hue from the address (blues and teals, on brand)
+  let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  const hue = 195 + (h % 60), fg = `hsl(${hue},70%,45%)`, bg = `hsl(${hue},60%,93%)`; let r = '';
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) if ((h >>> (y * 3 + x)) & 1) {
+    r += `<rect x="${x}" y="${y}" width="1" height="1"/>`; if (x < 2) r += `<rect x="${4 - x}" y="${y}" width="1" height="1"/>`; }
+  return `<span class="idn"><svg viewBox="-.5 -.5 6 6" shape-rendering="crispEdges"><rect x="-.5" y="-.5" width="6" height="6" fill="${bg}"/><g fill="${fg}">${r}</g></svg></span>`;
+}
+const NAV = ['Dashboard', 'Portfolio', 'Primary market', 'Orders', 'Dividends', 'Settings'];
+function shell(active, title, body) {
+  return `<div class="wp"></div><div class="wn"><div class="field"></div>${MARK.replace('<svg', '<svg class="mk"')}<div class="pane p1"></div><div class="pane p2"></div></div>
+  <div class="cam"><div class="win"><div class="gl"></div>
+    <div class="side"><div class="lg">${LOGO_NAVY}</div><div class="nav">${NAV.map(n => `<div class="it ${n === active ? 'on' : ''}">${ico(n)}${n}</div>`).join('')}</div><div class="lo">Logout</div></div>
+    <div class="main"><div class="top"><div class="ttl">${title}</div><div class="bell">${ico('Bell')}</div><div class="av">IN</div></div>
+    <div class="body">${body}</div></div></div></div>`;
+}
+const step = (t1, t2, rt = '') => `<div class="stp"><div class="ic"><div class="pu"></div><div class="ck">${CHECK}</div></div>
+  <div class="tx"><div class="t1">${t1}</div><div class="t2">${t2}</div></div><div class="rt">${rt}</div><div class="fill"></div></div>`;
+const UI = {
+  recovery: shell('Settings', 'Wallet recovery', `
+    <div style="display:grid;grid-template-columns:420px 1fr;gap:22px;min-height:0">
+      <div class="pnl" data-k="profile">
+        <h4>Investor</h4>
+        <div class="row"><div class="av" style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:22px">IN</div>
+          <div><div class="h" style="font-size:26px">Investor 0217</div><div class="sub">Individual</div></div></div>
+        <div style="margin-top:22px" id="idb"><span class="badge"><span class="dot"></span><span class="bt">Identity check pending</span></span></div>
+        <div style="margin-top:26px;border-top:1px solid #EEF1F8;padding-top:20px">
+          <div class="k" style="font-size:15px">Holding</div><div class="h" style="margin-top:6px;font-size:28px">1,250 Sunset Gardens</div>
+          <div class="sub" style="margin-top:12px">Ownership is tied to the verified identity, not the wallet</div></div>
+        <div style="margin-top:24px" class="row">
+          <div class="box" style="flex:1;padding:16px 18px" id="oldw"><div class="k">Old wallet</div><div class="v mono row" style="font-size:17px;gap:9px;white-space:nowrap">${idn('0x7A3c91fC')}0x7A3c…91fC</div></div>
+          <div class="box" style="flex:1;padding:16px 18px" id="neww"><div class="k">New wallet</div><div class="v mono row" style="font-size:17px;gap:9px;white-space:nowrap">${idn('0x4D1ea07B')}0x4D1e…a07B</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      ${banner('rban', 'red', 'Wallet access lost. Your holding stays protected.', 'Recovering')}
+      <div class="pnl" data-k="steps"><h4>Recovery steps</h4><div class="steps">
+        ${step('Identity re-verified', 'The investor proves who they are again', '<span class="badge ok" data-ok>Verified</span>')}
+        ${step('Old wallet frozen', '0x7A3c…91fC can no longer move tokens', '<span class="badge bad" data-ok>Frozen</span>')}
+        ${step('Tokens recovered', '1,250 tokens to new verified wallet 0x4D1e…a07B', '<span class="badge ok" data-ok>Recovered</span>')}
+        ${step('Recorded on-chain', 'Every step written to the ledger', '<span class="badge mono" data-ok>0x9f2b…c41d</span>')}
+      </div></div></div>
+    </div>`),
+  legal: shell('Orders', 'Legal order LO-2026-031', `
+    <div style="display:grid;grid-template-columns:1fr 520px;gap:22px;min-height:0">
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div class="pnl" id="hp"><h4>Holder</h4><div class="row">${idn('h0388').replace('class="idn"', 'class="idn" style="width:52px;height:52px;border-radius:14px"')}<div><div class="h" style="font-size:26px">Holder 0388</div><div class="sub">Balance 4,800 Sunset Gardens</div></div>
+          <span class="badge" style="margin-left:auto" id="hst"><span class="dot"></span><span class="bt">Active</span></span></div></div>
+        <div class="pnl" id="ap2"><h4>Action under the order</h4>
+          <div class="seg" id="seg"><span class="knob"></span><div>Freeze full</div><div>Freeze partial</div><div>Move tokens</div></div>
+          <div style="margin-top:26px" id="pp">
+            <div class="row"><div class="k" style="font-size:17px" id="ppl">Amount frozen</div><div class="h mono" style="margin-left:auto;font-size:24px" id="ppv">4,800 of 4,800</div></div>
+            <div class="bar" style="margin-top:14px"><i id="ppb"></i></div>
+            <div class="sub" style="margin-top:16px" id="pps">Under legal order LO-2026-031</div></div>
+        </div>
+      </div>
+      <div class="pnl" id="appr" style="position:relative"><h4>Multi-party approval</h4>
+        <div class="ap"><div class="pa av">A1</div><div><b style="font-size:20px">Approver 1</b><div class="sub" style="font-size:16px;margin-top:2px">Authorised agent</div></div><span class="badge st2"><span class="bt">Waiting</span></span></div>
+        <div class="ap"><div class="pa av">A2</div><div><b style="font-size:20px">Approver 2</b><div class="sub" style="font-size:16px;margin-top:2px">Authorised agent</div></div><span class="badge st2"><span class="bt">Waiting</span></span></div>
+        <div class="ap"><div class="pa av">A3</div><div><b style="font-size:20px">Approver 3</b><div class="sub" style="font-size:16px;margin-top:2px">Authorised agent</div></div><span class="badge st2"><span class="bt">Waiting</span></span></div>
+        <div class="row" style="margin-top:22px"><div class="k" style="font-size:17px">Approvals</div><div class="h mono" style="margin-left:auto;font-size:24px" id="apn">0 of 3</div></div>
+        <div class="toast" id="lrec" style="bottom:-6px"><span class="ck2">${CHECK}</span><span>Recorded on-chain <span class="mono" style="opacity:.7">0x51ad…e93b</span></span></div>
+      </div>
+    </div>`),
+  issuerA: shell('Primary market', 'Primary market', `
+    <div style="display:grid;grid-template-columns:420px 1fr;gap:22px;min-height:0">
+      <div class="pnl acard" id="trd" style="padding:0;overflow:hidden">
+        <div class="ph" style="background-image:url(${HOUSE})"><div class="tags"><span class="tag"><i><b></b></i>Matic</span><span class="tag pl">Real estate title</span></div></div>
+        <div style="padding:20px 24px 24px">
+          <div class="h" style="font-size:26px;font-weight:500">Sunset Gardens</div>
+          <div class="sub" style="font-size:16px;margin-top:4px">A beautiful garden view estate perfect for families.</div>
+          <div class="row" style="gap:0;margin-top:16px"><span class="badge">Secondary market</span><span class="badge ok" id="tst" style="margin-left:8px">Open</span></div>
+          <div class="kv"><div><div class="k">Min investment</div><div class="v">$75k</div></div><div class="r"><div class="k">AUM size</div><div class="v">150k</div></div></div>
+          <div class="kv" style="border:0"><div><div class="k">NAV</div><div class="v">$1.20</div></div><div class="r"><div class="k">End date</div><div class="v">September 15, 2027</div></div></div>
+          <div class="btn" id="sbtn">Subscribe</div>
+        </div></div>
+      <div class="pnl" id="ivp" style="overflow:hidden"><h4>Structure</h4>
+        <div style="position:relative;height:440px">
+          <div class="box" id="iss" style="position:absolute;left:0;top:150px;width:270px"><div class="k">Issuer</div><div class="v">Operating company</div></div>
+          <div id="sep" style="position:absolute;left:300px;top:20px;bottom:20px;width:0;border-left:3px dashed #C9D2E2;opacity:0"></div>
+          <div class="box" id="veh" style="position:absolute;left:330px;top:40px;width:440px;border-color:#001D6B;background:#fff">
+            <div class="k" style="color:#001D6B">Legal vehicle</div><div class="v">Holds the asset</div>
+            <div style="margin-top:14px;height:120px;border-radius:14px;background:url(${HOUSE}) center/cover"></div>
+            <div class="row" style="margin-top:14px;gap:8px"><span class="badge">Sunset Gardens</span><span class="badge">Separate from the issuer</span></div></div>
+          <div class="row" id="hold" style="position:absolute;left:330px;top:370px;gap:10px;opacity:0">${['h0102', 'h0451', 'h0217', 'h0388', 'h0520'].map(idn).join('')}<span class="sub" style="margin:0 0 0 6px;font-size:16px">Holders claim on the vehicle</span></div>
+        </div></div>
+    </div>`),
+  issuerB: shell('Dividends', 'Recovery distribution', `
+    <div style="display:grid;grid-template-columns:1fr 500px;gap:22px;min-height:0">
+      <div class="pnl" id="reg"><h4>Holder register <span style="float:right;color:#5E9426;font-size:18px" id="live">● Live</span></h4>
+        <table class="tbl"><tr><th>Holder</th><th class="r">Balance</th><th class="r">Share</th><th class="r">Recovery amount</th></tr>
+        ${[['0102', 12000, 30], ['0451', 10000, 25], ['0217', 8000, 20], ['0388', 6000, 15], ['0520', 4000, 10]].map(r =>
+          `<tr><td class="mono"><span class="row" style="gap:12px">${idn('h' + r[0])}Holder ${r[0]}</span></td><td class="r mono">${r[1].toLocaleString('en-US')}</td><td class="r mono">${r[2]}%</td>
+           <td class="r mono" data-amt="${r[2]}">$0</td></tr>`).join('')}
+        </table></div>
+      <div class="pnl" id="bars"><h4>Recovery share</h4>
+        <div class="h" style="font-size:24px">$200,000.00</div><div class="sub" style="font-size:16px;margin-top:2px">Shared in proportion to each holding</div>
+        <div class="vb" style="margin-top:22px">${[['0102', 30, '#8295C8'], ['0451', 25, '#A1B6ED'], ['0217', 20, '#96D4ED'], ['0388', 15, '#C0A5EE'], ['0520', 10, '#C9D6F2']].map(r =>
+          `<div class="c"><div class="pc">${r[1]}%</div><div class="b" data-w="${r[1]}" style="background:${r[2]}"></div><div class="l">${r[0]}</div></div>`).join('')}</div>
+      </div>
+    </div>`),
+};
+
+const FOCUS = {
+  recovery: c => [[-9, '[data-k=profile]', 1.16], [c.verify - 1.0, '[data-k=steps]', 1.30], [c.record - 1.0, '.stp:last-child', 1.55]],
+  legal: c => [[-9, '#hp', 1.28], [c.freeze - 1.0, '#ap2', 1.38], [c.approval - 1.0, '#appr', 1.36], [c.record - .9, '#lrec', 1.62]],
+  issuerA: c => [[-9, '.body', 1.0], [c.separate - 1.0, '#ivp', 1.2], [c.paused - 1.1, '#trd', 1.22]],
+  issuerB: c => [[-9, '#bars', 1.2], [c.proportion - .9, '#reg', 1.22]],
+};
+function measureFocus(o) {
+  const vis0 = o.el.style.visibility; o.el.style.visibility = 'hidden'; o.el.style.display = 'block';
+  const cam = o.cam, tf0 = cam.style.transform; cam.style.transform = 'none';
+  const cr = cam.getBoundingClientRect();
+  o.W = cr.width; o.H = cr.height;
+  o.F = FOCUS[o.u.id](o.u.cues).map(([at, sel, z]) => {
+    const el = $(o.el, sel), r = el.getBoundingClientRect();
+    return { at: o.u.in + Math.max(0, at - o.u.in), cx: r.left - cr.left + r.width / 2, cy: r.top - cr.top + r.height / 2, z,
+             pnl: el.closest('.pnl') };
+  });
+  o.F[0].at = o.u.in;
+  cam.style.transform = tf0; o.el.style.visibility = vis0;
+  o.side = $(o.el, '.side'); o.top = $(o.el, '.top'); o.gl = $(o.el, '.gl'); o.panes = $$(o.el, '.pane');
+}
+function focusCam(o, t) {
+  const F = o.F; let k = 0; while (k + 1 < F.length && t >= F[k + 1].at) k++;
+  const a = F[Math.max(0, k - 1)], b = F[k], q = k === 0 ? 1 : sio(p(t, b.at, b.at + 1.8));     // slow, soft travel (Rohit: nothing too fast)
+  const L = (x, y) => x + (y - x) * q;
+  return { cx: L(a.cx, b.cx), cy: L(a.cy, b.cy), z: L(a.z, b.z), from: a.pnl, to: b.pnl, q };
+}
+const scenes = TL.ui.map(u => {
+  const el = mk(UI[u.id], 'scene abs');
+  el.querySelectorAll('.lg svg').forEach(s => { s.removeAttribute('class'); });
+  // each window is sized to its content (no empty half-panels), and scaled up to fill the frame
+  const H = { recovery: 720, legal: 620, issuerA: 760, issuerB: 560 }[u.id], cam = $(el, '.cam');
+  cam.style.height = H + 'px'; cam.style.marginTop = (-H / 2 - 20) + 'px';
+  return { u, el, wp: $(el, '.wp'), wn: $(el, '.wn'), mk: $(el, '.mk'), cam, pnls: $$(el, '.pnl'), base: { recovery: 1.1, legal: 1.12, issuerA: 1.1, issuerB: 1.06 }[u.id] };
+});
+
+const lt = document.getElementById('lt');
+lt.querySelector('.n').textContent = TL.lower.name; lt.querySelector('.r').textContent = TL.lower.role;
+const bug = document.getElementById('bug'), url = document.getElementById('url'), capEl = document.querySelector('#cap span');
+const intro = document.getElementById('intro'), combo = document.getElementById('combo');
+const iwp = document.getElementById('iwp'), imk = document.querySelector('#imk svg'), sweep = document.getElementById('sweep');
+const end = document.getElementById('end'), ewp = document.getElementById('ewp'), ewn = document.getElementById('ewn');
+const ecombo = document.getElementById('ecombo'), eurl = document.getElementById('eurl'), econ = [...document.getElementById('econ').children], erule = document.getElementById('erule'), emk = document.querySelector('#emk svg'), esweep = document.getElementById('esweep'), ghosts = $$(end, '.ghost'), fade = document.getElementById('fade');
+const cA = $(combo, '.a'), cD = $(combo, '.d'), eA = $(ecombo, '.a'), eD = $(ecombo, '.d');
+let iLogo, eLogo;
+
+function splitLogo(svg) {      // tokel lockup: mark slices (x < 240 in vector units) vs the wordmark
+  const slices = [], word = [];
+  for (const path of svg.querySelectorAll('path')) {
+    const b = path.getBBox();
+    if (b.x < 240) { slices.push({ el: path, cx: b.x + b.width / 2 }); path.style.transformBox = 'fill-box'; path.style.transformOrigin = 'center'; }
+    else word.push(path);
+  }
+  slices.sort((a, b) => Math.abs(a.cx - 116) - Math.abs(b.cx - 116));
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  word[0].parentNode.insertBefore(g, word[0]); word.forEach(w => g.appendChild(w));
+  return { slices, word: g };
+}
+function buildLogo(L, A, D, t, t0) {    // antier, divider, tokel slices rise from the centre out, then the wordmark
+  op(A, eo(p(t, t0, t0 + .8))); tf(A, `translateY(${((1 - eo(p(t, t0, t0 + .9))) * 16).toFixed(2)}px)`);
+  tf(D, `scaleY(${eo(p(t, t0 + .35, t0 + 1.0)).toFixed(3)})`);
+  L.slices.forEach((s, i) => { const k = eo5(p(t, t0 + .55 + i * .07, t0 + 1.25 + i * .07)); tf(s.el, `scaleY(${k.toFixed(3)})`); css(s.el, 'opacity', k.toFixed(3)); });
+  css(L.word, 'clipPath', `inset(0 ${(100 - 100 * eo(p(t, t0 + 1.1, t0 + 1.8))).toFixed(2)}% 0 0)`);
+}
+
+function layout() {
+  for (const o of [...stmts, close]) {
+    let fs = 56; o.ls.forEach(l => l.style.fontSize = fs + 'px');
+    while (o.el.offsetWidth > 780 && fs > 40) { fs -= 2; o.ls.forEach(l => l.style.fontSize = fs + 'px'); }
+    css(o.el, 'top', Math.round(470 - o.el.offsetHeight / 2) + 'px');
+  }
+  iLogo = splitLogo($(combo, 'svg.t')); eLogo = splitLogo($(ecombo, 'svg.t2'));
+  // segmented control knob geometry
+  scenes.forEach(measureFocus);
+  const sc = scenes.find(s => s.u.id === 'legal');
+  if (sc) { const segs = $$(sc.el, '#seg > div'); sc.segX = segs.map(d => [d.offsetLeft, d.offsetWidth]); }
+}
+
+// ---------- scene state (each change lands on his word) ----------
+function stepState(stp, t, at, last) {
+  // pending -> active pulse (from at-.35) -> done (check at at+.25); the rail fills toward the next step
+  const ic = $(stp, '.ic'), ck = $(stp, '.ck'), pu = $(stp, '.pu'), ok = $(stp, '[data-ok]'), fill = $(stp, '.fill');
+  const act = p(t, at - .5, at - .1), done = eo5(p(t, at + .1, at + .55));
+  op(stp, .42 + .58 * Math.max(act, done));
+  tf(ck, `scale(${done.toFixed(3)})`);
+  op(pu, act * (1 - done) * (.5 + .5 * Math.sin((t - at) * 9)));
+  if (ok) { op(ok, eo(p(t, at + .3, at + .8))); tf(ok, `translateX(${((1 - eo(p(t, at + .3, at + .8))) * 12).toFixed(2)}px)`); }
+  if (fill && !last) css(fill, 'height', `calc((100% - 46px) * ${eo(p(t, at + .4, at + 1.4)).toFixed(4)})`);
+}
+const R = {
+  recovery(o, t, c) {
+    const stps = $$(o.el, '.stp'), keys = ['verify', 'freeze', 'recover', 'record'];
+    stps.forEach((s, i) => stepState(s, t, c[keys[i]], i === stps.length - 1));
+    const idb = $(o.el, '#idb .badge'), bt = $(o.el, '#idb .bt');
+    const v = t >= c.verify + .2;
+    txt(bt, t < c.verify - .5 ? 'Identity check pending' : v ? 'Identity re-verified' : 'Re-verifying…');
+    css(idb, 'background', v ? '#E6F4EE' : '#EEF2FA'); css(idb, 'color', v ? 'var(--ok)' : 'var(--navy)');
+    const ow = $(o.el, '#oldw'), nw = $(o.el, '#neww');
+    const fz = eo(p(t, c.freeze, c.freeze + .5)), rc = eo(p(t, c.recover, c.recover + .6));
+    css(ow, 'borderColor', fz > .5 ? '#F2B8BB' : 'var(--line)'); op(ow, 1 - .45 * fz);
+    css(ow, 'borderColor', fz > .5 ? '#F2B8BB' : 'transparent');
+    css(nw, 'borderColor', rc > .5 ? '#001D6B' : 'transparent'); css(nw, 'background', rc > .5 ? '#fff' : '#F4F7FE');
+    // the platform banner turns from red (access lost) to green once the recovery is recorded
+    const done = t >= c.record + .3, rb = $(o.el, '#rban');
+    if (rb.dataset.done !== String(done)) {
+      rb.dataset.done = String(done);
+      rb.className = 'ban ' + (done ? 'grn' : 'red');
+      const col = done ? '#7DB142' : '#E63E32';
+      $(rb, '.bi i').style.background = col; $(rb, '.bi i').innerHTML = done ? CHECK : XMARK;
+      $(rb, '.bb').style.background = col; txt($(rb, '.bb'), done ? 'Recovered' : 'Recovering');
+      txt($(rb, '.bx'), done ? 'Recovery complete. Tokens are in your new wallet.' : 'Wallet access lost. Your holding stays protected.');
+    }
+    // camera: steps panel is the subject, a slow push in across the hold
+    return { s: 1.0 + .045 * sio(p(t, o.u.in, o.u.out)), x: 0, y: 0 };
+  },
+  legal(o, t, c) {
+    const seg = $(o.el, '#seg'), knob = $(seg, '.knob'), labs = $$(seg, 'div');
+    const idx = t < c.partial - .1 ? 0 : t < c.move - .1 ? 1 : 2;
+    const from = o._k === undefined ? idx : o._k;
+    const X = o.segX; const pos = [0, 1, 2].map(i => X[i][0]);
+    // knob slides between options (0.45 s) as he names them
+    const at = [c.freeze, c.partial, c.move][idx], k = eio(p(t, at - .1, at + .35));
+    const prev = idx === 0 ? 0 : idx - 1;
+    const x = pos[prev] + (pos[idx] - pos[prev]) * (idx === 0 ? 1 : k);
+    css(knob, 'left', '0px'); css(knob, 'width', X[idx][1] + 'px'); tf(knob, `translateX(${x.toFixed(1)}px)`);
+    op(knob, eo(p(t, c.freeze - .2, c.freeze + .3)));
+    labs.forEach((l, i) => css(l, 'color', i === idx && t > c.freeze ? '#001D6B' : '#A3AED0'));
+    const ppv = $(o.el, '#ppv'), ppb = $(o.el, '#ppb'), ppl = $(o.el, '#ppl'), pps = $(o.el, '#pps');
+    let frac;
+    if (idx === 0) frac = eo(p(t, c.freeze, c.freeze + .9));
+    else if (idx === 1) frac = 1 - .6 * eio(p(t, c.partial, c.partial + .9));
+    else frac = .4 + .6 * 0 + (eo(p(t, c.move, c.move + .9)) * .6);
+    const n = Math.round(4800 * frac);
+    txt(ppl, idx === 2 ? 'Tokens moved under the order' : 'Amount frozen');
+    txt(ppv, `${n.toLocaleString('en-US')} of 4,800`);
+    css(ppb, 'width', (frac * 100).toFixed(2) + '%');
+    txt(pps, idx === 2 ? 'To court-designated wallet 0xC0e7…19aA' : 'Under legal order LO-2026-031');
+    const hst = $(o.el, '#hst'), hb = $(hst, '.bt');
+    const fr = t > c.freeze + .2;
+    txt(hb, fr ? (idx === 1 ? 'Partially frozen' : idx === 2 ? 'Order executing' : 'Frozen') : 'Active');
+    css(hst, 'background', fr ? '#FCEBEC' : '#EEF2FA'); css(hst, 'color', fr ? 'var(--warn)' : 'var(--navy)');
+    // approvals: three approvers sign in turn, then it is recorded on-chain
+    const aps = $$(o.el, '.ap'); let nOk = 0;
+    aps.forEach((a, i) => {
+      const ta = c.approval + .5 + i * .75, okk = t >= ta;
+      if (okk) nOk++;
+      const b = $(a, '.badge'), bt = $(b, '.bt');
+      txt(bt, okk ? 'Approved' : 'Waiting');
+      css(b, 'background', okk ? '#E6F4EE' : '#EEF2FA'); css(b, 'color', okk ? 'var(--ok)' : 'var(--mute)');
+      tf(b, `scale(${(1 + .08 * Math.sin(Math.PI * p(t, ta, ta + .3))).toFixed(3)})`);
+    });
+    txt($(o.el, '#apn'), `${nOk} of 3`);
+    const appr = $(o.el, '#appr'), ai = eo(p(t, c.approval - .4, c.approval + .4));
+    css(appr, 'borderColor', ai > .5 ? 'var(--navy)' : 'var(--line)');
+    const lr = $(o.el, '#lrec'); const q = eo(p(t, c.record, c.record + .6));
+    op(lr, q); tf(lr, `translateY(${((1 - q) * 20).toFixed(2)}px)`);
+    // camera: favour the action panel, then glide to the approval panel when he says "multi-party"
+    const g = sio(p(t, c.approval - .6, c.approval + .8));
+    return { s: 1.03 + .03 * sio(p(t, o.u.in, o.u.out)) + .05 * g, x: 60 - 190 * g, y: 0 };
+  },
+  issuerA(o, t, c) {
+    const iss = $(o.el, '#iss'), sep = $(o.el, '#sep'), veh = $(o.el, '#veh');
+    const vq = eo(p(t, c.vehicle - .3, c.vehicle + .5)), sq = eio(p(t, c.separate, c.separate + 1.0));
+    op(veh, .35 + .65 * vq); tf(veh, `translateX(${(24 * sq).toFixed(1)}px)`);
+    tf(iss, `translateX(${(-30 * sq).toFixed(1)}px)`); op(iss, 1 - .4 * sq); op(sep, sq);
+    op($(o.el, '#hold'), eo(p(t, c.separate + .6, c.separate + 1.4)));
+    // the platform's own status pill and Subscribe button carry the pause
+    const pz = t >= c.paused + .15, tst = $(o.el, '#tst'), sb = $(o.el, '#sbtn');
+    txt(tst, pz ? 'Paused' : 'Open'); tst.className = 'badge ' + (pz ? 'bad' : 'ok');
+    tf(tst, `scale(${(1 + .1 * Math.sin(Math.PI * p(t, c.paused + .15, c.paused + .5))).toFixed(3)})`);
+    css(sb, 'background', pz ? '#A3AED0' : '#001D6B'); txt(sb, pz ? 'Trading paused' : 'Subscribe');
+  },
+  issuerB(o, t, c) {
+    op($(o.el, '#live'), .55 + .45 * Math.abs(Math.sin(t * 2.2)));
+    $$(o.el, '#bars .b[data-w]').forEach((b, i) => {          // pastel bars rise like the dashboard's Top 5 holdings
+      const k = eo(p(t, c.shared + i * .18, c.shared + 1.4 + i * .18));
+      css(b, 'height', (k * +b.dataset.w * 180 / 30).toFixed(1) + 'px');
+    });
+    $$(o.el, '#bars .pc').forEach((d, i) => op(d, eo(p(t, c.shared + .8 + i * .18, c.shared + 1.4 + i * .18))));
+    $$(o.el, '#reg [data-amt]').forEach((d, i) => {
+      const k = eo(p(t, c.proportion + i * .15, c.proportion + 1.2 + i * .15));
+      txt(d, '$' + Math.round(k * +d.dataset.amt * 2000).toLocaleString('en-US'));   // of an illustrative $200,000 recovery
+    });
+  },
+};
+
+// ---------- render ----------
+function render(t) {
+  // ===== intro: the logos build, a light passes over the mark, then the question; slow lift to camera =====
+  const inIntro = t < IV + .05;
+  vis(intro, inIntro);
+  if (inIntro) {
+    buildLogo(iLogo, cA, cD, t, .25);
+    const lk = sio(p(t, IV - 1.3, IV - .5));             // v7: no title card, the logo holds until the wipe
+    tf(combo, `translate(-50%,-50%) translateY(${(-50 * lk).toFixed(2)}px) scale(${(1 - .05 * lk).toFixed(4)})`); op(combo, 1 - lk);
+    tf(imk, `translateY(-50%) scale(${(1 + .06 * sio(p(t, 0, IV))).toFixed(4)})`);
+    tf(sweep, `translateX(${(-60 + 120 * sio(p(t, .6, 3.6))).toFixed(2)}%)`);
+    const w0 = IV - .95;
+    tf(iwp, `translateY(${(100 - 100 * sio(p(t, w0, w0 + .7))).toFixed(3)}%)`);
+    tf(intro, `translateY(${(-100 * sio(p(t, w0 + .15, IV))).toFixed(3)}%)`);
+  }
+  // corner marks: camera only
+  let onUI = false;
+  for (const o of scenes) if (t > o.u.in + WIPE && t < o.u.out - WIPE) onUI = true;
+  const chrome = eo(p(t, IV - .1, IV + .5)) * (1 - p(t, endIn - .1, endIn + .3));
+  op(bug, chrome); op(url, chrome);
+  // lower third
+  { const L = TL.lower, a = eo(p(t, L.in, L.in + .8)), b = sio(p(t, L.out - .5, L.out));
+    op(lt, Math.min(a * 1.6, 1) * (1 - b));
+    css(lt, 'clipPath', `inset(0 ${(100 - 100 * a).toFixed(2)}% 0 0 round 14px)`);
+    tf(lt, `translateX(${(-20 * b).toFixed(2)}px)`); }
+  // statements: slower reveal (0.8 s), soft exit
+  for (const o of stmts) {
+    const s = o.s, on = t >= s.in - .01 && t < s.out + (s.hard ? 1 / 30 : .6);
+    if (!on) { op(o.el, 0); continue; }
+    const a = eo(p(t, s.in, s.in + .8)), b = s.hard ? 0 : sio(p(t, s.out - .05, s.out + .5));
+    op(o.el, Math.min(1, a * 2) * (1 - b));
+    css(o.el, 'clipPath', `inset(0 ${(100 - 100 * a).toFixed(2)}% 0 0 round 16px)`);
+    tf(o.el, `translateX(${(-24 * b).toFixed(2)}px)`);
+    o.ls.forEach((l, i) => rise(l, t, s.in + .18 + i * .14, .8, 22));
+  }
+  { const it = TL.close.items, a0 = it[0][1] - .15, out = TL.close.out;
+    if (t < a0 || t > out + .6) op(close.el, 0); else {
+      const b = sio(p(t, out - .05, out + .5)), a = eo(p(t, a0, a0 + .7));
+      op(close.el, 1 - b); tf(close.el, `translateX(${(-24 * b).toFixed(2)}px)`);
+      // the box grows line by line as each word is said (no empty box under 'Safely.')
+      const H = close.el.offsetHeight, bot = i => close.ls[i].offsetTop + close.ls[i].offsetHeight + 34;
+      let k = 0; while (k + 1 < it.length && t >= it[k + 1][1] - .15) k++;
+      const g = k === 0 ? bot(0) : bot(k - 1) + (bot(k) - bot(k - 1)) * eo(p(t, it[k][1] - .15, it[k][1] + .35));
+      css(close.el, 'clipPath', `inset(0 ${(100 - 100 * a).toFixed(2)}% ${Math.max(0, H - g).toFixed(1)}px 0 round 16px)`);
+      close.ls.forEach((l, i) => rise(l, t, it[i][1] - .1, .7, 22));
+    } }
+  // section cards: slow wipe in and out, numeral, the line word by word
+  for (const o of cards) {
+    const c = o.c, on = t >= c.in - .01 && t < c.out + .02;
+    vis(o.el, on); if (!on) continue;
+    wipe(o.wp, o.wn, t, c.in, c.out);
+    tf(o.mk, `translateY(-50%) scale(${(1 + .05 * p(t, c.in, c.out)).toFixed(4)})`);
+    const n = eo(p(t, c.in + .6, c.in + 1.3)); op(o.num, n); tf(o.num, `translateY(${((1 - n) * 26).toFixed(2)}px)`);
+    o.ws.forEach((w, i) => rise(w, t, c.words[i][1] - .08, .45, 20));
+  }
+  // product UI scenes
+  for (const o of scenes) {
+    const u = o.u, on = t >= u.in - .01 && t < u.out + .02;
+    vis(o.el, on); if (!on) continue;
+    wipe(o.wp, o.wn, t, u.in, u.out);
+    tf(o.mk, `translateY(-50%) scale(${(1 + .05 * p(t, u.in, u.out)).toFixed(4)})`);
+    const cin = eo(p(t, u.in + .55, u.in + 1.45)), cout = sio(p(t, u.out - WIPE - .25, u.out - WIPE * .4));
+    R[u.id](o, t, u.cues);                                   // UI state: every change lands on his word
+    const f = focusCam(o, t), z = o.base * f.z * (1 + .015 * sio(p(t, u.in, u.out))) * (.94 + .06 * cin);
+    const dx = -(f.cx - o.W / 2) * z, dy = -(f.cy - o.H / 2) * z + (1 - cin) * 70 - cout * 20;
+    op(o.cam, cin * (1 - cout));
+    tf(o.cam, `perspective(2600px) translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) rotateX(${(4 - 1.5 * cin).toFixed(3)}deg) rotateY(${(-7 + 2.5 * cin).toFixed(3)}deg) scale(${z.toFixed(4)})`);
+    // light panes drift against the camera (parallax), the gloss passes once as the window lands
+    o.panes.forEach((pn, i) => tf(pn, `translate(${(dx * (.12 + .08 * i)).toFixed(1)}px, ${(dy * (.12 + .08 * i)).toFixed(1)}px)`));
+    tf(o.gl, `translateX(${(-70 + 140 * sio(p(t, u.in + 1.0, u.in + 2.6))).toFixed(2)}%)`);
+    // depth of field: out-of-focus panels soften and dim, the focused one lifts; sidebar/top bar soften with the zoom
+    const dof = clamp((f.z - 1.1) / .4);
+    o.pnls.forEach((pn, i) => {
+      const w = pn === f.to ? 1 - f.q : pn === f.from ? f.q : 1;          // 0 = in focus, 1 = out of focus
+      const r = eo(p(t, u.in + .8 + i * .12, u.in + 1.5 + i * .12));
+      css(pn, 'filter', w * dof > .02 ? `blur(${(2.6 * w * dof).toFixed(2)}px)` : 'none');
+      op(pn, r * (1 - .28 * w * dof));
+      const lift = 1 - w;
+      tf(pn, `translateY(${((1 - r) * 24).toFixed(2)}px) scale(${(1 + .018 * lift).toFixed(4)})`);
+      css(pn, 'boxShadow', lift > .5 ? '0 1px 0 rgba(255,255,255,.9) inset,0 4px 8px rgba(10,20,60,.06),0 30px 60px rgba(10,20,60,.16)' : '');
+    });
+    const sb = (2.2 * dof).toFixed(2);
+    css(o.side, 'filter', +sb > .02 ? `blur(${sb}px)` : 'none'); css(o.top, 'filter', +sb > .02 ? `blur(${sb}px)` : 'none');
+  }
+  // captions
+  let cap = null;
+  for (const c of TL.captions) if (t >= c[0] && t < c[1]) { cap = c; break; }
+  if (cap && t >= IV - .25 && t < endIn - .1) { txt(capEl, cap[2]); op(capEl, 1); } else op(capEl, 0);
+  // ===== end: slow wipe to navy, the three resolved cases drift behind, the logos build, URL settles =====
+  const eon = t >= endIn - .01;
+  vis(end, eon);
+  if (eon) {
+    tf(ewp, `translateX(${(-100 + 100 * sio(p(t, endIn, endIn + .7))).toFixed(3)}%)`);
+    tf(ewn, `translateX(${(-100 + 100 * sio(p(t, endIn + .15, endIn + .85))).toFixed(3)}%)`);
+    tf(ecombo, 'translate(-50%,-50%)');
+    tf(emk, `translateY(-50%) scale(${(1 + .06 * sio(p(t, endIn, END))).toFixed(4)})`);
+    tf(esweep, `translateX(${(-60 + 120 * sio(p(t, endIn + .9, endIn + 4.2))).toFixed(2)}%)`);
+    buildLogo(eLogo, eA, eD, t, endIn + 1.0);
+    rise(eurl, t, endIn + 2.6, .9, 14);
+    tf(erule, `scaleX(${sio(p(t, endIn + 2.7, endIn + 3.6)).toFixed(4)})`);
+    econ.forEach((l, i) => rise(l, t, endIn + 2.95 + i * .18, .9, 18));
+    op(fade, sio(p(t, END - .7, END)));
+  } else op(fade, 0);
+}
+window.render = render;
+document.fonts.ready.then(() => { layout(); window.READY = true; });
+</script>
+</body></html>

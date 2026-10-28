@@ -1,0 +1,590 @@
+{
+ "duration": 238.3,
+ "fps": 30.0,
+ "n_shots": 15,
+ "avg_shot": 15.886666666666667,
+ "median_shot": 14.970000000000013,
+ "shots": [
+  {
+   "a": 0.0,
+   "b": 4.8,
+   "len": 4.8,
+   "motion": 0.0083
+  },
+  {
+   "a": 4.8,
+   "b": 9.1,
+   "len": 4.3,
+   "motion": 0.0027
+  },
+  {
+   "a": 9.1,
+   "b": 9.5,
+   "len": 0.4,
+   "motion": 0.0429
+  },
+  {
+   "a": 9.5,
+   "b": 28.77,
+   "len": 19.27,
+   "motion": 0.002
+  },
+  {
+   "a": 28.77,
+   "b": 41.9,
+   "len": 13.13,
+   "motion": 0.0028
+  },
+  {
+   "a": 41.9,
+   "b": 103.27,
+   "len": 61.37,
+   "motion": 0.0003
+  },
+  {
+   "a": 103.27,
+   "b": 122.83,
+   "len": 19.56,
+   "motion": 0.0002
+  },
+  {
+   "a": 122.83,
+   "b": 137.8,
+   "len": 14.97,
+   "motion": 0.0021
+  },
+  {
+   "a": 137.8,
+   "b": 170.47,
+   "len": 32.67,
+   "motion": 0.0013
+  },
+  {
+   "a": 170.47,
+   "b": 187.03,
+   "len": 16.56,
+   "motion": 0.0023
+  },
+  {
+   "a": 187.03,
+   "b": 215.27,
+   "len": 28.24,
+   "motion": 0.0012
+  },
+  {
+   "a": 215.27,
+   "b": 231.6,
+   "len": 16.33,
+   "motion": 0.0037
+  },
+  {
+   "a": 231.6,
+   "b": 232.0,
+   "len": 0.4,
+   "motion": 0.0477
+  },
+  {
+   "a": 232.0,
+   "b": 235.07,
+   "len": 3.07,
+   "motion": 0.0039
+  },
+  {
+   "a": 235.07,
+   "b": 238.3,
+   "len": 3.23,
+   "motion": 0.0001
+  }
+ ],
+ "speech_seconds": 179.7,
+ "words": 503,
+ "wpm": 126.6,
+ "rms_db_per_s": [
+  -120.0,
+  -73.0,
+  -46.79999923706055,
+  -56.70000076293945,
+  -49.5,
+  -41.599998474121094,
+  -46.099998474121094,
+  -34.79999923706055,
+  -33.5,
+  -35.79999923706055,
+  -20.399999618530273,
+  -19.200000762939453,
+  -20.5,
+  -24.200000762939453,
+  -27.0,
+  -24.299999237060547,
+  -17.5,
+  -40.599998474121094,
+  -19.399999618530273,
+  -21.700000762939453,
+  -24.299999237060547,
+  -17.200000762939453,
+  -34.599998474121094,
+  -19.399999618530273,
+  -48.29999923706055,
+  -20.899999618530273,
+  -19.100000381469727,
+  -21.600000381469727,
+  -63.29999923706055,
+  -44.099998474121094,
+  -22.799999237060547,
+  -39.79999923706055,
+  -16.100000381469727,
+  -21.100000381469727,
+  -20.5,
+  -52.900001525878906,
+  -29.700000762939453,
+  -17.200000762939453,
+  -20.700000762939453,
+  -32.400001525878906,
+  -23.0,
+  -57.70000076293945,
+  -50.599998474121094,
+  -17.100000381469727,
+  -22.200000762939453,
+  -23.5,
+  -23.700000762939453,
+  -23.100000381469727,
+  -47.0,
+  -20.5,
+  -20.399999618530273,
+  -26.600000381469727,
+  -50.099998474121094,
+  -55.099998474121094,
+  -25.100000381469727,
+  -46.400001525878906,
+  -17.100000381469727,
+  -22.399999618530273,
+  -30.0,
+  -40.099998474121094,
+  -17.100000381469727,
+  -22.399999618530273,
+  -33.79999923706055,
+  -48.099998474121094,
+  -48.900001525878906,
+  -48.099998474121094,
+  -19.399999618530273,
+  -18.5,
+  -16.600000381469727,
+  -18.700000762939453,
+  -22.600000381469727,
+  -19.700000762939453,
+  -22.5,
+  -23.100000381469727,
+  -43.0,
+  -43.0,
+  -16.600000381469727,
+  -23.600000381469727,
+  -23.799999237060547,
+  -26.0,
+  -18.600000381469727,
+  -19.899999618530273,
+  -46.400001525878906,
+  -21.0,
+  -21.399999618530273,
+  -26.399999618530273,
+  -31.700000762939453,
+  -60.400001525878906,
+  -17.799999237060547,
+  -23.100000381469727,
+  -18.600000381469727,
+  -53.20000076293945,
+  -17.399999618530273,
+  -28.799999237060547,
+  -24.399999618530273,
+  -17.399999618530273,
+  -31.200000762939453,
+  -49.599998474121094,
+  -17.100000381469727,
+  -19.600000381469727,
+  -18.799999237060547,
+  -28.700000762939453,
+  -24.799999237060547,
+  -43.20000076293945,
+  -49.099998474121094,
+  -21.5,
+  -27.100000381469727,
+  -16.700000762939453,
+  -23.5,
+  -44.0,
+  -16.200000762939453,
+  -50.5,
+  -20.299999237060547,
+  -25.899999618530273,
+  -50.900001525878906,
+  -15.899999618530273,
+  -25.200000762939453,
+  -48.70000076293945,
+  -27.299999237060547,
+  -23.299999237060547,
+  -33.79999923706055,
+  -25.700000762939453,
+  -53.29999923706055,
+  -48.70000076293945,
+  -19.700000762939453,
+  -20.899999618530273,
+  -21.399999618530273,
+  -19.600000381469727,
+  -20.600000381469727,
+  -51.900001525878906,
+  -17.100000381469727,
+  -21.700000762939453,
+  -53.599998474121094,
+  -18.799999237060547,
+  -20.200000762939453,
+  -19.0,
+  -26.200000762939453,
+  -49.29999923706055,
+  -42.29999923706055,
+  -21.399999618530273,
+  -16.700000762939453,
+  -20.0,
+  -27.700000762939453,
+  -27.299999237060547,
+  -55.70000076293945,
+  -19.200000762939453,
+  -26.600000381469727,
+  -20.700000762939453,
+  -23.899999618530273,
+  -50.099998474121094,
+  -16.299999237060547,
+  -25.399999618530273,
+  -31.799999237060547,
+  -27.299999237060547,
+  -39.70000076293945,
+  -23.600000381469727,
+  -22.899999618530273,
+  -26.700000762939453,
+  -15.100000381469727,
+  -52.0,
+  -50.20000076293945,
+  -52.400001525878906,
+  -18.299999237060547,
+  -23.700000762939453,
+  -22.100000381469727,
+  -17.799999237060547,
+  -53.099998474121094,
+  -34.29999923706055,
+  -35.20000076293945,
+  -26.200000762939453,
+  -55.79999923706055,
+  -41.79999923706055,
+  -17.100000381469727,
+  -48.5,
+  -16.799999237060547,
+  -22.899999618530273,
+  -31.299999237060547,
+  -16.399999618530273,
+  -21.899999618530273,
+  -15.199999809265137,
+  -21.899999618530273,
+  -21.600000381469727,
+  -19.700000762939453,
+  -22.299999237060547,
+  -20.799999237060547,
+  -19.600000381469727,
+  -37.900001525878906,
+  -47.20000076293945,
+  -19.600000381469727,
+  -26.799999237060547,
+  -17.899999618530273,
+  -16.100000381469727,
+  -16.600000381469727,
+  -35.20000076293945,
+  -16.5,
+  -26.899999618530273,
+  -25.399999618530273,
+  -19.100000381469727,
+  -27.200000762939453,
+  -20.100000381469727,
+  -52.099998474121094,
+  -21.0,
+  -25.5,
+  -21.0,
+  -16.700000762939453,
+  -21.5,
+  -20.399999618530273,
+  -18.399999618530273,
+  -17.600000381469727,
+  -18.200000762939453,
+  -23.299999237060547,
+  -25.799999237060547,
+  -18.899999618530273,
+  -19.399999618530273,
+  -41.900001525878906,
+  -43.79999923706055,
+  -30.5,
+  -18.200000762939453,
+  -32.599998474121094,
+  -30.0,
+  -51.20000076293945,
+  -17.5,
+  -28.700000762939453,
+  -20.899999618530273,
+  -18.200000762939453,
+  -19.700000762939453,
+  -22.899999618530273,
+  -21.399999618530273,
+  -31.799999237060547,
+  -45.900001525878906,
+  -19.399999618530273,
+  -51.0,
+  -40.599998474121094,
+  -49.400001525878906,
+  -41.70000076293945,
+  -37.20000076293945,
+  -35.599998474121094,
+  -38.70000076293945,
+  -53.20000076293945
+ ],
+ "segments": [
+  {
+   "a": 9.58,
+   "b": 15.1,
+   "text": "Hi everyone, I'm Ehsan Syed from Cloud ERP and SCM Product Success, and this is my digital"
+  },
+  {
+   "a": 15.1,
+   "b": 15.44,
+   "text": "twin."
+  },
+  {
+   "a": 15.9,
+   "b": 21.42,
+   "text": "Today we are taking a look at the latest finance innovations in the SAP S4 HANA Cloud Public"
+  },
+  {
+   "a": 21.42,
+   "b": 23.56,
+   "text": "Edition 2608 release."
+  },
+  {
+   "a": 24.14,
+   "b": 26.22,
+   "text": "We have three feature highlights to cover."
+  },
+  {
+   "a": 26.64,
+   "b": 27.54,
+   "text": "Let us get started."
+  },
+  {
+   "a": 29.06,
+   "b": 34.72,
+   "text": "First we look into cost settlement, which is a major milestone in contract and lease management,"
+  },
+  {
+   "a": 35.28,
+   "b": 40.72,
+   "text": "enabling us to showcase a complete end-to-end settlement process for our real estate customers."
+  },
+  {
+   "a": 42.46,
+   "b": 47.4,
+   "text": "We start in the cost settlement application and look at one of the existing settlement."
+  },
+  {
+   "a": 48.0,
+   "b": 53.36,
+   "text": "For this building, we have a tight integration with our partner application plan on, now"
+  },
+  {
+   "a": 53.36,
+   "b": 54.52,
+   "text": "a solution extension."
+  },
+  {
+   "a": 55.08,
+   "b": 57.94,
+   "text": "We also see the most important dates in this section."
+  },
+  {
+   "a": 58.96,
+   "b": 65.32,
+   "text": "The second tab shows participating objects, building, service group, and the list of plan"
+  },
+  {
+   "a": 65.32,
+   "b": 70.4,
+   "text": "on integrated rentable objects whose square meters determine the proportional settlement"
+  },
+  {
+   "a": 70.4,
+   "b": 73.26,
+   "text": "calculation and the associated contracts."
+  },
+  {
+   "a": 75.0,
+   "b": 79.08,
+   "text": "The process runs in six sequential steps to calculate the final amount."
+  },
+  {
+   "a": 79.68,
+   "b": 85.02,
+   "text": "Here the settlement has already been executed, so postings exist and we can view the results"
+  },
+  {
+   "a": 85.02,
+   "b": 85.84,
+   "text": "immediately."
+  },
+  {
+   "a": 86.98,
+   "b": 92.86,
+   "text": "A significant volume of data feeds into the process and is finalized within the settlement"
+  },
+  {
+   "a": 92.86,
+   "b": 95.96,
+   "text": "stage where the actual calculation is performed."
+  },
+  {
+   "a": 97.72,
+   "b": 102.18,
+   "text": "Using intent-based navigation, we can seamlessly jump to the posting details."
+  },
+  {
+   "a": 104.08,
+   "b": 108.82,
+   "text": "The new cost settlement functionality delivers a true end-to-end settlement process."
+  },
+  {
+   "a": 109.34,
+   "b": 115.6,
+   "text": "It streamlines data flow, standardizes calculations across periods, and provides clear breakdown"
+  },
+  {
+   "a": 115.6,
+   "b": 121.6,
+   "text": "at the rentable object and contract level, improving transparency, auditability, and compliance."
+  },
+  {
+   "a": 123.72,
+   "b": 126.52,
+   "text": "Next we made an important addition in asset accounting."
+  },
+  {
+   "a": 126.9,
+   "b": 131.78,
+   "text": "With the new app post asset transfer, you can post asset transfers for single assets."
+  },
+  {
+   "a": 132.82,
+   "b": 136.7,
+   "text": "Asset transfer across company code and region can be addressed seamlessly."
+  },
+  {
+   "a": 138.7,
+   "b": 142.26,
+   "text": "Asset transfers are primarily based on business transaction types."
+  },
+  {
+   "a": 142.64,
+   "b": 148.14,
+   "text": "The screen layout is determined by the business transaction types located in the top right"
+  },
+  {
+   "a": 148.14,
+   "b": 148.66,
+   "text": "corner."
+  },
+  {
+   "a": 149.3,
+   "b": 153.12,
+   "text": "Choosing the required transaction type shows its corresponding fields."
+  },
+  {
+   "a": 154.66,
+   "b": 159.64,
+   "text": "You now have the ability to transfer assets either in full or partially, by percentage"
+  },
+  {
+   "a": 159.64,
+   "b": 160.78,
+   "text": "or by amount."
+  },
+  {
+   "a": 161.38,
+   "b": 166.64,
+   "text": "For transfers across company codes, processing can be performed manually or automatically"
+  },
+  {
+   "a": 166.64,
+   "b": 169.16,
+   "text": "in accordance with your defined policies."
+  },
+  {
+   "a": 170.5,
+   "b": 176.1,
+   "text": "Last, we look at another new app display of general ledger items in contract accounting."
+  },
+  {
+   "a": 176.62,
+   "b": 181.18,
+   "text": "You can get a comprehensive overview of GL items posted in contract accounting."
+  },
+  {
+   "a": 181.72,
+   "b": 185.86,
+   "text": "The app supports the analysis through a modern, intuitive user experience."
+  },
+  {
+   "a": 187.44,
+   "b": 192.9,
+   "text": "With the filter criteria posting date, you get a comprehensive overview of GL items posted."
+  },
+  {
+   "a": 193.44,
+   "b": 198.52,
+   "text": "You can get immediate insights of posting data with detailed line item breakdowns and"
+  },
+  {
+   "a": 198.52,
+   "b": 199.64,
+   "text": "currency-based totals."
+  },
+  {
+   "a": 200.22,
+   "b": 205.08,
+   "text": "Seamlessly, you can drill down into document details or trigger follow-on actions with"
+  },
+  {
+   "a": 205.08,
+   "b": 207.08,
+   "text": "flexible and customizable layout."
+  },
+  {
+   "a": 207.78,
+   "b": 212.76,
+   "text": "You can tailor the view to match your specific reconciliation tasks and accelerating period"
+  },
+  {
+   "a": 212.76,
+   "b": 214.38,
+   "text": "and closing activities."
+  },
+  {
+   "a": 215.84,
+   "b": 219.6,
+   "text": "These were a few highlights of 2608 release for finance."
+  },
+  {
+   "a": 220.32,
+   "b": 224.98,
+   "text": "If you'd like to know more, check my release highlights blog and join the conversation"
+  },
+  {
+   "a": 224.98,
+   "b": 227.92,
+   "text": "with our product experts in the SAP community."
+  },
+  {
+   "a": 229.0,
+   "b": 230.38,
+   "text": "Thank you for watching."
+  }
+ ]
+}

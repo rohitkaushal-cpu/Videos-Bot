@@ -1,4 +1,16 @@
-# Abstraxn YouTube
+# Videos Bot
+
+Rohit's video workspace (renamed from Abstraxn-YouTube). It holds the Abstraxn YouTube films and the Antier/Tokel camera films.
+
+| Video | Folder |
+|---|---|
+| Abstraxn 01 "The Email" | `videos/01-the-email/` |
+| Abstraxn 02 "Meet your agent" | `videos/02-meet-your-agent/` |
+| Abstraxn 03 Cowork | `videos/03-cowork-v8/` |
+| Abstraxn 04 "One workflow, every layer" | `videos/04-overview/` |
+| Tokel: "What happens when it doesn't" (Prashant Hooda) | `videos/tokel-prashant-when-it-fails/` |
+
+## Abstraxn
 
 Workspace for videos on the Abstraxn YouTube channel ([@AbstraxnYT](https://www.youtube.com/@AbstraxnYT)): source data, brand, business context, voice and the video engine.
 

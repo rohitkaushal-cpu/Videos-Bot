@@ -1,0 +1,158 @@
+[
+ {
+  "in": 8.4,
+  "n": 147,
+  "framing": "W",
+  "label": "Hi, I'm Prashant Hooda"
+ },
+ {
+  "in": 13.31,
+  "n": 262,
+  "framing": "ML",
+  "label": "Anyone can show you a token working"
+ },
+ {
+  "in": 22.53,
+  "n": 225,
+  "framing": "C",
+  "label": "Let's start with the most common one"
+ },
+ {
+  "in": 30.03,
+  "n": 91,
+  "framing": "ML",
+  "label": "Lost keys, lost assets, forever"
+ },
+ {
+  "in": 33.06,
+  "n": 170,
+  "framing": "S",
+  "label": "On Tokel, ownership is tied (side)"
+ },
+ {
+  "in": 38.71,
+  "n": 215,
+  "framing": "CL",
+  "label": "The investor re-verifies"
+ },
+ {
+  "in": 45.88,
+  "n": 82,
+  "framing": "ML",
+  "label": "Every step is recorded on-chain"
+ },
+ {
+  "in": 48.61,
+  "n": 92,
+  "framing": "S",
+  "label": "Losing your keys (side)"
+ },
+ {
+  "in": 52.27,
+  "n": 104,
+  "framing": "CL",
+  "label": "Ownership follows the person"
+ },
+ {
+  "in": 55.73,
+  "n": 33,
+  "framing": "W",
+  "label": "Second."
+ },
+ {
+  "in": 57.23,
+  "n": 138,
+  "framing": "W",
+  "label": "Second."
+ },
+ {
+  "in": 62.42,
+  "n": 107,
+  "framing": "S",
+  "label": "People assume a blockchain (side)"
+ },
+ {
+  "in": 66.27,
+  "n": 281,
+  "framing": "ML",
+  "label": "On Tokel, it isn't (v7: front camera from 66.27, after the lip-lick)"
+ },
+ {
+  "in": 76.17,
+  "n": 248,
+  "framing": "CL",
+  "label": "These actions need multi-party approval"
+ },
+ {
+  "in": 84.87,
+  "n": 155,
+  "framing": "ML",
+  "label": "The law reaches a Tokel token"
+ },
+ {
+  "in": 90.86,
+  "n": 181,
+  "framing": "W",
+  "label": "And finally, the hardest one"
+ },
+ {
+  "in": 96.88,
+  "n": 39,
+  "framing": "C",
+  "label": "I'll be direct"
+ },
+ {
+  "in": 98.19,
+  "n": 103,
+  "framing": "S",
+  "label": "Technology can't stop (side)"
+ },
+ {
+  "in": 101.91,
+  "n": 201,
+  "framing": "ML",
+  "label": "What it can do"
+ },
+ {
+  "in": 206.8,
+  "n": 198,
+  "framing": "CL",
+  "label": "On Tokel, the asset is structured (take 4)"
+ },
+ {
+  "in": 213.39,
+  "n": 130,
+  "framing": "ML",
+  "label": "Trading can be paused"
+ },
+ {
+  "in": 217.74,
+  "n": 296,
+  "framing": "CL",
+  "label": "And because every holder"
+ },
+ {
+  "in": 227.61,
+  "n": 78,
+  "framing": "S",
+  "label": "We can't promise an issuer won't fail (side)"
+ },
+ {
+  "in": 230.19,
+  "n": 148,
+  "framing": "ML",
+  "label": "We can promise"
+ },
+ {
+  "in": 235.13,
+  "n": 111,
+  "framing": "S",
+  "label": "Trust isn't built by systems that never fail (side)"
+ },
+ {
+  "in": 238.84,
+  "n": 191,
+  "framing": "CL",
+  "label": "It's built by a system that fails safely"
+ }
+]
