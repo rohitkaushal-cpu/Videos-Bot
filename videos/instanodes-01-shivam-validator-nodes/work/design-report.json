@@ -2,32 +2,32 @@
  {
   "test": "logo_exact",
   "pass": true,
-  "detail": "instanodes.svg at 2.85s: NCC 0.936, weakest part 0.922 (cell (1, 2)), width 490 px",
-  "ncc": 0.936,
-  "worst_cell": 0.9224,
+  "detail": "instanodes.svg at 2.85s: NCC 0.930, weakest part 0.857 (cell (1, 2)), width 490 px",
+  "ncc": 0.9302,
+  "worst_cell": 0.8566,
   "svg": "C:/Users/Rohit-ATR456/Antier-Video/shivam-instanodes/film/assets/instanodes.svg",
   "t": 2.85
  },
  {
   "test": "logo_exact",
   "pass": true,
-  "detail": "instanodes.svg at 106.00s: NCC 0.996, weakest part 0.993 (cell (1, 2)), width 560 px",
-  "ncc": 0.9957,
-  "worst_cell": 0.9931,
+  "detail": "instanodes.svg at 106.00s: NCC 0.995, weakest part 0.988 (cell (1, 1)), width 560 px",
+  "ncc": 0.9952,
+  "worst_cell": 0.988,
   "svg": "C:/Users/Rohit-ATR456/Antier-Video/shivam-instanodes/film/assets/instanodes.svg",
   "t": 106.0
  },
  {
   "test": "flat_fields",
   "pass": true,
-  "detail": "intro at 1.70s: 99% of pixels on the field colour (16, 116, 204) (RGB)",
+  "detail": "intro at 1.70s: 99% of pixels on the field colour (0, 32, 68) (RGB)",
   "share": 0.986
  },
  {
   "test": "flat_fields",
   "pass": true,
-  "detail": "end at 105.08s: 97% of pixels on the field colour (16, 116, 204) (RGB)",
-  "share": 0.968
+  "detail": "end at 105.08s: 97% of pixels on the field colour (0, 32, 68) (RGB)",
+  "share": 0.969
  },
  {
   "test": "face_clear",

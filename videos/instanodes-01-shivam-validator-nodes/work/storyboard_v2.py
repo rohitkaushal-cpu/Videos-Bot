@@ -11,7 +11,7 @@ FF = imageio_ffmpeg.get_ffmpeg_exe()
 TL = json.load(open(HERE / "film/timeline.json", encoding="utf8"))
 MP4 = HERE / "renders/final.mp4"
 OUT = HERE / "work/sb2"; OUT.mkdir(exist_ok=True)
-PLUG = Path("E:/Downloads/InstaNodes storyboard v3 plugin"); PLUG.mkdir(exist_ok=True)
+PLUG = Path("E:/Downloads/InstaNodes storyboard v4 plugin"); PLUG.mkdir(exist_ok=True)
 
 def spoken(a, b):
     return " ".join(c[2] for c in TL["captions"] if c[0] < b and c[1] > a)
@@ -64,13 +64,13 @@ const dec = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let
   const old = await figma.getNodeByIdAsync('15917:30139');
   if (old && !old.name.includes('v1')) old.name = 'Storyboard v1 (superseded) / InstaNodes / Shivam Pandya';
   const COLS = 4, PW = 960, GAP = 48, PAD = 80;
-  const F = figma.createFrame(); F.name = 'Storyboard v3 / InstaNodes / Shivam Pandya';
+  const F = figma.createFrame(); F.name = 'Storyboard v4 / InstaNodes / Shivam Pandya';
   F.fills = [{type: 'SOLID', color: {r: .96, g: .95, b: .93}}];
   const T = (txt, size, style, col, w) => { const t = figma.createText(); t.fontName = {family: 'Inter', style}; t.fontSize = size;
     t.characters = txt; t.fills = [{type: 'SOLID', color: col}]; if (w) { t.textAutoResize = 'HEIGHT'; t.resize(w, t.height); } F.appendChild(t); return t; };
   const INK = {r: .051, g: .051, b: .063}, MUTE = {r: .46, g: .46, b: .49}, VIO = {r: .549, g: .18, b: 1};
-  let h1 = T('InstaNodes: One-Click validator nodes, Shivam Pandya (v3)', 56, 'Bold', INK); h1.x = PAD; h1.y = PAD;
-  let h2 = T('v3 after Rohit reviews of v1 and v2: Antier house opener, Prashant-style wipes, 60/40 splits, top-bar logos, one take (1054) with a denoised voice. 1:48, 1920x1080.', 26, 'Regular', MUTE, COLS * PW + (COLS - 1) * GAP);
+  let h1 = T('InstaNodes: One-Click validator nodes, Shivam Pandya (v4)', 56, 'Bold', INK); h1.x = PAD; h1.y = PAD;
+  let h2 = T('v3 after Rohit reviews of v1 and v2: Antier house opener on Antier navy, Prashant-style wipes, 60/40 splits with a cursor driving the UI, top-bar logos, one take (1054) with a denoised voice. 1:48, 1920x1080.', 26, 'Regular', MUTE, COLS * PW + (COLS - 1) * GAP);
   h2.x = PAD; h2.y = PAD + 80;
   let y0 = PAD + 170, rowH = [];
   const cells = [];
@@ -96,10 +96,10 @@ const dec = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let
   if (old) { F.x = old.x + old.width + 300; F.y = old.y; } else { F.x = 0; F.y = 0; }
   page.appendChild(F);
   figma.viewport.scrollAndZoomIntoView([F]);
-  figma.closePlugin('Storyboard v3 built: ' + P.length + ' panels');
+  figma.closePlugin('Storyboard v4 built: ' + P.length + ' panels');
 })().catch(e => figma.closePlugin('Error: ' + e.message));
 """
 (PLUG / "code.js").write_text(code.replace("__PANELS__", json.dumps(panels)), encoding="utf8")
-(PLUG / "manifest.json").write_text(json.dumps({"name": "InstaNodes storyboard v3", "id": "instanodes-storyboard-v3", "api": "1.0.0",
+(PLUG / "manifest.json").write_text(json.dumps({"name": "InstaNodes storyboard v4", "id": "instanodes-storyboard-v4", "api": "1.0.0",
                                                  "main": "code.js", "editorType": ["figma"]}, indent=1), encoding="utf8")
 print(len(panels), "panels;", PLUG)

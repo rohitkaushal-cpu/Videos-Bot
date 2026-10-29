@@ -2,7 +2,12 @@
 
 A 1:48 talking-head film (v3) for InstaNodes. Shivam Pandya (Product Manager, InstaNodes) explains why running a validator is hard, the two usual options (a DevOps team or a custodian), and the InstaNodes third way: InstaNodes runs the validator, the customer keeps the keys. It closes on AgenticRPC and x402. Built on the Tokel Prashant pipeline (`../tokel-prashant-when-it-fails/`), extended to cut across many camera clips.
 
-Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v3).mp4` (+ `.srt`, also in `final/`).
+Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v4).mp4` (+ `.srt`, also in `final/`).
+
+## v4 (2026-10-29)
+- Intro and end card on Antier navy #022446 (Rohit: the light blue made the logos hard to read). The mark builds as white squares with the cyan circle.
+- UI life (Rohit: "the UI looks static while Shivam talks"): a cursor that does what he says (picks Ethereum, picks 6 months, presses checkout, clicks Copy, points at each rules column), click ripples, a violet focus ring on what he names, breathing status dots, and a slow 6% push toward the focus, anchored at the top so the title bar never crops.
+- QA: design 12/12, unit 12/13 (speech 94%, transcriber limits).
 
 ## v3 (2026-10-29, after Rohit's review of v2)
 - One take: the whole cut is IMG_1054. IMG_1051 was recorded about 5 dB hotter with 29k clipped samples and a louder room, so v2 broke up from 0:18. The side angle is gone with it.

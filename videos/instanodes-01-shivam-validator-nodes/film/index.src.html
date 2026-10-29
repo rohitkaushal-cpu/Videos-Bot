@@ -7,7 +7,7 @@
 @font-face{font-family:IN;src:url(data:font/woff2;base64,{{FONT}}) format('woff2');font-weight:300 700}
 @font-face{font-family:JBM;src:url(data:font/woff2;base64,{{FONT_MONO}}) format('woff2');font-weight:400 600}
 :root{--ink:#0D0D10;--vio:#8C2EFF;--v1:#5730FF;--lav:#B9A3FF;--mute:#76767E;--line:rgba(13,13,16,.08);--soft:#F4F3EE;--ok:#0F7A4A;
-  --ab:#1278D2;--an:#001836;--ac:#18A8D2}
+  --ab:#022446;--an:#FFFFFF;--ac:#0C9EDA}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:IN,sans-serif;-webkit-font-smoothing:antialiased}
 .abs{position:absolute}
@@ -132,7 +132,7 @@ svg{display:block}
 .flow{grid-template-columns:1fr 90px 1fr}
 .ag{padding:16px;gap:12px}.ag b{font-size:20px}.ag small{font-size:14px}
 .lg2{font-size:19px}
-/* ---------- intro + end: Antier blue, the mark builds, the lockup, a sliced push ---------- */
+/* ---------- intro + end: Antier navy #022446 (Rohit: dark blue, so both logos read), white mark squares, the mark builds, the lockup, a sliced push ---------- */
 #intro,#end{inset:0;visibility:hidden}
 .band{position:absolute;top:0;bottom:0;background:var(--ab)}
 .mk{position:absolute;left:0;top:0;width:0;height:0}
@@ -150,6 +150,14 @@ svg{display:block}
 #econ b{display:block;color:#fff;font-size:36px;font-weight:600;margin-bottom:10px;opacity:0}
 #econ div{color:#fff;font-size:32px;font-weight:500;opacity:0}
 #fade{inset:0;background:#000;opacity:0}
+
+/* v4 UI life (Rohit: "the UI looks static while Shivam talks about it"): a cursor that does what he says, click ripples,
+   a focus ring on what he names, live status dots, and a slow push toward the focus inside the card */
+.cur{position:absolute;left:0;top:0;width:40px;height:40px;z-index:30;opacity:0;filter:drop-shadow(0 4px 8px rgba(13,13,16,.28))}
+.cur svg{width:40px;height:40px}
+.rip{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:3px solid var(--vio);background:rgba(140,46,255,.10);opacity:0;z-index:29}
+.ring{position:absolute;left:0;top:0;border:3px solid var(--vio);border-radius:16px;opacity:0;z-index:28;box-shadow:0 0 0 7px rgba(140,46,255,.12)}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:9px;vertical-align:1px}
 </style></head>
 <body>
 <div id="stage" class="layer"></div>
@@ -283,14 +291,14 @@ const UI = {
     <div class="pnl" data-r><h4>Provisioning</h4><div class="steps">
       ${step('Order confirmed', 'Ethereum validator node, 6 months', '<span class="badge ok" data-ok>Paid</span>')}
       ${step('Node provisioned', 'Dedicated infrastructure for you alone', '<span class="badge ok" data-ok>Ready</span>')}
-      ${step('Dedicated URL issued', 'Your own node endpoint', '<span class="badge vio" data-ok>Live</span>')}
+      ${step('Dedicated URL issued', 'Your own node endpoint', '<span class="badge vio" data-ok><i class="live"></i>Live</span>')}
     </div></div>
     <div class="pnl" data-r><h4>Time to ready</h4>
       <div class="row"><div class="h mono" style="font-size:56px;font-weight:500;letter-spacing:-.02em" id="clock">00:00</div>
         <span class="badge vio" style="margin-left:auto">Under 10 minutes</span></div>
       <div class="bar" style="margin-top:18px"><i id="cbar"></i></div></div>
     <div class="pnl" data-r><h4>Dedicated endpoint</h4>
-      <div class="url" id="url1"><span id="urlt"></span><span class="cp">Copy</span></div>
+      <div class="url" id="url1"><span id="urlt"></span><span class="cp" id="cpb">Copy</span></div>
       <div class="fine" style="margin-top:12px">Illustrative endpoint</div></div>`,
   boundary: `
     <div class="zone you" data-r><h5>YOUR SIDE</h5>
@@ -299,8 +307,8 @@ const UI = {
       ${zi('Coin', '#0D0D10', '#fff', 'Your stake on the network', '<span class="badge mono">32 ETH</span>')}</div>
     <div class="bnd" data-r>BOUNDARY</div>
     <div class="zone us" id="zus" data-r><h5>INSTANODES SIDE</h5>
-      ${zi('Server', '#F3ECFF', '#8C2EFF', 'Runs the validator', '<span class="badge ok">Running</span>')}
-      ${zi('Pulse', '#F3ECFF', '#8C2EFF', 'Monitors your node, 24/7', '<span class="badge ok">Online</span>')}
+      ${zi('Server', '#F3ECFF', '#8C2EFF', 'Runs the validator', '<span class="badge ok"><i class="live"></i>Running</span>')}
+      ${zi('Pulse', '#F3ECFF', '#8C2EFF', 'Monitors your node, 24/7', '<span class="badge ok"><i class="live"></i>Online</span>')}
       ${zi('Lock', '#EBEBE6', '#76767E', 'No access to your keys', '<span class="badge">None</span>')}</div>`,
   rules: `
     <div class="pnl" data-r><h4>Each network sets its own rules</h4>
@@ -326,8 +334,84 @@ const UI = {
 };
 const pc = mk(`<div class="win"><div class="top"><span class="lg">${IN_DARK}</span><span class="sep"></span><span class="ttl"></span><span class="av">SP</span></div>
   ${TL.ui.map((u, i) => `<div class="scn" data-i="${i}">${UI[u.id]}</div>`).join('')}</div>`, 'pc abs');
-const pcTtl = $(pc, '.ttl');
+const pcTtl = $(pc, '.ttl'), win = $(pc, '.win');
+const CUR_SVG = '<svg viewBox="0 0 24 24"><path d="M4 2.5l15.5 9.2-6.9 1.4 4 7.1-2.9 1.6-4-7.1-4.7 5.3z" fill="#0D0D10" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const cur = mk(CUR_SVG, 'cur', win), rip = mk('', 'rip', win), ring = mk('', 'ring', win);
+const SC = .86585;
 const scenes = TL.ui.map((u, i) => { const el = $(pc, `.scn[data-i="${i}"]`); return { u, el, rows: $$(el, '[data-r]') }; });
+
+// ---------- UI life: where the cursor goes, what gets a ring, where the card pushes in (all on his words) ----------
+function relBox(el) {
+  const w = win.getBoundingClientRect(), r = el.getBoundingClientRect(), k = w.width / 820;
+  return { x: (r.left - w.left) / k, y: (r.top - w.top) / k, w: r.width / k, h: r.height / k,
+           cx: (r.left - w.left + r.width / 2) / k, cy: (r.top - w.top + r.height / 2) / k };
+}
+function planLife() {
+  for (const o of scenes) {
+    const c = o.u.cues, q = sel => $(o.el, sel);
+    const at = (sel, dx = .52, dy = .58) => { const b = relBox(q(sel)); return [b.x + b.w * dx, b.y + b.h * dy]; };
+    const park = [700, 1040];
+    o.way = []; o.clicks = []; o.rings = []; o.foc = [];
+    if (o.u.id === 'oneclick') {
+      const segs = $$(o.el, '#seg > div'), sb = relBox(segs[2]);
+      const eth = at('.nt[data-n="ETH"]'), six = [sb.cx, sb.cy + 4], cta = at('#cta', .5, .6);
+      o.way = [[o.u.in + .6, park], [c.pick + .05, eth], [c.period + .05, six], [c.checkout - .05, cta]];
+      o.clicks = [[c.pick + .1, eth], [c.period + .1, six], [c.checkout, cta]];
+      o.foc = [[o.u.in, relBox(q('.net'))], [c.period - .6, relBox(q('#seg'))], [c.checkout - .8, relBox(q('#cta'))]];
+    } else if (o.u.id === 'provision') {
+      const cp = at('#cpb', .5, .6);
+      o.way = [[o.u.in + .3, park], [c.url + 1.55, cp]];
+      o.clicks = [[c.url + 1.65, cp]];
+      o.rings = [[c.provisions - .1, c.url - .2, relBox($$(o.el, '.stp')[1])], [c.url - .1, c.url + 2.6, relBox(q('#url1'))]];
+      o.foc = [[o.u.in, relBox(q('.steps'))], [c.url - .5, relBox(q('#url1'))]];
+    } else if (o.u.id === 'boundary') {
+      const us = $$(o.el, '#zus .zi');
+      o.rings = [[c.run - .1, c.monitor - .15, relBox(us[0])], [c.monitor - .1, o.u.out, relBox(us[1])]];
+      o.foc = [[o.u.in, relBox(q('.zone.you'))], [c.run - .5, relBox(q('#zus'))]];
+    } else if (o.u.id === 'rules') {
+      const mn = at('th[data-c="min"]', .5, .5), wt = at('th[data-c="wait"]', .5, .5), sh = at('#shown', .3, .55);
+      o.way = [[o.u.in + .6, park], [c.min - .05, mn], [c.wait - .05, wt], [c.show + .25, sh]];
+      o.foc = [[o.u.in, relBox(q('.tbl'))], [c.show - .3, relBox(q('#shown'))]];
+    } else if (o.u.id === 'x402') {
+      const ls = $$(o.el, '.lg2'), ats = [c.agents, c.pay, c.crypto, c.x402 - .2];
+      o.rings = ats.map((a, i) => [a + .05, i < 3 ? ats[i + 1] : o.u.out, relBox(ls[i])]);
+      o.foc = [[o.u.in, relBox(q('.flow'))], [c.agents, relBox(q('.log'))]];
+    }
+  }
+}
+function life(o, t) {
+  // cursor: glides to each target and arrives on his word (0.6 s cubic move), presses on the click
+  if (o.way.length) {
+    let i = 0; while (i + 1 < o.way.length && t >= o.way[i + 1][0] - .6) i++;
+    const a = o.way[i], b = o.way[Math.min(i + 1, o.way.length - 1)];
+    const m = i + 1 < o.way.length ? eio(p(t, b[0] - .6, b[0])) : 0;
+    const x = lerp(a[1][0], b[1][0], m), y = lerp(a[1][1], b[1][1], m);
+    let press = 1; for (const [ct] of o.clicks) press = Math.min(press, 1 - .14 * Math.sin(Math.PI * p(t, ct - .05, ct + .15)));
+    op(cur, eo(p(t, o.way[0][0] - .3, o.way[0][0] + .2)) * (1 - p(t, o.u.out - .35, o.u.out - .05)));
+    tf(cur, `translate(${(x - 6).toFixed(1)}px, ${(y - 4).toFixed(1)}px) scale(${press.toFixed(3)})`);
+  } else op(cur, 0);
+  // click ripple
+  let rk = -1, rp = null; for (const [ct, pt] of o.clicks) { const k = p(t, ct, ct + .5); if (k > 0 && k < 1) { rk = k; rp = pt; } }
+  if (rp) { op(rip, .9 * (1 - rk)); tf(rip, `translate(${rp[0].toFixed(1)}px, ${rp[1].toFixed(1)}px) scale(${(.3 + 1.3 * eo(rk)).toFixed(3)})`); } else op(rip, 0);
+  // focus ring on what he names
+  let rg = null; for (const r of o.rings) if (t >= r[0] && t < r[1]) rg = r;
+  if (rg) {
+    const b = rg[2], a = eo(p(t, rg[0], rg[0] + .35)), z = p(t, rg[1] - .25, rg[1]);
+    op(ring, a * (1 - z)); css(ring, 'left', `${(b.x - 8).toFixed(1)}px`); css(ring, 'top', `${(b.y - 6).toFixed(1)}px`);
+    css(ring, 'width', `${(b.w + 16).toFixed(1)}px`); css(ring, 'height', `${(b.h + 12).toFixed(1)}px`);
+    tf(ring, `scale(${(1.04 - .04 * a).toFixed(4)})`);
+  } else op(ring, 0);
+  // the card pushes in toward the focus (up to 6%) keeping the focus fixed on screen; scaling up never shows an edge
+  let fi = 0; while (fi + 1 < o.foc.length && t >= o.foc[fi + 1][0]) fi++;
+  const fa = o.foc[Math.max(0, fi - 1)][1], fb = o.foc[fi][1], fm = fi === 0 ? 1 : sio(p(t, o.foc[fi][0], o.foc[fi][0] + 1.2));
+  const fx = lerp(fa.cx, fb.cx, fm), fy = lerp(fa.cy, fb.cy, fm);
+  const z = 1 + .06 * sio(p(t, o.u.in + .8, o.u.in + 5));
+  tf(win, `translate(${(fx * SC * (1 - z)).toFixed(2)}px, 0px) scale(${(SC * z).toFixed(5)})`);   // anchored at the top: the title bar never crops
+  // live dots breathe, the copy button confirms
+  $$(o.el, '.live').forEach((d, i) => op(d, .45 + .55 * (.5 + .5 * Math.sin(t * 4.2 + i))));
+  const cp = $(o.el, '#cpb');
+  if (cp) { const done = o.clicks.length && t > o.clicks[0][0] + .1; txt(cp, done ? 'Copied' : 'Copy'); css(cp, 'background', done ? '#F3ECFF' : 'transparent'); }
+}
 
 // ---------- scene state: every change lands on his word ----------
 function stepState(stp, t, at, last) {
@@ -419,6 +503,7 @@ function layout() {
   for (const o of stmts) o.L = place(o, o.s.face, o.s.side);
   const fsMin = Math.min(...TL.close.moves.map(m => place(close, m.face, m.side).fs));
   close.L = TL.close.moves.map(m => ({ t: m.t, ...place(close, m.face, m.side, fsMin) }));
+  planLife();
   const sc = scenes.find(s => s.u.id === 'oneclick');
   if (sc) { sc.el.style.visibility = 'visible'; sc.segX = $$(sc.el, '#seg > div').map(d => [d.offsetLeft, d.offsetWidth]); sc.el.style.visibility = 'hidden'; }
   // lockup parts: the antier wordmark's first two paths are the t squares, the third is the i dot
@@ -452,11 +537,9 @@ function renderIntro(t) {
     const A = G.A, B = G.B, D = G.D;
     box(sqA, lerp(MX - S, A.left, m), lerp(MY - S, A.top, m), lerp(S, A.width, m), lerp(S, A.height, m));
     box(sqB, lerp(MX, B.left, m), lerp(MY, B.top, m), lerp(S, B.width, m), lerp(S, B.height, m));
-    const col = `rgb(${Math.round(lerp(0, 255, m))},${Math.round(lerp(24, 255, m))},${Math.round(lerp(54, 255, m))})`;
-    css(sqA, 'background', col); css(sqB, 'background', col);
     const cr = lerp(S / 2, D.width / 2, m), cx = lerp(MX, D.left + D.width / 2, m), cy = lerp(MY, D.top + D.height / 2, m) - Math.sin(Math.PI * m) * 60;
     box(dot, cx - cr, cy - cr, 2 * cr, 2 * cr); op(dot, m > 0 ? 1 : 0); op(qA, 1 - clamp(m * 4)); op(qB, 1 - clamp(m * 4));
-  } else { css(sqA, 'background', '#001836'); css(sqB, 'background', '#001836'); op(dot, 0); op(qA, 1); op(qB, 1); }
+  } else { op(dot, 0); op(qA, 1); op(qB, 1); }
   // 5) the rest of the lockup draws around the landed mark
   const swap = t >= 2.25;
   G.sq.forEach(e => css(e, 'opacity', swap ? '1' : '0')); [sqA, sqB, dot].forEach(e => { if (swap) op(e, 0); });
@@ -540,6 +623,7 @@ function render(t) {
       const t0 = first ? o.u.in + ST * .55 : o.u.in;
       o.rows.forEach((r, i) => rise(r, t, t0 + i * .09, .5, 18));
       R[o.u.id](o, t, o.u.cues);
+      life(o, t);
     }
   }
   // captions (centred under the inset during a split)
