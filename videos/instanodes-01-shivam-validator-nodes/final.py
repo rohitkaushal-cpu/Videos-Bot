@@ -49,6 +49,8 @@ _g = np.where(_sp, np.clip(np.median(_d[_sp]) - _d, -2, 5), 0.0)
 _k = int(.35 * SR); _g = movavg(_g, _k)
 voice *= (10 ** (_g / 20))[:, None].astype(np.float32)
 music = fit(*sf.read(HERE / "music/antier_bed.wav", dtype="float32")[:1], N, sf.info(HERE / "music/antier_bed.wav").samplerate)   # the Antier video's own track (Rohit's pick)
+# v7: sfx.wav is rebuilt from the current timeline on every run (v5/v6 shipped v4's stale sound timings)
+subprocess.run([sys.executable, "-I", "-X", "utf8", str(HERE / "music/score.py")], check=True, capture_output=True)
 sfx = fit(sf.read(HERE / "music/sfx.wav", dtype="float32")[0], N, sf.info(HERE / "music/sfx.wav").samplerate)
 # v2: carve the voice's consonant band out of the bed (with the bed in, Whisper heard "validator" as "evaluator")
 from pedalboard import PeakFilter, Pedalboard
@@ -103,7 +105,7 @@ def ts(x):
 
 
 srt = HERE / "renders/final.srt"
-subs = sorted((c[0], c[1], c[2]) for c in TL["captions"])      # v2: every spoken line is a caption (cards are headings)
+subs = sorted((c[0], c[1], c[2]) for c in TL.get("subs", TL["captions"]))      # v7: every spoken line      # v2: every spoken line is a caption (cards are headings)
 srt.write_text("".join(f"{i}\n{ts(a)} --> {ts(b)}\n{txt}\n\n" for i, (a, b, txt) in enumerate(subs, 1)), encoding="utf8")
 
 # picture (v2): graded camera, full frame or split inset, graphics on top -> comp.py

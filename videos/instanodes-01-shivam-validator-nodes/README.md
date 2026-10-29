@@ -4,6 +4,13 @@ A 1:48 talking-head film (v3) for InstaNodes. Shivam Pandya (Product Manager, In
 
 Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v4).mp4` (+ `.srt`, also in `final/`).
 
+## v7 (2026-10-29)
+- Opening: the house mark build from the Abstraxn film 0-3 s (navy, two white squares, cyan circle), then tiles to white and the mark flies into the v5 lockup; INTRO 3.6 s. End card = v5.
+- Top bar like the Prashant film: logos and URL on white rounded plates.
+- Sounds: sfx.wav had been stale since v4; final.py now rebuilds it from the timeline every run, and every sound sits on an action (clicks on cursor presses, ticks on rings/steps, tile cascades, landings).
+- QA fixes: second square visible before its entrance; 3 black frames before the end card (last take extended 0.9 s); cut-off caption fragment; x402 ring over an unrisen row; caption "the node" -> "a node" (as spoken). The .srt now carries all 46 spoken lines.
+- QA: design tests 14/14, -14.1 LUFS, peak -1.4 dB, speech match 94.3% (differences are transcriber spelling or his actual delivery), voice level across the 1053/1054 join -16.5 vs -16.8 dB.
+
 ## v6 (2026-10-29)
 - **Side angle:** IMG_1054 has no side recording (side camera IMG_0013 ends 1 s after 1054 starts). The first half (intro to "under 10 minutes") is now take **1053** with its side camera IMG_0013 (offset +2.2995 s, existing side grade); the rest stays 1054 from "You create the keys". 1053 matches 1054 in level (speech -10.4 vs -9.9 dB, floor -51 vs -50 dB). It also says "I am", as the script does, so v5's first-word warp is off.
 - **UI data from Shivam's screen recording** (Rohit: "our UI presentation is good, just pick the original data"): the app header and chips, the real network cards (APR and min stake), 1/6/12 Months, $250.00 then $219.00 x 6 = $1314.00, Charged today, Running since Oct 29 2026, Active, End Date 29/04/2027, 182 days, `chain.instanodes.io/eth-mainnet/?apikey=` with the key masked. The rules table uses the app's minimum stakes; waiting periods are still from instanodes.io. (`work/patch_v6_data.py`)

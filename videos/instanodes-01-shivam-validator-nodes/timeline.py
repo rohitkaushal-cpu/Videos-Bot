@@ -8,8 +8,8 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
-INTRO, OUTRO = 3.4, 6.0
-INTRO_V = 3.4
+INTRO, OUTRO = 3.6, 6.0
+INTRO_V = 3.6
 W = json.load(open(HERE / "work/cut_words.json", encoding="utf8"))["words"]
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 # Whisper hallucinates short sign-offs at island ends ("Thank you for joining me.", "Cool."): drop near-zero-length words
@@ -29,6 +29,10 @@ W = [w for w in W if not (w["src"] == "spoken" and w["w"] == "Thanks.")]
 # v6 (take 1053 in the first half): Whisper filled the pauses with stock phrases; none of them is in the script
 HALLU = ("Thanks", "watching!", "Bye.", "For", "more", "information,", "please", "visit", "www", ".plastics", "-car", ".com", ".")
 W = [w for w in W if not (w["src"] == "spoken" and w["w"] in HALLU)]
+# v7: captions follow what he says, not the script, where he clearly said otherwise ("provisions a node")
+for w in W:
+    if w["src"] == "script<-a" and w["w"] == "the":
+        w["w"] = "a"
 W = [w for i, w in enumerate(W) if not (w["w"] == "You" and i + 1 < len(W) and W[i + 1]["w"] == "Next,")]
 for w in W:
     if w["w"] == "matrix.":
@@ -191,18 +195,21 @@ for i, g in enumerate(caps):
 boxes = [(x["in"], x["out"], " ".join(x["lines"])) for x in statements] + [(c["in"], c["out"], c["text"]) for c in cards] + \
         [(close["items"][0][1] - .15, close["out"], "It must stay online. It must stay up to date. never sign the same block twice")]
 _w = lambda s: {norm(x) for x in s.split() if norm(x)}
-kept = []
-for c in captions:
-    cw = _w(c[2])
-    if any(c[1] > a + .2 and c[0] < b - .2 and len(cw & _w(txt)) / max(1, len(cw)) >= .5 for a, b, txt in boxes):
+subs = [c[:] for c in captions]                               # v7: the .srt carries every spoken line
+drop = [any(c[1] > a + .2 and c[0] < b - .2 and len(_w(c[2]) & _w(txt)) / max(1, len(_w(c[2]))) >= .5 for a, b, txt in boxes)
+        for c in captions]
+# v7: a fragment whose continuation went to a box would read cut off ("And most crucially, it must"): drop it too
+for i in range(len(captions) - 1):
+    if not drop[i] and drop[i + 1] and captions[i][2][-1] not in ".?!":
+        drop[i] = True
+for c, d in zip(captions, drop):
+    if d:
         print("dedupe:", c[2])
-    else:
-        kept.append(c)
-captions = kept
+captions = [c for c, d in zip(captions, drop) if not d]
 
 json.dump({"INTRO": INTRO, "INTRO_V": INTRO_V, "END": END, "OUTRO_LEN": round(END - T(LAST + .35), 2), "CUT_END": CUT_END,
            "cards": cards, "pills": [], "ui": ui, "splits": splits, "SPLIT_T": SPLIT_T, "faces": faces, "statements": statements,
-           "close": close, "lower": lower, "captions": captions},
+           "close": close, "lower": lower, "captions": captions, "subs": subs},
           open(HERE / "film/timeline.json", "w", encoding="utf8"), indent=1, ensure_ascii=False)
 for c in captions:
     print(f"{c[0]:7.2f}-{c[1]:7.2f} {len(c[2]):3} {c[2]}")
