@@ -43,7 +43,9 @@ It must report every test PASS:
 - **split_len:** at most 14 s.
 - **edge_clip:** no box cut by the frame edge.
 - **voice_noise:** bottles and room noise gone.
-- **voice_tone:** within 2.5 dB of the SAP presenters.
+- **voice_tone:** within 2.5 dB of the SAP presenters. Advisory only, because the reference mixes include music.
+- **camera_live:** no frozen camera frame while he's on screen. v2's intro froze him mid-word.
+- **voice_quality:** DNSMOS overall at least 3.0, and every 10 s window at least 2.7 and within 0.5 of the median. This catches a take that sounds worse than the rest, like v2 from 0:18. Never mix takes recorded at different levels or in different rooms without matching them first.
 
 Every one of these failed on v1 when run in proof.
 

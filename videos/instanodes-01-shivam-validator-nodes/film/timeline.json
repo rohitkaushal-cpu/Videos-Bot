@@ -1,113 +1,113 @@
 {
- "INTRO": 2.2,
- "INTRO_V": 2.2,
- "END": 106.33,
+ "INTRO": 3.4,
+ "INTRO_V": 3.4,
+ "END": 107.91,
  "OUTRO_LEN": 5.65,
- "CUT_END": 98.433,
+ "CUT_END": 98.8,
  "cards": [
   {
    "num": "01",
    "text": "Companies usually have two options.",
    "hi": "two options.",
-   "in": 17.83,
-   "out": 20.33
+   "in": 18.82,
+   "out": 21.82
   },
   {
    "num": "02",
    "text": "We keep the trade-offs real and transparent.",
    "hi": "real and transparent.",
-   "in": 63.55,
-   "out": 66.25
+   "in": 64.18,
+   "out": 67.18
   },
   {
    "num": "03",
    "text": "Agentic commerce for AI agents",
    "hi": "for AI agents",
-   "in": 78.69,
-   "out": 81.39
+   "in": 80.02,
+   "out": 83.02
   }
  ],
  "pills": [],
  "ui": [
   {
    "id": "oneclick",
-   "in": 30.4,
-   "out": 47.28,
+   "in": 31.26,
+   "out": 48.14,
    "cues": {
-    "pick": 41.27,
-    "period": 43.23,
-    "checkout": 46.89
+    "pick": 42.13,
+    "period": 44.11,
+    "checkout": 47.77
    }
   },
   {
    "id": "provision",
-   "in": 47.28,
-   "out": 53.76,
+   "in": 48.14,
+   "out": 54.62,
    "cues": {
-    "provisions": 48.89,
-    "url": 50.97
+    "provisions": 49.77,
+    "url": 51.83
    }
   },
   {
    "id": "boundary",
-   "in": 58.6,
-   "out": 63.55,
+   "in": 59.46,
+   "out": 64.18,
    "cues": {
-    "run": 60.49,
-    "monitor": 61.99
+    "run": 61.35,
+    "monitor": 62.85
    }
   },
   {
    "id": "rules",
-   "in": 69.14,
-   "out": 78.69,
+   "in": 70.72,
+   "out": 80.02,
    "cues": {
-    "min": 71.33,
-    "wait": 72.83,
-    "show": 73.95
+    "min": 72.91,
+    "wait": 74.41,
+    "show": 75.53
    }
   },
   {
    "id": "x402",
-   "in": 89.74,
-   "out": 97.28,
+   "in": 91.32,
+   "out": 98.86,
    "cues": {
-    "agents": 90.09,
-    "pay": 92.07,
-    "crypto": 93.25,
-    "x402": 96.07
+    "agents": 91.67,
+    "pay": 93.65,
+    "crypto": 94.83,
+    "x402": 97.65
    }
   }
  ],
  "splits": [
   {
-   "in": 30.4,
-   "out": 38.0
+   "in": 31.26,
+   "out": 38.86
   },
   {
-   "in": 40.46,
-   "out": 53.76
+   "in": 41.32,
+   "out": 54.62
   },
   {
-   "in": 58.6,
-   "out": 63.55,
+   "in": 59.46,
+   "out": 64.18,
    "hard_out": true
   },
   {
-   "in": 69.14,
-   "out": 78.69,
+   "in": 70.72,
+   "out": 80.02,
    "hard_out": true
   },
   {
-   "in": 89.74,
-   "out": 97.28
+   "in": 91.32,
+   "out": 98.86
   }
  ],
  "SPLIT_T": 0.7,
  "faces": [
   {
-   "in": 2.2,
-   "out": 5.4,
+   "in": 3.4,
+   "out": 6.6,
    "framing": "M",
    "box": [
     876,
@@ -117,8 +117,8 @@
    ]
   },
   {
-   "in": 5.4,
-   "out": 9.167,
+   "in": 6.6,
+   "out": 10.367,
    "framing": "C",
    "box": [
     859,
@@ -128,8 +128,8 @@
    ]
   },
   {
-   "in": 9.167,
-   "out": 12.067,
+   "in": 10.367,
+   "out": 13.267,
    "framing": "M",
    "box": [
     869,
@@ -139,8 +139,8 @@
    ]
   },
   {
-   "in": 12.067,
-   "out": 17.933,
+   "in": 13.267,
+   "out": 19.133,
    "framing": "C",
    "box": [
     861,
@@ -150,63 +150,63 @@
    ]
   },
   {
-   "in": 17.933,
-   "out": 20.4,
-   "framing": "S",
+   "in": 19.133,
+   "out": 21.9,
+   "framing": "M",
    "box": [
-    586,
-    281,
-    776,
-    535
-   ]
-  },
-  {
-   "in": 20.4,
-   "out": 24.767,
-   "framing": "S",
-   "box": [
-    598,
-    282,
-    777,
-    536
-   ]
-  },
-  {
-   "in": 24.767,
-   "out": 26.6,
-   "framing": "C51",
-   "box": [
-    855,
-    354,
-    1084,
-    662
-   ]
-  },
-  {
-   "in": 26.6,
-   "out": 30.667,
-   "framing": "M51",
-   "box": [
-    873,
+    874,
     380,
-    1065,
-    622
+    1069,
+    627
    ]
   },
   {
-   "in": 30.667,
-   "out": 40.733,
+   "in": 21.9,
+   "out": 25.8,
    "framing": "C",
    "box": [
-    866,
-    339,
-    1095,
-    650
+    865,
+    341,
+    1093,
+    647
    ]
   },
   {
-   "in": 40.733,
-   "out": 47.467,
+   "in": 25.8,
+   "out": 27.3,
+   "framing": "M",
+   "box": [
+    882,
+    378,
+    1067,
+    625
+   ]
+  },
+  {
+   "in": 27.3,
+   "out": 31.533,
+   "framing": "C",
+   "box": [
+    865,
+    339,
+    1093,
+    649
+   ]
+  },
+  {
+   "in": 31.533,
+   "out": 41.6,
+   "framing": "M",
+   "box": [
+    877,
+    376,
+    1069,
+    626
+   ]
+  },
+  {
+   "in": 41.6,
+   "out": 48.333,
    "framing": "C",
    "box": [
     858,
@@ -216,63 +216,74 @@
    ]
   },
   {
-   "in": 47.467,
-   "out": 53.567,
+   "in": 48.333,
+   "out": 54.433,
    "framing": "M",
    "box": [
     875,
     382,
     1067,
-    627
+    626
    ]
   },
   {
-   "in": 53.567,
-   "out": 63.7,
+   "in": 54.433,
+   "out": 64.567,
    "framing": "C",
    "box": [
     864,
-    341,
+    340,
     1093,
-    649
+    650
    ]
   },
   {
-   "in": 63.7,
-   "out": 66.633,
+   "in": 64.567,
+   "out": 67.7,
    "framing": "M",
    "box": [
-    872,
-    383,
+    874,
+    384,
     1064,
-    627
+    624
    ]
   },
   {
-   "in": 66.633,
-   "out": 69.467,
-   "framing": "S",
-   "box": [
-    591,
-    277,
-    778,
-    536
-   ]
-  },
-  {
-   "in": 69.467,
-   "out": 78.867,
+   "in": 67.7,
+   "out": 70.1,
    "framing": "C",
    "box": [
-    864,
-    344,
+    859,
+    345,
     1091,
-    648
+    638
    ]
   },
   {
-   "in": 78.867,
-   "out": 79.833,
+   "in": 70.1,
+   "out": 71.033,
+   "framing": "M",
+   "box": [
+    874,
+    385,
+    1064,
+    628
+   ]
+  },
+  {
+   "in": 71.033,
+   "out": 80.467,
+   "framing": "C",
+   "box": [
+    863,
+    344,
+    1092,
+    647
+   ]
+  },
+  {
+   "in": 80.467,
+   "out": 81.433,
    "framing": "M",
    "box": [
     879,
@@ -282,46 +293,46 @@
    ]
   },
   {
-   "in": 79.833,
-   "out": 85.433,
+   "in": 81.433,
+   "out": 87.0,
+   "framing": "C",
+   "box": [
+    865,
+    347,
+    1091,
+    648
+   ]
+  },
+  {
+   "in": 87.0,
+   "out": 91.667,
    "framing": "M",
    "box": [
     876,
-    385,
-    1068,
-    625
+    387,
+    1073,
+    632
    ]
   },
   {
-   "in": 85.433,
-   "out": 90.067,
-   "framing": "C",
-   "box": [
-    866,
-    348,
-    1092,
-    659
-   ]
-  },
-  {
-   "in": 90.067,
-   "out": 97.2,
+   "in": 91.667,
+   "out": 98.767,
    "framing": "C",
    "box": [
     871,
-    341,
+    340,
     1097,
-    650
+    648
    ]
   },
   {
-   "in": 97.2,
-   "out": 100.633,
+   "in": 98.767,
+   "out": 102.2,
    "framing": "M",
    "box": [
-    874,
+    875,
     390,
-    1071,
+    1072,
     633
    ]
   }
@@ -334,8 +345,8 @@
     "is not."
    ],
    "hi": "is not.",
-   "in": 5.43,
-   "out": 9.134,
+   "in": 6.63,
+   "out": 10.334,
    "hard": true,
    "face": [
     859,
@@ -352,16 +363,16 @@
     "to a custodian."
    ],
    "hi": "to a custodian.",
-   "in": 20.41,
-   "out": 24.734,
+   "in": 21.89,
+   "out": 25.767,
    "hard": true,
    "face": [
-    598,
-    282,
-    777,
-    536
+    865,
+    341,
+    1093,
+    647
    ],
-   "side": "r"
+   "side": "l"
   },
   {
    "lines": [
@@ -369,14 +380,14 @@
     "with a third."
    ],
    "hi": "with a third.",
-   "in": 24.77,
-   "out": 26.567,
+   "in": 25.75,
+   "out": 27.267,
    "hard": true,
    "face": [
-    855,
-    354,
-    1084,
-    662
+    882,
+    378,
+    1067,
+    625
    ],
    "side": "l"
   },
@@ -386,13 +397,13 @@
     "You keep your keys."
    ],
    "hi": "You keep your keys.",
-   "in": 26.57,
-   "out": 30.0,
+   "in": 27.53,
+   "out": 30.86,
    "face": [
-    873,
-    380,
-    1065,
-    622
+    865,
+    339,
+    1093,
+    649
    ],
    "side": "l"
   },
@@ -402,13 +413,13 @@
     "on your side."
    ],
    "hi": "on your side.",
-   "in": 53.91,
-   "out": 58.2,
+   "in": 54.77,
+   "out": 59.06,
    "face": [
     864,
-    341,
+    340,
     1093,
-    649
+    650
    ],
    "side": "l"
   },
@@ -418,15 +429,16 @@
     "keeping your keys safe."
    ],
    "hi": "keeping your keys safe.",
-   "in": 66.71,
-   "out": 68.74,
+   "in": 67.63,
+   "out": 70.067,
+   "hard": true,
    "face": [
-    591,
-    277,
-    778,
-    536
+    874,
+    384,
+    1064,
+    624
    ],
-   "side": "r"
+   "side": "l"
   },
   {
    "lines": [
@@ -434,13 +446,13 @@
     "they will need to pay each other."
    ],
    "hi": "they will need to pay each other.",
-   "in": 85.33,
-   "out": 89.34,
+   "in": 86.91,
+   "out": 90.92,
    "face": [
-    876,
-    385,
-    1068,
-    625
+    865,
+    347,
+    1091,
+    648
    ],
    "side": "l"
   }
@@ -449,22 +461,22 @@
   "items": [
    [
     "Stay online.",
-    9.75
+    10.95
    ],
    [
     "Stay up to date.",
-    11.39
+    12.59
    ],
    [
     "Never sign the same block twice.",
-    13.81
+    15.01
    ]
   ],
   "hi": "Never sign the same block twice.",
-  "out": 18.09,
+  "out": 19.29,
   "moves": [
    {
-    "t": 9.167,
+    "t": 10.367,
     "face": [
      869,
      380,
@@ -474,7 +486,7 @@
     "side": "l"
    },
    {
-    "t": 12.067,
+    "t": 13.267,
     "face": [
      861,
      346,
@@ -484,167 +496,167 @@
     "side": "l"
    },
    {
-    "t": 17.933,
+    "t": 19.133,
     "face": [
-     586,
-     281,
-     776,
-     535
+     874,
+     380,
+     1069,
+     627
     ],
-    "side": "r"
+    "side": "l"
    }
   ]
  },
  "lower": {
-  "in": 2.55,
-  "out": 5.23,
+  "in": 3.75,
+  "out": 6.43,
   "name": "Shivam Pandya",
   "role": "Product Manager, InstaNodes"
  },
  "captions": [
   [
-   2.35,
-   3.92,
+   3.55,
+   5.1,
    "I'm Shivam Pandya, product"
   ],
   [
-   3.97,
-   5.48,
+   5.15,
+   6.68,
    "manager at InstaNodes."
   ],
   [
-   12.15,
-   13.76,
+   13.35,
+   14.96,
    "And most crucially, it must"
   ],
   [
-   15.77,
-   17.98,
+   16.97,
+   19.22,
    "or the network takes part of your stake."
   ],
   [
-   30.75,
-   34.03,
+   31.61,
+   34.91,
    "This is the One-Click Nodes dashboard,"
   ],
   [
-   34.29,
-   36.16,
+   35.15,
+   37.04,
    "where each user gets their own"
   ],
   [
-   36.21,
-   38.66,
+   37.09,
+   39.52,
    "dedicated validator node endpoint"
   ],
   [
-   38.71,
-   40.76,
+   39.57,
+   41.62,
    "to start their validator journey."
   ],
   [
-   40.81,
-   43.18,
+   41.67,
+   44.06,
    "You can pick the network and the"
   ],
   [
-   43.23,
-   45.19,
+   44.11,
+   46.07,
    "time period of the subscription."
   ],
   [
-   45.33,
-   47.48,
+   46.19,
+   48.34,
    "Then proceed to checkout."
   ],
   [
-   47.53,
-   49.34,
+   48.39,
+   50.22,
    "After that, InstaNodes provisions"
   ],
   [
-   49.39,
-   50.92,
+   50.27,
+   51.78,
    "the node and provides a"
   ],
   [
-   50.97,
-   53.58,
+   51.83,
+   54.46,
    "dedicated URL under 10 minutes."
   ],
   [
-   56.09,
-   58.9,
+   56.97,
+   59.76,
    "and stake on the selected network."
   ],
   [
-   58.95,
-   60.9,
+   59.81,
+   61.76,
    "So InstaNodes can only run the"
   ],
   [
-   60.95,
-   63.7,
+   61.81,
+   64.58,
    "validator and monitor your node."
   ],
   [
-   69.49,
-   71.58,
+   71.07,
+   73.16,
    "Each network sets its own minimum"
   ],
   [
-   71.63,
-   73.9,
+   73.21,
+   75.48,
    "stake and its own waiting period."
   ],
   [
-   73.95,
-   76.62,
+   75.53,
+   78.2,
    "We show these data and metrics at"
   ],
   [
-   76.67,
-   78.84,
+   78.25,
+   80.42,
    "the time of selecting the node."
   ],
   [
-   78.89,
-   81.24,
+   80.47,
+   82.82,
    "Next, InstaNodes is building"
   ],
   [
-   81.29,
-   82.76,
+   82.87,
+   84.34,
    "agentic commerce for AI"
   ],
   [
-   82.81,
-   85.38,
+   84.39,
+   86.96,
    "agents using our AgenticRPC."
   ],
   [
-   90.09,
-   92.34,
+   91.67,
+   93.92,
    "AgenticRPC lets them make those"
   ],
   [
-   92.39,
-   94.74,
+   93.97,
+   96.32,
    "payments in crypto, using a"
   ],
   [
-   94.79,
-   97.14,
+   96.37,
+   98.72,
    "payment standard called x402."
   ],
   [
-   97.19,
-   98.94,
+   98.77,
+   100.52,
    "You can learn more about it on"
   ],
   [
-   98.99,
-   101.03,
+   100.57,
+   102.61,
    "InstaNodes official website."
   ]
  ]

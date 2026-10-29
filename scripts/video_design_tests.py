@@ -14,6 +14,9 @@ The project folder must hold film/timeline.json (INTRO, END, OUTRO_LEN, cards, s
   edge_clip       no small graphic (callout, caption, lower third) touches or crosses the frame edge
   voice_noise     voice stem: pause floor <= -60 dBFS and no pause transient louder than speech - 26 dB
   voice_tone      voice stem octave-band profile within 2.5 dB (mean |dev|, 80 Hz-12 kHz) of the reference presenters
+                  (advisory only: the reference mixes include music; voice_quality is the real voice gate)
+  camera_live     no frozen camera frame (8+ identical frames) while his face is on screen (v2's intro froze him mid-word)
+  voice_quality   DNSMOS OVRL >= 3.0, every 10 s window >= 2.7 and within 0.5 of the median (v2: 2.58, worst 2.04 at 0:18)
 Needs the YuNet face model at <project>/work/models/yunet.onnx (opencv_zoo face_detection_yunet_2023mar.onnx).
 """
 import argparse
@@ -88,8 +91,8 @@ def render_svg(svg, width, bg):
 for spec in A.logo:
     parts = spec.split("@")
     svg, t = parts[0], float(parts[1]); bg = "#" + parts[2].lstrip("#") if len(parts) > 2 else "#0D0D10"
-    fr = cv2.cvtColor(frame_at(t), cv2.COLOR_BGR2GRAY)
-    ref = cv2.cvtColor(render_svg(svg, 1000, bg), cv2.COLOR_BGR2GRAY)
+    frc = frame_at(t); refc = render_svg(svg, 1000, bg)
+    fr = cv2.cvtColor(frc, cv2.COLOR_BGR2GRAY); ref = cv2.cvtColor(refc, cv2.COLOR_BGR2GRAY)
     best = (-1, 0, None)
     for w in range(120, 1000, 10):
         tm = cv2.resize(ref, (w, max(8, round(ref.shape[0] * w / ref.shape[1]))), interpolation=cv2.INTER_AREA)
@@ -102,8 +105,9 @@ for spec in A.logo:
     # matched logo must also match on its own
     worst = (1.0, None)
     if best[2] is not None:
-        tm = cv2.resize(ref, (best[1], max(8, round(ref.shape[0] * best[1] / ref.shape[1]))), interpolation=cv2.INTER_AREA)
-        x, y = best[2]; crop = fr[y:y + tm.shape[0], x:x + tm.shape[1]].astype(np.float32); tmf = tm.astype(np.float32)
+        # in colour: violet on Antier blue is nearly the same grey, so a grey cell has too little contrast to judge
+        tm = cv2.resize(refc, (best[1], max(8, round(refc.shape[0] * best[1] / refc.shape[1]))), interpolation=cv2.INTER_AREA)
+        x, y = best[2]; crop = frc[y:y + tm.shape[0], x:x + tm.shape[1]].astype(np.float32); tmf = tm.astype(np.float32)
         gw = 8 if tm.shape[1] / tm.shape[0] > 2.5 else 4; gh = 2 if gw == 8 else 4
         for i in range(gh):
             for j in range(gw):
@@ -236,7 +240,59 @@ if A.voice:
         for r in A.ref:
             x, s = sf.read(r); refs.append(prof(x if x.ndim == 1 else x.mean(1), s))
         dev = float(np.abs(prof(v, sr) - np.mean(refs, 0)).mean())
-        res("voice_tone", dev <= 2.5, f"mean octave-band deviation from the reference presenters {dev:.2f} dB", dev=round(dev, 2))
+        print(f"INFO  voice_tone     mean octave-band deviation from the reference mixes {dev:.2f} dB (advisory: they include music)")
+
+# ---------- camera_live: the same camera frame shown on consecutive output frames (v2's intro held frame 0, mouth open) ----------
+# Exact when the compositor logs the camera frame it used per output frame (<project>/work/camlog.json); otherwise falls
+# back to exact-duplicate pixels (a still subject in a small inset is NOT frozen, so the pixel threshold is tight).
+log = FD / "work/camlog.json"
+frozen = []
+if log.exists():
+    L = json.load(open(log)); run = 0
+    for i in range(1, len(L) + 1):
+        if i < len(L) and L[i] is not None and L[i] == L[i - 1]:
+            run += 1
+        else:
+            if run >= 2:
+                frozen.append((round((i - run - 1) / FPS, 2), round(i / FPS, 2)))
+            run = 0
+    how = "camera frame log"
+else:
+    proc = subprocess.Popen([FF, "-loglevel", "error", "-i", A.mp4, "-vf", "scale=320:180,format=gray", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    prev, run, fi = None, 0, 0
+    while True:
+        b = proc.stdout.read(320 * 180)
+        if len(b) < 320 * 180:
+            break
+        cur = np.frombuffer(b, np.uint8).astype(np.int16)
+        if prev is not None and np.abs(cur - prev).max() == 0 and cur.std() > 10:
+            run += 1
+        else:
+            if run >= 3:
+                frozen.append((round((fi - run) / FPS, 2), round(fi / FPS, 2)))
+            run = 0
+        prev, fi = cur, fi + 1
+    proc.wait(); how = "exact duplicate frames"
+res("camera_live", not frozen, f"{len(frozen)} held camera frames ({how})" + (f": {frozen[:6]}" if frozen else ""), runs=frozen)
+
+# ---------- voice_quality: DNSMOS (Microsoft's speech MOS model) whole and per 10 s, and how even it is ----------
+if A.voice:
+    try:
+        import librosa
+        from speechmos import dnsmos
+        y, _ = librosa.load(A.voice, sr=16000, mono=True)
+        def sc(seg):
+            seg = seg / max(1e-6, np.abs(seg).max()) * .9
+            return dnsmos.run(seg, 16000)
+        whole = sc(y)
+        win = [sc(y[i:i + 160000])["ovrl_mos"] for i in range(0, len(y) - 80000, 160000)]
+        med = float(np.median(win)); worst = float(min(win)); wi = int(np.argmin(win))
+        ok = whole["ovrl_mos"] >= 3.0 and worst >= 2.7 and med - worst <= .5
+        res("voice_quality", ok, f"DNSMOS OVRL {whole['ovrl_mos']:.2f} (SIG {whole['sig_mos']:.2f}, BAK {whole['bak_mos']:.2f}); "
+            f"10 s windows median {med:.2f}, worst {worst:.2f} at {wi * 10}-{wi * 10 + 10} s of the voice", ovrl=round(float(whole['ovrl_mos']), 2),
+            windows=[round(float(w), 2) for w in win])
+    except ImportError:
+        res("voice_quality", False, "speechmos not installed (pip install speechmos)")
 
 n_fail = sum(not r["pass"] for r in results)
 print(f"\n{len(results) - n_fail}/{len(results)} design tests pass")

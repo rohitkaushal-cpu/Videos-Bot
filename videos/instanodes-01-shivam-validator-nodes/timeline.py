@@ -8,8 +8,8 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
-INTRO, OUTRO = 2.2, 6.0
-INTRO_V = 2.2
+INTRO, OUTRO = 3.4, 6.0
+INTRO_V = 3.4
 W = json.load(open(HERE / "work/cut_words.json", encoding="utf8"))["words"]
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 # Whisper hallucinates short sign-offs at island ends ("Thank you for joining me.", "Cool."): drop near-zero-length words
@@ -24,6 +24,12 @@ for w in W:
     else:
         _fix.append(w)
 W = _fix
+# v3 cut (medium.en on the denoised voice): a "Thanks." in a pause, "matrix." for "metrics", a stray "You" before "Next,"
+W = [w for w in W if not (w["src"] == "spoken" and w["w"] == "Thanks.")]
+W = [w for i, w in enumerate(W) if not (w["w"] == "You" and i + 1 < len(W) and W[i + 1]["w"] == "Next,")]
+for w in W:
+    if w["w"] == "matrix.":
+        w["w"] = "metrics"
 # Whisper splits/expands some words the script writes as one: merge them back (same speech, script spelling)
 MERGE = {("One", "-Click"): "One-Click", ("trade", "-offs"): "trade-offs", ("I", "am"): "I am", ("x", "402."): "x402.",
          ("Agentic", "RPC."): "AgenticRPC.", ("Agentic", "RPC"): "AgenticRPC", ("Insta", "Nodes"): "InstaNodes"}
@@ -65,14 +71,14 @@ side_of = lambda box: "r" if (box[0] + box[2]) / 2 < 860 else "l"     # the open
 # ---- v2 structure (SAP "What is" grammar): full-frame Shivam carries the callouts, product moments are a 50/50 split
 # with Shivam kept on screen in an inset, section cards are short flat headings. Nothing covers his face.
 # section cards: a short heading taken from his line, hard cut in on the line, ~2.5 s
-def card(num, text, hi, phrase, hold=2.5):
+def card(num, text, hi, phrase, hold=3.0):
     a = at(phrase)
-    return {"num": num, "text": text, "hi": hi, "in": round(a - .2, 3), "out": round(a - .2 + hold, 3)}
+    return {"num": num, "text": text, "hi": hi, "in": round(a - .45, 3), "out": round(a - .45 + hold, 3)}   # the wipe lands on the line
 
 cards = [
     card("01", "Companies usually have two options.", "two options.", "Companies usually have"),
-    card("02", "We keep the trade-offs real and transparent.", "real and transparent.", "We keep the trade-offs", 2.7),
-    card("03", "Agentic commerce for AI agents", "for AI agents", "Next, InstaNodes is building", 2.7),
+    card("02", "We keep the trade-offs real and transparent.", "real and transparent.", "We keep the trade-offs"),
+    card("03", "Agentic commerce for AI agents", "for AI agents", "Next, InstaNodes is building"),
 ]
 
 # split screens: the camera eases into a left inset and the product window rises on the right; each one is a beat of

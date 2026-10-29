@@ -2,32 +2,32 @@
  {
   "test": "logo_exact",
   "pass": true,
-  "detail": "instanodes.svg at 1.20s: NCC 0.979, weakest part 0.919 (cell (1, 0)), width 550 px",
-  "ncc": 0.9786,
-  "worst_cell": 0.9195,
+  "detail": "instanodes.svg at 2.85s: NCC 0.936, weakest part 0.922 (cell (1, 2)), width 490 px",
+  "ncc": 0.936,
+  "worst_cell": 0.9224,
   "svg": "C:/Users/Rohit-ATR456/Antier-Video/shivam-instanodes/film/assets/instanodes.svg",
-  "t": 1.2
+  "t": 2.85
  },
  {
   "test": "logo_exact",
   "pass": true,
-  "detail": "instanodes.svg at 103.50s: NCC 0.975, weakest part 0.893 (cell (1, 0)), width 620 px",
-  "ncc": 0.9755,
-  "worst_cell": 0.893,
+  "detail": "instanodes.svg at 106.00s: NCC 0.996, weakest part 0.993 (cell (1, 2)), width 560 px",
+  "ncc": 0.9957,
+  "worst_cell": 0.9931,
   "svg": "C:/Users/Rohit-ATR456/Antier-Video/shivam-instanodes/film/assets/instanodes.svg",
-  "t": 103.5
+  "t": 106.0
  },
  {
   "test": "flat_fields",
   "pass": true,
-  "detail": "intro at 1.10s: 98% of pixels on the field colour (8, 8, 12) (RGB)",
-  "share": 0.981
+  "detail": "intro at 1.70s: 99% of pixels on the field colour (16, 116, 204) (RGB)",
+  "share": 0.986
  },
  {
   "test": "flat_fields",
   "pass": true,
-  "detail": "end at 103.50s: 97% of pixels on the field colour (8, 8, 12) (RGB)",
-  "share": 0.966
+  "detail": "end at 105.08s: 97% of pixels on the field colour (16, 116, 204) (RGB)",
+  "share": 0.968
  },
  {
   "test": "face_clear",
@@ -38,15 +38,15 @@
  {
   "test": "speaker_on",
   "pass": true,
-  "detail": "he is missing outside intro/cards/end for 0.2s in total; longest gap 0.2s (ends 100.66666666666667s)",
-  "missing_s": 0.17,
-  "longest": 0.17
+  "detail": "he is missing outside intro/cards/end for 0.0s in total; longest gap 0.0s (ends Nones)",
+  "missing_s": 0.0,
+  "longest": 0.0
  },
  {
   "test": "offscreen_max",
   "pass": true,
-  "detail": "longest stretch without him (intro and end excluded): 2.7s (ends 66.16666666666667s)",
-  "longest": 2.67
+  "detail": "longest stretch without him (intro and end excluded): 2.0s (ends 82.5s)",
+  "longest": 2.0
  },
  {
   "test": "split_len",
@@ -63,14 +63,32 @@
  {
   "test": "voice_noise",
   "pass": true,
-  "detail": "pause floor -85.6 dBFS, loudest pause sound -42.5 dBFS (-31.5 dB under speech), 50 pauses",
-  "floor": -85.6,
-  "peak_rel": -31.5
+  "detail": "pause floor -82.5 dBFS, loudest pause sound -46.5 dBFS (-31.2 dB under speech), 47 pauses",
+  "floor": -82.5,
+  "peak_rel": -31.2
  },
  {
-  "test": "voice_tone",
+  "test": "camera_live",
   "pass": true,
-  "detail": "mean octave-band deviation from the reference presenters 1.62 dB",
-  "dev": 1.62
+  "detail": "0 held camera frames (camera frame log)",
+  "runs": []
+ },
+ {
+  "test": "voice_quality",
+  "pass": true,
+  "detail": "DNSMOS OVRL 3.05 (SIG 3.29, BAK 4.09); 10 s windows median 3.10, worst 2.81 at 80-90 s of the voice",
+  "ovrl": 3.05,
+  "windows": [
+   3.21,
+   2.82,
+   3.1,
+   3.05,
+   3.18,
+   3.11,
+   3.11,
+   2.83,
+   2.81,
+   3.17
+  ]
  }
 ]

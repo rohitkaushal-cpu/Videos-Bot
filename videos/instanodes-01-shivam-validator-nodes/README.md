@@ -1,8 +1,15 @@
 # InstaNodes: One-Click validator nodes (Shivam Pandya)
 
-A 1:46 talking-head film (v2; v1 was 1:48) for InstaNodes. Shivam Pandya (Product Manager, InstaNodes) explains why running a validator is hard, the two usual options (a DevOps team or a custodian), and the InstaNodes third way: InstaNodes runs the validator, the customer keeps the keys. It closes on AgenticRPC and x402. Built on the Tokel Prashant pipeline (`../tokel-prashant-when-it-fails/`), extended to cut across many camera clips.
+A 1:48 talking-head film (v3) for InstaNodes. Shivam Pandya (Product Manager, InstaNodes) explains why running a validator is hard, the two usual options (a DevOps team or a custodian), and the InstaNodes third way: InstaNodes runs the validator, the customer keeps the keys. It closes on AgenticRPC and x402. Built on the Tokel Prashant pipeline (`../tokel-prashant-when-it-fails/`), extended to cut across many camera clips.
 
-Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v2).mp4` (+ `.srt`, also in `final/`).
+Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v3).mp4` (+ `.srt`, also in `final/`).
+
+## v3 (2026-10-29, after Rohit's review of v2)
+- One take: the whole cut is IMG_1054. IMG_1051 was recorded about 5 dB hotter with 29k clipped samples and a louder room, so v2 broke up from 0:18. The side angle is gone with it.
+- Voice: float throughout, then ClearerVoice, then a light standard chain. No pause gating. Plain gain plus an oversampled peak limiter; loudnorm had fallen into its dynamic mode and squashed the voice. DNSMOS 3.05, every 10 s window 2.8 to 3.2 (v2: 2.58, worst 2.04).
+- Intro: the Antier house opener (from E:/Videos/Ankit Bhatia/Vid 2 Raw Data/Abstraxn Agent Infrastructure.mp4, 0-3 s), rebuilt in vector. A giant square pulls back, the second meets it corner to corner, the cyan circle fills, then the squares fly into the t of the antier wordmark and the circle rolls into the i dot. The lockup holds, then a four-band push reveals live footage (comp.py preroll, so no frozen frame).
+- Prashant-style motion: wipe cards (violet edge, ink panel, numeral); callouts and the lower third wipe on behind a violet edge. Top bar: antier | INSTANODES and www.instanodes.io. Split is 60/40. End card on Antier blue.
+- QA: design tests 12/12 (adds camera_live and voice_quality); unit tests 12/13 (speech 94%: "I'm" vs script "I am", Whisper small hearing "It's taking a look").
 
 ## v2 (2026-10-29, after Rohit rated v1 2/10)
 - SAP "What is" grammar. Flat ink intro and end cards, no blobs, no wipe bars. Callouts sit beside his face, placed from per-shot face boxes (`work/faces.py`). Product moments are 50/50 splits: `comp.py` eases the frame into a left inset, and the page draws the UI card on the right.

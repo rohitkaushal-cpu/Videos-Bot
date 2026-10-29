@@ -1,0 +1,443 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* v2 (Rohit's review of v1): SAP "What is" grammar in InstaNodes' palette. Flat ink fields, no blobs or glows, no wipe bars.
+   Callouts sit on the open side of his face, product moments are a 50/50 split with Shivam kept in an inset (the inset and
+   the ink field are drawn by comp.py; this page draws the product card, type and logos). Logos are the official SVGs, untouched. */
+@font-face{font-family:IN;src:url(data:font/woff2;base64,{{FONT}}) format('woff2');font-weight:300 700}
+@font-face{font-family:JBM;src:url(data:font/woff2;base64,{{FONT_MONO}}) format('woff2');font-weight:400 600}
+:root{--ink:#0D0D10;--vio:#8C2EFF;--lav:#B9A3FF;--mute:#76767E;--line:rgba(13,13,16,.08);--soft:#F4F3EE;--ok:#0F7A4A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:IN,sans-serif;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.layer{position:absolute;inset:0}
+svg{display:block}
+/* corner mark on full-frame shots (SAP keeps its mark top-left) */
+#mark{left:58px;top:50px;height:46px;opacity:0}#mark svg{height:46px;width:auto}
+/* lower third */
+#lt{left:96px;bottom:132px;background:var(--ink);border-radius:12px;padding:20px 30px 22px;opacity:0}
+#lt .n{color:#fff;font-size:42px;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+#lt .r{color:var(--lav);font-size:26px;font-weight:400;margin-top:8px}
+/* callouts */
+.st{width:max-content;background:var(--ink);border-radius:12px;padding:26px 34px 30px;opacity:0}
+.st div{color:#fff;font-size:50px;font-weight:600;line-height:1.12;letter-spacing:-.012em;white-space:nowrap}
+.st div.hi{color:var(--lav)}
+/* captions */
+#cap{left:0;right:0;bottom:56px;display:flex;justify-content:center}
+#cap span{background:rgba(13,13,16,.8);color:#fff;font-size:34px;font-weight:500;line-height:1.25;padding:8px 22px 10px;border-radius:10px;opacity:0;max-width:1500px;text-align:center}
+/* section cards: flat ink, centred heading, the last words in lavender (SAP's accent-letter question cards) */
+.card{inset:0;background:var(--ink);visibility:hidden}
+.card .ln{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-size:84px;font-weight:600;line-height:1.1;letter-spacing:-.02em;padding:0 200px}
+.card .ln span{display:inline-block;margin:0 .12em;opacity:0}
+.card .ln span.hi{color:var(--lav)}
+.card .cm{position:absolute;left:58px;top:50px;height:46px}.card .cm svg{height:46px;width:auto}
+
+/* ---------- product card (right half of the split) ---------- */
+.pc{left:984px;top:48px;width:888px;height:984px;border-radius:28px;overflow:hidden;background:#FAFAF7;visibility:hidden}
+.pc .win{position:absolute;left:0;top:0;width:1000px;height:1108px;transform-origin:0 0;transform:scale(.888);display:flex;flex-direction:column;background:#FAFAF7}
+.top{height:92px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 34px;gap:18px;flex:none}
+.top .lg svg{height:30px;width:auto}
+.top .sep{width:1px;height:30px;background:rgba(13,13,16,.12)}
+.top .ttl{font-size:28px;font-weight:600;color:var(--ink);letter-spacing:-.015em}
+.top .av{margin-left:auto;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;font-size:17px;font-weight:600;display:grid;place-items:center}
+.scn{position:absolute;left:0;right:0;top:92px;bottom:0;padding:34px 34px;display:flex;flex-direction:column;gap:22px;visibility:hidden}
+.pnl{background:#fff;border:1px solid rgba(13,13,16,.09);border-radius:16px;padding:26px 28px;box-shadow:0 1px 2px rgba(13,13,16,.04),0 10px 28px rgba(13,13,16,.05)}
+.pnl h4{font-family:JBM,monospace;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.h{font-size:30px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.sub{font-size:18px;color:var(--mute);margin-top:6px}
+.mono{font-family:JBM,monospace}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:8px;font-size:16px;font-weight:500;background:var(--soft);color:#3A3A40}
+.badge.ok{background:#E3F2EA;color:var(--ok)}.badge.vio{background:#F3ECFF;color:var(--vio)}
+.row{display:flex;align-items:center;gap:16px}
+.net{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.nt{position:relative;border:1.5px solid rgba(13,13,16,.1);border-radius:12px;padding:16px 16px 14px;background:#fff}
+.nt .nl{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;font-family:JBM,monospace}
+.nt b{display:block;font-size:19px;font-weight:600;color:var(--ink);margin-top:12px}
+.nt small{font-family:JBM,monospace;font-size:14px;color:var(--mute);letter-spacing:.06em}
+.nt .ck3{position:absolute;right:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--vio);display:grid;place-items:center;transform:scale(0)}
+.nt .ck3 svg{width:14px;height:14px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:5px;gap:4px;position:relative}
+.seg div{flex:1;text-align:center;padding:14px 0;font-size:19px;font-weight:500;color:var(--mute);border-radius:9px;position:relative;z-index:1}
+.seg .knob{position:absolute;top:5px;bottom:5px;left:0;border-radius:9px;background:#fff;box-shadow:0 0 0 1.5px var(--vio) inset,0 2px 6px rgba(13,13,16,.08);z-index:0}
+.sumr{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(13,13,16,.07);font-size:19px}
+.sumr span{color:var(--mute)}.sumr b{color:var(--ink);font-weight:600}
+.cta{margin-top:20px;border-radius:10px;background:var(--vio);color:#fff;text-align:center;padding:17px 0;font-size:20px;font-weight:600}
+.steps{display:flex;flex-direction:column}
+.stp{display:flex;gap:20px;padding:16px 0;position:relative}
+.stp .ic{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #DCDCD6;display:grid;place-items:center;background:#fff;position:relative;z-index:1}
+.stp .ic .ck{width:48px;height:48px;border-radius:50%;background:var(--vio);display:grid;place-items:center;transform:scale(0)}
+.stp .ic .ck svg{width:22px;height:22px}
+.stp .ic .pu{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--vio);opacity:0}
+.stp .tx .t1{font-size:24px;font-weight:600;color:var(--ink)}
+.stp .tx .t2{font-size:18px;color:var(--mute);margin-top:6px}
+.stp .rt{margin-left:auto;align-self:center}
+.stp:not(:last-child)::after{content:"";position:absolute;left:23px;top:64px;bottom:-16px;width:2px;background:#EBEBE6}
+.stp .fill{position:absolute;left:23px;top:64px;width:2px;height:0;background:var(--vio);z-index:0}
+.bar{height:12px;border-radius:6px;background:#EFEFEA;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--vio);border-radius:6px}
+.url{display:flex;align-items:center;gap:12px;border:1.5px solid rgba(13,13,16,.1);border-radius:12px;padding:17px 18px;background:#FAFAF7;font-family:JBM,monospace;font-size:20px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.url .cp{margin-left:auto;font-family:IN,sans-serif;font-size:16px;font-weight:600;color:var(--vio);border:1px solid #DCC8FF;border-radius:8px;padding:6px 12px;flex:none}
+.zone{border-radius:16px;padding:24px 26px 16px}
+.zone.you{background:#fff;border:1.5px solid var(--ink)}
+.zone.us{background:var(--soft);border:1.5px dashed rgba(13,13,16,.22)}
+.zone h5{font-family:JBM,monospace;font-size:15px;letter-spacing:.14em;color:var(--mute);font-weight:500;margin-bottom:12px}
+.zi{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid rgba(13,13,16,.07);font-size:22px;color:var(--ink);font-weight:500}
+.zi .zic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;flex:none}
+.zi .zic svg{width:22px;height:22px}
+.zi .tg{margin-left:auto}
+.bnd{display:flex;align-items:center;gap:16px;font-family:JBM,monospace;font-size:14px;letter-spacing:.2em;color:var(--mute)}
+.bnd:before,.bnd:after{content:"";flex:1;border-top:2px dashed rgba(13,13,16,.22)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-family:JBM,monospace;color:var(--mute);font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:0 0 14px;border-bottom:1px solid rgba(13,13,16,.08)}
+.tbl td{padding:17px 0;border-bottom:1px solid rgba(13,13,16,.07);color:var(--ink);font-size:21px}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right}
+.tbl td.mono{font-size:19px}
+.flow{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center}
+.ag{border:1.5px solid rgba(13,13,16,.1);border-radius:16px;background:#fff;padding:20px;display:flex;gap:14px;align-items:center}
+.ag .gi{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ag .gi svg{width:28px;height:28px}
+.ag b{display:block;font-size:22px;color:var(--ink)}.ag small{font-size:16px;color:var(--mute)}
+.wire{position:relative;height:2px;margin:0 8px;background:repeating-linear-gradient(90deg,rgba(13,13,16,.25) 0 8px,transparent 8px 14px)}
+.pkt{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--vio);opacity:0}
+.log{display:flex;flex-direction:column;gap:12px}
+.lg2{display:flex;align-items:center;gap:16px;border:1px solid rgba(13,13,16,.08);border-radius:12px;padding:16px 18px;background:#fff;font-size:21px;color:var(--ink);opacity:0}
+.lg2 .code{font-family:JBM,monospace;font-weight:600;font-size:18px;border-radius:8px;padding:6px 10px;flex:none}
+.lg2 .tm{margin-left:auto;font-family:JBM,monospace;font-size:16px;color:var(--mute)}
+.fine{font-size:15px;color:var(--mute)}
+
+/* ---------- intro + end: flat ink, the two official logos ---------- */
+#intro,#end{inset:0;background:var(--ink);visibility:hidden}
+.combo{position:absolute;left:50%;top:50%;display:flex;align-items:center}
+.combo .a svg{width:auto}
+.combo .d{width:2px;background:rgba(255,255,255,.28)}
+#combo{gap:60px;transform:translate(-50%,-50%)}#combo .a svg{height:132px}#combo .d{height:118px}#combo .t svg{height:104px;width:auto}
+#ecombo{gap:72px;top:40%;transform:translate(-50%,-50%)}#ecombo .a svg{height:150px}#ecombo .d{height:134px}#ecombo .t svg{height:118px;width:auto}
+#etag{position:absolute;left:0;right:0;top:55.5%;text-align:center;color:var(--lav);font-size:30px;font-weight:500;letter-spacing:.005em;opacity:0}
+#erule{position:absolute;left:50%;top:63.5%;width:760px;height:1px;margin-left:-380px;background:rgba(255,255,255,.16);transform:scaleX(0)}
+#econ{position:absolute;left:0;right:0;top:67.5%;text-align:center}
+#econ b{display:block;color:#fff;font-size:36px;font-weight:600;letter-spacing:-.005em;margin-bottom:10px;opacity:0}
+#econ div{color:var(--lav);font-size:32px;font-weight:500;letter-spacing:.01em;opacity:0}
+#fade{inset:0;background:#000;opacity:0}
+</style></head>
+<body>
+<div id="stage" class="layer"></div>
+<div id="mark" class="abs">{{IN_MARK}}</div>
+<div id="lt" class="abs"><div class="n"></div><div class="r"></div></div>
+<div id="cap" class="abs"><span></span></div>
+<div id="intro" class="layer"><div id="combo" class="combo"><span class="a">{{ANTIER_FULL_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div></div>
+<div id="end" class="layer">
+  <div id="ecombo" class="combo"><span class="a">{{ANTIER_FULL_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div>
+  <div id="etag">Infrastructure that never sleeps</div>
+  <div id="erule"></div>
+  <div id="econ"><b>Learn more on our official website</b><div>www.instanodes.io</div></div>
+</div>
+<div id="fade" class="abs"></div>
+<script>
+const TL = {{TIMELINE}};
+const IN_MARK = `{{IN_MARK}}`, IN_DARK = `{{IN_DARK}}`;
+const INTRO = TL.INTRO, END = TL.END, endIn = END - TL.OUTRO_LEN, ST = TL.SPLIT_T;
+window.END = END;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eo5 = x => 1 - Math.pow(1 - x, 5);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const sio = x => -(Math.cos(Math.PI * x) - 1) / 2;
+const cache = new WeakMap();
+function css(el, prop, v) { let c = cache.get(el); if (!c) { c = {}; cache.set(el, c); } if (c[prop] === v) return; c[prop] = v; el.style[prop] = v; }
+const op = (el, v) => css(el, 'opacity', (+v).toFixed(3));
+const vis = (el, on) => css(el, 'visibility', on ? 'visible' : 'hidden');
+const tf = (el, v) => css(el, 'transform', v);
+const txt = (el, v) => { if (el.textContent !== v) el.textContent = v; };
+const stage = document.getElementById('stage');
+const mk = (h, cls, parent) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = h; (parent || stage).appendChild(d); return d; };
+const $ = (r, s) => r.querySelector(s), $$ = (r, s) => [...r.querySelectorAll(s)];
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function rise(el, t, a, d = .5, dy = 14) { const q = eo(p(t, a, a + d)); op(el, q); tf(el, `translateY(${((1 - q) * dy).toFixed(2)}px)`); return q; }
+// split progress, shared with comp.py: 0 = full frame, 1 = 50/50 (cubic in-out over SPLIT_T; a hard out cuts)
+function splitK(t) {
+  for (const s of TL.splits) {
+    if (t < s.in || t >= s.out) continue;
+    const a = eio(p(t, s.in, s.in + ST)), b = s.hard_out ? 0 : eio(p(t, s.out - ST, s.out));
+    return a * (1 - b);
+  }
+  return 0;
+}
+window.splitK = splitK;
+
+// ---------- callouts ----------
+const stmts = TL.statements.map(s => {
+  const el = mk(s.lines.map(l => `<div class="${l === s.hi ? 'hi' : ''}">${l}</div>`).join(''), 'st abs');
+  return { s, el, ls: [...el.children] };
+});
+const close = (() => {
+  const el = mk(TL.close.items.map(i => `<div class="${i[0] === TL.close.hi ? 'hi' : ''}">${i[0]}</div>`).join(''), 'st abs');
+  return { el, ls: [...el.children] };
+})();
+// place a box on the open side of his face: it ends 110 px short of his head (or starts 110 px past it on the side angle)
+const MARGIN = 96, GAP = 110;
+function place(o, face, side, fixed) {
+  const room = side === 'l' ? face[0] - GAP - MARGIN : 1920 - MARGIN - (face[2] + GAP);
+  let fs = fixed || 50; o.ls.forEach(l => l.style.fontSize = fs + 'px');
+  while (!fixed && o.el.offsetWidth > room && fs > 32) { fs -= 2; o.ls.forEach(l => l.style.fontSize = fs + 'px'); }
+  const w = o.el.offsetWidth, h = o.el.offsetHeight;
+  const x = side === 'l' ? MARGIN : 1920 - MARGIN - w;
+  const y = Math.round(clamp((face[1] + face[3]) / 2 - h / 2 + 40, 200, 760 - h));
+  return { x, y, w, h, fs };
+}
+
+// ---------- section cards ----------
+const cards = TL.cards.map(c => {
+  const hiN = c.hi.split(' ').length, ws = c.text.split(' ');
+  const brk = c.text.length > 32 ? ws.length - hiN : -1;          // long headings break before the lavender phrase
+  const el = mk(`<div class="cm">${IN_MARK}</div><div class="ln">${ws.map((w, i) => `${i === brk ? '<br>' : ''}<span class="${i >= ws.length - hiN ? 'hi' : ''}">${w}</span>`).join('')}</div>`, 'card abs');
+  return { c, el, ws: $$(el, '.ln span') };
+});
+
+// ---------- product card: InstaNodes console (sample data illustrative; network rules from instanodes.io) ----------
+const ICON = {
+  Key: 'M7 14a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5.6-4A5 5 0 1 0 12.6 14H15v3h3v-3h3v-4z',
+  Lock: 'M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z',
+  Coin: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm1 4h-2v1.1c-1.7.4-3 1.6-3 3.2 0 1.9 1.6 2.6 3.6 3.1 1.5.4 2.2.7 2.2 1.4s-.8 1.2-1.8 1.2c-1.2 0-2-.6-2.1-1.5H7.8c.1 1.7 1.4 2.9 3.2 3.3V19h2v-1.2c1.8-.4 3-1.6 3-3.2 0-2-1.6-2.7-3.6-3.2-1.5-.4-2.2-.6-2.2-1.3 0-.6.7-1.1 1.6-1.1 1 0 1.7.5 1.8 1.3h2.1c-.1-1.6-1.3-2.8-2.7-3.2z',
+  Server: 'M4 3h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm0 11h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zm2-8v2h2V6zm0 11v2h2v-2z',
+  Pulse: 'M3 12h4l2.5-6 4 12 2.5-6H21v2h-3.7L14 21.5 10 9.6 8.3 14H3z',
+  Bot: 'M11 2h2v3h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h4zM9 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM8 21h8v1H8z',
+};
+const ico = n => `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="${ICON[n]}"/></svg>`;
+const NETS = [['Ethereum', 'ETH', '#627EEA'], ['Solana', 'SOL', '#14A37F'], ['Avalanche', 'AVAX', '#E84142'], ['Polkadot', 'DOT', '#E6007A'],
+              ['Cosmos Hub', 'ATOM', '#2E3148'], ['Polygon PoS', 'POL', '#7B3FE4'], ['Celo', 'CELO', '#2DB37D'], ['Autheo', 'THEO', '#0D0D10']];
+const step = (t1, t2, rt = '') => `<div class="stp"><div class="ic"><div class="pu"></div><div class="ck">${CHECK}</div></div>
+  <div class="tx"><div class="t1">${t1}</div><div class="t2">${t2}</div></div><div class="rt">${rt}</div><div class="fill"></div></div>`;
+const zi = (icon, bg, fg, text, tag = '') => `<div class="zi"><span class="zic" style="background:${bg};color:${fg}">${ico(icon)}</span>${text}<span class="tg">${tag}</span></div>`;
+const TITLE = { oneclick: 'One-Click Nodes', provision: 'Your node', boundary: 'Validator · Ethereum', rules: 'Before you pick a node', x402: 'AgenticRPC' };
+const UI = {
+  oneclick: `
+    <div class="pnl" data-r><h4>1 · Choose a network</h4>
+      <div class="net">${NETS.map(n => `<div class="nt" data-n="${n[1]}"><span class="ck3">${CHECK}</span><span class="nl" style="background:${n[2]}">${n[1][0]}</span><b>${n[0]}</b><small>${n[1]}</small></div>`).join('')}</div></div>
+    <div class="pnl" data-r><h4>2 · Subscription period</h4>
+      <div class="seg" id="seg"><span class="knob"></span><div>1 month</div><div>3 months</div><div>6 months</div><div>12 months</div></div></div>
+    <div class="pnl" data-r><h4>Order summary</h4>
+      <div class="sumr"><span>Node</span><b>Dedicated validator node</b></div>
+      <div class="sumr"><span>Network</span><b id="snet">Choose a network</b></div>
+      <div class="sumr"><span>Period</span><b id="sper">Choose a period</b></div>
+      <div class="sumr" style="border:0"><span>Endpoint</span><b>Dedicated URL</b></div>
+      <div class="cta" id="cta">Proceed to checkout</div></div>`,
+  provision: `
+    <div class="pnl" data-r><h4>Provisioning</h4><div class="steps">
+      ${step('Order confirmed', 'Ethereum validator node, 6 months', '<span class="badge ok" data-ok>Paid</span>')}
+      ${step('Node provisioned', 'Dedicated infrastructure for you alone', '<span class="badge ok" data-ok>Ready</span>')}
+      ${step('Dedicated URL issued', 'Your own node endpoint', '<span class="badge vio" data-ok>Live</span>')}
+    </div></div>
+    <div class="pnl" data-r><h4>Time to ready</h4>
+      <div class="row"><div class="h mono" style="font-size:56px;font-weight:500;letter-spacing:-.02em" id="clock">00:00</div>
+        <span class="badge vio" style="margin-left:auto">Under 10 minutes</span></div>
+      <div class="bar" style="margin-top:18px"><i id="cbar"></i></div></div>
+    <div class="pnl" data-r><h4>Dedicated endpoint</h4>
+      <div class="url" id="url1"><span id="urlt"></span><span class="cp">Copy</span></div>
+      <div class="fine" style="margin-top:12px">Illustrative endpoint</div></div>`,
+  boundary: `
+    <div class="zone you" data-r><h5>YOUR SIDE</h5>
+      ${zi('Key', '#0D0D10', '#fff', 'Validator keys, created by you', '<span class="badge">Never shared</span>')}
+      ${zi('Lock', '#0D0D10', '#fff', 'Signing stays on your side')}
+      ${zi('Coin', '#0D0D10', '#fff', 'Your stake on the network', '<span class="badge mono">32 ETH</span>')}</div>
+    <div class="bnd" data-r>BOUNDARY</div>
+    <div class="zone us" id="zus" data-r><h5>INSTANODES SIDE</h5>
+      ${zi('Server', '#F3ECFF', '#8C2EFF', 'Runs the validator', '<span class="badge ok">Running</span>')}
+      ${zi('Pulse', '#F3ECFF', '#8C2EFF', 'Monitors your node, 24/7', '<span class="badge ok">Online</span>')}
+      ${zi('Lock', '#EBEBE6', '#76767E', 'No access to your keys', '<span class="badge">None</span>')}</div>`,
+  rules: `
+    <div class="pnl" data-r><h4>Each network sets its own rules</h4>
+      <table class="tbl"><tr><th>Network</th><th class="r" data-c="min">Minimum stake</th><th class="r" data-c="wait">Waiting period</th></tr>
+      ${[['Ethereum', 'ETH', '32 ETH', 'Exit queue + ~27 h'], ['Avalanche', 'AVAX', '2,000 AVAX', '14 days to 1 year'], ['Polkadot', 'DOT', 'Nominate, or 10K DOT', '24 to 48 hours'], ['Cosmos Hub', 'ATOM', 'No minimum (delegate)', '21 days']].map(r =>
+        `<tr><td><span class="row" style="gap:12px"><span style="width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:14px;font-weight:700;font-family:JBM,monospace;background:${NETS.find(n => n[1] === r[1])[2]}">${r[1][0]}</span>${r[0]}</span></td>
+         <td class="r mono" data-c="min">${r[2]}</td><td class="r mono" data-c="wait">${r[3]}</td></tr>`).join('')}
+      </table><div class="fine" style="margin-top:14px">Protocol parameters, as listed on instanodes.io. They change when a network upgrades.</div></div>
+    <div class="pnl" id="shown" data-r><div class="row"><span class="badge vio">Shown at selection</span><span style="font-size:20px;color:#0D0D10">You see these before you pick a node.</span></div></div>`,
+  x402: `
+    <div class="pnl" data-r><h4>Agent-to-agent payment · x402</h4>
+      <div class="flow">
+        <div class="ag"><span class="gi" style="background:#F3ECFF;color:#8C2EFF">${ico('Bot')}</span><div><b>Agent A</b><small>Asks for the work</small></div></div>
+        <div class="wire"><span class="pkt" id="pkt"></span></div>
+        <div class="ag" id="agB"><span class="gi" style="background:#0D0D10;color:#fff">${ico('Bot')}</span><div><b>Agent B</b><small>Does the work</small></div></div>
+      </div></div>
+    <div class="pnl" data-r><h4>Request log</h4><div class="log">
+      <div class="lg2"><span class="code" style="background:#F4F3EE;color:#3A3A40">GET</span>Agent A requests the work<span class="tm">via AgenticRPC</span></div>
+      <div class="lg2"><span class="code" style="background:#FFF1DB;color:#9A5B00">402</span>Payment required<span class="tm">x402</span></div>
+      <div class="lg2"><span class="code" style="background:#F3ECFF;color:#8C2EFF">PAY</span>Agent A pays in crypto<span class="tm">settled on-chain</span></div>
+      <div class="lg2"><span class="code" style="background:#E3F2EA;color:#0F7A4A">200</span>The request goes through<span class="tm">done</span></div>
+    </div></div>`,
+};
+const pc = mk(`<div class="win"><div class="top"><span class="lg">${IN_DARK}</span><span class="sep"></span><span class="ttl"></span><span class="av">SP</span></div>
+  ${TL.ui.map((u, i) => `<div class="scn" data-i="${i}">${UI[u.id]}</div>`).join('')}</div>`, 'pc abs');
+const pcTtl = $(pc, '.ttl');
+const scenes = TL.ui.map((u, i) => { const el = $(pc, `.scn[data-i="${i}"]`); return { u, el, rows: $$(el, '[data-r]') }; });
+
+// ---------- scene state: every change lands on his word ----------
+function stepState(stp, t, at, last) {
+  const ck = $(stp, '.ck'), pu = $(stp, '.pu'), ok = $(stp, '[data-ok]'), fill = $(stp, '.fill');
+  const act = p(t, at - .5, at - .1), done = eo5(p(t, at + .1, at + .55));
+  op(stp, .42 + .58 * Math.max(act, done));
+  tf(ck, `scale(${done.toFixed(3)})`);
+  op(pu, act * (1 - done) * (.5 + .5 * Math.sin((t - at) * 9)));
+  if (ok) op(ok, eo(p(t, at + .3, at + .8)));
+  if (fill && !last) css(fill, 'height', `calc((100% - 48px) * ${eo(p(t, at + .4, at + 1.4)).toFixed(4)})`);
+}
+const press = (el, t, at) => tf(el, `scale(${(1 - .04 * Math.sin(Math.PI * p(t, at, at + .35))).toFixed(4)})`);
+const R = {
+  oneclick(o, t, c) {
+    const pk = eo5(p(t, c.pick + .15, c.pick + .6));
+    $$(o.el, '.nt').forEach(n => {
+      const on = n.dataset.n === 'ETH';
+      css(n, 'borderColor', on && pk > .5 ? '#8C2EFF' : 'rgba(13,13,16,.1)');
+      css(n, 'background', on && pk > .5 ? '#FBF8FF' : '#fff');
+      if (on) { tf($(n, '.ck3'), `scale(${pk.toFixed(3)})`); press(n, t, c.pick + .1); } else op(n, 1 - .35 * pk);
+    });
+    txt($(o.el, '#snet'), pk > .5 ? 'Ethereum' : 'Choose a network');
+    const seg = $(o.el, '#seg'), knob = $(seg, '.knob'), labs = $$(seg, 'div'), X = o.segX;
+    const kq = eio(p(t, c.period + .1, c.period + .6));
+    op(knob, eo(p(t, c.period - .1, c.period + .3)));
+    css(knob, 'width', X[2][1] + 'px'); tf(knob, `translateX(${(X[0][0] + (X[2][0] - X[0][0]) * kq).toFixed(1)}px)`);
+    labs.forEach((l, i) => css(l, 'color', i === 2 && kq > .5 ? '#0D0D10' : '#76767E'));
+    txt($(o.el, '#sper'), kq > .5 ? '6 months' : 'Choose a period');
+    const cta = $(o.el, '#cta'); press(cta, t, c.checkout);
+    txt(cta, t > c.checkout + .3 ? 'Processing…' : 'Proceed to checkout');
+    css(cta, 'background', t > c.checkout + .3 ? '#6E1FD6' : '#8C2EFF');
+  },
+  provision(o, t, c) {
+    const stps = $$(o.el, '.stp'), at = [o.u.in + .9, c.provisions, c.url];
+    stps.forEach((s, i) => stepState(s, t, at[i], i === stps.length - 1));
+    const k = eio(p(t, o.u.in + .9, c.url)), secs = Math.round(k * 446);       // illustrative: lands on 07:26
+    txt($(o.el, '#clock'), `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`);
+    css($(o.el, '#cbar'), 'width', (k * 74.3).toFixed(2) + '%');
+    const u = 'https://eth-validator-7f3a.instanodes.io', n = Math.round(u.length * eo(p(t, c.url + .1, c.url + 1.3)));
+    txt($(o.el, '#urlt'), u.slice(0, n) + (n < u.length && n > 0 ? '▍' : ''));
+    css($(o.el, '#url1'), 'borderColor', n === u.length ? '#8C2EFF' : 'rgba(13,13,16,.1)');
+  },
+  boundary(o, t, c) {
+    const us = $$(o.el, '#zus .zi');
+    [c.run, c.monitor, c.monitor + .8].forEach((a, i) => { const q = eo(p(t, a - .1, a + .4)); op(us[i], .35 + .65 * q); });
+    css($(o.el, '#zus'), 'borderColor', t > c.run ? '#8C2EFF' : 'rgba(13,13,16,.22)');
+  },
+  rules(o, t, c) {
+    $$(o.el, '[data-c]').forEach(d => {
+      const isMin = d.dataset.c === 'min', a = isMin ? c.min : c.wait, b = isMin ? c.wait - .2 : c.show - .2;
+      const on = t >= a - .1 && t < b, th = d.tagName === 'TH';
+      css(d, 'color', on ? (th ? '#8C2EFF' : '#0D0D10') : (th ? '#76767E' : t >= c.min - .1 && t < c.show - .2 ? '#A3A3AA' : '#0D0D10'));
+      css(d, 'background', on && !th ? 'rgba(140,46,255,.06)' : 'transparent');
+    });
+    const sh = $(o.el, '#shown'), q = eo(p(t, c.show, c.show + .5));
+    op(sh, q); tf(sh, `translateY(${((1 - q) * 14).toFixed(2)}px)`);
+    css(sh, 'borderColor', q > .5 ? '#DCC8FF' : 'rgba(13,13,16,.09)');
+  },
+  x402(o, t, c) {
+    const at = [c.agents, c.pay, c.crypto, c.x402 - .2];
+    $$(o.el, '.lg2').forEach((l, i) => rise(l, t, at[i], .45, 12));
+    const pk = $(o.el, '#pkt'), k = sio(p(t, c.crypto, c.crypto + 1.1));
+    op(pk, k > 0 && k < 1 ? 1 : 0); css(pk, 'left', (k * 100).toFixed(2) + '%');
+    css($(o.el, '#agB'), 'borderColor', t > c.crypto + 1.1 ? '#0F7A4A' : 'rgba(13,13,16,.1)');
+  },
+};
+
+// ---------- refs ----------
+const mark = document.getElementById('mark'), lt = document.getElementById('lt'), capEl = document.querySelector('#cap span');
+const capBox = document.getElementById('cap');
+lt.querySelector('.n').textContent = TL.lower.name; lt.querySelector('.r').textContent = TL.lower.role;
+const intro = document.getElementById('intro'), combo = document.getElementById('combo');
+const end = document.getElementById('end'), ecombo = document.getElementById('ecombo'), etag = document.getElementById('etag');
+const erule = document.getElementById('erule'), econ = [...document.getElementById('econ').children], fade = document.getElementById('fade');
+cards.forEach(o => stage.appendChild(o.el));
+
+function layout() {
+  for (const o of stmts) { o.L = place(o, o.s.face, o.s.side); }
+  // the stack follows him across cuts: one font size, the one the tightest shot allows, for every position
+  const fsMin = Math.min(...TL.close.moves.map(m => place(close, m.face, m.side).fs));
+  close.L = TL.close.moves.map(m => ({ t: m.t, ...place(close, m.face, m.side, fsMin) }));
+  const sc = scenes.find(s => s.u.id === 'oneclick');
+  if (sc) { sc.el.style.visibility = 'visible'; const segs = $$(sc.el, '#seg > div'); sc.segX = segs.map(d => [d.offsetLeft, d.offsetWidth]); sc.el.style.visibility = 'hidden'; }
+}
+
+// ---------- render ----------
+function render(t) {
+  // ===== intro: flat ink, the two logos rise in, hold, then dissolve to camera =====
+  const inIntro = t < INTRO;
+  vis(intro, inIntro);
+  if (inIntro) {
+    const a = eo(p(t, .2, .9)), b = sio(p(t, INTRO - .35, INTRO)), lo = sio(p(t, INTRO - .6, INTRO - .3));
+    op(combo, a * (1 - lo)); tf(combo, `translate(-50%,-50%) translateY(${((1 - a) * 18 - lo * 10).toFixed(2)}px)`);
+    op(intro, 1 - b);                                     // the logos leave first, then the ink lifts off his first frame
+  }
+  const k = splitK(t);
+  let onCard = false;
+  for (const o of cards) if (t >= o.c.in && t < o.c.out) onCard = true;
+  // corner mark: full-frame camera only
+  op(mark, eo(p(t, INTRO + .2, INTRO + .7)) * (1 - p(t, endIn - .2, endIn)) * (1 - clamp(k * 3)) * (onCard ? 0 : 1));
+  // lower third
+  { const L = TL.lower, a = eo(p(t, L.in, L.in + .5)), b = sio(p(t, L.out - .35, L.out));
+    op(lt, a * (1 - b)); tf(lt, `translateY(${((1 - a) * 14).toFixed(2)}px)`); }
+  // callouts: fade + rise in, lines a beat apart; fade out (or cut with the picture)
+  for (const o of stmts) {
+    const s = o.s, on = t >= s.in && t < s.out + (s.hard ? 0 : .35);
+    if (!on) { op(o.el, 0); continue; }
+    css(o.el, 'left', o.L.x + 'px'); css(o.el, 'top', o.L.y + 'px');
+    const a = eo(p(t, s.in, s.in + .4)), b = s.hard ? 0 : sio(p(t, s.out, s.out + .35));
+    op(o.el, a * (1 - b)); tf(o.el, `translateY(${((1 - a) * 12).toFixed(2)}px)`);
+    o.ls.forEach((l, i) => rise(l, t, s.in + .1 + i * .1, .45, 10));
+  }
+  { const it = TL.close.items, a0 = it[0][1] - .15, out = TL.close.out;
+    if (t < a0 || t > out + .35) op(close.el, 0); else {
+      let L = close.L[0]; for (const m of close.L) if (t >= m.t - .01) L = m;
+      css(close.el, 'left', L.x + 'px'); css(close.el, 'top', L.y + 'px');
+      const a = eo(p(t, a0, a0 + .4)), b = sio(p(t, out, out + .35));
+      op(close.el, a * (1 - b));
+      const H = close.el.offsetHeight, bot = i => close.ls[i].offsetTop + close.ls[i].offsetHeight + 30;
+      let n = 0; while (n + 1 < it.length && t >= it[n + 1][1] - .15) n++;
+      const g = n === 0 ? bot(0) : bot(n - 1) + (bot(n) - bot(n - 1)) * eo(p(t, it[n][1] - .15, it[n][1] + .3));
+      css(close.el, 'clipPath', `inset(0 0 ${Math.max(0, H - g).toFixed(1)}px 0 round 12px)`);
+      close.ls.forEach((l, i) => rise(l, t, it[i][1] - .1, .45, 10));
+    } }
+  // section cards: hard cut in and out, the heading rises word by word
+  for (const o of cards) {
+    const c = o.c, on = t >= c.in && t < c.out;
+    vis(o.el, on); if (!on) continue;
+    o.ws.forEach((w, i) => rise(w, t, c.in + .08 + i * .06, .45, 18));
+  }
+  // product card: rides in from the right with the split, the scene inside changes on his word
+  vis(pc, k > 0.001);
+  if (k <= 0.001) for (const o of scenes) vis(o.el, false);      // a visible child would show through a hidden card
+  if (k > 0.001) {
+    tf(pc, `translateX(${((1 - k) * 960).toFixed(2)}px)`);
+    let cur = null; for (const o of scenes) if (t >= o.u.in && t < o.u.out) cur = o;
+    for (const o of scenes) {
+      const on = o === cur; vis(o.el, on); if (!on) continue;
+      txt(pcTtl, TITLE[o.u.id]);
+      const sp = TL.splits.find(s => t >= s.in && t < s.out), first = sp && Math.abs(sp.in - o.u.in) < .05;
+      const t0 = first ? o.u.in + ST * .45 : o.u.in;            // rows build as the card lands, or on the scene change
+      o.rows.forEach((r, i) => rise(r, t, t0 + i * .08, .45, 16));
+      R[o.u.id](o, t, o.u.cues);
+    }
+  }
+  // captions (centred under the inset during a split)
+  let cap = null;
+  for (const c of TL.captions) if (t >= c[0] && t < c[1]) { cap = c; break; }
+  if (cap && !onCard && t >= INTRO + .2 && t < endIn - .1) {
+    txt(capEl, cap[2]); op(capEl, 1);
+    css(capBox, 'right', (k * (1920 - 936)).toFixed(1) + 'px'); css(capBox, 'left', (k * 48).toFixed(1) + 'px');
+    css(capEl, 'fontSize', (34 - 4 * k).toFixed(1) + 'px');
+  } else op(capEl, 0);
+  // ===== end: hard cut to ink, logos rise, tagline, URL; fade to black =====
+  const eon = t >= endIn;
+  vis(end, eon);
+  if (eon) {
+    const a = eo(p(t, endIn, endIn + .6)); op(ecombo, a); tf(ecombo, `translate(-50%,-50%) translateY(${((1 - a) * 18).toFixed(2)}px)`);
+    rise(etag, t, endIn + .7, .6, 12);
+    tf(erule, `scaleX(${sio(p(t, endIn + 1.0, endIn + 1.7)).toFixed(4)})`);
+    econ.forEach((l, i) => rise(l, t, endIn + 1.2 + i * .15, .6, 12));
+    op(fade, sio(p(t, END - .7, END)));
+  } else op(fade, 0);
+}
+window.render = render;
+document.fonts.ready.then(() => { layout(); window.READY = true; });
+</script>
+</body></html>

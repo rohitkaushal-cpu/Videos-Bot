@@ -24,6 +24,11 @@ RENDERS_D= ROOT / 'renders'
 AUDIO_SRC= pathlib.Path(r'E:\Videos\Ankit Bhatia\Vid 2 Raw Data\IMG_E3259.MOV')
 AUDIO_DEN= ROOT / 'work' / 'audio_denoised.wav'
 
+# Pre-transcoded intermediate (H.264, fast decode, run pretranscode.py first)
+# When this exists, final.py uses it instead of the raw HEVC source.
+# The pre-transcoded file maps: :0 = video, :1 = AAC audio (apple_apac removed)
+CAM_SRC_FAST = ROOT / 'work' / 'camera_src.mp4'
+
 DRY   = '--dry-run' in sys.argv
 DENO  = '--denoise' in sys.argv
 FPS   = 25
@@ -76,6 +81,17 @@ if n_frames < expected * 0.8 and not DRY:
 
 cmd = ['ffmpeg', '-y']
 
+# Use fast H.264 intermediate if available, else raw HEVC (slow)
+if CAM_SRC_FAST.exists():
+    CAM_FILE   = str(CAM_SRC_FAST)
+    CAM_AUDIO  = ':a:0'   # pre-transcoded: no apple_apac, audio is stream 1 → index 0
+    print(f"Using fast intermediate: {CAM_SRC_FAST.name}")
+else:
+    CAM_FILE   = None  # filled per-segment from EDL src
+    CAM_AUDIO  = ':a:1'   # raw HEVC: skip apple_apac (:a:0), use AAC (:a:1)
+    print("WARNING: work/camera_src.mp4 not found — using raw HEVC (will be slow)")
+    print("  Run:  python pretranscode.py")
+
 seg_inputs = []  # (input_index, src_type)
 inp_idx    = 0
 
@@ -85,7 +101,7 @@ for seg in segs:
     dur   = out_e - out_s
 
     if seg['type'] == 'cam':
-        src = seg['src']
+        src = CAM_FILE if CAM_FILE else seg['src']
         ss  = seg['src_start']
         t   = seg['src_end'] - seg['src_start']
         cmd += ['-ss', f'{ss:.3f}', '-t', f'{t:.3f}', '-i', src]
@@ -114,15 +130,13 @@ cmd += [
     '-i', str(FRAMES_D / 'frame_%06d.png')
 ]
 ovl_idx = N  # input index of overlay PNG sequence
-
-# Audio (full source)
-cmd += ['-i', str(AUDIO_F)]
-aud_idx = N + 1
+# NOTE: no separate full-audio input — we use each cam input's own AAC stream
+#       (:a:1 selects the second audio stream = AAC stereo, skipping apple_apac)
 
 # ── Build filter_complex ──────────────────────────────────────────────────────
 fc_parts = []
-concat_v  = []  # video labels for concat
-concat_a  = []  # audio labels for concat
+concat_v  = []
+concat_a  = []
 
 for i, si in enumerate(seg_inputs):
     inp, stype, ss, t_len, out_dur = si
@@ -130,15 +144,14 @@ for i, si in enumerate(seg_inputs):
     alabel = f'a{i}'
 
     if stype == 'cam':
-        # Video: normalize fps and size
+        # Video: normalize fps and size (input is already ss/t trimmed)
         fc_parts.append(
             f"[{inp}:v]fps={FPS},scale=1920:1080:force_original_aspect_ratio=decrease,"
             f"pad=1920:1080:(ow-iw)/2:(oh-ih)/2[{vlabel}]"
         )
-        # Audio: use camera source audio at the corresponding source time
+        # Audio: CAM_AUDIO is ':a:0' for pre-transcoded (no apple_apac) or ':a:1' for raw HEVC
         fc_parts.append(
-            f"[{aud_idx}:a]atrim=start={ss:.3f}:duration={t_len:.3f},"
-            f"asetpts=PTS-STARTPTS[{alabel}]"
+            f"[{inp}{CAM_AUDIO}]asetpts=PTS-STARTPTS[{alabel}]"
         )
 
     elif stype == 'broll':
@@ -149,7 +162,7 @@ for i, si in enumerate(seg_inputs):
         )
         # Audio: silence (broll is Gemini 3D animation, no speech)
         fc_parts.append(
-            f"aevalsrc=0:c=mono:r=48000:d={out_dur:.3f}[{alabel}]"
+            f"aevalsrc=0:c=mono:s=48000:d={out_dur:.3f}[{alabel}]"
         )
 
     else:  # overlay-only segment — black video, silence
@@ -157,7 +170,7 @@ for i, si in enumerate(seg_inputs):
             f"[{inp}:v]fps={FPS}[{vlabel}]"
         )
         fc_parts.append(
-            f"aevalsrc=0:c=mono:r=48000:d={out_dur:.3f}[{alabel}]"
+            f"aevalsrc=0:c=mono:s=48000:d={out_dur:.3f}[{alabel}]"
         )
 
     concat_v.append(f"[{vlabel}]")

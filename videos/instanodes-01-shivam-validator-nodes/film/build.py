@@ -29,6 +29,7 @@ tl = json.load(open(HERE / "timeline.json", encoding="utf8"))
 rep = {
     "FONT": base64.b64encode((A / "Inter-latin.woff2").read_bytes()).decode(),          # InstaNodes: Inter for film type and UI
     "FONT_MONO": base64.b64encode((A / "JetBrainsMono-latin.woff2").read_bytes()).decode(),  # spaced-caps labels and numbers
+    "ANTIER_WORD_WHITE": svg("antier-navy.svg", recolor={"#0A1628": "#FFFFFF"}),     # wordmark only; the i dot stays cyan
     "ANTIER_FULL_WHITE": svg("antier-full.svg", recolor={"#022446": "#FFFFFF"}),   # with tagline; the dot stays cyan
     "IN_DARK": svg("instanodes.svg", recolor={'fill="white"': 'fill="#0D0D10"'}),  # the SVG ships with a white wordmark
     "IN_LOGO": svg("instanodes.svg"),                                             # official, untouched (white wordmark)

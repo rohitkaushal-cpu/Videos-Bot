@@ -1,40 +1,56 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-/* v2 (Rohit's review of v1): SAP "What is" grammar in InstaNodes' palette. Flat ink fields, no blobs or glows, no wipe bars.
-   Callouts sit on the open side of his face, product moments are a 50/50 split with Shivam kept in an inset (the inset and
-   the ink field are drawn by comp.py; this page draws the product card, type and logos). Logos are the official SVGs, untouched. */
+/* v3 (Rohit's review of v2): the Antier house opener (mark build on Antier blue, from the Abstraxn film's first 3 s),
+   the Prashant film's side-wipe language for cards, callouts and the product card, a top bar with both official logos,
+   60/40 splits (the inset and the field are drawn by comp.py). Logos are the official SVGs; nothing is redrawn. */
 @font-face{font-family:IN;src:url(data:font/woff2;base64,{{FONT}}) format('woff2');font-weight:300 700}
 @font-face{font-family:JBM;src:url(data:font/woff2;base64,{{FONT_MONO}}) format('woff2');font-weight:400 600}
-:root{--ink:#0D0D10;--vio:#8C2EFF;--lav:#B9A3FF;--mute:#76767E;--line:rgba(13,13,16,.08);--soft:#F4F3EE;--ok:#0F7A4A}
+:root{--ink:#0D0D10;--vio:#8C2EFF;--v1:#5730FF;--lav:#B9A3FF;--mute:#76767E;--line:rgba(13,13,16,.08);--soft:#F4F3EE;--ok:#0F7A4A;
+  --ab:#1278D2;--an:#001836;--ac:#18A8D2}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:IN,sans-serif;-webkit-font-smoothing:antialiased}
 .abs{position:absolute}
 .layer{position:absolute;inset:0}
 svg{display:block}
-/* corner mark on full-frame shots (SAP keeps its mark top-left) */
-#mark{left:58px;top:50px;height:46px;opacity:0}#mark svg{height:46px;width:auto}
-/* lower third */
-#lt{left:96px;bottom:132px;background:var(--ink);border-radius:12px;padding:20px 30px 22px;opacity:0}
-#lt .n{color:#fff;font-size:42px;font-weight:600;line-height:1.05;letter-spacing:-.01em}
-#lt .r{color:var(--lav);font-size:26px;font-weight:400;margin-top:8px}
-/* callouts */
-.st{width:max-content;background:var(--ink);border-radius:12px;padding:26px 34px 30px;opacity:0}
-.st div{color:#fff;font-size:50px;font-weight:600;line-height:1.12;letter-spacing:-.012em;white-space:nowrap}
-.st div.hi{color:var(--lav)}
+/* top bar on full-frame shots (as in the Antier house films): both logos left, the URL right, a soft scrim for legibility */
+#scrim{left:0;right:0;top:0;height:190px;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0));opacity:0}
+#bar{left:56px;top:44px;display:flex;align-items:center;gap:22px;opacity:0}
+#bar .a svg{height:30px;width:auto}#bar .d{width:1.5px;height:30px;background:rgba(255,255,255,.55)}#bar .t svg{height:30px;width:auto}
+#burl{right:56px;top:47px;color:#fff;font-size:24px;font-weight:500;letter-spacing:.01em;opacity:0}
+/* lower third: ink bar, violet block, slides in */
+#lt{left:96px;bottom:118px;display:flex;align-items:stretch;opacity:0}
+#lt .bx{background:var(--ink);padding:20px 34px 22px 30px}
+#lt .n{color:#fff;font-size:42px;font-weight:600;line-height:1.05;letter-spacing:-.01em;white-space:nowrap}
+#lt .r{color:var(--lav);font-size:25px;font-weight:400;margin-top:8px;white-space:nowrap}
+#lt .vb{width:64px;background:var(--v1)}
+/* callouts: a violet edge leads the wipe, the box follows, lines rise */
+.st{width:max-content;opacity:0}
+.st .ed{position:absolute;inset:0;background:var(--v1)}
+.st .bx{position:relative;margin-left:10px;background:var(--ink);padding:26px 36px 30px 34px}
+.st .bx div{color:#fff;font-size:50px;font-weight:600;line-height:1.12;letter-spacing:-.012em;white-space:nowrap}
+.st .bx div.hi{color:var(--lav)}
 /* captions */
-#cap{left:0;right:0;bottom:56px;display:flex;justify-content:center}
-#cap span{background:rgba(13,13,16,.8);color:#fff;font-size:34px;font-weight:500;line-height:1.25;padding:8px 22px 10px;border-radius:10px;opacity:0;max-width:1500px;text-align:center}
-/* section cards: flat ink, centred heading, the last words in lavender (SAP's accent-letter question cards) */
-.card{inset:0;background:var(--ink);visibility:hidden}
-.card .ln{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-size:84px;font-weight:600;line-height:1.1;letter-spacing:-.02em;padding:0 200px}
-.card .ln span{display:inline-block;margin:0 .12em;opacity:0}
+#cap{left:0;right:0;bottom:52px;display:flex;justify-content:center}
+#cap span{background:rgba(13,13,16,.8);color:#fff;font-size:34px;font-weight:500;line-height:1.25;padding:8px 22px 10px;border-radius:8px;opacity:0;max-width:1500px;text-align:center}
+/* section cards: the Prashant wipe (violet leading panel, ink behind), numeral, the line word by word, a ghost cube */
+.card{inset:0;visibility:hidden;overflow:hidden}
+.card .wp{position:absolute;inset:0;background:var(--v1)}
+.card .wn{position:absolute;inset:0;background:var(--ink);overflow:hidden}
+.card .gm{position:absolute;right:-140px;top:50%;height:1160px;width:1160px;opacity:.07}
+.card .gm svg{width:100%;height:100%}
+.card .num{position:absolute;left:160px;top:262px;color:var(--lav);font-size:140px;font-weight:300;letter-spacing:-.02em}
+.card .of{position:absolute;left:168px;top:430px;color:rgba(185,163,255,.65);font-family:JBM,monospace;font-size:22px;letter-spacing:.18em}
+.card .ln{position:absolute;left:160px;top:450px;width:1400px;color:#fff;font-size:92px;font-weight:600;line-height:1.08;letter-spacing:-.02em}
+.card .ln span{display:inline-block;margin-right:.24em;opacity:0}
 .card .ln span.hi{color:var(--lav)}
-.card .cm{position:absolute;left:58px;top:50px;height:46px}.card .cm svg{height:46px;width:auto}
 
-/* ---------- product card (right half of the split) ---------- */
-.pc{left:984px;top:48px;width:888px;height:984px;border-radius:28px;overflow:hidden;background:#FAFAF7;visibility:hidden}
-.pc .win{position:absolute;left:0;top:0;width:1000px;height:1108px;transform-origin:0 0;transform:scale(.888);display:flex;flex-direction:column;background:#FAFAF7}
+/* ---------- product card (the 40% of the split) ---------- */
+.pc{left:1162px;top:48px;width:710px;height:984px;border-radius:24px;overflow:hidden;background:#FAFAF7;visibility:hidden}
+.pc .win{position:absolute;left:0;top:0;width:820px;height:1136px;transform-origin:0 0;transform:scale(.86585);display:flex;flex-direction:column;background:#FAFAF7}
+.pce{left:1162px;top:48px;width:22px;height:984px;background:var(--v1);visibility:hidden}
+</style>
+<style>
 .top{height:92px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 34px;gap:18px;flex:none}
 .top .lg svg{height:30px;width:auto}
 .top .sep{width:1px;height:30px;background:rgba(13,13,16,.12)}
@@ -105,27 +121,51 @@ svg{display:block}
 .lg2 .tm{margin-left:auto;font-family:JBM,monospace;font-size:16px;color:var(--mute)}
 .fine{font-size:15px;color:var(--mute)}
 
-/* ---------- intro + end: flat ink, the two official logos ---------- */
-#intro,#end{inset:0;background:var(--ink);visibility:hidden}
+
+/* 40% card retune */
+.scn{padding:30px 30px;gap:20px}
+.net{grid-template-columns:repeat(4,1fr);gap:10px}
+.nt{padding:14px 12px 12px}.nt b{font-size:17px}.nt small{font-size:13px}
+.seg div{font-size:17px}
+.zi{font-size:20px}
+.tbl td{font-size:19px}.tbl td.mono{font-size:17px}
+.flow{grid-template-columns:1fr 90px 1fr}
+.ag{padding:16px;gap:12px}.ag b{font-size:20px}.ag small{font-size:14px}
+.lg2{font-size:19px}
+/* ---------- intro + end: Antier blue, the mark builds, the lockup, a sliced push ---------- */
+#intro,#end{inset:0;visibility:hidden}
+.band{position:absolute;top:0;bottom:0;background:var(--ab)}
+.mk{position:absolute;left:0;top:0;width:0;height:0}
+.mk .sq{position:absolute;background:var(--an)}
+.mk .gh{position:absolute;background:var(--an)}
+.mk .qc{position:absolute;overflow:hidden}
+.mk .qc i{position:absolute;border-radius:50%;background:var(--ac)}
 .combo{position:absolute;left:50%;top:50%;display:flex;align-items:center}
-.combo .a svg{width:auto}
-.combo .d{width:2px;background:rgba(255,255,255,.28)}
-#combo{gap:60px;transform:translate(-50%,-50%)}#combo .a svg{height:132px}#combo .d{height:118px}#combo .t svg{height:104px;width:auto}
-#ecombo{gap:72px;top:40%;transform:translate(-50%,-50%)}#ecombo .a svg{height:150px}#ecombo .d{height:134px}#ecombo .t svg{height:118px;width:auto}
-#etag{position:absolute;left:0;right:0;top:55.5%;text-align:center;color:var(--lav);font-size:30px;font-weight:500;letter-spacing:.005em;opacity:0}
-#erule{position:absolute;left:50%;top:63.5%;width:760px;height:1px;margin-left:-380px;background:rgba(255,255,255,.16);transform:scaleX(0)}
-#econ{position:absolute;left:0;right:0;top:67.5%;text-align:center}
-#econ b{display:block;color:#fff;font-size:36px;font-weight:600;letter-spacing:-.005em;margin-bottom:10px;opacity:0}
-#econ div{color:var(--lav);font-size:32px;font-weight:500;letter-spacing:.01em;opacity:0}
+.combo .a svg{width:auto}.combo .d{width:2px;background:rgba(255,255,255,.45)}.combo .t svg{width:auto}
+#combo{gap:56px}#combo .a svg{height:120px}#combo .d{height:108px}#combo .t svg{height:92px}
+#ecombo{gap:66px}#ecombo .a svg{height:138px}#ecombo .d{height:124px}#ecombo .t svg{height:106px}
+#etag{position:absolute;left:0;right:0;top:57%;text-align:center;color:#fff;font-size:30px;font-weight:500;opacity:0}
+#erule{position:absolute;left:50%;top:64.5%;width:760px;height:1px;margin-left:-380px;background:rgba(255,255,255,.4);transform:scaleX(0)}
+#econ{position:absolute;left:0;right:0;top:68%;text-align:center}
+#econ b{display:block;color:#fff;font-size:36px;font-weight:600;margin-bottom:10px;opacity:0}
+#econ div{color:#fff;font-size:32px;font-weight:500;opacity:0}
 #fade{inset:0;background:#000;opacity:0}
 </style></head>
 <body>
 <div id="stage" class="layer"></div>
-<div id="mark" class="abs">{{IN_MARK}}</div>
-<div id="lt" class="abs"><div class="n"></div><div class="r"></div></div>
+<div id="scrim" class="abs"></div>
+<div id="bar" class="abs"><span class="a">{{ANTIER_WORD_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div>
+<div id="burl" class="abs">www.instanodes.io</div>
+<div id="lt" class="abs"><div class="bx"><div class="n"></div><div class="r"></div></div><div class="vb"></div></div>
 <div id="cap" class="abs"><span></span></div>
-<div id="intro" class="layer"><div id="combo" class="combo"><span class="a">{{ANTIER_FULL_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div></div>
+<div id="intro" class="layer">
+  <div class="band"></div><div class="band"></div><div class="band"></div><div class="band"></div>
+  <div class="mk" id="imk"><div class="gh"></div><div class="gh"></div><div class="sq" id="sqA"></div><div class="sq" id="sqB"></div>
+    <div class="qc" id="qA"><i></i></div><div class="qc" id="qB"><i></i></div><i id="dot" style="position:absolute;border-radius:50%;background:#0C9EDA;opacity:0"></i></div>
+  <div id="combo" class="combo"><span class="a">{{ANTIER_WORD_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div>
+</div>
 <div id="end" class="layer">
+  <div class="band"></div><div class="band"></div><div class="band"></div><div class="band"></div>
   <div id="ecombo" class="combo"><span class="a">{{ANTIER_FULL_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div>
   <div id="etag">Infrastructure that never sleeps</div>
   <div id="erule"></div>
@@ -145,6 +185,7 @@ const eo = x => 1 - Math.pow(1 - x, 3);
 const eo5 = x => 1 - Math.pow(1 - x, 5);
 const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const sio = x => -(Math.cos(Math.PI * x) - 1) / 2;
+const lerp = (a, b, k) => a + (b - a) * k;
 const cache = new WeakMap();
 function css(el, prop, v) { let c = cache.get(el); if (!c) { c = {}; cache.set(el, c); } if (c[prop] === v) return; c[prop] = v; el.style[prop] = v; }
 const op = (el, v) => css(el, 'opacity', (+v).toFixed(3));
@@ -156,7 +197,7 @@ const mk = (h, cls, parent) => { const d = document.createElement('div'); d.clas
 const $ = (r, s) => r.querySelector(s), $$ = (r, s) => [...r.querySelectorAll(s)];
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function rise(el, t, a, d = .5, dy = 14) { const q = eo(p(t, a, a + d)); op(el, q); tf(el, `translateY(${((1 - q) * dy).toFixed(2)}px)`); return q; }
-// split progress, shared with comp.py: 0 = full frame, 1 = 50/50 (cubic in-out over SPLIT_T; a hard out cuts)
+const clipR = (el, k, r = 0) => css(el, 'clipPath', `inset(0 ${(100 - 100 * k).toFixed(2)}% 0 0${r ? ` round ${r}px` : ''})`);
 function splitK(t) {
   for (const s of TL.splits) {
     if (t < s.in || t >= s.out) continue;
@@ -165,18 +206,22 @@ function splitK(t) {
   }
   return 0;
 }
-window.splitK = splitK;
+// the Prashant wipe: violet leads in from the left, ink follows; out to the right in the same order (0.85 s each way)
+const WIPE = .85;
+function wipe(wp, wn, t, a, b) {
+  const i1 = sio(p(t, a, a + WIPE * .8)), i2 = sio(p(t, a + WIPE * .2, a + WIPE));
+  const o1 = sio(p(t, b - WIPE, b - WIPE * .2)), o2 = sio(p(t, b - WIPE * .8, b));
+  tf(wp, `translateX(${(-100 + 100 * i1 + 100 * o2).toFixed(3)}%)`);
+  tf(wn, `translateX(${(-100 + 100 * i2 + 100 * o1).toFixed(3)}%)`);
+}
 
 // ---------- callouts ----------
-const stmts = TL.statements.map(s => {
-  const el = mk(s.lines.map(l => `<div class="${l === s.hi ? 'hi' : ''}">${l}</div>`).join(''), 'st abs');
-  return { s, el, ls: [...el.children] };
-});
-const close = (() => {
-  const el = mk(TL.close.items.map(i => `<div class="${i[0] === TL.close.hi ? 'hi' : ''}">${i[0]}</div>`).join(''), 'st abs');
-  return { el, ls: [...el.children] };
-})();
-// place a box on the open side of his face: it ends 110 px short of his head (or starts 110 px past it on the side angle)
+const mkSt = (lines, hi) => {
+  const el = mk(`<div class="ed"></div><div class="bx">${lines.map(l => `<div class="${l === hi ? 'hi' : ''}">${l}</div>`).join('')}</div>`, 'st abs');
+  return { el, ed: $(el, '.ed'), bx: $(el, '.bx'), ls: $$(el, '.bx div') };
+};
+const stmts = TL.statements.map(s => ({ s, ...mkSt(s.lines, s.hi) }));
+const close = mkSt(TL.close.items.map(i => i[0]), TL.close.hi);
 const MARGIN = 96, GAP = 110;
 function place(o, face, side, fixed) {
   const room = side === 'l' ? face[0] - GAP - MARGIN : 1920 - MARGIN - (face[2] + GAP);
@@ -187,13 +232,23 @@ function place(o, face, side, fixed) {
   const y = Math.round(clamp((face[1] + face[3]) / 2 - h / 2 + 40, 200, 760 - h));
   return { x, y, w, h, fs };
 }
+// two-layer reveal: the violet edge panel wipes across, the ink box follows and leaves a violet strip on the left
+function stIn(o, t, a, out, hard) {
+  const v = sio(p(t, a, a + .45)), b = sio(p(t, a + .12, a + .62));
+  const x = hard ? 0 : sio(p(t, out, out + .35));
+  op(o.el, 1 - x); tf(o.el, `translateX(${(-24 * x).toFixed(2)}px)`);
+  css(o.ed, 'clipPath', `inset(0 ${(100 - 100 * v).toFixed(2)}% 0 0)`);
+  css(o.bx, 'clipPath', `inset(0 ${(100 - 100 * b).toFixed(2)}% 0 0)`);
+  o.ls.forEach((l, i) => rise(l, t, a + .3 + i * .1, .5, 12));
+}
 
 // ---------- section cards ----------
-const cards = TL.cards.map(c => {
+const cards = TL.cards.map((c, n) => {
   const hiN = c.hi.split(' ').length, ws = c.text.split(' ');
-  const brk = c.text.length > 32 ? ws.length - hiN : -1;          // long headings break before the lavender phrase
-  const el = mk(`<div class="cm">${IN_MARK}</div><div class="ln">${ws.map((w, i) => `${i === brk ? '<br>' : ''}<span class="${i >= ws.length - hiN ? 'hi' : ''}">${w}</span>`).join('')}</div>`, 'card abs');
-  return { c, el, ws: $$(el, '.ln span') };
+  const brk = c.text.length > 32 ? ws.length - hiN : -1;
+  const el = mk(`<div class="wp"></div><div class="wn"><div class="num">${c.num}</div>
+    <div class="ln">${ws.map((w, i) => `${i === brk ? '<br>' : ''}<span class="${i >= ws.length - hiN ? 'hi' : ''}">${w}</span>`).join('')}</div></div>`, 'card abs');
+  return { c, el, wp: $(el, '.wp'), wn: $(el, '.wn'), num: $(el, '.num'), ws: $$(el, '.ln span') };
 });
 
 // ---------- product card: InstaNodes console (sample data illustrative; network rules from instanodes.io) ----------
@@ -340,81 +395,150 @@ const R = {
   },
 };
 
+
+
 // ---------- refs ----------
-const mark = document.getElementById('mark'), lt = document.getElementById('lt'), capEl = document.querySelector('#cap span');
-const capBox = document.getElementById('cap');
+const scrim = document.getElementById('scrim'), bar = document.getElementById('bar'), burl = document.getElementById('burl');
+const lt = document.getElementById('lt'), ltBx = $(lt, '.bx'), ltVb = $(lt, '.vb'), capEl = document.querySelector('#cap span'), capBox = document.getElementById('cap');
 lt.querySelector('.n').textContent = TL.lower.name; lt.querySelector('.r').textContent = TL.lower.role;
-const intro = document.getElementById('intro'), combo = document.getElementById('combo');
-const end = document.getElementById('end'), ecombo = document.getElementById('ecombo'), etag = document.getElementById('etag');
+const intro = document.getElementById('intro'), iBands = $$(intro, '.band'), combo = document.getElementById('combo');
+const imk = document.getElementById('imk'), sqA = document.getElementById('sqA'), sqB = document.getElementById('sqB'), ghs = $$(imk, '.gh');
+const qA = document.getElementById('qA'), qB = document.getElementById('qB'), dot = document.getElementById('dot');
+const end = document.getElementById('end'), eBands = $$(end, '.band'), ecombo = document.getElementById('ecombo'), etag = document.getElementById('etag');
 const erule = document.getElementById('erule'), econ = [...document.getElementById('econ').children], fade = document.getElementById('fade');
 cards.forEach(o => stage.appendChild(o.el));
+const pce = mk('', 'pce abs');
+const BW = 1920 / 4;
+[...iBands, ...eBands].forEach((b, i) => { css(b, 'left', `${(i % 4) * BW - 1}px`); css(b, 'width', `${BW + 2}px`); });
 
+// intro geometry: the mark builds at the centre (side S), then flies into the 't' of the antier wordmark in the lockup,
+// and the circle rolls into the dot of the 'i' (the logo story: the circle enters the grid from outside)
+const S = 120, MX = 960, MY = 540;
+let G = null;
 function layout() {
-  for (const o of stmts) { o.L = place(o, o.s.face, o.s.side); }
-  // the stack follows him across cuts: one font size, the one the tightest shot allows, for every position
+  for (const o of stmts) o.L = place(o, o.s.face, o.s.side);
   const fsMin = Math.min(...TL.close.moves.map(m => place(close, m.face, m.side).fs));
   close.L = TL.close.moves.map(m => ({ t: m.t, ...place(close, m.face, m.side, fsMin) }));
   const sc = scenes.find(s => s.u.id === 'oneclick');
-  if (sc) { sc.el.style.visibility = 'visible'; const segs = $$(sc.el, '#seg > div'); sc.segX = segs.map(d => [d.offsetLeft, d.offsetWidth]); sc.el.style.visibility = 'hidden'; }
+  if (sc) { sc.el.style.visibility = 'visible'; sc.segX = $$(sc.el, '#seg > div').map(d => [d.offsetLeft, d.offsetWidth]); sc.el.style.visibility = 'hidden'; }
+  // lockup parts: the antier wordmark's first two paths are the t squares, the third is the i dot
+  vis(intro, true); tf(combo, 'translate(-50%,-50%)');
+  const ps = $$(combo, '.a svg path'), r = el => el.getBoundingClientRect();
+  G = { A: r(ps[0]), B: r(ps[1]), D: r(ps[2]), rest: ps.slice(3), sq: [ps[0], ps[1], ps[2]] };
+  vis(intro, false);
+  [...ghs, sqA, sqB].forEach(e => { css(e, 'width', S + 'px'); css(e, 'height', S + 'px'); });
+  css(qA, 'left', `${MX - S}px`); css(qA, 'top', `${MY - S}px`); css(qA, 'width', S + 'px'); css(qA, 'height', S + 'px');
+  css(qB, 'left', `${MX}px`); css(qB, 'top', `${MY}px`); css(qB, 'width', S + 'px'); css(qB, 'height', S + 'px');
+}
+const box = (el, x, y, w, h) => { css(el, 'left', `${x.toFixed(2)}px`); css(el, 'top', `${y.toFixed(2)}px`); css(el, 'width', `${w.toFixed(2)}px`); css(el, 'height', `${h.toFixed(2)}px`); };
+
+function renderIntro(t) {
+  // 1) a giant square pulls back from off-screen scale (two ghost trails, like the house opener), lands top-left of centre
+  const z = k => 1 + 17 * (1 - eo5(k));
+  
+  [[ghs[0], .16, .35], [ghs[1], .08, .55], [sqA, 0, 1]].forEach(([el, lag, a]) => {
+    const s = z(p(t, lag, .85 + lag)) * S;
+    box(el, MX - s, MY - s, s, s); op(el, el === sqA ? 1 : a * (1 - p(t, .85, 1.15)));
+  });
+  // 2) the second square meets it corner to corner
+  const bk = eo5(p(t, .8, 1.2));
+  box(sqB, MX + (1 - bk) * S * 1.4, MY + (1 - bk) * S * 1.4, S, S); op(sqB, p(t, .8, .9));
+  // 3) the circle grows from the shared corner, seen only inside the squares (two quarters)
+  const ck = eo(p(t, 1.15, 1.6)), R = S / 2 * ck;
+  [[qA, S, S], [qB, 0, 0]].forEach(([q, cx, cy]) => { const i = $(q, 'i'); box(i, cx - R, cy - R, 2 * R, 2 * R); });
+  // 4) morph: squares fly into the wordmark's t, turning white; the circle detaches and rolls into the i dot
+  const m = eio(p(t, 1.7, 2.25));
+  if (m > 0) {
+    const A = G.A, B = G.B, D = G.D;
+    box(sqA, lerp(MX - S, A.left, m), lerp(MY - S, A.top, m), lerp(S, A.width, m), lerp(S, A.height, m));
+    box(sqB, lerp(MX, B.left, m), lerp(MY, B.top, m), lerp(S, B.width, m), lerp(S, B.height, m));
+    const col = `rgb(${Math.round(lerp(0, 255, m))},${Math.round(lerp(24, 255, m))},${Math.round(lerp(54, 255, m))})`;
+    css(sqA, 'background', col); css(sqB, 'background', col);
+    const cr = lerp(S / 2, D.width / 2, m), cx = lerp(MX, D.left + D.width / 2, m), cy = lerp(MY, D.top + D.height / 2, m) - Math.sin(Math.PI * m) * 60;
+    box(dot, cx - cr, cy - cr, 2 * cr, 2 * cr); op(dot, m > 0 ? 1 : 0); op(qA, 1 - clamp(m * 4)); op(qB, 1 - clamp(m * 4));
+  } else { css(sqA, 'background', '#001836'); css(sqB, 'background', '#001836'); op(dot, 0); op(qA, 1); op(qB, 1); }
+  // 5) the rest of the lockup draws around the landed mark
+  const swap = t >= 2.25;
+  G.sq.forEach(e => css(e, 'opacity', swap ? '1' : '0')); [sqA, sqB, dot].forEach(e => { if (swap) op(e, 0); });
+  G.rest.forEach((e, i) => { const q = eo(p(t, 2.0 + i * .012, 2.45 + i * .012)); css(e, 'opacity', q.toFixed(3)); });
+  const dv = $(combo, '.d'), lg = $(combo, '.t');
+  tf(dv, `scaleY(${eo(p(t, 2.15, 2.5)).toFixed(3)})`);
+  clipR(lg, eo(p(t, 2.25, 2.7)));
+  // 6) sliced push: the blue field leaves to the right in four bands, the lockup rides out with them
+  const P0 = INTRO - .45;            // the lockup holds from 2.7 s to the push
+  iBands.forEach((b, i) => tf(b, `translateX(${(sio(p(t, P0 + i * .06, P0 + .32 + i * .06)) * (1920 - i * BW + 40)).toFixed(1)}px)`));
+  const out = sio(p(t, P0, P0 + .4));
+  tf(combo, `translate(-50%,-50%) translateX(${(out * 900).toFixed(1)}px)`); op(combo, 1 - clamp(out * 2.2));
+  tf(imk, `translateX(${(out * 900).toFixed(1)}px)`);
+}
+
+function renderEnd(t) {
+  // the blue field returns in four bands from the left, the full lockup with the tagline draws in, then the URL
+  eBands.forEach((b, i) => tf(b, `translateX(${(-(1 - sio(p(t, endIn + (3 - i) * .05, endIn + .34 + (3 - i) * .05))) * ((i + 1) * BW + 40)).toFixed(1)}px)`));
+  const a = eo(p(t, endIn + .35, endIn + 1.0));
+  op(ecombo, a); tf(ecombo, `translate(-50%,-50%) translateY(${(-70 + (1 - a) * 18).toFixed(2)}px)`);
+  clipR($(ecombo, '.t'), eo(p(t, endIn + .6, endIn + 1.2)));
+  tf($(ecombo, '.d'), `scaleY(${eo(p(t, endIn + .5, endIn + .9)).toFixed(3)})`);
+  rise(etag, t, endIn + 1.0, .6, 12);
+  tf(erule, `scaleX(${sio(p(t, endIn + 1.2, endIn + 1.9)).toFixed(4)})`);
+  econ.forEach((l, i) => rise(l, t, endIn + 1.4 + i * .15, .6, 12));
+  op(fade, sio(p(t, END - .7, END)));
 }
 
 // ---------- render ----------
 function render(t) {
-  // ===== intro: flat ink, the two logos rise in, hold, then dissolve to camera =====
-  const inIntro = t < INTRO;
-  vis(intro, inIntro);
-  if (inIntro) {
-    const a = eo(p(t, .2, .9)), b = sio(p(t, INTRO - .35, INTRO)), lo = sio(p(t, INTRO - .6, INTRO - .3));
-    op(combo, a * (1 - lo)); tf(combo, `translate(-50%,-50%) translateY(${((1 - a) * 18 - lo * 10).toFixed(2)}px)`);
-    op(intro, 1 - b);                                     // the logos leave first, then the ink lifts off his first frame
-  }
+  vis(intro, t < INTRO); if (t < INTRO) renderIntro(t);
   const k = splitK(t);
   let onCard = false;
-  for (const o of cards) if (t >= o.c.in && t < o.c.out) onCard = true;
-  // corner mark: full-frame camera only
-  op(mark, eo(p(t, INTRO + .2, INTRO + .7)) * (1 - p(t, endIn - .2, endIn)) * (1 - clamp(k * 3)) * (onCard ? 0 : 1));
-  // lower third
-  { const L = TL.lower, a = eo(p(t, L.in, L.in + .5)), b = sio(p(t, L.out - .35, L.out));
-    op(lt, a * (1 - b)); tf(lt, `translateY(${((1 - a) * 14).toFixed(2)}px)`); }
-  // callouts: fade + rise in, lines a beat apart; fade out (or cut with the picture)
+  for (const o of cards) if (t >= o.c.in + WIPE * .6 && t < o.c.out - WIPE * .6) onCard = true;
+  // top bar: full-frame camera only
+  const chrome = eo(p(t, INTRO + .1, INTRO + .6)) * (1 - p(t, endIn - .2, endIn)) * (1 - clamp(k * 3)) * (onCard ? 0 : 1);
+  op(bar, chrome); op(burl, chrome); op(scrim, chrome);
+  // lower third: ink box wipes on from the left, the violet block drops in after it
+  { const L = TL.lower, a = sio(p(t, L.in, L.in + .55)), b = sio(p(t, L.out - .35, L.out));
+    op(lt, a > 0 ? 1 - b : 0); tf(lt, `translateX(${(-24 * b).toFixed(2)}px)`);
+    clipR(ltBx, a); tf(ltVb, `scaleY(${eo(p(t, L.in + .35, L.in + .7)).toFixed(3)})`); css(ltVb, 'transformOrigin', '50% 0'); }
   for (const o of stmts) {
     const s = o.s, on = t >= s.in && t < s.out + (s.hard ? 0 : .35);
     if (!on) { op(o.el, 0); continue; }
     css(o.el, 'left', o.L.x + 'px'); css(o.el, 'top', o.L.y + 'px');
-    const a = eo(p(t, s.in, s.in + .4)), b = s.hard ? 0 : sio(p(t, s.out, s.out + .35));
-    op(o.el, a * (1 - b)); tf(o.el, `translateY(${((1 - a) * 12).toFixed(2)}px)`);
-    o.ls.forEach((l, i) => rise(l, t, s.in + .1 + i * .1, .45, 10));
+    stIn(o, t, s.in, s.out, s.hard);
   }
   { const it = TL.close.items, a0 = it[0][1] - .15, out = TL.close.out;
     if (t < a0 || t > out + .35) op(close.el, 0); else {
       let L = close.L[0]; for (const m of close.L) if (t >= m.t - .01) L = m;
       css(close.el, 'left', L.x + 'px'); css(close.el, 'top', L.y + 'px');
-      const a = eo(p(t, a0, a0 + .4)), b = sio(p(t, out, out + .35));
-      op(close.el, a * (1 - b));
+      stIn(close, t, a0, out, false);
       const H = close.el.offsetHeight, bot = i => close.ls[i].offsetTop + close.ls[i].offsetHeight + 30;
       let n = 0; while (n + 1 < it.length && t >= it[n + 1][1] - .15) n++;
       const g = n === 0 ? bot(0) : bot(n - 1) + (bot(n) - bot(n - 1)) * eo(p(t, it[n][1] - .15, it[n][1] + .3));
-      css(close.el, 'clipPath', `inset(0 0 ${Math.max(0, H - g).toFixed(1)}px 0 round 12px)`);
-      close.ls.forEach((l, i) => rise(l, t, it[i][1] - .1, .45, 10));
+      const v = sio(p(t, a0, a0 + .45)), b = sio(p(t, a0 + .12, a0 + .62));
+      css(close.ed, 'clipPath', `inset(0 ${(100 - 100 * v).toFixed(2)}% ${Math.max(0, H - g).toFixed(1)}px 0)`);
+      css(close.bx, 'clipPath', `inset(0 ${(100 - 100 * b).toFixed(2)}% ${Math.max(0, H - g).toFixed(1)}px 0)`);
+      close.ls.forEach((l, i) => rise(l, t, Math.max(a0 + .3, it[i][1] - .1), .45, 10));
     } }
-  // section cards: hard cut in and out, the heading rises word by word
+  // section cards: the wipe, numeral, the line word by word, a slow drift on the ghost cube
   for (const o of cards) {
-    const c = o.c, on = t >= c.in && t < c.out;
+    const c = o.c, on = t >= c.in - .01 && t < c.out + .02;
     vis(o.el, on); if (!on) continue;
-    o.ws.forEach((w, i) => rise(w, t, c.in + .08 + i * .06, .45, 18));
+    wipe(o.wp, o.wn, t, c.in, c.out);
+    rise(o.num, t, c.in + .55, .6, 26);
+    o.ws.forEach((w, i) => rise(w, t, c.in + .7 + i * .07, .45, 20));
   }
-  // product card: rides in from the right with the split, the scene inside changes on his word
-  vis(pc, k > 0.001);
-  if (k <= 0.001) for (const o of scenes) vis(o.el, false);      // a visible child would show through a hidden card
+  // product card: a violet edge leads it in from the right, then the scene builds on his words
+  vis(pc, k > 0.001); vis(pce, k > 0.001 && k < .999);
+  if (k <= 0.001) for (const o of scenes) vis(o.el, false);
   if (k > 0.001) {
-    tf(pc, `translateX(${((1 - k) * 960).toFixed(2)}px)`);
+    const dx = (1 - k) * 800;
+    tf(pc, `translateX(${dx.toFixed(2)}px)`);
+    tf(pce, `translateX(${(dx - 22 * (1 - k)).toFixed(2)}px) scaleX(${(1 - k).toFixed(3)})`); css(pce, 'transformOrigin', '0 50%');
     let cur = null; for (const o of scenes) if (t >= o.u.in && t < o.u.out) cur = o;
     for (const o of scenes) {
       const on = o === cur; vis(o.el, on); if (!on) continue;
       txt(pcTtl, TITLE[o.u.id]);
       const sp = TL.splits.find(s => t >= s.in && t < s.out), first = sp && Math.abs(sp.in - o.u.in) < .05;
-      const t0 = first ? o.u.in + ST * .45 : o.u.in;            // rows build as the card lands, or on the scene change
-      o.rows.forEach((r, i) => rise(r, t, t0 + i * .08, .45, 16));
+      const t0 = first ? o.u.in + ST * .55 : o.u.in;
+      o.rows.forEach((r, i) => rise(r, t, t0 + i * .09, .5, 18));
       R[o.u.id](o, t, o.u.cues);
     }
   }
@@ -423,19 +547,10 @@ function render(t) {
   for (const c of TL.captions) if (t >= c[0] && t < c[1]) { cap = c; break; }
   if (cap && !onCard && t >= INTRO + .2 && t < endIn - .1) {
     txt(capEl, cap[2]); op(capEl, 1);
-    css(capBox, 'right', (k * (1920 - 936)).toFixed(1) + 'px'); css(capBox, 'left', (k * 48).toFixed(1) + 'px');
-    css(capEl, 'fontSize', (34 - 4 * k).toFixed(1) + 'px');
+    css(capBox, 'right', (k * (1920 - 1114)).toFixed(1) + 'px'); css(capBox, 'left', (k * 48).toFixed(1) + 'px');
+    css(capEl, 'fontSize', (34 - 3 * k).toFixed(1) + 'px');
   } else op(capEl, 0);
-  // ===== end: hard cut to ink, logos rise, tagline, URL; fade to black =====
-  const eon = t >= endIn;
-  vis(end, eon);
-  if (eon) {
-    const a = eo(p(t, endIn, endIn + .6)); op(ecombo, a); tf(ecombo, `translate(-50%,-50%) translateY(${((1 - a) * 18).toFixed(2)}px)`);
-    rise(etag, t, endIn + .7, .6, 12);
-    tf(erule, `scaleX(${sio(p(t, endIn + 1.0, endIn + 1.7)).toFixed(4)})`);
-    econ.forEach((l, i) => rise(l, t, endIn + 1.2 + i * .15, .6, 12));
-    op(fade, sio(p(t, END - .7, END)));
-  } else op(fade, 0);
+  vis(end, t >= endIn); if (t >= endIn) renderEnd(t); else op(fade, 0);
 }
 window.render = render;
 document.fonts.ready.then(() => { layout(); window.READY = true; });

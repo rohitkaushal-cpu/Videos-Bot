@@ -22,8 +22,8 @@ FPS, W, H = 30, 1920, 1080
 INTRO, END, ST = TL["INTRO"], TL["END"], TL["SPLIT_T"]
 CUT_END = TL["CUT_END"]
 INK = (16, 13, 13)                       # #0D0D10 in BGR
-INSET = (48, 48, 888, 984)               # x, y, w, h of the split inset (the product card mirrors it at x=984)
-R_IN = 28
+INSET = (48, 48, 1066, 984)              # v3: 60/40 split (Rohit); the product card sits at x=1162, 710 wide
+R_IN = 24
 GRADE = "curves=all='0/0 0.25/0.22 0.5/0.5 0.75/0.79 1/1',eq=saturation=0.97,vignette=angle=0.3:mode=forward"
 PUSH = .03
 
@@ -116,9 +116,32 @@ def compose(t, cam, ovl):
 def cam_index(t):
     """Camera frame for film time t: held on the first frame under the intro dissolve, none on the end card."""
     ct = t - INTRO
-    if ct < -.5 or ct > CUT_END - 1 / FPS:
+    if ct < -PRE or ct > CUT_END - 1 / FPS:
         return None
-    return max(0, round(ct * FPS))
+    return round(ct * FPS)                                        # negative = the preroll (real footage before his first word)
+
+
+PRE = .6                                                          # v3: no frozen frame under the intro push (Rohit: "mouth open")
+
+
+def make_preroll():
+    """The 0.6 s of source just before the first take, same framing and tone map as edit.py -> renders/preroll.mp4."""
+    E = json.load(open(HERE / "edl.json")); tk = E["takes"][0]; fr = E["framing"][tk["shots"][0][1]]
+    TONE = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,"
+            "zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
+    vf = f"crop={fr['w']}:{fr['h']}:{fr['x']}:{fr['y']},{TONE},scale=1920:1080:flags=lanczos,fps={FPS},setsar=1"
+    subprocess.run([FF, "-loglevel", "error", "-y", "-ss", f"{tk['in'] - PRE:.3f}", "-i", E["clips"][tk["clip"]]["front"],
+                    "-frames:v", str(round(PRE * FPS)), "-an", "-vf", vf, "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p",
+                    str(HERE / "renders/preroll.mp4")], check=True)
+
+
+def preroll_frames():
+    if not (HERE / "renders/preroll.mp4").exists():
+        make_preroll()
+    r = subprocess.run([FF, "-loglevel", "error", "-i", str(HERE / "renders/preroll.mp4"), "-vf", GRADE, "-f", "rawvideo",
+                        "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+    n = len(r) // (W * H * 3)
+    return [np.frombuffer(r[i * W * H * 3:(i + 1) * W * H * 3], np.uint8).reshape(H, W, 3) for i in range(n)]
 
 
 def cam_reader():
@@ -141,10 +164,13 @@ def final(audio, dst):
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                             "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", str(dst)], stdin=subprocess.PIPE)
     rd = cam_reader(); cur = next(rd); first = cur[1].copy(); last = first
+    pre = preroll_frames()
     for f in range(nfr):
         t = f / FPS
         ci = cam_index(t); cam = None
-        if ci is not None:
+        if ci is not None and ci < 0:
+            cam = pre[max(0, len(pre) + ci)]
+        elif ci is not None:
             while cur is not None and cur[0] < ci:
                 cur = next(rd, None)
             cam = cur[1] if cur is not None else last
@@ -155,6 +181,7 @@ def final(audio, dst):
         if f % 300 == 0:
             print(f"  {f}/{nfr}", flush=True)
     enc.stdin.close(); enc.wait()
+    json.dump([cam_index(f / FPS) for f in range(nfr)], open(HERE / "work/camlog.json", "w"))     # for the camera_live test
     print("wrote", dst)
 
 
@@ -162,6 +189,8 @@ def grab(t):
     ci = cam_index(t)
     if ci is None:
         return None
+    if ci < 0:
+        pre = preroll_frames(); return pre[max(0, len(pre) + ci)]
     r = subprocess.run([FF, "-loglevel", "error", "-ss", f"{ci / FPS:.3f}", "-i", str(HERE / "renders/camera.mp4"), "-frames:v", "1",
                         "-vf", GRADE, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True)
     return np.frombuffer(r.stdout, np.uint8).reshape(H, W, 3)
@@ -203,5 +232,10 @@ if __name__ == "__main__":
         final(sys.argv[2], sys.argv[3])
     elif mode == "stills":
         stills([float(x) for x in sys.argv[2:]])
+    elif mode == "camlog":                                       # which camera frame each output frame shows (for QA)
+        json.dump([cam_index(f / FPS) for f in range(int(round(END * FPS)))], open(HERE / "work/camlog.json", "w"))
+        print("wrote work/camlog.json")
+    elif mode == "preroll":
+        make_preroll()
     elif mode == "layout":
         layout()

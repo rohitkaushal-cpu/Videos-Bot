@@ -78,7 +78,7 @@ def build_audio(pl):
     a = np.pad(a, (0, max(0, n - len(a))))[:n]
     fade = int(.05 * SR); a[:fade] *= np.linspace(0, 1, fade); a[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR))
     raw = HERE / "work" / "voice_raw.wav"
-    sf.write(raw, a, SR, subtype="PCM_24")
+    sf.write(raw, a, SR, subtype="FLOAT")      # v3: float, so the overshoot above full scale survives for the declipper
     # enhance, never change the voice: declip, rumble cut, light denoise, -2.5 dB box at 280 Hz, warmth, presence, air, de-ess
     chain = ("adeclip,highpass=f=75,afftdn=nr=10:nf=-52:tn=1,"
              "equalizer=f=280:t=q:w=1.1:g=-2.5,equalizer=f=120:t=q:w=0.9:g=1.5,equalizer=f=3200:t=q:w=1.2:g=2.2,"

@@ -80,16 +80,20 @@ print(f"voice {v_db:.1f} dB rms, bed gain {20 * np.log10(bed):.1f} dB")
 raw = HERE / "work/mix_raw.wav"
 sf.write(raw, mix / max(np.abs(mix).max(), 1e-6) * .9, SR, subtype="FLOAT")
 
-chain = "loudnorm=I=-14:TP=-2:LRA=9"
-p1 = subprocess.run([FF, "-hide_banner", "-i", str(raw), "-af", chain + ":print_format=json", "-f", "null", "-"],
-                    capture_output=True, text=True).stderr
-js = json.loads(p1[p1.rindex("{"):p1.rindex("}") + 1])
-ln = (f"{chain}:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:"
-      f"measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true")
+# v3: plain gain to -14 LUFS, then a 4x-oversampled limiter at -1.5 dBTP that only touches peaks. (loudnorm fell back
+# to its "dynamic" mode on this voice and squashed it.) The limiter's gain loss is measured and made up in a second pass.
+def integrated(path):
+    e = subprocess.run([FF, "-hide_banner", "-i", str(path), "-af", "ebur128=framelog=quiet", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    return float(e[e.rindex("I:"):].split()[1])
+
+
 master = HERE / "work/mix.wav"
-subprocess.run([FF, "-loglevel", "error", "-y", "-i", str(raw), "-af",
-                ln + ",volume=0.8dB,aresample=192000,alimiter=limit=0.70:level=false,aresample=48000", "-ar", "48000",
-                str(master)], check=True)
+LIM = ",aresample=192000,alimiter=limit=0.84:attack=1:release=60:level=false,aresample=48000"
+g = -14 - integrated(raw)
+for _ in range(2):
+    subprocess.run([FF, "-loglevel", "error", "-y", "-i", str(raw), "-af", f"volume={g:.2f}dB" + LIM, "-ar", "48000", str(master)], check=True)
+    g += -14 - integrated(master)
 
 # subtitles file for YouTube upload (same text and timing as the burned-in captions)
 def ts(x):
