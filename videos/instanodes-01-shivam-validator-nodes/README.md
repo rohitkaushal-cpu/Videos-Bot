@@ -4,6 +4,12 @@ A 1:48 talking-head film (v3) for InstaNodes. Shivam Pandya (Product Manager, In
 
 Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v4).mp4` (+ `.srt`, also in `final/`).
 
+## v8 (2026-10-29)
+- End card: the centred navy card Rohit picked (white Antier with tagline | InstaNodes, "Infrastructure that never sleeps", rule, CTA, URL), animated in over the tile cover. No scale drift (it softened the logo: logo_exact 0.846 -> 0.968).
+- Antier and InstaNodes are the same visible width everywhere: opening 620/621 px, end card 518/519 px, top bar 143/143 px (InstaNodes scaled up 3.2% for its SVG padding).
+- Intro children were left 'visible' after the intro (latent; showed on non-sequential renders); now hidden explicitly.
+- QA: design tests 14/14, -14.1 LUFS, peak -1.4 dB.
+
 ## v7 (2026-10-29)
 - Opening: the house mark build from the Abstraxn film 0-3 s (navy, two white squares, cyan circle), then tiles to white and the mark flies into the v5 lockup; INTRO 3.6 s. End card = v5.
 - Top bar like the Prashant film: logos and URL on white rounded plates.

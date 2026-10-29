@@ -305,10 +305,11 @@ for u in TL["ui"]:
         for t in (max(cu["agents"], u["in"] + 1.0), cu["pay"], cu["crypto"], cu["x402"] - .2):   # the rings in life()
             put(tick(), t + .05, -27)
         put(weight(), cu["x402"] + .2, -29)
-# end card (renderEnd): tiles cover the camera, the left columns fall away, the logo, the statement, the URL button
-cascade(endIn, .46, 14, -32, 320, 440); cascade(endIn + .5, .5, 12, -34, 440, 320)
+# end card (renderEnd, v8): tiles cover the camera, Antier wipes on, the divider, InstaNodes, the line, the rule, the CTA
+cascade(endIn, .46, 14, -32, 320, 440)
 put(bloom(1.6, 46), endIn, -23)
-put(tick(), endIn + .9, -28); put(tick(), endIn + 1.05, -27); put(tick(), endIn + 1.17, -28)
-put(click() * .7, endIn + 1.65, -25); put(weight(), endIn + 2.2, -26)
+put(tick(), endIn + .57, -26); put(tick(), endIn + .82, -29); put(tick(), endIn + .97, -26)
+put(weight(), endIn + 1.15, -26)
+put(tick(), endIn + 1.32, -29); put(tick(), endIn + 1.72, -28); put(tick(), endIn + 1.87, -29)
 sf.write(HERE / "sfx.wav", out, SR)
 print("wrote sfx.wav")

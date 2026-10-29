@@ -16,7 +16,7 @@ svg{display:block}
 /* top bar on full-frame shots (as in the Antier house films): both logos left, the URL right, a soft scrim for legibility */
 #scrim{display:none}
 #bar{gap:18px !important;left:44px;top:36px;background:#fff;border-radius:12px;padding:11px 20px;box-shadow:0 2px 10px rgba(2,36,70,.14);display:flex;align-items:center;gap:22px;opacity:0}
-#bar .a svg{height:46px;width:auto}#bar .d{width:1.5px;height:32px;background:rgba(2,36,70,.25)}#bar .t svg{height:21px;width:auto}
+#bar .a svg{height:46px;width:auto}#bar .d{width:1.5px;height:32px;background:rgba(2,36,70,.25)}#bar .t svg{height:28.2px;width:auto}
 #burl{right:44px;top:36px;background:#fff;color:#022446;border-radius:12px;padding:0 22px;height:68px;display:flex;align-items:center;font-size:21px;font-weight:600;letter-spacing:.01em;box-shadow:0 2px 10px rgba(2,36,70,.14);opacity:0}
 /* lower third: ink bar, violet block, slides in */
 #lt{left:96px;bottom:118px;display:flex;align-items:stretch;opacity:0}
@@ -152,27 +152,23 @@ svg{display:block}
 .tiles{position:absolute;inset:0}
 .tiles i{position:absolute;width:122px;height:122px;margin:-1px 0 0 -1px;background:var(--ab);transform-origin:50% 50%}
 #lock{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:64px}
-#lock .a svg{height:250px;width:auto}#lock .d{width:2px;height:150px;background:rgba(2,36,70,.22);transform-origin:50% 50%}
-#lock .t svg{height:86px;width:auto}
+#lock .a svg{height:198px;width:auto}#lock .d{width:2px;height:150px;background:rgba(2,36,70,.22);transform-origin:50% 50%}
+#lock .t svg{height:121.1px;width:auto}
 #idot{position:absolute;left:0;top:0;border-radius:50%;background:var(--ac);opacity:0}
 /* v7 opening: the house mark (white squares, cyan circle) builds on the navy tile field */
 .mk{position:absolute;left:0;top:0;width:0;height:0}
 .mk .sq,.mk .gh{position:absolute;background:#fff}
 .mk .qc{position:absolute;overflow:hidden}
 .mk .qc i{position:absolute;border-radius:50%;background:var(--ac)}
-/* end card: white left with the statement and the link, a navy panel of the same tiles on the right with InstaNodes */
-#epan{position:absolute;left:1200px;top:0;width:720px;height:1080px;opacity:0;
-  background-image:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
-  background-size:120px 120px}
-#elogo{position:absolute;left:1560px;top:540px}#elogo svg{width:470px;height:auto}
-#elive{position:absolute;left:1200px;width:720px;top:650px;text-align:center;color:rgba(255,255,255,.72);font-size:24px;font-weight:500;letter-spacing:.01em;opacity:0}
-#ea{position:absolute;left:150px;top:190px;opacity:0}#ea svg{height:118px;width:auto}
-#eh{position:absolute;left:150px;top:440px;color:var(--ab);font-size:112px;font-weight:600;line-height:1.04;letter-spacing:-.025em}
-#eh span{display:block;overflow:hidden;padding-bottom:6px}#eh span b{display:block;font-weight:600;white-space:nowrap}
-#esub{position:absolute;left:152px;top:740px;color:#5A6577;font-size:30px;font-weight:500;opacity:0}
-#eurl{position:absolute;left:150px;top:802px;display:flex;align-items:center;gap:18px;background:var(--ab);color:#fff;
-  padding:22px 34px;border-radius:12px;font-size:36px;font-weight:600;letter-spacing:.005em;opacity:0}
-#eurl svg{width:30px;height:30px}
+/* v8 end card (Rohit picked the centred navy card): the tiles cover the camera and stay as the navy field */
+#ecombo{position:absolute;left:50%;top:457px;display:flex;align-items:center;gap:72px;transform:translate(-50%,-50%)}
+#ecombo .a svg{height:166px;width:auto}#ecombo .t svg{height:101.5px;width:auto}             /* equal visible width: the InstaNodes SVG carries ~3% padding */
+#ecombo .d{width:2px;height:150px;background:rgba(255,255,255,.4);transform-origin:50% 50%}
+#etag{position:absolute;left:0;right:0;top:640px;text-align:center;color:#fff;font-size:34px;font-weight:500;opacity:0}
+#erule{position:absolute;left:50%;top:731px;width:902px;height:1px;margin-left:-451px;background:rgba(255,255,255,.4);transform:scaleX(0)}
+#econ{position:absolute;left:0;right:0;top:776px;text-align:center}
+#econ b{display:block;color:#fff;font-size:42px;font-weight:600;margin-bottom:12px;opacity:0}
+#econ div{color:#fff;font-size:36px;font-weight:500;opacity:0}
 #fade{inset:0;background:#000;opacity:0}
 
 /* v4 UI life (Rohit: "the UI looks static while Shivam talks about it"): a cursor that does what he says, click ripples,
@@ -199,15 +195,11 @@ svg{display:block}
   <i id="idot"></i>
 </div>
 <div id="end" class="layer">
-  <div class="fld"></div>
   <div class="tiles"></div>
-  <div id="epan"></div>
-  <div id="elogo">{{IN_LOGO}}</div>
-  <div id="elive">Validator, RPC and dedicated nodes</div>
-  <div id="ea">{{ANTIER_FULL}}</div>
-  <div id="eh"><span><b>Infrastructure</b></span><span><b>that never sleeps.</b></span></div>
-  <div id="esub">Learn more on our official website</div>
-  <div id="eurl">www.instanodes.io<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div id="ecombo"><span class="a">{{ANTIER_FULL_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div>
+  <div id="etag">Infrastructure that never sleeps</div>
+  <div id="erule"></div>
+  <div id="econ"><b>Learn more on our official website</b><div>www.instanodes.io</div></div>
 </div>
 <div id="fade" class="abs"></div>
 <script>
@@ -525,9 +517,8 @@ const imk = document.getElementById('imk'), sqA = document.getElementById('sqA')
 const qA = document.getElementById('qA'), qB = document.getElementById('qB');
 const S = 120, MX = 960, MY = 540;
 const end = document.getElementById('end'), fade = document.getElementById('fade');
-const epan = document.getElementById('epan'), elogo = document.getElementById('elogo'), ea = document.getElementById('ea');
-const ehl = $$(end, '#eh b'), esub = document.getElementById('esub'), eurl = document.getElementById('eurl'), elive = document.getElementById('elive');
-const efld = $(end, '.fld'), ifld = $(intro, '.fld');
+const ecombo = document.getElementById('ecombo'), etag = document.getElementById('etag'), erule = document.getElementById('erule');
+const econ = [...document.getElementById('econ').children], ifld = $(intro, '.fld');
 cards.forEach(o => stage.appendChild(o.el));
 const pce = mk('', 'pce abs');
 // the Antier grid: 16 x 9 tiles of 120 px fill the frame exactly
@@ -620,30 +611,26 @@ function renderIntro(t) {
 }
 
 function renderEnd(t) {
-  const e = t - endIn, white = e >= .48;
-  // the tiles cover the camera in the diagonal wave; behind them the white field arrives; the left 10 columns fall away,
-  // the right 6 stay as the navy panel
-  for (const o of eT) {
-    const g = eo(p(e, diag(o) * .26, diag(o) * .26 + .2));
-    const s = o.c < 10 ? 1 - eio(p(e, .5 + (o.c + o.r) / 18 * .3, .72 + (o.c + o.r) / 18 * .3)) : 1;
-    tileK(o, white ? s : g);
-  }
-  vis(efld, white);
-  op(epan, eo(p(e, .9, 1.6)));
-  // InstaNodes (official, white wordmark) wipes on in the panel; the line under it
-  op(elogo, white ? 1 : 0); tf(elogo, 'translate(-50%,-50%)'); clipR(elogo, eo(p(e, .95, 1.5)));
-  rise(elive, t, endIn + 1.55, .6, 10);
-  // left: Antier (with tagline), the statement rises line by line out of its mask, then the link
-  rise(ea, t, endIn + .85, .6, 16);
-  ehl.forEach((l, i) => { const q = eo5(p(e, 1.0 + i * .12, 1.7 + i * .12)); tf(l, `translateY(${((1 - q) * 110).toFixed(2)}%)`); });
-  rise(esub, t, endIn + 1.45, .6, 12);
-  { const q = eo(p(e, 1.6, 2.15)); op(eurl, q > 0 ? 1 : 0); clipR(eurl, q, 12); tf($(eurl, 'svg'), `translateX(${(Math.sin(Math.PI * p(e, 2.3, 2.9)) * 6).toFixed(2)}px)`); }
+  // v8 end card: 0-.46 the navy tiles cover the camera in the diagonal wave and stay as the field; .55 Antier wipes on
+  // from the left and settles; .8 the divider grows; .95 InstaNodes wipes on; 1.3 the line rises; 1.5 the rule draws;
+  // 1.7 the call to action and the URL rise; the last .7 s fade to black
+  const e = t - endIn;
+  for (const o of eT) tileK(o, eo(p(e, diag(o) * .26, diag(o) * .26 + .2)));
+  const a = $(ecombo, '.a'), dv = $(ecombo, '.d'), lg = $(ecombo, '.t'), q = eo(p(e, .55, 1.1));
+  op(ecombo, e > .5 ? 1 : 0);
+  clipR(a, q); tf(a, `translateY(${((1 - eo(p(e, .55, 1.0))) * 14).toFixed(2)}px)`);
+  tf(dv, `scaleY(${eo(p(e, .8, 1.1)).toFixed(3)})`);
+  clipR(lg, eo(p(e, .95, 1.5)));
+  tf(ecombo, 'translate(-50%,-50%)');                       // no drift: the logos stay at their exact size
+  rise(etag, t, endIn + 1.3, .6, 14);
+  tf(erule, `scaleX(${sio(p(e, 1.5, 2.2)).toFixed(4)})`);
+  econ.forEach((l, i) => rise(l, t, endIn + 1.7 + i * .15, .6, 14));
   op(fade, sio(p(t, END - .7, END)));
 }
 
 // ---------- render ----------
 function render(t) {
-  vis(intro, t < INTRO); if (t < INTRO) renderIntro(t);
+  vis(intro, t < INTRO); if (t < INTRO) renderIntro(t); else [ifld, lock, imk].forEach(el => vis(el, false));   // children set 'visible' would show through a hidden parent
   const k = splitK(t);
   let onCard = false;
   for (const o of cards) if (t >= o.c.in + WIPE * .6 && t < o.c.out - WIPE * .6) onCard = true;
