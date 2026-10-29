@@ -1,0 +1,71 @@
+/* InstaNodes console (from instanodes.io + the app login): Inter, ink 0D0D10, violet 8C2EFF, warm off-white F4F3EE,
+   1px hairline borders, 12px radii, JetBrains Mono spaced-caps labels. Sample data is illustrative. */
+.scene .win{font-family:OF,sans-serif;border-radius:20px;background:#FAFAF7}
+.scene .side{width:260px;background:#fff;border-right:1px solid rgba(13,13,16,.08);padding:0;gap:0}
+.scene .side .lg{height:auto;margin:0;padding:26px 26px 22px;border-bottom:1px solid rgba(13,13,16,.06)}
+.scene .side .lg svg{height:30px}
+.scene .side .nav{padding:22px 14px 0;display:flex;flex-direction:column;gap:4px}
+.scene .side .it{position:relative;padding:12px 14px;border-radius:10px;color:#76767E;font-size:18px;font-weight:500;gap:14px;background:none;box-shadow:none}
+.scene .side .it svg{width:20px;height:20px}
+.scene .side .it.on{background:#F3ECFF;color:#8C2EFF;font-weight:600;box-shadow:none}
+.scene .side .up{margin:auto 18px 22px;padding:14px 16px;border-radius:12px;background:#F4F3EE;font-family:JBM,monospace;font-size:13px;letter-spacing:.12em;color:#76767E}
+.scene .side .up b{display:block;font-size:20px;letter-spacing:0;color:#0D0D10;margin-top:6px;font-weight:500}
+.scene .side .up b i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#0F7A4A;margin-right:8px;vertical-align:2px}
+.scene .main{background:#FAFAF7}
+.scene .top{height:78px;background:#fff;border-bottom:1px solid rgba(13,13,16,.08);padding:0 30px;gap:14px}
+.scene .top .ttl{font-size:28px;font-weight:600;color:#0D0D10;letter-spacing:-.015em}
+.scene .top .bell{margin-left:auto;width:44px;height:44px;border-radius:10px;border:1px solid rgba(13,13,16,.1);background:#fff;color:#3A3A40}
+.scene .top .bell svg{width:20px;height:20px}
+.scene .top .av{width:44px;height:44px;font-size:16px;background:#0D0D10 !important}
+.scene .body{padding:26px 30px 30px;display:flex;flex-direction:column;gap:20px}
+.scene .pnl{border:1px solid rgba(13,13,16,.09);border-radius:14px;padding:24px 26px;box-shadow:0 1px 2px rgba(13,13,16,.04),0 14px 36px rgba(13,13,16,.06)}
+.scene .pnl h4{font-family:JBM,monospace;font-size:14px;font-weight:500;color:#76767E;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.scene .h{color:#0D0D10;font-weight:600}
+.scene .sub,.scene .k{color:#76767E}
+.scene .mono{font-family:JBM,monospace;letter-spacing:0}
+.scene .badge{padding:7px 14px;font-size:15px;font-weight:500;background:#F4F3EE;color:#3A3A40;border-radius:8px}
+.scene .badge.ok{background:#E3F2EA;color:#0F7A4A}.scene .badge.vio{background:#F3ECFF;color:#8C2EFF}
+.scene .stp .ic{border-color:#DCDCD6}.scene .stp .ic .ck,.scene .stp .fill{background:#8C2EFF}.scene .stp .ic .pu{border-color:#8C2EFF}
+.scene .stp .tx .t1{font-weight:600;color:#0D0D10;font-size:23px}.scene .stp .tx .t2{color:#76767E;font-size:17px}
+.scene .stp:not(:last-child)::after{background:#EBEBE6}
+.scene .seg{background:#F4F3EE;border:0;border-radius:12px;padding:5px}
+.scene .seg div{border-radius:9px;color:#76767E;font-weight:500;font-size:18px}
+.scene .seg .knob{border-radius:9px;background:#fff;box-shadow:0 0 0 1.5px #8C2EFF inset,0 2px 6px rgba(13,13,16,.08)}
+.scene .tbl th{font-family:JBM,monospace;color:#76767E;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-color:rgba(13,13,16,.08)}
+.scene .tbl td{color:#0D0D10;border-color:rgba(13,13,16,.07);font-size:19px}
+.lab{font-family:JBM,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#76767E}
+.net{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.nt{position:relative;border:1.5px solid rgba(13,13,16,.1);border-radius:12px;padding:16px 16px 14px;background:#fff;will-change:transform}
+.nt .nl{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;font-family:JBM,monospace}
+.nt b{display:block;font-size:18px;font-weight:600;color:#0D0D10;margin-top:12px}
+.nt small{font-family:JBM,monospace;font-size:13px;color:#76767E;letter-spacing:.06em}
+.nt .ck3{position:absolute;right:12px;top:12px;width:24px;height:24px;border-radius:50%;background:#8C2EFF;display:grid;place-items:center;transform:scale(0)}
+.nt .ck3 svg{width:13px;height:13px}
+.sumr{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(13,13,16,.07);font-size:18px}
+.sumr span{color:#76767E}.sumr b{color:#0D0D10;font-weight:600}
+.cta{margin-top:22px;border-radius:10px;background:#8C2EFF;color:#fff;text-align:center;padding:16px 0;font-size:19px;font-weight:600;will-change:transform}
+.url{display:flex;align-items:center;gap:12px;border:1.5px solid rgba(13,13,16,.1);border-radius:12px;padding:16px 18px;background:#FAFAF7;font-family:JBM,monospace;font-size:19px;color:#0D0D10;white-space:nowrap;overflow:hidden}
+.url .cp{margin-left:auto;font-family:OF,sans-serif;font-size:15px;font-weight:600;color:#8C2EFF;border:1px solid #DCC8FF;border-radius:8px;padding:6px 12px;flex:none}
+.zone{border-radius:16px;padding:24px 24px 18px;position:relative}
+.zone.you{background:#fff;border:1.5px solid #0D0D10}
+.zone.us{background:#F4F3EE;border:1.5px dashed rgba(13,13,16,.22)}
+.zone h5{font-family:JBM,monospace;font-size:14px;letter-spacing:.14em;color:#76767E;font-weight:500;margin-bottom:14px}
+.zi{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid rgba(13,13,16,.07);font-size:20px;color:#0D0D10;font-weight:500;will-change:opacity,transform}
+.zi .zic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none}
+.zi .zic svg{width:20px;height:20px}
+.zi .tg{margin-left:auto}
+.note{display:flex;align-items:center;gap:14px;border-radius:12px;padding:16px 18px;background:#FFF6E5;color:#7A4B00;font-size:18px;font-weight:500;border:1px solid #F5DDB0}
+.note i{width:30px;height:30px;border-radius:50%;background:#F0A020;color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;flex:none}
+.flow{display:grid;grid-template-columns:1fr 170px 1fr;align-items:center}
+.ag{border:1.5px solid rgba(13,13,16,.1);border-radius:16px;background:#fff;padding:22px;display:flex;gap:16px;align-items:center}
+.ag .gi{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ag .gi svg{width:28px;height:28px}
+.ag b{display:block;font-size:22px;color:#0D0D10}.ag small{font-size:16px;color:#76767E}
+.wire{position:relative;height:2px;margin:0 10px;background:repeating-linear-gradient(90deg,rgba(13,13,16,.25) 0 8px,transparent 8px 14px)}
+.pkt{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#8C2EFF;box-shadow:0 0 0 6px rgba(140,46,255,.18);opacity:0}
+.log{display:flex;flex-direction:column;gap:12px}
+.lg2{display:flex;align-items:center;gap:16px;border:1px solid rgba(13,13,16,.08);border-radius:12px;padding:14px 18px;background:#fff;font-size:19px;color:#0D0D10;opacity:0;will-change:transform,opacity}
+.lg2 .code{font-family:JBM,monospace;font-weight:600;font-size:17px;border-radius:8px;padding:6px 10px;flex:none}
+.lg2 .tm{margin-left:auto;font-family:JBM,monospace;font-size:15px;color:#76767E}
+/* InstaNodes film type: statements and cards carry the site's violet serif phrase */
+.st div.hi,.card .ln span.hi{color:var(--pale)}

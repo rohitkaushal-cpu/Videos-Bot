@@ -1,0 +1,418 @@
+Skip to main content
+NOW LIVE
+One-Click Autheo validator deployment. Stake THEO in minutes.
+Deploy now
+Services
+Chains
+Use Cases
+Resources
+Cloud Hosting
+Pricing
+Book a Demo
+Open App
+HOME
+/
+SOLUTIONS
+/
+VALIDATOR NODES
+Validator Nodes
+
+Stake, validate, and earn with slashing protection at the signer
+
+Run validator nodes and staking nodes under a 99.95% uptime SLA. Slashing protection runs at the signer: an EIP-3076 database, doppelgänger detection, and a lease-gated failover lock.
+
+Deploy a validator
+See key custody model
+
+WHAT YOU GET
+
+Validator operations, run against your signer.
+Signing
+Your HSM or remote signer
+Slashing
+EIP-3076 DB + doppelgänger detection
+Failover
+Lease-gated, so no double-sign
+Contract
+Non-custodial terms in writing
+POS NETWORKS
+9+
+9+
+UPTIME SLA
+99.95%
+99.95%
+SLASHING-PROTECTION DB
+EIP-3076
+Per validator, exportable
+DVT SUPPORT
+Obol · SSV
+On Ethereum validators
+RELAY SET
+MEV-Boost
+Relays you select, or vanilla blocks
+PERFORMANCE REPORTS
+Monthly
+Plus quarterly reviews for institutions
+Your keys never leave you. Instanodes never holds them.
+
+Strictly non-custodial across every key in the validator stack: signing, withdrawal, fee-recipient, and any associated wallet keys. Our beacon node sends signing requests to your remote signer (Web3Signer, Dirk) or your HSM, and the policy you set there decides what gets signed.
+
+YOUR SIDE
+
+You hold every key
+
+Validator (BLS) signing key
+
+Lives in your HSM or remote signer
+
+Withdrawal key
+
+Authorises principal + reward withdrawal
+
+Fee-recipient address
+
+Receives MEV + tips on every block proposal
+
+Governance key
+
+Voting authority on protocol upgrades
+
+Your custodian, your hardware wallet, or your multi-sig decides who can approve a withdrawal or an exit.
+
+BOUNDARY
+
+INSTANODES SIDE
+
+We operate the stack, with no key access
+
+Beacon + validator client
+
+Sends signing requests to your signer; receives signatures back
+
+MEV-Boost relay set
+
+Picked by you; switchable any time
+
+Slashing-protection DB
+
+Per-validator, replicated, exportable. Operates without holding keys
+
+Monitoring + on-call
+
+24/7 observability, incident response, upgrades
+
+We run beacon + validator clients and forward signing requests to your signer. Move providers any time without an exit or redeposit, and take your EIP-3076 slashing-protection history with you.
+
+NON-CUSTODIAL GUARANTEE
+
+Instanodes does not take custody of your validator keys, withdrawal keys, or wallet keys in any way.
+
+We never generate your keys.
+We never receive, store, or escrow key material.
+We never have read access via support, recovery, or backup channels.
+Signing happens at your signer, under your policy, on your hardware.
+You can revoke our beacon node's signing-request access at any moment.
+Stated in writing in your service agreement, before you sign.
+Slashing protection, from the signer to the failover lock
+
+Slashing is the one operational risk in staking that destroys principal. Each control below closes a specific path to it: a double-sign, a duplicate key coming online after a restart, or two signers active at once.
+
+Customer-held signing boundary
+
+Signing keys live inside your HSM or remote signer. Our beacon node sends signing requests, and your signer checks each one against its own policy before it signs.
+
+WEB3SIGNER
+DIRK
+CUSTOMER HSM
+Slashing-protection DB
+
+Every attestation and proposal is recorded in a persistent, replicated database before the signature is released. A double-sign attempt is rejected at the signer.
+
+EIP-3076 FORMAT
+POSTGRES REPLICAS
+Remote-signer model
+
+Beacon node and signer run as separate processes on separate machines. Compromising the consensus client cannot compromise the keys.
+
+WEB3SIGNER
+DIRK
+SEPARATE HOSTS
+Doppelgänger detection
+
+Before any validator activates after restart, it watches the network for evidence its own key is already active. If a duplicate is detected, the validator refuses to sign.
+
+EPOCH LISTEN WINDOW BEFORE SIGNING
+Failover safety lock
+
+Hot/cold failover runs on a single lease. The backup signer cannot activate until the primary's lease has expired, so two signers are never active at once.
+
+ETCD LEASE
+LEASE EXPIRY BEFORE TAKEOVER
+Distributed validator (DVT)
+
+On supported chains, signing duties are split across a cluster of operators behind a threshold, such as 3-of-4. Losing one node does not stop signing, and one compromised node cannot sign alone.
+
+OBOL CHARON
+SSV NETWORK
+
+TRACK RECORD SINCE 2022
+
+0
+
+SLASHING EVENTS
+
+Across the validators Instanodes has operated since 2022. We carry contractual operational liability for slashing caused by our infrastructure, covering double-signs, surround votes, and downtime penalties beyond the SLA.
+
+Validator operations on 9+ PoS networks
+
+Each chain has its own consensus quirks, unbonding schedule, and slashing economics, so we tune the signing stack and the reward strategy chain by chain.
+
+Ethereum
+
+GASPER (CASPER FFG + LMD-GHOST)
+
+UNBOND
+Exit queue + ~27h + sweep
+MIN STAKE
+32 ETH
+MEV-Boost relays
+Obol/SSV DVT
+Slashing-protection DB
+Solana
+
+TOWERBFT + POH
+
+UNBOND
+1 epoch (~2 days)
+MIN STAKE
+No minimum (delegate)
+Vote-credit optimisation
+MEV via Jito
+Bare-metal hosts
+Cosmos Hub
+
+COMETBFT
+
+UNBOND
+21 days
+MIN STAKE
+No minimum (delegate)
+IBC compatibility
+Liquid staking ready
+ICS validation
+Polkadot
+
+BABE + GRANDPA
+
+UNBOND
+24 – 48 hours
+MIN STAKE
+Nominate, or 10K DOT self-stake
+Nomination pools
+Relay-chain validation
+Session-key rotation
+Avalanche
+
+SNOWMAN / AVALANCHE
+
+UNBOND
+Fixed term, 14 days – 1 year
+MIN STAKE
+2,000 AVAX
+P-Chain validation
+Avalanche L1 validation
+Delegation enabled
+Celo
+
+ETHEREUM L2 · ELECTED VALIDATOR SET
+
+UNBOND
+3 days
+MIN STAKE
+10K CELO locked per validator
+Validator groups
+Validator elections
+Community RPC operation
+Polygon PoS
+
+HEIMDALL + BOR
+
+UNBOND
+80 checkpoints (~2 – 4 days)
+MIN STAKE
+No minimum (delegate)
+Heimdall checkpoint
+Bor block production
+Delegator dashboard
+Tezos
+
+TENDERBAKE
+
+UNBOND
+None if delegated
+MIN STAKE
+6,000 tez to bake
+Adaptive Issuance staking
+DAL attestation
+Delegation
+Autheo
+
+PROOF OF AUTHEO (COSMOS SDK + COMETBFT)
+
+UNBOND
+—
+MIN STAKE
+10K+ THEO
+Sovereign NFT license required
+One-click deployment
+Slashing protection
+
+Staking yield varies with network participation, validator commission, and MEV, and carries no guarantee. We quote expected returns net of our fee at onboarding. Stake and unbonding figures are protocol parameters and change when a network upgrades.
+
+Adding networks regularly. Ask about Aptos, Sui, Sei, Near, Injective, dYdX, or other Cosmos SDK chains. We confirm a production timeline for a new chain after engineering review.
+
+Who stakes through Instanodes
+
+INSTITUTIONS
+
+Institutional staking
+
+Compliance-friendly validator node operations with custodian integrations, monthly performance reports, and quarterly business reviews.
+
+TREASURIES
+
+DAO and treasury staking
+
+Multi-sig-gated staking operations with on-chain governance hooks. Earn yield on idle treasury without giving up custody.
+
+PROTOCOLS
+
+Protocol-owned validators
+
+Run validators for your own protocol's PoS chain. Slashing protection, distributed key generation, and DVT support where available.
+
+Onboarding a validator without handing over keys
+01
+Choose a network
+
+Ethereum, Cosmos, Polkadot, Avalanche, Polygon, Celo, and other PoS networks. Mainnet or testnet.
+
+02
+Generate keys on your side
+
+You generate every key (validator signing, withdrawal, fee-recipient) on your own HSM, hardware wallet, or remote signer, then import the public key into the dashboard.
+
+03
+Configure monitoring
+
+Slashing detection, missed-attestation alerts, double-sign protection. Dashboards for rewards, performance, and inclusion distance.
+
+04
+Start staking
+
+Bond your stake; we run the validator. 24/7 incident response, client upgrades scheduled around your duties, and regular performance reviews.
+
+Keys, slashing, and fees
+
+Need something specific? Talk to an engineer.
+
+01
+What chains do you operate validators on?
+
+Ethereum, Cosmos Hub and IBC-connected chains, the Polkadot relay chain, the Avalanche P-Chain, Polygon PoS, Celo, Autheo, Solana (RPC Endpoints and limited validator), Tezos, and several others. We add new chains based on customer demand. Ask if your network isn't listed.
+
+02
+Who controls the keys?
+
+You do. All of them. Validator signing keys, withdrawal keys, fee-recipient addresses, and any wallet keys remain entirely under your custody at all times. Instanodes operates the validator node infrastructure via a remote-signer pattern (Web3Signer, Dirk) or DVT split (Obol, SSV), so signing requests are sent to your signer for authorisation. Instanodes never generates, holds, stores, exports, or has access to your private key material at any layer. You rotate, exit, or withdraw at any time without our involvement.
+
+03
+What happens if a validator gets slashed?
+
+We carry operational liability for slashing caused by our infrastructure (double-signs, surround votes, downtime penalties beyond the SLA). Slashing protection is built into our signing infrastructure. We maintain a slashing-protection database per validator and use redundant attestation paths, and we have recorded zero slashing events across the validators we have operated since 2022.
+
+04
+What's your fee structure?
+
+It depends on the chain. Ethereum validators run on a monthly flat fee plus an optional MEV-Boost share; Cosmos and most other chains run on commission as a percentage of staking rewards, varying by chain and stake size. Full pricing shows in the dashboard before you pay, and institutional clients negotiate flat or hybrid terms. No hidden infrastructure surcharges.
+
+05
+Do you support distributed validator technology (DVT)?
+
+Yes, on chains that support it. We operate validators with Obol Charon and SSV Network for Ethereum, which distributes signing across multiple operators to eliminate single points of failure.
+
+06
+Can I migrate my existing validators to Instanodes?
+
+Yes. We migrate validators on Ethereum, Cosmos chains, and most PoS networks without an exit or redeposit. You export your slashing-protection history (EIP-3076 on Ethereum), stop the old setup, and point your existing remote signer (or a new signer you control) at our beacon nodes. The only gap is a short, planned signing pause, so a key never signs from two places.
+
+07
+How is performance reported?
+
+Real-time dashboards with attestation effectiveness, inclusion distance, sync-committee performance, missed proposals, and reward APR. Monthly performance reports, quarterly business reviews, and on-demand custom reports for institutional clients.
+
+08
+How do you buy a validator node online?
+
+Sign in to your Instanodes dashboard, pick the chain, choose validator count and region, and pay online. Your validator provisions in minutes. You generate keys on your side and import the public key into the dashboard.
+
+09
+How fast does my validator go live?
+
+Cosmos, Polkadot, Avalanche, and most PoS validator nodes provision in minutes; entering the active set then follows each chain's own rules. Ethereum validators activate once your deposit transaction confirms and the activation queue clears.
+
+10
+Do you provide MEV-Boost or proposer-builder separation services?
+
+Yes, for Ethereum. We run MEV-Boost with the relay set you select (Flashbots, bloXroute, Ultra Sound, Agnostic, and others), or build vanilla blocks if you prefer. We don't extract MEV ourselves. Relay choice is yours.
+
+Stake with operators who carry the risk.
+
+Deploy from the console, or talk to our validator team about your chain mix, custody constraints, and compliance reporting needs. You get a fee model and our operational liability terms for slashing in writing.
+
+Deploy a validator
+Talk to an engineer
+
+RPC endpoints on 50+ chains, plus dedicated nodes, validators, rollups, and appchains, backed by a 99.95% uptime SLA.
+
+NEWSLETTER
+
+Email address
+Subscribe
+PRODUCTS
+Node as a Service
+RPC Endpoints
+Rollup as a Service
+Validator Nodes
+Appchain Development
+Dedicated Clusters
+Enterprise Blockchain
+ECOSYSTEMS
+Ethereum
+Solana
+Base
+Avalanche
+BNB Smart Chain
+Cosmos
+View All 50+ Chains
+RESOURCES & TRUST
+Blogs & Guides
+Pricing
+Docs
+Media Kit
+COMPANY & LEGAL
+About Us
+Contact Us
+Refer & Earn
+Privacy Policy
+Terms & Conditions
+Refund Policy
+© 2026 Instanodes. All rights reserved.
+Privacy
+Terms
+Refund Policy
+
+We use cookies and session recording to improve your experience and measure site performance. See our Privacy Policy.
+
+Accept all
+Decline

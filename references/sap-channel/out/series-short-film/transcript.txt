@@ -1,0 +1,12 @@
+   7.79 Hello, everyone. I'm Shilpa Vij, product manager for SAP
+  11.71 Integration Suite. As AI moves from experimentation to real
+  16.27 business execution, integration is no longer just about
+  20.43 connecting applications and moving data. It is now a
+  23.87 critical enabler for intelligent and autonomous business
+  27.03 processes. But what does this mean for integration teams,
+  31.55 architects, developers, and enterprises? Over the coming
+  35.79 weeks, we will explore the topic through a series of short
+  39.63 thought leadership videos, sharing our perspectives on the
+  43.15 strategic role of SAP Integration Suite as part of
+  47.15 business AI platform. Stay tuned, enjoy, and please share your
+  51.67 thoughts and experiences along the way.

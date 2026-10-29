@@ -1,0 +1,211 @@
+{
+ "home": {
+  "url": "https://instanodes.io/",
+  "title": "Instanodes | Web3 Infrastructure Platform For Protocols",
+  "bg": "rgb(255, 255, 255)",
+  "fonts": [
+   "Inter",
+   "\"JetBrains Mono\"",
+   "Newsreader",
+   "monospace"
+  ],
+  "colors": [
+   [
+    "rgb(13, 13, 16)",
+    1313
+   ],
+   [
+    "rgb(58, 58, 64)",
+    223
+   ],
+   [
+    "rgb(118, 118, 126)",
+    122
+   ],
+   [
+    "rgb(0, 0, 0)",
+    79
+   ],
+   [
+    "rgba(13, 13, 16, 0.1)",
+    78
+   ],
+   [
+    "rgb(140, 46, 255)",
+    73
+   ],
+   [
+    "rgb(255, 255, 255)",
+    58
+   ],
+   [
+    "rgb(244, 243, 238)",
+    28
+   ],
+   [
+    "rgb(15, 122, 74)",
+    12
+   ],
+   [
+    "oklab(0.160478 0.00170413 -0.00604558 / 0.03)",
+    8
+   ],
+   [
+    "oklab(0.160478 0.00170413 -0.00604558 / 0.3)",
+    8
+   ],
+   [
+    "oklab(0.160478 0.00170413 -0.00604558 / 0.22)",
+    8
+   ],
+   [
+    "oklab(0.160478 0.00170413 -0.00604558 / 0.15)",
+    6
+   ],
+   [
+    "oklab(0.160478 0.00170413 -0.00604558 / 0.07)",
+    6
+   ]
+  ],
+  "text": "Skip to main content\nNOW LIVE\nOne-Click Autheo validator deployment. Stake THEO in minutes.\nDeploy now\nServices\nChains\nUse Cases\nResources\nCloud Hosting\nPricing\nBook a Demo\nOpen App\nNot sure if you need shared, dedicated, or your own validator? Tell me what you're building.\nSTATUS PAGE →\nInfrastructure that never sleeps, so your team can.\nDeploy Your Node in Under 5 Minutes\nTalk to an engineer\n\nManaged RPC endpoints on 50+ blockchains, plus dedicated nodes and validators, with multi-region failover. SOC 2 Type II certified.\n\nNODE AS A SERVICE · VALIDATOR NODES · RPC ENDPOINTS\n\nYOUR FIRST NODE\n<5 minutes\n<5 minutes\nYOUR ROLLUP CHAIN\n60 minutes\n60 minutes\nCHAINS TO RUN NODES\n28+\n28+\nROLLUP FRAMEWORKS\n4\n4\nRPC endpoints on 50+ networks\n\nA sample of the networks we serve, from Ethereum and Solana to Cosmos and TON. Pick one for its endpoints and node options.\n\nETHEREUM\nBITCOIN\nSOLANA\nBNB SMART CHAIN\nPOLYGON\nBASE\nAVALANCHE\nPOLKADOT\nTON\nTRON\nCOSMOS\nFANTOM\nCELO\nMANTLE\nTEZOS\nXRP LEDGER\nDOGECOIN\nCARDANO\nSee all 50+ networks\n\nTRUSTED BY LEADING PROTOCOLS AND INSTITUTIONS\n\nSkoda\nRunning blockchain infra is a full-time tax on your team.\nWeeks of DevOps work before your first production RPC call\nHardware sized for peak load, then idle the rest of the month\nOne config error → full chain outage, no rollback\nEvery chain you add brings its own vendor and on-call rotation\nBoring infra, on tap.\nOne API, every chain you ship to\nUsage-based pricing, no hardware capex\nAuto-failover in <500ms, zero-"
+ },
+ "oneclick": {
+  "url": "https://app.instanodes.io/",
+  "title": "Instanodes",
+  "bg": "rgba(0, 0, 0, 0)",
+  "fonts": [
+   "Montserrat",
+   "Inter",
+   "\"JetBrains Mono\"",
+   "\"Google Sans\""
+  ],
+  "colors": [
+   [
+    "rgb(0, 0, 0)",
+    63
+   ],
+   [
+    "rgb(60, 64, 67)",
+    13
+   ],
+   [
+    "rgb(13, 13, 16)",
+    11
+   ],
+   [
+    "rgb(255, 255, 255)",
+    8
+   ],
+   [
+    "rgb(107, 107, 104)",
+    4
+   ],
+   [
+    "rgb(140, 46, 255)",
+    3
+   ],
+   [
+    "rgb(222, 222, 219)",
+    2
+   ],
+   [
+    "rgb(154, 154, 150)",
+    2
+   ],
+   [
+    "rgb(26, 25, 31)",
+    1
+   ],
+   [
+    "oklab(0.999994 0.0000455677 0.0000200868 / 0.6)",
+    1
+   ],
+   [
+    "rgb(61, 220, 132)",
+    1
+   ],
+   [
+    "oklab(0.999994 0.0000455678 0.0000200868 / 0.55)",
+    1
+   ],
+   [
+    "rgb(217, 189, 249)",
+    1
+   ],
+   [
+    "rgb(250, 250, 247)",
+    1
+   ]
+  ],
+  "text": "Infrastructure for\nteams that ship on‑chain.\nRPC endpoints, dedicated full nodes, one-click validators, and rollups deployed and monitored from one console.\nGlobal uptime\n99.95%\nStatus page ↗\nLog in\n\nAccess your endpoints, nodes, and billing.\n\nEmail\nPassword\nForgot password?\nShow\nLog in\n\nDon't have an account? Create one\n\nOR CONTINUE WITH\nGoogle\nSign in with Google\n\nNeed help signing in? Contact support"
+ },
+ "validator": {
+  "url": "https://instanodes.io/solutions/validator-nodes",
+  "title": "Validator Nodes | Non-Custodial Staking Infrastructure | Instanodes",
+  "bg": "rgb(255, 255, 255)",
+  "fonts": [
+   "Inter",
+   "\"JetBrains Mono\"",
+   "Newsreader"
+  ],
+  "colors": [
+   [
+    "rgb(13, 13, 16)",
+    501
+   ],
+   [
+    "rgb(58, 58, 64)",
+    210
+   ],
+   [
+    "rgb(118, 118, 126)",
+    135
+   ],
+   [
+    "rgb(0, 0, 0)",
+    78
+   ],
+   [
+    "rgb(255, 255, 255)",
+    29
+   ],
+   [
+    "rgb(140, 46, 255)",
+    29
+   ],
+   [
+    "rgb(244, 243, 238)",
+    15
+   ],
+   [
+    "rgba(13, 13, 16, 0.1)",
+    5
+   ],
+   [
+    "rgb(0, 217, 90)",
+    3
+   ],
+   [
+    "rgb(0, 152, 229)",
+    3
+   ],
+   [
+    "oklab(0.563363 0.122005 -0.246647 / 0.08)",
+    2
+   ],
+   [
+    "oklab(0.999994 0.0000455678 0.0000200868 / 0.12)",
+    1
+   ],
+   [
+    "rgba(13, 13, 16, 0.06)",
+    1
+   ],
+   [
+    "oklab(0.999994 0.0000455678 0.0000200868 / 0.4)",
+    1
+   ]
+  ],
+  "text": "Skip to main content\nNOW LIVE\nOne-Click Autheo validator deployment. Stake THEO in minutes.\nDeploy now\nServices\nChains\nUse Cases\nResources\nCloud Hosting\nPricing\nBook a Demo\nOpen App\nHOME\n/\nSOLUTIONS\n/\nVALIDATOR NODES\nValidator Nodes\n\nStake, validate, and earn with slashing protection at the signer\n\nRun validator nodes and staking nodes under a 99.95% uptime SLA. Slashing protection runs at the signer: an EIP-3076 database, doppelgänger detection, and a lease-gated failover lock.\n\nDeploy a validator\nSee key custody model\n\nWHAT YOU GET\n\nValidator operations, run against your signer.\nSigning\nYour HSM or remote signer\nSlashing\nEIP-3076 DB + doppelgänger detection\nFailover\nLease-gated, so no double-sign\nContract\nNon-custodial terms in writing\nPOS NETWORKS\n9+\n9+\nUPTIME SLA\n99.95%\n99.95%\nSLASHING-PROTECTION DB\nEIP-3076\nPer validator, exportable\nDVT SUPPORT\nObol · SSV\nOn Ethereum validators\nRELAY SET\nMEV-Boost\nRelays you select, or vanilla blocks\nPERFORMANCE REPORTS\nMonthly\nPlus quarterly reviews for institutions\nYour keys never leave you. Instanodes never holds them.\n\nStrictly non-custodial across every key in the validator stack: signing, withdrawal, fee-recipient, and any associated wallet keys. Our beacon node sends signing requests to your remote signer (Web3Signer, Dirk) or your HSM, and the policy you set there decides what gets signed.\n\nYOUR SIDE\n\nYou hold every key\n\nValidator (BLS) signing key\n\nLives in your HSM or remote signer\n\nWithdrawal key\n\nAuthorises principal + reward"
+ }
+}

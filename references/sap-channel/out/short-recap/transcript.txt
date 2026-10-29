@@ -1,0 +1,29 @@
+   0.00 Starting this month, we are rolling out Toolwork to all of our customers, for SAP and you.
+   8.70 This is a big moment.
+  10.70 A new UI for AI with Toolwork.
+  14.40 The more than 400 million SAP users can talk in their own language to SAP.
+  19.70 And Toolwork gets the job done.
+  23.30 Toolwork once on your desktop, on your phone, and inside the tools you're already using today.
+  29.50 We reimagined our applications portfolio into five autonomous domains.
+  34.80 Finance, Span, Human Capital Management, Supply Chain, and Customer Experience, as well as Industry AI.
+  42.70 The Business AI platform consists of three pillars, starting with Bill.
+  47.40 Here, Tool Studio gives you a seamless handover, from no-code to pro-code.
+  53.30 We also provide access to over 70 models, second, Context.
+  58.50 Our Knowledge Class and Business Data Cloud give our agents the deep business context, and third, Govern.
+  65.10 Every agent you build on the Business AI platform is one and governed by SAP.
+  71.70 Since Sapphire, we have made more than 20 assistants and over 200 agents generally available,
+  78.20 aiming for more than 400 agents by the end of this year.
+  82.10 I'm excited to announce SAP Pay.
+  84.60 When an invoice is approved, SAP Pay agents execute the payment,
+  88.40 reconciled automatically inside the ERP,
+  91.10 supporting fiat digital currencies, as well as cross-border payments.
+  95.50 SAP HANA Cloud and Dremio give governed access to distributed data,
+ 101.40 and relative HANA nicest master data into trusted profiles of customers, products, and suppliers.
+ 109.70 And every industry has its own flavor of every functional domain we've talked about here today.
+ 115.30 Generic AI can execute tasks,
+ 117.90 but Industry AI understands why those tasks exist and what they connect to.
+ 123.10 That's why we're working together to build SAP's Billing Assistant
+ 127.50 that will guide our teams through that process.
+ 130.70 What we have seen today makes one thing very clear.
+ 133.70 Tool is redefining how business is one.
+ 137.20 It's ready for you today.

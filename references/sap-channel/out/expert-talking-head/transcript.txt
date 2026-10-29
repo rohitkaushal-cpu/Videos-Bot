@@ -1,0 +1,26 @@
+   0.00 All of your business contacts in one place, like, is that really possible?
+   4.40 Yes. With Juulwork, it is possible. Let's take a closer look.
+   9.32 Juulwork is like this new entrance to your work.
+  14.85 Instead of carrying around this heavy keychain with dozens of different keys,
+  19.57 in other words, your applications, you now have this one key called your intent,
+  23.89 which gives you just a quicker and easier access to all of your information and your work in general.
+  31.62 Conversations is where you ask, spaces is where you work and develop is where you build.
+  36.50 So this means in conversations you can ask anything using natural language
+  40.74 and it gives you a rich answer with actionable content.
+  43.78 Spaces are those dynamically created workspaces that bring in the right tools,
+  50.10 the right information and the right context to finish or to achieve a specific task.
+  56.10 And for develop, we move away from this consumer end user and focus now on the builder.
+  66.78 So within develop, Juul Studio gives business users an intent-based building environment.
+  72.30 Start with what you want to achieve and turn that intent into an agent or workflow
+  76.86 built specifically for your business. So Juulwork is available everywhere.
+  85.57 So you can use it in the web for more complex workflows,
+  89.33 but you can also continue with your tasks on the go
+  92.13 with the iOS native or Android native mobile application.
+  96.69 And then we also have Juulwork Desktop,
+  99.09 bringing that intelligence directly to your computer.
+ 101.97 It works with your operating system and the tasks and files you're already working on.
+ 106.93 The business value is not just about productivity.
+ 110.29 It's better outcomes, better focus, and in general, a much smoother working day.
+ 116.37 So ultimately, Juulwork is about reimagining how you get things done
+ 121.09 so you can work with less friction, more intelligence,
+ 123.73 and we'll have more time for problem solving.

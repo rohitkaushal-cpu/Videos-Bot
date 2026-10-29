@@ -1,0 +1,28 @@
+   0.94 Wipro is an AI-powered technology services and consulting company that focuses on building
+   7.82 innovative solutions for our clients' complex digital transformation journeys.
+  13.62 There are 240,000 associates at Wipro who work across 65 countries.
+  20.66 Our people are our product, improving the work life of Wiproites through standardized
+  26.50 yet personalized, consistent experience so that our associates can focus on higher order
+  33.34 work is the single biggest challenge.
+  37.54 At Wipro, human capital is our biggest asset.
+  40.86 We were running HR across multiple fragmented systems.
+  47.66 We decided it was time to use the best of domain, best of processes offered by a platform that
+  56.38 actually makes life easier.
+  59.66 SAP SuccessFactors brought us an integrated solution which was end-to-end across all HR
+  67.54 lifecycle processes from hire to retire.
+  70.70 We needed a partner that could deliver to country-specific compliance and regulatory requirements.
+  78.74 We went 100% standard on SuccessFactors, monetizing years of experience and domain that
+  85.50 SAP brought to Wipro.
+  87.70 In a journey which spanned 13 months, which originally was sized for more than three
+  93.70 years.
+  94.70 We have unified HR across core processes from recruiting and onboarding to performance succession
+ 102.46 and onboarding and the time to hire has reduced by 37%.
+ 108.34 We had 32 offline databases and today SuccessFactors is a single source of truth.
+ 114.66 Today they save more than 60% of their time accessing these documents.
+ 120.46 Today a new hire has goals right from day one versus the erstwhile system where only 21%
+ 127.86 of the employees would have access to their goals on day one.
+ 132.18 SAP SuccessFactors has continued to innovate.
+ 136.38 The embedded AI in SAP now helps us deliver hiring and talent management with great efficiency.
+ 144.38 Using data, application and AI in a connected suite will help us unlock the potential of
+ 152.54 Wiproites by enabling superior decision-making in the flow of work.
+ 158.74 SAP SuccessFactors enables Wipro to unlock the potential of Wiproites.

@@ -1,0 +1,37 @@
+   3.31 AI is getting better at understanding what's happening across a business.
+   7.31 But understanding is only part of the story.
+  11.31 The real value starts when AI can help move work forward.
+  16.31 From identifying issues and gathering the right information,
+  20.31 to helping determine what should happen next.
+  23.31 That's why organizations are paying attention to agentic AI to turn insights into action.
+  29.31 The goal isn't to hand control over to machines.
+  33.82 It's to help people respond faster when something important happens.
+  37.82 Agentic AI can monitor events, analyze information,
+  41.82 recommend actions, and help coordinate business processes.
+  46.82 Consider a critical process that requires a fast response.
+  50.82 Normally, someone has to gather the facts,
+  53.82 determine the next step,
+  55.82 and coordinate the response.
+  58.82 An AI agent can do that in seconds, pulling together context,
+  62.82 recommending response options, and helping move work across systems and teams.
+  67.82 That's a powerful advantage.
+  69.82 But can you trust the AI agent?
+  74.06 The more responsibility we give agents, the more important governance becomes.
+  80.06 Governance helps ensure agents access the right information,
+  84.06 follows business rules, and stays within defined boundaries.
+  89.06 Take finance.
+  90.06 An AI agent identifies a potential cash flow risk,
+  93.06 gathers information from multiple systems,
+  96.06 runs analysis, and routes recommendations to the right people.
+ 101.06 The work moves faster, but the need for oversight doesn't disappear.
+ 105.06 That is where SAP Integration Suite comes in.
+ 109.06 It helps orchestrate how agents, applications, events, and business processes work together.
+ 116.06 With governance, orchestration, and monitoring built into the process,
+ 121.06 organizations can scale agentic AI with confidence,
+ 125.06 moving faster without losing visibility or control.
+ 129.06 The future of agentic AI isn't about replacing people.
+ 132.06 It's about helping people keep up with the pace of the business.
+ 136.06 The decisions still matter.
+ 138.06 The accountability still matters.
+ 140.06 The people still matter.
+ 142.06 What's changing is how quickly information becomes action.

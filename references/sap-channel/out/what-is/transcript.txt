@@ -1,0 +1,49 @@
+   5.78 Emissions are no longer just an environmental metric,
+   9.50 they're a factor in cost, risk and performance.
+  13.38 Every transaction your organisation makes has a carbon footprint,
+  17.62 and that footprint has a financial impact.
+  20.34 The question is whether you can see it.
+  23.10 Carbon accounting is how you make that impact visible.
+  26.26 It's the structured process of measuring, tracking and reporting
+  30.30 the greenhouse gas emissions tied to your business activities.
+  34.10 Instead of sitting separately from financial data,
+  37.22 carbon becomes part of it, adding a new dimension
+  40.26 to how performance is measured.
+  42.58 Using globally recognised standards like the greenhouse gas protocol,
+  46.62 emissions are categorised into three areas.
+  49.50 Scope one for your direct operations,
+  52.18 scope two for the energy you purchase,
+  54.86 and scope three for your entire value chain.
+  58.34 If you run a global business, manage a complex supply chain
+  61.58 or rely on international capital,
+  63.74 carbon accounting is already part of how your business is evaluated.
+  68.02 Regulations like Europe's Corporate Sustainability Reporting Directive
+  72.18 and new requirements such as the EU's Carbon Border Adjustment Mechanism
+  76.98 are turning carbon into a legal mandate with clear financial implications.
+  82.02 At the same time, institutional investors and customers
+  85.18 are using emissions data to assess risk, resilience and long-term value.
+  90.50 The challenge is that many companies are still guessing.
+  94.26 Relying on manual retroactive data collection,
+  97.22 siloed spreadsheets or generic industry averages
+ 100.66 leaves your business exposed.
+ 102.94 Industry estimates don't reflect your actual operations
+ 106.10 and they won't stand up to audit.
+ 108.22 When emissions data is disconnected from core business processes,
+ 112.18 you can't identify inefficiencies,
+ 114.42 you increase regulatory risk
+ 116.62 and you lose the confidence of investors and customers.
+ 120.38 To achieve that level of precision,
+ 122.14 sustainability data needs to live where your business actually runs,
+ 126.22 fully integrated with financial and operational workflows.
+ 130.18 SAP Sustainability Solutions build this foundation
+ 133.42 by embedding carbon directly into core ERP processes.
+ 137.94 By connecting to real-time transactional data,
+ 140.82 they enable you to calculate and analyze product carbon footprints at scale.
+ 145.78 You can also create an audit-ready view of your carbon data
+ 149.26 all managed with the same structure, controls and discipline as financial data.
+ 154.30 The rules of global business are changing,
+ 156.62 driven by regulation, capital markets and the rising cost of carbon.
+ 161.46 But that doesn't mean your operations have to slow down.
+ 164.90 Treat carbon with the same rigor as cash,
+ 167.30 understand its true cost and build a more resilient enterprise.
+ 171.74 Visit sap.com slash sustainability to learn more.

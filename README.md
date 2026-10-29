@@ -1,14 +1,29 @@
 # Videos Bot
 
-Rohit's video workspace (renamed from Abstraxn-YouTube). It holds the Abstraxn YouTube films and the Antier/Tokel camera films.
+Rohit's video workspace (renamed from Abstraxn-YouTube) for three products: **Abstraxn**, **Tokel** and **Antier**. Start at [products/README.md](products/README.md), which has one file per product with its look, voice, sources and watch-outs.
 
-| Video | Folder |
+| Product | Video | Folder |
+|---|---|---|
+| Abstraxn | 01 "The Email" | `videos/01-the-email/` |
+| Abstraxn | 02 "Meet your agent" | `videos/02-meet-your-agent/` |
+| Abstraxn | 03 Cowork | `videos/03-cowork-v8/` |
+| Abstraxn | 04 "One workflow, every layer" | `videos/04-overview/` |
+| Abstraxn | EP1 "Agentic Commerce, Explained" (reference, analysed) | `references/ep1/` |
+| Tokel (co-brand Antier) | "What happens when it doesn't" (Prashant Hooda) | `videos/tokel-prashant-when-it-fails/` |
+| InstaNodes (co-brand Antier) | One-Click validator nodes (Shivam Pandya) | `videos/instanodes-01-shivam-validator-nodes/` |
+| Antier | none yet | |
+
+New folders are named `videos/<product>-<nn>-<slug>`.
+
+## QA
+
+| Tool | Use |
 |---|---|
-| Abstraxn 01 "The Email" | `videos/01-the-email/` |
-| Abstraxn 02 "Meet your agent" | `videos/02-meet-your-agent/` |
-| Abstraxn 03 Cowork | `videos/03-cowork-v8/` |
-| Abstraxn 04 "One workflow, every layer" | `videos/04-overview/` |
-| Tokel: "What happens when it doesn't" (Prashant Hooda) | `videos/tokel-prashant-when-it-fails/` |
+| `.claude/agents/video-unit-tester.md` | Tests any render piece by piece, fixes, re-renders and delivers the final file |
+| `.claude/agents/video-qa.md` | Report-only review for the Abstraxn HTML films |
+| `scripts/video_unit_tests.py` | Format, frames, black/frozen, loudness, dead air, speech vs script, subtitles |
+| `.claude/skills/ffmpeg-skill/` | Platform delivery checks (`check.py --platform youtube --content`), contact sheets (kajisho5/ffmpeg-skill, MIT) |
+| `.claude/skills/video-critic-gauntlet/` | Fresh-critic loop and quality bar (echris6/motion-video-kit, MIT) |
 
 ## Abstraxn
 

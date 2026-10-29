@@ -1,0 +1,11 @@
+I am Shivam Pandya, product manager at InstaNodes. Staking looks simple from the outside. Running a validator is not. It must stay online. It must stay up to date. And most crucially, it must never sign the same block twice, or the network takes part of your stake.
+Companies usually have two options. Build a dedicated DevOps team, or hand control to a custodian. We came up with a third.
+InstaNodes runs the validator, and you keep control of your keys.
+This is the One-Click Nodes dashboard, where each user gets their own dedicated validator node endpoint to start their validator journey.
+You can pick the network and the time period of the subscription. Then proceed to checkout.
+After that, InstaNodes provisions the node and provides a dedicated URL in under 10 minutes.
+You create the keys on your side and stake on the selected network. So InstaNodes can only run the validator and monitor your node.
+We keep trade-offs real and transparent. You are responsible for keeping your keys safe. Each network also sets its own minimum stake and its own waiting period. We show these data and metrics at the time of selecting the node.
+Next, InstaNodes is building agentic commerce for AI agents using our AgenticRPC.
+As AI agents do the real work, they will need to pay each other for it. AgenticRPC lets them make those payments in crypto, using a payment standard called x402.
+You can learn more about it on the InstaNodes official website.

@@ -1,0 +1,407 @@
+{
+ "INTRO": 3.3,
+ "INTRO_V": 4.0,
+ "END": 108.43,
+ "OUTRO_LEN": 6.65,
+ "CUT_END": 98.433,
+ "cards": [
+  {
+   "num": "01",
+   "in": 18.43,
+   "out": 22.54,
+   "words": [
+    [
+     "Companies",
+     19.13
+    ],
+    [
+     "usually",
+     19.77
+    ],
+    [
+     "have",
+     20.33
+    ],
+    [
+     "two",
+     20.61
+    ],
+    [
+     "options.",
+     20.89
+    ]
+   ]
+  },
+  {
+   "num": "02",
+   "in": 64.15,
+   "out": 68.62,
+   "words": [
+    [
+     "We",
+     64.85
+    ],
+    [
+     "keep",
+     65.15
+    ],
+    [
+     "the",
+     65.43
+    ],
+    [
+     "trade-offs",
+     65.67
+    ],
+    [
+     "real",
+     66.07
+    ],
+    [
+     "and",
+     66.53
+    ],
+    [
+     "transparent.",
+     66.97
+    ]
+   ]
+  },
+  {
+   "num": "03",
+   "in": 79.29,
+   "out": 86.96,
+   "words": [
+    [
+     "Next,",
+     79.99
+    ],
+    [
+     "InstaNodes",
+     80.95
+    ],
+    [
+     "is",
+     81.77
+    ],
+    [
+     "building",
+     82.09
+    ],
+    [
+     "agentic",
+     82.39
+    ],
+    [
+     "commerce",
+     82.84
+    ],
+    [
+     "for",
+     83.29
+    ],
+    [
+     "AI",
+     83.63
+    ],
+    [
+     "agents",
+     83.91
+    ],
+    [
+     "using",
+     84.67
+    ],
+    [
+     "our",
+     85.09
+    ],
+    [
+     "AgenticRPC.",
+     85.31
+    ]
+   ]
+  }
+ ],
+ "pills": [],
+ "ui": [
+  {
+   "id": "oneclick",
+   "in": 30.95,
+   "out": 48.63,
+   "cues": {
+    "pick": 42.37,
+    "period": 44.33,
+    "checkout": 47.99
+   }
+  },
+  {
+   "id": "provision",
+   "in": 47.73,
+   "out": 54.73,
+   "cues": {
+    "provisions": 49.99,
+    "url": 52.07
+   }
+  },
+  {
+   "id": "boundary",
+   "in": 53.83,
+   "out": 65.05,
+   "cues": {
+    "keys": 55.17,
+    "sign": 56.01,
+    "stake": 57.51,
+    "run": 61.59,
+    "monitor": 63.09
+   }
+  },
+  {
+   "id": "rules",
+   "in": 67.01,
+   "out": 80.19,
+   "cues": {
+    "safe": 69.71,
+    "min": 72.43,
+    "wait": 73.93
+   }
+  },
+  {
+   "id": "x402",
+   "in": 85.63,
+   "out": 98.73,
+   "cues": {
+    "agents": 88.07,
+    "pay": 89.49,
+    "crypto": 94.35,
+    "x402": 97.17
+   }
+  }
+ ],
+ "statements": [
+  {
+   "lines": [
+    "Staking looks simple.",
+    "Running a validator",
+    "is not."
+   ],
+   "hi": "is not.",
+   "in": 6.53,
+   "out": 10.234,
+   "hard": true
+  },
+  {
+   "lines": [
+    "Build a DevOps team,",
+    "or hand control",
+    "to a custodian."
+   ],
+   "hi": "to a custodian.",
+   "in": 22.59,
+   "out": 25.834,
+   "hard": true,
+   "side": "r"
+  },
+  {
+   "lines": [
+    "We came up",
+    "with a third."
+   ],
+   "hi": "with a third.",
+   "in": 25.87,
+   "out": 27.667,
+   "hard": true
+  },
+  {
+   "lines": [
+    "InstaNodes runs the validator.",
+    "You keep your keys."
+   ],
+   "hi": "You keep your keys.",
+   "in": 27.67,
+   "out": 31.734,
+   "hard": true
+  }
+ ],
+ "close": {
+  "items": [
+   [
+    "Stay online.",
+    10.85
+   ],
+   [
+    "Stay up to date.",
+    12.49
+   ],
+   [
+    "Never sign the same block twice.",
+    14.91
+   ]
+  ],
+  "hi": "Never sign the same block twice.",
+  "out": 19.19
+ },
+ "lower": {
+  "in": 4.15,
+  "out": 6.33,
+  "name": "Shivam Pandya",
+  "role": "Product Manager, InstaNodes"
+ },
+ "captions": [
+  [
+   3.45,
+   5.02,
+   "I'm Shivam Pandya, product"
+  ],
+  [
+   5.07,
+   6.58,
+   "manager at InstaNodes."
+  ],
+  [
+   13.25,
+   14.86,
+   "And most crucially, it must"
+  ],
+  [
+   16.87,
+   19.08,
+   "or the network takes part of your stake."
+  ],
+  [
+   31.85,
+   35.13,
+   "This is the One-Click Nodes dashboard,"
+  ],
+  [
+   35.39,
+   37.26,
+   "where each user gets their own"
+  ],
+  [
+   37.31,
+   39.76,
+   "dedicated validator node endpoint"
+  ],
+  [
+   39.81,
+   41.86,
+   "to start their validator journey."
+  ],
+  [
+   41.91,
+   44.28,
+   "You can pick the network and the"
+  ],
+  [
+   44.33,
+   46.29,
+   "time period of the subscription."
+  ],
+  [
+   46.43,
+   48.58,
+   "Then proceed to checkout."
+  ],
+  [
+   48.63,
+   50.44,
+   "After that, InstaNodes provisions"
+  ],
+  [
+   50.49,
+   52.02,
+   "the node and provides a"
+  ],
+  [
+   52.07,
+   54.68,
+   "dedicated URL under 10 minutes."
+  ],
+  [
+   54.73,
+   57.14,
+   "You create the keys on your side"
+  ],
+  [
+   57.19,
+   60.0,
+   "and stake on the selected network."
+  ],
+  [
+   60.05,
+   62.0,
+   "So InstaNodes can only run the"
+  ],
+  [
+   62.05,
+   64.8,
+   "validator and monitor your node."
+  ],
+  [
+   67.91,
+   69.12,
+   "You are responsible for"
+  ],
+  [
+   69.17,
+   70.54,
+   "keeping your keys safe."
+  ],
+  [
+   70.59,
+   72.68,
+   "Each network sets its own minimum"
+  ],
+  [
+   72.73,
+   75.0,
+   "stake and its own waiting period."
+  ],
+  [
+   75.05,
+   77.72,
+   "We show these data and metrics at"
+  ],
+  [
+   77.77,
+   79.94,
+   "the time of selecting the node."
+  ],
+  [
+   86.53,
+   88.82,
+   "As AI agents do the real work,"
+  ],
+  [
+   88.87,
+   91.14,
+   "they will need to pay each other for it."
+  ],
+  [
+   91.19,
+   93.44,
+   "AgenticRPC lets them make those"
+  ],
+  [
+   93.49,
+   95.84,
+   "payments in crypto, using a"
+  ],
+  [
+   95.89,
+   98.24,
+   "payment standard called x402."
+  ],
+  [
+   98.29,
+   100.04,
+   "You can learn more about it on"
+  ],
+  [
+   100.09,
+   102.13,
+   "InstaNodes official website."
+  ]
+ ]
+}

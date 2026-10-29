@@ -1,0 +1,200 @@
+d2K9eSO1i9I|185|12|AI in Space: How HPE and SAP Bring Predictive AI to the ISS | SAP TechEd 2026
+1wSQcfdVjt4|507|12|Governing AI Agents with SAP Business AI Platform | SAP TechEd 2026
+Ti3h5_-I3OM|303|7|Physical AI by SAP: Robots in Action | SAP TechEd 2026
+-fNZESUmm8U|406|8|Build and Customize AI Agents with Joule Studio | SAP TechEd 2026
+Hde0NdJAWoU|217|8|Connect AI Agents with SAP Enterprise AI Gateway | SAP TechEd 2026
+H-4ls5WUqdI|385|8|Build AI-Ready Data with SAP Business Data Cloud | SAP TechEd 2026
+uvLX0VUdoDc|285|20|Build AI Agents with Joule Studio | SAP TechEd 2026
+nnpOI9JML5A|195|16|How Novartis Is Building AI Agents with SAP | SAP TechEd 2026
+te6H0_ADwto|139|13|Physical AI and Robotics with Intel | SAP TechEd 2026
+fO65xy9exGE|853|40|SAP Business Data Cloud: Connecting Data for AI | SAP TechEd 2026
+HSlHZqd5aXM|668|17|Joule Work in Action: AI-Powered Workflows | SAP TechEd 2026
+8is-DZuPE5c|368|12|Accelerate AI Adoption and ERP Modernization | SAP TechEd 2026
+d0ApjilwTBM|1082|139|Enterprise AI, Joule and AI Agents in 18 Minutes | SAP TechEd 2026
+5wVT1h19iL4|89|136|What’s New in AI, Joule and the Autonomous Enterprise | SAP TechEd 2026
+PvSU8FyNcwA|5410|8600|Keynote: Built for the Ones Who Build | SAP TechEd 2026
+qVIhNxva38w|95|879|India’s $5 Trillion Rise is Changing Everything
+f91BJEK2o5Q|243|1300|Managing Risk in Chemical Manufacturing with SAP Business AI and Joule
+qx_qzh1sRv8|377|2200|SAP Datasphere & Business Data Cloud: October 2026 Updates
+L3xLnfsTfxg|115|776|Are You Ready to Build What's Next? | SAP TechEd
+QzgiM5OmLpQ|72|662|We Build SAP: Meet the People Behind the Technology
+9M7fu91wyZ8|160|1900|Agentic AI Explained: How to Turn Insights into Action
+fUzYoj1WdRM|41|465|How SAP Store Helps Partners Accelerate Sales and Drive Growth
+hCPkDXhRXI0|90|942|SAP Business Data Cloud: Trusted Data for Enterprise AI
+u1qDruD59Rw|1613|775|Is AI Making Leadership More Human? | AI Voices, Episode 6
+LMf2dPTk7oo|168|889|What Is Interoperability in Sustainability Reporting?
+A3rORlPn7mg|159|1100|What Is ESG Investing?
+NLVXi69K9zw|3781|1700|What’s New in SAP HANA Cloud | Deep Dive with Product Experts | Q3 2026
+a0QsFk0WeTo|161|1200|What Is the Global Reporting Initiative (GRI)?
+R7q5_fBGpHM|183|3200|What Is Carbon Accounting?
+Z6neIYaPIA8|161|1000|What Is Sustainable Finance and Why Does It Matter?
+QL2QYyJOt2E|211|739|What Are IFRS Sustainability Disclosure Standards?
+q7J-w0gqnBY|280|1700|Autonomous Supply Chain in Action | Demo
+W4qJY1JmI_s|66|1700|SAP Integration Suite: The Infrastructure for Agentic AI | From APIs to AI
+yhYvrRwNNY4|167|3400|How Wipro Transforms HR for 240,000 Employees with SAP SuccessFactors
+PA_6xTWEYoU|190|1100|The Integration Foundation Powering SAP Business AI Platform | From APIs to AI
+YGut5vlmXZY|1629|1100|Can Trust in AI Be Regained? | AI Voices, Episode 5
+dT8Wi4bZZug|131|3200|What is Joule Work? | Explained by an SAP Expert
+xoDjw68nRhQ|81|1300|SAP Certification: 30 Years of Validating Skills for What’s Next
+EFelOaZuczQ|239|1500|Finance in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+AwIArh9ztko|481|4100|Joule Work: AI That Knows Your Business | SAP Connect 2026
+pLVdkszA-Fk|382|1000|Responsible AI: Governance That Scales | SAP Connect 2026
+6rtdMi-rv7g|478|2700|SAP Business AI Platform: Build and Govern AI Agents | SAP Connect 2026
+E62aYO_4mBk|257|1000|Autonomous Supply Chain: From Demand to Delivery with AI | SAP Connect 2026
+ctmwltr9FSM|193|580|PwC: AI Built for Industry Context | SAP Connect 2026
+2eqbw2_tRyI|226|1100|Novartis: Smarter Sourcing with SAP Business AI | SAP Connect 2026
+AfhbhkAppn0|240|1100|Nestlé: Building the Data Foundation for AI | SAP Connect 2026
+U99kRQk0Wpk|333|587|Morgan Foods: AI That Helps Supply Chains Deliver | SAP Connect 2026
+hw9GoiH8Ebc|270|1700|SAP to Acquire TechWolf | SAP Connect 2026
+5JVscCobxvE|3483|1700|Keynote: Running Autonomous CX: Drive Growth | Customer Experience Connect at SAP Connect
+BDmUANdZi0U|3612|2400|Keynote: Autonomous SCM: From Vision to Business Value | Supply Chain Connect at SAP Connect
+PhAMg7UVuE8|1057|11000|Keynote Highlights: AI, Data and the Autonomous Enterprise in 17 Minutes | SAP Connect
+gFNIUfCGBwA|3199|3900|Keynote: Autonomous Finance: From Road Map to Reality | Finance Connect at SAP Connect
+wIdpKLLsbnM|3861|1700|Keynote: Autonomous Spend Management: Real Customers, AI, and ROI | Spend Connect at SAP Connect
+XvmvgwDWOMc|3638|2000|Keynote: SAP SuccessFactors: A New Era for HR with Autonomous HCM | Success Connect at SAP Connect
+Wtzd4mFmzSs|97|7400|The Autonomous Enterprise in Action | SAP Connect 2026
+4UdwT28_F7I|4311|18000|Keynote: Connected Intelligence: Bringing the Autonomous Enterprise to Life | SAP Connect
+RC-yweXWsuk|46|1700|SAP Pay: The First Payment Solution Embedded in SAP Cloud ERP | Overview
+N2LwNTduFa8|245|4600|How Joule Agents and Joule Assistants Work | Explainer
+hVEl-itw4fQ|94|5400|Joule Work: The New UI for AI | Overview
+wA_4HHK3PqM|162|1000|How Redwood Software Drives Seller Engagement with SAP Store | SAP Partner
+YMCcey4MsXQ|97|744|How SCT Software Accelerates Sales with SAP Store Private Offers | SAP Partner
+tQcB7ctozFI|135|474|How DataXStream Accelerates Sales and Customer Engagement with SAP Store | SAP Partner
+JpirAnVM4EQ|121|611|How Vertex Helps Customers Discover Tax Solutions with SAP Store | SAP Partner
+oXf-5W-PFBM|153|735|SAP Partner Self-Service Purchasing: From Quote to Order in Minutes with SAP Store
+UGZNNmrYhOY|43|1000|Build Things That Matter: Celebrating 30 Years of SAP TechEd
+G6N2-dOP7eA|468|2000|SAP Datasphere & BDC: Top New Features | September 2026
+i2Sdtejq1Nc|1726|3600|Powering Agentic Integration with SAP Integration Suite | feat. Dhawal Joshi & Vishnuprasad Hegde
+fmYSRz1WiXU|124|1400|How Armstrong World Industries Builds an AI-Ready Data Foundation with SAP Business Data Cloud
+jKzSjZaWBVk|165|717|How Tide Scales Growth with SAP Cloud ERP and YASH Technologies
+0CecLmIfCkY|129|950|How Al Hatab Foods Scales Production with  SAP Business AI Platform
+UXz5dy7TETY|402|2000|Top New Features in SAP HANA Cloud | Q3 2026 Release Highlights
+dNb0B-9B2xY|207|1300|How SARTORIUS Moves From Cloud Ready To Real Business Value With AI
+rnGLtf86-r8|141|891|How Semos Cloud Uses SAP Business Data Cloud to Power AI-Driven HR Experiences
+hX5BM6sSjPY|54|1000|Become an SAP Partner: Grow with Business AI and Cloud ERP
+d_FE4C6a4XA|100|1500|EssilorLuxottica's Digital Transformation Journey with SAP
+NFod_GuU5UQ|144|1600|SAP Fiori Makers and Danfoss: UX That Saves Time
+KBm1EoRXA3o|1790|1600|Cable Industry Innovations with SAP Cloud ERP | Expert Talk
+VV2z6CN4JLU|201|1400|Sales in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+0k1Ells9Xpo|159|810|Service in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+C9uByG1nxVI|240|1300|SAP Master Data in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+DdpTLM7cfSI|91|2100|Team Liquid x SAP: Unlocking the Future of Performance at Race to World First
+tgYs7QUzoGQ|336|2900|Joule Work Mobile App: What’s New in Releases 3.0 and 3.1
+jU9xtsiZvpg|196|2700|Why Event-Driven Architecture Matters for AI and How SAP Integration Suite Helps | From APIs to AI
+8ujzAsaLHqs|176|4500|Build MCP Servers with SAP Integration Suite | From APIs to AI
+dhJFc2ASHZA|2804|139000|Jamie Chadwick: W Series Wins, Pressure & The Reality of Female Racing
+EmzFrqWJ8W4|188|2500|SAP Skills for Future Careers | BINUS Indonesia and SAP
+wGubER-3YG4|55|1200|From Factory Floor to Center Court | Wilson's Supply Chain with SAP
+N1dDxQEskHA|444|3000|SAP Datasphere & BDC: Top New Features | August 2026
+3vcbR0Tfd7o|100|1200|SAP Master Data Governance in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+NAvpi2Nv9q4|125|835|SAP Localization in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+HbGVv1Ojwng|220|1000|Governance, Risk, and Compliance in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+qdoMeI-iSDU|1563|1400|SAP Transformation Lab Quick Start | Expert Talk
+LIqBrXoAuhM|134|1000|How dsm-firmenich Future-Proofs Transformation with RISE with SAP
+qRw-KLY58ZI|92|733|How Align Technology Scales Subscription Services Powered by SAP Finance Solutions
+I5j22P8ipWY|895|5500|What's New in SAP Business Data Cloud: Top New Features | Q3 2026
+VVte77t5q6Y|123|1000|How Edgewell Personal Care Builds a Foundation of Joy and Agility with a Data-Driven HR strategy
+398dLXTmko0|120|1900|How McCarthy Builds a Future-Ready Workforce with SAP SuccessFactors
+x2HQ9uzkDQk|122|837|How The Ocean Cleanup Scales Its Global Mission with SAP
+BMWsJLWgDno|208|1600|Google: Design That Feels Human | SAP Design Talks
+bMdoPB0nzVU|2508|1200000|Toto Wolff on Adversity, Leadership And Abu Dhabi 2021 | Significant Figures
+zvMbVn9jvr4|145|654|How Illumina Technology Automates Logistics to Deliver Time-Critical Health Diagnostics with SAP
+eehPV9IFLuk|134|545|How Endress+Hauser Builds a Future-Ready Platform with SAP HANA Cloud
+hfB814ecs3Y|688|5200|SAP Analytics Cloud: Top 5 New Features | Q3 2026 Release Highlights
+zbO-J5zBz8A|236|829|Two-Tier ERP in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+hVGNIqr42Yk|305|707|Solution Order Management in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+oA0_PtEbbXQ|279|889|Subscription Billing in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+bKWOBEQlOig|259|824|Artificial Intelligence in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+WP9ug5uq6m4|31|3400|GROW the Business | SAP GROW AI Cloud ERP
+ubDbAtULw3A|1320|1600|Is Judgment the Ultimate AI Skill? | AI Voices, Episode 4
+tRlb3ribhFA|265|2100|Manufacturing in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+q6XYaBXcVSk|349|846|Retail, Fashion, and Vertical Business in SAP S/4HANA Cloud Public Edition 2608 Release
+mZk3ZnTzA5Q|123|855|How SAP Business AI Helps Lemvigh-Müller Automate Documents
+S58Uqz4mDRw|3634|834000|George Russell on Perfectionism, Mindset, And The Car He Didn't Fit In | Significant Figures
+QEQ_FR8MsZQ|176|1300|ContiTech's Global Manufacturing Transformation with SAP Digital Manufacturing | Customer Insights
+uTR27tOUj0A|1617|1400|SAP Cloud ERP 3SL Migration at AAF with XEPTUM | Expert Talk
+AjIeXknKhqE|414|2800|SAP Datasphere & BDC: Top New Features | July 2026
+1TBlKsUoRdg|127|873|Retail Giant Salling Group Runs on SAP
+MWvBtgJljKQ|2570|549000|Kimi Antonelli Exclusive: Inside The Mind of F1's Youngest Record Breaker | Significant Figures
+IklsGunhgCw|91|1200|Inside the NHL/NHLPA Hockey Innovation Competition Presented by SAP
+wlVT1y-2gXo|101|1200|Advanced Variant Configuration in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+Ie_vqwWSm40|175|1400|Enterprise Portfolio and Project Management in SAP S/4HANA Cloud Public Edition 2608
+JaQ7ucmjisk|111|1200|Sourcing and Procurement in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+ToMUGrdwkTc|94|921|Quality Management in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+8F_UjEgzCzk|188|1800|Asset Management in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+T4gcwxCM3yQ|78|2700|The Future of Supply Chain Planning Reimagined | Joule Agents
+2l-GAzoWxjc|163|835|Product Compliance in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+JhQpfKtnCqY|264|781|Environment, Health, and Safety in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+gypWeB5tnjo|204|1900|Professional Services in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+yofNa6E4CsY|115|746|Smarter Shipbuilding with SAP Business AI
+6ivAsZb5CMo|228|700|Why Product Development Is Now a Leadership Priority | Customer Insights with DSC Software AG
+NYZv-vtG6cI|61|6800|Autonomous Enterprise: The Beginning of Better
+l6KN3QmeiA4|322|1400|AI and Next-Gen ERP Innovations in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights
+8UGYZChDoRw|295|3100|What's New in SAP S/4HANA Cloud Public Edition 2608 | Release Highlights & AI Innovations
+W5oeaEXcwS0|1348|1700|Agent-led Transformation: Fast-Track your ERP Migration and Modernization | Rise into the Future
+ZKjSPylBv7k|168|1200|How Cyberwave uses SAP Embodied AI for SAP Logistics Management (LGM)
+bd4loDQ8bhM|270|3900|Start Learning and Teaching with SAP Learning Hub, Student Edition
+xpMMOGPar0Q|59|3200|SAP-RPT-1.5: Faster Predictions from Business Data
+l9ZyZO9qT0I|128|1300|How Churchill Downs Runs Kentucky Derby Week with SAP Cloud ERP
+QrGR38jGGZo|3644|1300|What’s New in SAP HANA Cloud | Deep Dive with Product Experts | Q2 2026
+LkXLWKjR95Q|244|1100|Fall in Love with the Problem, Not the Solution
+CoquSprC6tY|210|728|What Successful S/4HANA Projects Do Differently | Customer Insights with CIDEON
+raUQR_fhmns|404|1800|SAP Datasphere & BDC: Top New Features | June 2026
+rq5KpbaaZMY|1459|2100|Is Your Leadership Ready for the AI Shift? | AI Voices, Episode 3
+FsTR3NR1he0|413|1100|Top New Features in SAP HANA Cloud | Q2 2026 Release Highlights
+oGJiSfGovmk|43|787|Build Things That Matter. Register Now. | SAP TechEd 2026
+aj-9-mKRw0M|42|865|Connect anything. Achieve everything. Register now. | SAP Connect 2026
+c1DziTi1vFo|94|941|SAP Field Service and Asset Management: Connected, AI-Powered Execution
+nBk4NTePPB0|75|1000|How Mahindra & Mahindra Uses Agentic AI for Faster Vehicle Inspections
+fyx68fY2be0|1659|2200|Asset Management in SAP Cloud ERP | Expert Talk
+eXjlvS4n1jo|223|998|How Martur Fompak Uses Embodied AI to Automate Warehouse Operations
+jjdDWbGHets|87|5600|Accounting Accruals Agent for Scalable Precision | Joule Agents
+s9NOiENSe2M|1013|920|Developing Content for Digital Engagement with Kyle Milan, Milan Media | B2B Exchange
+hmSaA1Ld7_0|178|3000|SAP Analytics Cloud in SAP Business Data Cloud Reimagined
+EAZXliJz7kI|160|750|SAP Commerce Cloud, Cloud ERP Edition: Connected Data, AI, and Unified Commerce
+ULB5nAbxXhw|159|1200|SAP Business Network: Connect, Collaborate, and Comply
+gCBZzpbJALQ|139|1500|SAP GROW Fast for Mid-Market Cloud ERP Success with Rapid Time-to-Value
+yuOn3BzCOeo|81|1700|SAP Joule for Consultants | AI Assistant for SAP Projects | Overview
+YxvR7N1W5j0|77|1700|Generative AI Hub for Enterprise AI Development
+kIpnLAhc5Dc|180|1100|SAP Business Data Cloud: Trusted Data for Business AI
+37MtQozw-5k|112|978|Dynamic Planning in the Agentic AI Era: From Insight to Autonomous Action
+_mqYxyv13jk|73|2500|Autonomous Unified Commerce | SAP Sapphire 2026
+FRxbIQJfYnk|122|1400|Autonomous Asset Management | SAP Sapphire 2026
+b-ayb0JisDg|60|954|How Bayer Scaled AI Across Its ERP Transformation and Architecture
+QIsHCzKfsVo|86|819|How KPMG Accelerates Consulting Delivery with SAP Business AI
+IvKX1temlK0|130|708|How Capgemini Improves Customer Experience and Hiring Outcomes with SAP AI
+qYnej3Xx5Yc|171|708|How Mead Johnson Nutrition Built a Trusted Foundation for AI with SAP Business Data Cloud
+SwmmO5PQlCI|55|734|How IBM Moves AI from Prompt to Production with Joule Studio
+fpawzHVjywQ|103|633|How Accenture Drives Enterprise Modernization with SAP Business AI
+tGoBf-qZ0oA|59|543|SAP Store: Expand Your SAP Landscape Faster
+H09ci9EI7Aw|51|356|SAP Store Private Offers: Simplify Software Purchasing
+g9pGJu_atNc|113|735|SAP Store: The Digital Marketplace for SAP and Partner Solutions
+OigrIYWMymI|3864|3700|What's New in SAP Analytics Cloud | Deep Dive with Product Experts | Q2 2026
+geg3wJoGnQ4|353|2400|SAP Datasphere & BDC: Top New Features | May 2026
+Ou_Q9mM_jFo|1303|10000|Inside SAP Sapphire 2026: Joule Studio and Autonomous Enterprise | feat. André Borchert
+rxAVv6aRyhg|593|1700|Customer Success Keynote Highlights: AI, Joule, and More in 9 Minutes | SAP Sapphire Madrid 2026
+QOw0YUzCvbI|997|657|Grow Your Manufacturing Business with Chris Luecke, Manufacturing Happy Hour | B2B Exchange
+V5caPRg_rFQ|151|1600|How SAP Helps Boost Grupo UMA’s Motorcycle Production Across Central America and Colombia
+w2JcRCCvNKM|146|2000|Cirque du Soleil Soar Into the Future with SAP Business AI
+cOnmdvZk5xo|482|4700|SAP Business Data Cloud: Top New Features | SAP Sapphire 2026 Highlights
+MIMUanvjE0s|592|1200|AI Value at Scale with ZF Group | SAP Sapphire Madrid 2026
+FI9ox_QbMdI|577|1400|AI Transformation with Fonterra and SAP | SAP Sapphire Madrid 2026
+7aNcBN2W6xU|495|1400|AI-Powered Smart Glasses in Retail | SAP Sapphire Madrid 2026
+gdl1rUlaWNw|459|1200|Scaling AI with Ericsson and Joule | SAP Sapphire Madrid 2026
+GKqTzzfU-PQ|137|1100|AI Agents and Joule with Deloitte | SAP Sapphire Madrid 2026
+yu-C7M4NbNo|123|660|Sovereign AI for Regulated Industries | SAP Sapphire Madrid 2026
+FBJ_1Z8JtDw|318|949|Trusted European AI Agents with Mistral AI | SAP Sapphire Madrid 2026
+fwA9dvxk5MY|223|4400|Build AI Workflows with n8n and SAP | SAP Sapphire Madrid 2026
+GHsOjk3KeKE|396|1100|AI-Powered Retail Experiences with H&M | SAP Sapphire Madrid 2026
+i4bqqTehbhM|245|8400|Build AI Agents in Joule Studio | SAP Sapphire Madrid 2026
+5teGVVBgsJ0|103|666|Interact with AI Agents in Joule | SAP Sapphire Madrid 2026
+gW-n1WTO2-4|61|798|Joule Agents and Assistants: AI for Enterprise Workflows | Overview
+dG9aBkJCcso|4079|2000|Customer Success Keynote: Connected to Win: From Moment to Momentum | SAP Sapphire Madrid 2026
+6VSgAO8N50M|137|2300|SAP Integration Suite: Build Smarter Integrations with AI | Overview
+R7U28Wp__Ms|105|1200|SAP AI Agent Hub: Govern Enterprise AI Agents at Scale | Overview
+6NtRz1d4Qqs|359|1700|Global Keynote Highlights: Reimagined Joule, AI, & More in 6 Minutes | SAP Sapphire Madrid 2026
+DnIUOHMjowc|109|3600|Joule: Work, AI Assistants and Platform | Overview
+CocpyxAizwE|5590|11000|Global Keynote: The Beginning of Better | SAP Sapphire Madrid 2026
+r0KiK90ty34|533|19000|Joule Studio: Build AI Agents and Apps in Minutes | Demo
+AEUwG87qgFc|80|3500|Introducing the New Joule Studio: Build AI Agents, Apps, and Workflows | Overview
+O0JN92U26dA|85|1400|Autonomous Supply Chain Management: Respond Faster to Demand with AI

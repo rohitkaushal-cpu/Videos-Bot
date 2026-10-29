@@ -1,0 +1,1 @@
+format=rgb24,lutrgb=r='clip(val*0.8686+15.49,0,255)':g='clip(val*0.8829+9.79,0,255)':b='clip(val*0.8960+10.44,0,255)',format=yuv420p

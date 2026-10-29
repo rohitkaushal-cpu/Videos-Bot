@@ -1,6 +1,13 @@
 # Videos Bot: rules for sessions in this repo
 
-This repo (renamed from Abstraxn-YouTube on 2026-10-28) holds every video Rohit builds with Claude Code: the Abstraxn YouTube films and the Antier/Tokel camera films. The rules below are for Abstraxn videos. Each Antier/Tokel video keeps its own rules in its folder README (e.g. `videos/tokel-prashant-when-it-fails/README.md`).
+This repo (renamed from Abstraxn-YouTube on 2026-10-28) holds every video Rohit builds with Claude Code, for three products: **Abstraxn, Tokel and Antier**.
+
+- **First step on any video:** decide which product it is for and read `products/<product>.md` (and `products/README.md` for the shared rules). Never mix one product's palette, type or voice into another's film, except the agreed Antier | Tokel co-brand.
+- Each video also keeps its own rules in its folder README (for example `videos/tokel-prashant-when-it-fails/README.md`).
+- New video folders: `videos/<product>-<nn>-<slug>`.
+- Every render goes through the `video-unit-tester` agent before Rohit sees it.
+
+The rules below are for Abstraxn videos.
 
 
 - Read `docs/BUSINESS-MODEL.md`, `docs/BRAND.md` and `references/` before scripting or designing anything.

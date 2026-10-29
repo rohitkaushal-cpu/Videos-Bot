@@ -1,0 +1,33 @@
+   1.14 Welcome, everyone, to SAP Connect.
+   3.78 Our engineers have had a very, very busy summer.
+   7.62 At Sapphire in May, we unveiled the Autonomous Enterprise,
+  11.22 or as we like to call it, the beginning of better.
+  14.34 Now, just a couple of months later at Connect,
+  16.34 we actually show how it's going with customer stories
+  18.90 like Novartis, Nestle, and so many more
+  21.26 that actually show the proof of where the Autonomous Enterprise
+  24.94 can take businesses around the world.
+  29.29 There is true work, our new UI for AI.
+  32.05 There is the Autonomous suite, where the agents
+  34.05 run the business in an autonomous way.
+  36.05 And there is the platform, where you can build agents,
+  38.25 where you can give the agents the context,
+  39.89 and where you can govern the agents.
+  41.61 For us, trust, compliance, security is a non-negotiable.
+  45.93 Why is that part so important?
+  48.09 Because the LLMs, they are probabilistic.
+  50.05 They give you the answer, which is most likely.
+  52.53 But in business, AI needs to be accurate.
+  55.61 So it's so key that the agents get
+  57.93 the context of our 7 million data fields in our ERP,
+  61.29 our 50,000 public APIs, our many private APIs.
+  65.21 So context is absolutely key to deliver accurate business AI.
+  69.09 Really, it is about SAP knows the data in the system.
+  73.33 And I think that if you want to reduce your token spend,
+  77.45 then you get the people who know how to ask the question
+  80.17 to ask the question.
+  81.25 We run the most business-critical processes
+  83.21 and system on this planet.
+  84.97 And that's where we are uniquely positioned
+  86.65 to deliver responsible, reliable, and trustworthy AI
+  90.09 to our customers.

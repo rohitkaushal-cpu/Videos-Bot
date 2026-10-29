@@ -1,0 +1,52 @@
+# InstaNodes: One-Click validator nodes (Shivam Pandya)
+
+A 1:48 talking-head film for InstaNodes. Shivam Pandya (Product Manager, InstaNodes) explains why running a validator is hard, the two usual options (a DevOps team or a custodian), and the InstaNodes third way: InstaNodes runs the validator, the customer keeps the keys. It closes on AgenticRPC and x402. Built on the Tokel Prashant pipeline (`../tokel-prashant-when-it-fails/`), extended to cut across many camera clips.
+
+Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v1).mp4` (+ `.srt`, also in `final/`).
+Figma storyboard: file QKW0G67TZjbvpMYwvmsUDh, frame 15917:30139 (https://www.figma.com/design/QKW0G67TZjbvpMYwvmsUDh/?node-id=15917-30139).
+
+Raw footage (not in the repo): `E:\Videos\Shivam Pandya\Raw Data for Video`. Front camera iPhone 13 Pro 4K HLG (IMG_10xx), side camera iPhone 16e 1080p SDR (IMG_00xx).
+
+## Pipeline
+
+The scripts expect to run from a project folder that also holds the raw-footage caches (`work/clips/`, `work/ovl/`, `renders/`). The original project folder is `C:\Users\Rohit-ATR456\Antier-Video\shivam-instanodes`.
+
+```
+python -I -X utf8 clips.py             # speech islands + word times per front clip, side-camera offsets -> work/clips.json
+python -I -X utf8 work/match.py        # side camera colour match -> work/side_grade.txt
+python -I -X utf8 edit.py              # edl.json (multi-clip) -> renders/camera.mp4, work/plan.json, work/cut16k.wav
+python -I -X utf8 words_cut.py         # word times on the final cut (whisper medium.en) -> work/cut_words.json
+python -I -X utf8 timeline.py          # cards, UI scenes, statements, captions -> film/timeline.json
+python -I -X utf8 music/antier_bed.py  # music bed fitted to the film length
+python -I -X utf8 music/score.py       # sound design -> music/sfx.wav
+python -I -X utf8 film/build.py        # inline fonts, logos, console UI, timeline -> film/index.html
+python -I -X utf8 render.py all 6      # transparent overlay frames -> work/ovl/
+python -I -X utf8 final.py             # mix + grade + composite -> renders/final.mp4, renders/final.srt
+```
+
+## Review gate
+
+- `scripts/video_unit_tests.py` (repo root) on the final mp4: format, cadence, black/frozen, sync, loudness, speech vs script, srt rules. v1: all pass except speech 92.9%, which is small-model mishearing, not missing words.
+- `work/qa_frames.py`: must print ALL FRAMES MATCH (3,253 frames at v1).
+- `work/review.py`: contact sheets from the delivered mp4.
+
+## Files
+
+| Path | What |
+|---|---|
+| `edl.json` | 19 takes, mostly IMG_1054 (last full run) plus IMG_1051 for the options section and "keys safe"; framings M / C / M51 / C51 on the 4K front, S = side |
+| `script.txt` | The cleaned script |
+| `film/index.src.html` | Graphics engine: intro, lower third, 3 section cards, statements, "close" stack, captions, end card |
+| `film/in_ui.css`, `in_ui.js`, `in_r.js` | The five console scenes: One-Click, Provisioning, keys boundary, network rules, AgenticRPC x402 |
+| `film/assets/` | Inter, JetBrains Mono, Newsreader; InstaNodes and Antier logos |
+| `work/site/` | instanodes.io screenshots the console scenes were styled from |
+| `work/sb/` | The 17 storyboard stills used in Figma |
+
+## Open flags (v1)
+
+- Surname: "Pandya" (folder, lower third) vs "Pandiya" (script).
+- "InstaNodes" (script, film) vs "Instanodes" (site body).
+- "Under 10 minutes" (spoken) vs "under 5 minutes" (site).
+- Console scenes are built in the site's style with illustrative data; the real app is behind a login. Network rules use real min-stake and unbonding figures from the site.
+- AgenticRPC and x402 are not on the site yet.
+- The music is the Antier film bed; licence unconfirmed.
