@@ -15,7 +15,8 @@ Measured on 2026-10-28 from 11 SAP videos. The method was shot detection (scene 
    - Motif: the logo's **grid of squares plus a circle entering from outside**. It replaces SAP's wedge as the wipe, transition and end-card pattern.
 2. **Never copy a reference's layout shot for shot.** Never use SAP footage, music or names.
 3. **Facts come from Antier.** SAP scripts lean on figures ("up to 90%", "37% reduction"). Antier figures need a source, or they stay out.
-4. House rules apply: no em dashes, no small-caps kickers, no glass-card dashboards, -14 LUFS, and `video-unit-tester` before Rohit sees anything.
+4. **Antier logo = the original logo with its tagline, in original colours, every time** (`antier-full.svg`: navy #022446, cyan dot, "Trust Empowering Intelligence"). Use it on white or light fields: intro, end card, top bar, co-brand lockups. Never use a white recolour or the bare wordmark. See `products/antier.md`.
+5. House rules apply: no em dashes, no small-caps kickers, no glass-card dashboards, -14 LUFS, and `video-unit-tester` before Rohit sees anything.
 
 ## What all SAP formats share
 - **Hook in the first sentence, no logo first.** Speech starts at 0-1 s in 8 of the 9 voiced films. The opening line names a tension: "Organizations are under pressure to move faster, yet...", "Emissions are no longer just an environmental metric...". Logo stings come only at the very end, except in the R1-type "What is" films (1.5 s sting).

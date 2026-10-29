@@ -128,8 +128,16 @@ for nm, t in (("intro", INTRO * .5), ("end", (endIn + END) / 2)):
     q = (fr // 4) * 4
     vals, cnt = np.unique(q[:, 0] * 65536 + q[:, 1] * 256 + q[:, 2], return_counts=True)
     m = vals[cnt.argmax()]; mode = np.array([m // 65536, (m // 256) % 256, m % 256])
-    share = (np.abs(fr - mode).max(1) <= 8).mean()
-    res("flat_fields", share >= .70, f"{nm} at {t:.2f}s: {share * 100:.0f}% of pixels on the field colour {tuple(int(x) for x in mode[::-1])} (RGB)",
+    on1 = np.abs(fr - mode).max(1) <= 8; share = on1.mean()
+    # a two-field layout (e.g. a white card with a navy panel) is still flat: the second field must be a real block (>= 15%)
+    rest = q[~on1]; f2 = ""
+    if share < .70 and len(rest):
+        v2, c2 = np.unique(rest[:, 0] * 65536 + rest[:, 1] * 256 + rest[:, 2], return_counts=True)
+        m2 = v2[c2.argmax()]; mode2 = np.array([m2 // 65536, (m2 // 256) % 256, m2 % 256])
+        on2 = (np.abs(fr - mode2).max(1) <= 8) & ~on1
+        if on2.mean() >= .15:
+            share = float((on1 | on2).mean()); f2 = f" + {tuple(int(x) for x in mode2[::-1])}"
+    res("flat_fields", share >= .70, f"{nm} at {t:.2f}s: {share * 100:.0f}% of pixels on the field colour {tuple(int(x) for x in mode[::-1])}{f2} (RGB)",
         share=round(float(share), 3))
 
 # ---------- face detection over the film ----------

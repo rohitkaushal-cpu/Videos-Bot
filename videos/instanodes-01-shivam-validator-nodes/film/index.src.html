@@ -14,9 +14,9 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font
 .layer{position:absolute;inset:0}
 svg{display:block}
 /* top bar on full-frame shots (as in the Antier house films): both logos left, the URL right, a soft scrim for legibility */
-#scrim{left:0;right:0;top:0;height:190px;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0));opacity:0}
-#bar{left:56px;top:44px;display:flex;align-items:center;gap:22px;opacity:0}
-#bar .a svg{height:30px;width:auto}#bar .d{width:1.5px;height:30px;background:rgba(255,255,255,.55)}#bar .t svg{height:30px;width:auto}
+#scrim{left:0;top:0;width:900px;height:230px;background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.78),rgba(255,255,255,.5) 45%,rgba(255,255,255,0) 75%);opacity:0}
+#bar{left:52px;top:38px;display:flex;align-items:center;gap:22px;opacity:0}
+#bar .a svg{height:62px;width:auto}#bar .d{width:1.5px;height:44px;background:rgba(2,36,70,.35)}#bar .t svg{height:28px;width:auto}
 #burl{right:56px;top:47px;color:#fff;font-size:24px;font-weight:500;letter-spacing:.01em;opacity:0}
 /* lower third: ink bar, violet block, slides in */
 #lt{left:96px;bottom:118px;display:flex;align-items:stretch;opacity:0}
@@ -132,23 +132,30 @@ svg{display:block}
 .flow{grid-template-columns:1fr 90px 1fr}
 .ag{padding:16px;gap:12px}.ag b{font-size:20px}.ag small{font-size:14px}
 .lg2{font-size:19px}
-/* ---------- intro + end: Antier navy #022446 (Rohit: dark blue, so both logos read), white mark squares, the mark builds, the lockup, a sliced push ---------- */
+/* ---------- v5 intro + end (Rohit, v4 review): a white field with the ORIGINAL colour logos (Antier always with its
+   "Trust Empowering Intelligence" tagline). The Antier grid carries the film: a navy tile field condenses into the two
+   squares of the mark, the circle rolls in to the i, and the same tiles cut to camera and back to the end card. ---------- */
 #intro,#end{inset:0;visibility:hidden}
-.band{position:absolute;top:0;bottom:0;background:var(--ab)}
-.mk{position:absolute;left:0;top:0;width:0;height:0}
-.mk .sq{position:absolute;background:var(--an)}
-.mk .gh{position:absolute;background:var(--an)}
-.mk .qc{position:absolute;overflow:hidden}
-.mk .qc i{position:absolute;border-radius:50%;background:var(--ac)}
-.combo{position:absolute;left:50%;top:50%;display:flex;align-items:center}
-.combo .a svg{width:auto}.combo .d{width:2px;background:rgba(255,255,255,.45)}.combo .t svg{width:auto}
-#combo{gap:56px}#combo .a svg{height:120px}#combo .d{height:108px}#combo .t svg{height:92px}
-#ecombo{gap:66px}#ecombo .a svg{height:138px}#ecombo .d{height:124px}#ecombo .t svg{height:106px}
-#etag{position:absolute;left:0;right:0;top:57%;text-align:center;color:#fff;font-size:30px;font-weight:500;opacity:0}
-#erule{position:absolute;left:50%;top:64.5%;width:760px;height:1px;margin-left:-380px;background:rgba(255,255,255,.4);transform:scaleX(0)}
-#econ{position:absolute;left:0;right:0;top:68%;text-align:center}
-#econ b{display:block;color:#fff;font-size:36px;font-weight:600;margin-bottom:10px;opacity:0}
-#econ div{color:#fff;font-size:32px;font-weight:500;opacity:0}
+.fld{position:absolute;inset:0;background:#fff}
+.tiles{position:absolute;inset:0}
+.tiles i{position:absolute;width:122px;height:122px;margin:-1px 0 0 -1px;background:var(--ab);transform-origin:50% 50%}
+#lock{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:64px}
+#lock .a svg{height:250px;width:auto}#lock .d{width:2px;height:150px;background:rgba(2,36,70,.22);transform-origin:50% 50%}
+#lock .t svg{height:86px;width:auto}
+#idot{position:absolute;left:0;top:0;border-radius:50%;background:var(--ac);opacity:0}
+/* end card: white left with the statement and the link, a navy panel of the same tiles on the right with InstaNodes */
+#epan{position:absolute;left:1200px;top:0;width:720px;height:1080px;opacity:0;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:120px 120px}
+#elogo{position:absolute;left:1560px;top:540px}#elogo svg{width:470px;height:auto}
+#elive{position:absolute;left:1200px;width:720px;top:650px;text-align:center;color:rgba(255,255,255,.72);font-size:24px;font-weight:500;letter-spacing:.01em;opacity:0}
+#ea{position:absolute;left:150px;top:190px;opacity:0}#ea svg{height:118px;width:auto}
+#eh{position:absolute;left:150px;top:440px;color:var(--ab);font-size:112px;font-weight:600;line-height:1.04;letter-spacing:-.025em}
+#eh span{display:block;overflow:hidden;padding-bottom:6px}#eh span b{display:block;font-weight:600;white-space:nowrap}
+#esub{position:absolute;left:152px;top:740px;color:#5A6577;font-size:30px;font-weight:500;opacity:0}
+#eurl{position:absolute;left:150px;top:802px;display:flex;align-items:center;gap:18px;background:var(--ab);color:#fff;
+  padding:22px 34px;border-radius:12px;font-size:36px;font-weight:600;letter-spacing:.005em;opacity:0}
+#eurl svg{width:30px;height:30px}
 #fade{inset:0;background:#000;opacity:0}
 
 /* v4 UI life (Rohit: "the UI looks static while Shivam talks about it"): a cursor that does what he says, click ripples,
@@ -162,22 +169,26 @@ svg{display:block}
 <body>
 <div id="stage" class="layer"></div>
 <div id="scrim" class="abs"></div>
-<div id="bar" class="abs"><span class="a">{{ANTIER_WORD_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div>
+<div id="bar" class="abs"><span class="a">{{ANTIER_FULL}}</span><span class="d"></span><span class="t">{{IN_DARK}}</span></div>
 <div id="burl" class="abs">www.instanodes.io</div>
 <div id="lt" class="abs"><div class="bx"><div class="n"></div><div class="r"></div></div><div class="vb"></div></div>
 <div id="cap" class="abs"><span></span></div>
 <div id="intro" class="layer">
-  <div class="band"></div><div class="band"></div><div class="band"></div><div class="band"></div>
-  <div class="mk" id="imk"><div class="gh"></div><div class="gh"></div><div class="sq" id="sqA"></div><div class="sq" id="sqB"></div>
-    <div class="qc" id="qA"><i></i></div><div class="qc" id="qB"><i></i></div><i id="dot" style="position:absolute;border-radius:50%;background:#0C9EDA;opacity:0"></i></div>
-  <div id="combo" class="combo"><span class="a">{{ANTIER_WORD_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div>
+  <div class="fld"></div>
+  <div id="lock"><span class="a">{{ANTIER_FULL}}</span><span class="d"></span><span class="t">{{IN_DARK}}</span></div>
+  <i id="idot"></i>
+  <div class="tiles"></div>
 </div>
 <div id="end" class="layer">
-  <div class="band"></div><div class="band"></div><div class="band"></div><div class="band"></div>
-  <div id="ecombo" class="combo"><span class="a">{{ANTIER_FULL_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div>
-  <div id="etag">Infrastructure that never sleeps</div>
-  <div id="erule"></div>
-  <div id="econ"><b>Learn more on our official website</b><div>www.instanodes.io</div></div>
+  <div class="fld"></div>
+  <div class="tiles"></div>
+  <div id="epan"></div>
+  <div id="elogo">{{IN_LOGO}}</div>
+  <div id="elive">Validator, RPC and dedicated nodes</div>
+  <div id="ea">{{ANTIER_FULL}}</div>
+  <div id="eh"><span><b>Infrastructure</b></span><span><b>that never sleeps.</b></span></div>
+  <div id="esub">Learn more on our official website</div>
+  <div id="eurl">www.instanodes.io<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </div>
 <div id="fade" class="abs"></div>
 <script>
@@ -485,19 +496,30 @@ const R = {
 const scrim = document.getElementById('scrim'), bar = document.getElementById('bar'), burl = document.getElementById('burl');
 const lt = document.getElementById('lt'), ltBx = $(lt, '.bx'), ltVb = $(lt, '.vb'), capEl = document.querySelector('#cap span'), capBox = document.getElementById('cap');
 lt.querySelector('.n').textContent = TL.lower.name; lt.querySelector('.r').textContent = TL.lower.role;
-const intro = document.getElementById('intro'), iBands = $$(intro, '.band'), combo = document.getElementById('combo');
-const imk = document.getElementById('imk'), sqA = document.getElementById('sqA'), sqB = document.getElementById('sqB'), ghs = $$(imk, '.gh');
-const qA = document.getElementById('qA'), qB = document.getElementById('qB'), dot = document.getElementById('dot');
-const end = document.getElementById('end'), eBands = $$(end, '.band'), ecombo = document.getElementById('ecombo'), etag = document.getElementById('etag');
-const erule = document.getElementById('erule'), econ = [...document.getElementById('econ').children], fade = document.getElementById('fade');
+const intro = document.getElementById('intro'), lock = document.getElementById('lock'), idot = document.getElementById('idot');
+const end = document.getElementById('end'), fade = document.getElementById('fade');
+const epan = document.getElementById('epan'), elogo = document.getElementById('elogo'), ea = document.getElementById('ea');
+const ehl = $$(end, '#eh b'), esub = document.getElementById('esub'), eurl = document.getElementById('eurl'), elive = document.getElementById('elive');
+const efld = $(end, '.fld'), ifld = $(intro, '.fld');
 cards.forEach(o => stage.appendChild(o.el));
 const pce = mk('', 'pce abs');
-const BW = 1920 / 4;
-[...iBands, ...eBands].forEach((b, i) => { css(b, 'left', `${(i % 4) * BW - 1}px`); css(b, 'width', `${BW + 2}px`); });
+// the Antier grid: 16 x 9 tiles of 120 px fill the frame exactly
+const TS = 120;
+function tileSet(host) {
+  const a = [];
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 16; c++) {
+    const el = document.createElement('i'); el.style.left = c * TS + 'px'; el.style.top = r * TS + 'px'; host.appendChild(el);
+    a.push({ el, c, r, x: c * TS + TS / 2, y: r * TS + TS / 2 });
+  }
+  return a;
+}
+const iT = tileSet($(intro, '.tiles')), eT = tileSet($(end, '.tiles'));
+const tileK = (o, k) => { op(o.el, k > .001 ? 1 : 0); tf(o.el, `scale(${k.toFixed(4)})`); };
+// the cut through the grid: tiles grow in a diagonal wave (top-left first), the field behind is swapped, they shrink away
+const diag = o => (o.c + o.r) / 23;
 
 // intro geometry: the mark builds at the centre (side S), then flies into the 't' of the antier wordmark in the lockup,
 // and the circle rolls into the dot of the 'i' (the logo story: the circle enters the grid from outside)
-const S = 120, MX = 960, MY = 540;
 let G = null;
 function layout() {
   for (const o of stmts) o.L = place(o, o.s.face, o.s.side);
@@ -506,65 +528,75 @@ function layout() {
   planLife();
   const sc = scenes.find(s => s.u.id === 'oneclick');
   if (sc) { sc.el.style.visibility = 'visible'; sc.segX = $$(sc.el, '#seg > div').map(d => [d.offsetLeft, d.offsetWidth]); sc.el.style.visibility = 'hidden'; }
-  // lockup parts: the antier wordmark's first two paths are the t squares, the third is the i dot
-  vis(intro, true); tf(combo, 'translate(-50%,-50%)');
-  const ps = $$(combo, '.a svg path'), r = el => el.getBoundingClientRect();
-  G = { A: r(ps[0]), B: r(ps[1]), D: r(ps[2]), rest: ps.slice(3), sq: [ps[0], ps[1], ps[2]] };
+  // lockup parts in antier-full.svg: paths 0-26 the tagline glyphs, 27 and 28 the two squares, 29 the cyan dot, 30 the wordmark
+  vis(intro, true); tf(lock, 'translate(-50%,-50%)');
+  const sv = $(lock, '.a svg'), ps = $$(lock, '.a svg path'), r = el => el.getBoundingClientRect();
+  const la = r($(lock, '.a')), lw = r(lock);
+  G = { A: r(ps[27]), B: r(ps[28]), D: r(ps[29]), tag: ps.slice(0, 27), word: ps[30], sq: [ps[27], ps[28]], dotP: ps[29],
+        sh: (lw.left + lw.width / 2) - (la.left + la.width / 2) };
+  // a clip rect on the wordmark so it can open out from the t (the path itself is never touched)
+  const NS = 'http://www.w3.org/2000/svg', cp = document.createElementNS(NS, 'clipPath'), rc = document.createElementNS(NS, 'rect');
+  cp.id = 'wclip'; rc.setAttribute('y', '-10'); rc.setAttribute('height', '400'); cp.appendChild(rc);
+  let defs = sv.querySelector('defs'); if (!defs) { defs = document.createElementNS(NS, 'defs'); sv.prepend(defs); }
+  defs.appendChild(cp); G.word.setAttribute('clip-path', 'url(#wclip)'); G.wrc = rc;
   vis(intro, false);
-  [...ghs, sqA, sqB].forEach(e => { css(e, 'width', S + 'px'); css(e, 'height', S + 'px'); });
-  css(qA, 'left', `${MX - S}px`); css(qA, 'top', `${MY - S}px`); css(qA, 'width', S + 'px'); css(qA, 'height', S + 'px');
-  css(qB, 'left', `${MX}px`); css(qB, 'top', `${MY}px`); css(qB, 'width', S + 'px'); css(qB, 'height', S + 'px');
 }
 const box = (el, x, y, w, h) => { css(el, 'left', `${x.toFixed(2)}px`); css(el, 'top', `${y.toFixed(2)}px`); css(el, 'width', `${w.toFixed(2)}px`); css(el, 'height', `${h.toFixed(2)}px`); };
 
 function renderIntro(t) {
-  // 1) a giant square pulls back from off-screen scale (two ghost trails, like the house opener), lands top-left of centre
-  const z = k => 1 + 17 * (1 - eo5(k));
-  
-  [[ghs[0], .16, .35], [ghs[1], .08, .55], [sqA, 0, 1]].forEach(([el, lag, a]) => {
-    const s = z(p(t, lag, .85 + lag)) * S;
-    box(el, MX - s, MY - s, s, s); op(el, el === sqA ? 1 : a * (1 - p(t, .85, 1.15)));
+  // lockup: antier alone at the centre, then it glides left as the divider grows and InstaNodes wipes on; a slow drift after
+  const gm = eio(p(t, 1.7, 2.3)), sh = (1 - gm) * G.sh, dr = 1 + .018 * sio(p(t, 2.0, 3.0));
+  tf(lock, `translate(-50%,-50%) translateX(${sh.toFixed(2)}px) scale(${dr.toFixed(4)})`);
+  // 1) the navy grid fills the frame; it falls away from the centre, all but two tiles that meet corner to corner (the mark)
+  const seeds = [iT[3 * 16 + 7], iT[4 * 16 + 8]], cut0 = 2.5, back = t >= 2.96;
+  for (const o of iT) {
+    if (seeds.includes(o) && t < 1.1) continue;
+    const d = Math.hypot(o.x - 960, o.y - 480) / 1100, k0 = 1 - eo(p(t, .08 + d * .42, .4 + d * .42));
+    const g = eo(p(t, cut0 + diag(o) * .26, cut0 + diag(o) * .26 + .2)), sOut = 1 - eio(p(t, 2.96 + diag(o) * .24, 2.96 + diag(o) * .24 + .2));
+    tileK(o, t < cut0 ? k0 : back ? sOut : g);
+  }
+  // 2) the two seed tiles condense into the squares of the antier t (exact path positions); the real paths take over
+  const m = eio(p(t, .55, 1.1));
+  seeds.forEach((o, i) => {
+    if (t >= 1.1) return;
+    const R = i ? G.B : G.A, cx = R.left + R.width / 2 + sh, cy = R.top + R.height / 2;
+    const x = lerp(o.x, cx, m) - o.x, y = lerp(o.y, cy, m) - o.y, k = lerp(1, R.width / TS, m);
+    op(o.el, 1); tf(o.el, `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${k.toFixed(4)})`);
   });
-  // 2) the second square meets it corner to corner
-  const bk = eo5(p(t, .8, 1.2));
-  box(sqB, MX + (1 - bk) * S * 1.4, MY + (1 - bk) * S * 1.4, S, S); op(sqB, p(t, .8, .9));
-  // 3) the circle grows from the shared corner, seen only inside the squares (two quarters)
-  const ck = eo(p(t, 1.15, 1.6)), R = S / 2 * ck;
-  [[qA, S, S], [qB, 0, 0]].forEach(([q, cx, cy]) => { const i = $(q, 'i'); box(i, cx - R, cy - R, 2 * R, 2 * R); });
-  // 4) morph: squares fly into the wordmark's t, turning white; the circle detaches and rolls into the i dot
-  const m = eio(p(t, 1.7, 2.25));
-  if (m > 0) {
-    const A = G.A, B = G.B, D = G.D;
-    box(sqA, lerp(MX - S, A.left, m), lerp(MY - S, A.top, m), lerp(S, A.width, m), lerp(S, A.height, m));
-    box(sqB, lerp(MX, B.left, m), lerp(MY, B.top, m), lerp(S, B.width, m), lerp(S, B.height, m));
-    const cr = lerp(S / 2, D.width / 2, m), cx = lerp(MX, D.left + D.width / 2, m), cy = lerp(MY, D.top + D.height / 2, m) - Math.sin(Math.PI * m) * 60;
-    box(dot, cx - cr, cy - cr, 2 * cr, 2 * cr); op(dot, m > 0 ? 1 : 0); op(qA, 1 - clamp(m * 4)); op(qB, 1 - clamp(m * 4));
-  } else { op(dot, 0); op(qA, 1); op(qB, 1); }
-  // 5) the rest of the lockup draws around the landed mark
-  const swap = t >= 2.25;
-  G.sq.forEach(e => css(e, 'opacity', swap ? '1' : '0')); [sqA, sqB, dot].forEach(e => { if (swap) op(e, 0); });
-  G.rest.forEach((e, i) => { const q = eo(p(t, 2.0 + i * .012, 2.45 + i * .012)); css(e, 'opacity', q.toFixed(3)); });
-  const dv = $(combo, '.d'), lg = $(combo, '.t');
-  tf(dv, `scaleY(${eo(p(t, 2.15, 2.5)).toFixed(3)})`);
-  clipR(lg, eo(p(t, 2.25, 2.7)));
-  // 6) sliced push: the blue field leaves to the right in four bands, the lockup rides out with them
-  const P0 = INTRO - .45;            // the lockup holds from 2.7 s to the push
-  iBands.forEach((b, i) => tf(b, `translateX(${(sio(p(t, P0 + i * .06, P0 + .32 + i * .06)) * (1920 - i * BW + 40)).toFixed(1)}px)`));
-  const out = sio(p(t, P0, P0 + .4));
-  tf(combo, `translate(-50%,-50%) translateX(${(out * 900).toFixed(1)}px)`); op(combo, 1 - clamp(out * 2.2));
-  tf(imk, `translateX(${(out * 900).toFixed(1)}px)`);
+  G.sq.forEach(e => css(e, 'opacity', t >= 1.1 ? '1' : '0'));
+  // 3) the circle (intelligence) rolls in from outside the grid and settles as the dot of the i
+  { const D = G.D, a = eo5(p(t, .85, 1.45)), cx = lerp(2050, D.left + D.width / 2 + sh, a), cy = D.top + D.height / 2;
+    const sq = Math.sin(Math.PI * p(t, 1.38, 1.62)) * .1, w = D.width * (1 + sq), h = D.height * (1 - sq), land = t >= 1.62;
+    box(idot, cx - w / 2, cy - h / 2 + (D.height - h) / 2, w, h); op(idot, t > .85 && !land ? 1 : 0); css(G.dotP, 'opacity', land ? '1' : '0'); }
+  // 4) the wordmark opens out from the t; the tagline rises glyph by glyph
+  { const k = eio(p(t, 1.05, 1.65)), half = 560 * k; G.wrc.setAttribute('x', (540 - half).toFixed(1)); G.wrc.setAttribute('width', (2 * half).toFixed(1));
+    css(G.word, 'opacity', k > 0 ? '1' : '0'); }
+  G.tag.forEach((e, i) => { const q = eo(p(t, 1.45 + i * .014, 1.85 + i * .014)); css(e, 'opacity', q.toFixed(3)); css(e, 'transform', q < 1 ? `translateY(${((1 - q) * 18).toFixed(2)}px)` : 'none'); });
+  tf($(lock, '.d'), `scaleY(${eo(p(t, 1.8, 2.2)).toFixed(3)})`);
+  clipR($(lock, '.t'), eo(p(t, 1.95, 2.45)));
+  // 5) the cut: the white field and the lockup leave once every tile has covered them
+  vis(ifld, !back); vis(lock, !back);
 }
 
 function renderEnd(t) {
-  // the blue field returns in four bands from the left, the full lockup with the tagline draws in, then the URL
-  eBands.forEach((b, i) => tf(b, `translateX(${(-(1 - sio(p(t, endIn + (3 - i) * .05, endIn + .34 + (3 - i) * .05))) * ((i + 1) * BW + 40)).toFixed(1)}px)`));
-  const a = eo(p(t, endIn + .35, endIn + 1.0));
-  op(ecombo, a); tf(ecombo, `translate(-50%,-50%) translateY(${(-70 + (1 - a) * 18).toFixed(2)}px)`);
-  clipR($(ecombo, '.t'), eo(p(t, endIn + .6, endIn + 1.2)));
-  tf($(ecombo, '.d'), `scaleY(${eo(p(t, endIn + .5, endIn + .9)).toFixed(3)})`);
-  rise(etag, t, endIn + 1.0, .6, 12);
-  tf(erule, `scaleX(${sio(p(t, endIn + 1.2, endIn + 1.9)).toFixed(4)})`);
-  econ.forEach((l, i) => rise(l, t, endIn + 1.4 + i * .15, .6, 12));
+  const e = t - endIn, white = e >= .48;
+  // the tiles cover the camera in the diagonal wave; behind them the white field arrives; the left 10 columns fall away,
+  // the right 6 stay as the navy panel
+  for (const o of eT) {
+    const g = eo(p(e, diag(o) * .26, diag(o) * .26 + .2));
+    const s = o.c < 10 ? 1 - eio(p(e, .5 + (o.c + o.r) / 18 * .3, .72 + (o.c + o.r) / 18 * .3)) : 1;
+    tileK(o, white ? s : g);
+  }
+  vis(efld, white);
+  op(epan, eo(p(e, .9, 1.6)));
+  // InstaNodes (official, white wordmark) wipes on in the panel; the line under it
+  op(elogo, white ? 1 : 0); tf(elogo, 'translate(-50%,-50%)'); clipR(elogo, eo(p(e, .95, 1.5)));
+  rise(elive, t, endIn + 1.55, .6, 10);
+  // left: Antier (with tagline), the statement rises line by line out of its mask, then the link
+  rise(ea, t, endIn + .85, .6, 16);
+  ehl.forEach((l, i) => { const q = eo5(p(e, 1.0 + i * .12, 1.7 + i * .12)); tf(l, `translateY(${((1 - q) * 110).toFixed(2)}%)`); });
+  rise(esub, t, endIn + 1.45, .6, 12);
+  { const q = eo(p(e, 1.6, 2.15)); op(eurl, q > 0 ? 1 : 0); clipR(eurl, q, 12); tf($(eurl, 'svg'), `translateX(${(Math.sin(Math.PI * p(e, 2.3, 2.9)) * 6).toFixed(2)}px)`); }
   op(fade, sio(p(t, END - .7, END)));
 }
 

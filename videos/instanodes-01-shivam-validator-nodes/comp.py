@@ -116,12 +116,24 @@ def compose(t, cam, ovl):
 def cam_index(t):
     """Camera frame for film time t: held on the first frame under the intro dissolve, none on the end card."""
     ct = t - INTRO
-    if ct < -PRE or ct > CUT_END - 1 / FPS:
+    if ct < -SHOW or ct > CUT_END - 1 / FPS:
         return None
-    return round(ct * FPS)                                        # negative = the preroll (real footage before his first word)
+    return round(warp(ct) * FPS)                                  # negative = the preroll (real footage before his first word)
 
 
-PRE = .6                                                          # v3: no frozen frame under the intro push (Rohit: "mouth open")
+SHOW = .6                                                         # camera seen from 0.6 s before his first word (under the tile cut)
+PRE = .8                                                          # source pulled from before the take (warp reaches back 0.8 s)
+
+
+def warp(ct):
+    """v5 (Rohit: "03 to 04 sec Shivam opens the mouth too long"): his first word is a long open "I'm" in every take.
+    Source -0.1..0.5 s (the open vowel) plays 1.5x in film 0.1..0.5; the closed-mouth preroll before it plays at 1x.
+    Nothing is frozen and every cue after 0.5 s keeps its time. final.py applies the same map to the voice."""
+    if ct < .1:
+        return ct - .2
+    if ct < .5:
+        return -.1 + (ct - .1) * 1.5
+    return ct
 
 
 def make_preroll():

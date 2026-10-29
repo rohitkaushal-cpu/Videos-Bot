@@ -7,6 +7,7 @@
 - Ink **#0A1628**. Web primary blue **#0C9EDA**, exhibit and chart accent **#0B76DA**. The logo navy in antier-full.svg is **#022446**.
 - Type: **Space Grotesk** for headings and film type. Body text is **Open Sans** on the web, or **Inter** in exhibits and data visuals.
 - Logos: `videos/tokel-prashant-when-it-fails/film/assets/antier-full.svg` (with tagline), antier-navy.svg, antier-white.svg.
+- **Logo rule (Rohit, 2026-10-29, standing):** every time the Antier logo appears, use the **original logo with the "Trust Empowering Intelligence" tagline** (`antier-full.svg`), in its **original colours** (navy #022446, cyan dot #0C9EDA). This covers intros, end cards, top bars and co-brand lockups. Put it on white or a light field so it reads. Never use the white recolour or the wordmark without the tagline. He rejected InstaNodes v4's opener for exactly that ("use the original logo").
 - Taste rules from past work:
   - argue, don't catalogue
   - MGI-style flat charts

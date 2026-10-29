@@ -116,6 +116,7 @@ Check each unit against this list. Each item is a mistake Rohit has already caug
 - The hook works in the first 5-15 s.
 - Each beat in the script happens on screen, in order.
 - The end card has the right logos, URL and contact details, in the film's own style.
+- **Antier logo:** wherever Antier appears, it is the original `antier-full.svg` with the "Trust Empowering Intelligence" tagline, in original colours (navy #022446, cyan dot). A white recolour or the bare wordmark is a FAIL (Rohit, 2026-10-29).
 
 **Checks critics usually miss** (the full bar and critic prompts are in `.claude/skills/video-critic-gauntlet/`)
 - **Frame 0 is a finished composition.** The first frame must not show a half-entered word or an empty band.
