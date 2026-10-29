@@ -39,14 +39,8 @@ def rms_db(x):
 
 v, _ = sf.read(HERE / "work/voice.wav", dtype="float32")
 voice = np.zeros((N, 2), np.float32)
-# v5: the same warp as comp.py: the first 0.5 s of voice (the long "I'm") plays 1.5x, pitch kept, landing at +0.167 s,
-# so it ends at +0.5 s exactly where the picture rejoins real time
-from pedalboard import time_stretch
-h = int(.5 * SR); head = time_stretch(v[:h][None, :].astype(np.float32), SR, 1.5)[0][:int(h / 1.5)]
-xf = int(.01 * SR); head[-xf:] *= np.linspace(1, 0, xf); tail = v[h:].copy(); tail[:xf] *= np.linspace(0, 1, xf)
-a = int(INTRO * SR); a0 = a + int(.5 * SR) - len(head)
-voice[a0:a0 + len(head), :] = head[:, None]
-voice[a + h:a + h + len(tail)] = np.repeat(tail[:, None], 2, 1)[:N - a - h]
+# v6: the opening is take 1053 (short "I am"), so the voice plays straight; v5's 1.5x first-word warp is gone (see comp.warp)
+a = int(INTRO * SR); voice[a:a + len(v)] = np.repeat(v[:, None], 2, 1)[:N - a]
 # vocal rider (Rohit: "mean losing your asset" was low): 0.6 s level while he speaks, pulled toward his median,
 # up to +5 dB / down to -2 dB, smoothed over 0.35 s so it never pumps
 _w = int(.6 * SR); _e = np.sqrt(np.maximum(movavg(voice[:, 0].astype(np.float64) ** 2, _w), 0)); _d = 20 * np.log10(_e + 1e-9)

@@ -4,6 +4,16 @@ A 1:48 talking-head film (v3) for InstaNodes. Shivam Pandya (Product Manager, In
 
 Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v4).mp4` (+ `.srt`, also in `final/`).
 
+## v6 (2026-10-29)
+- **Side angle:** IMG_1054 has no side recording (side camera IMG_0013 ends 1 s after 1054 starts). The first half (intro to "under 10 minutes") is now take **1053** with its side camera IMG_0013 (offset +2.2995 s, existing side grade); the rest stays 1054 from "You create the keys". 1053 matches 1054 in level (speech -10.4 vs -9.9 dB, floor -51 vs -50 dB). It also says "I am", as the script does, so v5's first-word warp is off.
+- **UI data from Shivam's screen recording** (Rohit: "our UI presentation is good, just pick the original data"): the app header and chips, the real network cards (APR and min stake), 1/6/12 Months, $250.00 then $219.00 x 6 = $1314.00, Charged today, Running since Oct 29 2026, Active, End Date 29/04/2027, 182 days, `chain.instanodes.io/eth-mainnet/?apikey=` with the key masked. The rules table uses the app's minimum stakes; waiting periods are still from instanodes.io. (`work/patch_v6_data.py`)
+- `work/screen_extract.py` pulls blurred frames from the recording (email, billing address, Stripe chip, API key) for reference only; the frames are not in the repo.
+- Whisper hallucinated stock phrases in 1053's pauses ("Thanks for watching", a fake URL); timeline.py filters them.
+- QA: design tests 14/14 (voice_quality 3.00, worst window 2.70, both on the threshold), -14.1 LUFS.
+
+## v5 (2026-10-29)
+- White opener with the original Antier logo plus tagline, navy grid tiles that condense into the mark and cut to camera; new end card (statement + URL button, navy tile panel with InstaNodes). Top bar uses the original colour logos.
+
 ## v4 (2026-10-29)
 - Intro and end card on Antier navy #022446 (Rohit: the light blue made the logos hard to read). The mark builds as white squares with the cyan circle.
 - UI life (Rohit: "the UI looks static while Shivam talks"): a cursor that does what he says (picks Ethereum, picks 6 months, presses checkout, clicks Copy, points at each rules column), click ripples, a violet focus ring on what he names, breathing status dots, and a slow 6% push toward the focus, anchored at the top so the title bar never crops.

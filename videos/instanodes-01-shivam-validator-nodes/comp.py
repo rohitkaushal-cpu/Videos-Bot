@@ -122,17 +122,14 @@ def cam_index(t):
 
 
 SHOW = .6                                                         # camera seen from 0.6 s before his first word (under the tile cut)
-PRE = .8                                                          # source pulled from before the take (warp reaches back 0.8 s)
+PRE = .6                                                          # source pulled from before the take
 
 
 def warp(ct):
     """v5 (Rohit: "03 to 04 sec Shivam opens the mouth too long"): his first word is a long open "I'm" in every take.
     Source -0.1..0.5 s (the open vowel) plays 1.5x in film 0.1..0.5; the closed-mouth preroll before it plays at 1x.
-    Nothing is frozen and every cue after 0.5 s keeps its time. final.py applies the same map to the voice."""
-    if ct < .1:
-        return ct - .2
-    if ct < .5:
-        return -.1 + (ct - .1) * 1.5
+    Nothing is frozen and every cue after 0.5 s keeps its time. final.py applied the same map to the voice.
+    v6: the opening is now take 1053, whose "I am" is short (mouth open ~0.2 s), so the map is the identity."""
     return ct
 
 

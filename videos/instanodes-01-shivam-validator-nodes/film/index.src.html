@@ -14,7 +14,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font
 .layer{position:absolute;inset:0}
 svg{display:block}
 /* top bar on full-frame shots (as in the Antier house films): both logos left, the URL right, a soft scrim for legibility */
-#scrim{left:0;top:0;width:900px;height:230px;background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.78),rgba(255,255,255,.5) 45%,rgba(255,255,255,0) 75%);opacity:0}
+#scrim{left:0;top:0;width:900px;height:230px;background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.46),rgba(255,255,255,.3) 45%,rgba(255,255,255,0) 75%);opacity:0}
 #bar{left:52px;top:38px;display:flex;align-items:center;gap:22px;opacity:0}
 #bar .a svg{height:62px;width:auto}#bar .d{width:1.5px;height:44px;background:rgba(2,36,70,.35)}#bar .t svg{height:28px;width:auto}
 #burl{right:56px;top:47px;color:#fff;font-size:24px;font-weight:500;letter-spacing:.01em;opacity:0}
@@ -127,6 +127,18 @@ svg{display:block}
 .net{grid-template-columns:repeat(4,1fr);gap:10px}
 .nt{padding:14px 12px 12px}.nt b{font-size:17px}.nt small{font-size:13px}
 .seg div{font-size:17px}
+.hd b{display:block;font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.hd .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hd .chips span{border:1px solid rgba(13,13,16,.12);border-radius:999px;padding:6px 13px;font-size:15px;color:#3A3A40;background:#fff}
+.nt{padding:12px 12px 10px}.nt b{margin-top:8px}.nt small{display:block;margin-top:3px}.nt small i{font-style:normal;color:var(--vio);font-weight:600}
+#url1{font-size:16px}
+/* v6: the One-Click card carries the app's header and real data; keep it inside the card with room for the 6% push */
+.scn:has(.hd){gap:14px;padding-top:24px}
+.scn:has(.hd) .pnl{padding:18px 24px}.scn:has(.hd) .pnl h4{margin-bottom:12px}
+.hd b{font-size:27px}.hd .chips{margin-top:9px}.hd .chips span{font-size:14px;padding:5px 11px}
+.scn:has(.hd) .seg div{padding:11px 0}
+.scn:has(.hd) .sumr{padding:9px 0;font-size:18px}
+.scn:has(.hd) .cta{margin-top:14px;padding:15px 0}
 .zi{font-size:20px}
 .tbl td{font-size:19px}.tbl td.mono{font-size:17px}
 .flow{grid-template-columns:1fr 90px 1fr}
@@ -280,37 +292,42 @@ const ICON = {
   Bot: 'M11 2h2v3h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h4zM9 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM8 21h8v1H8z',
 };
 const ico = n => `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="${ICON[n]}"/></svg>`;
-const NETS = [['Ethereum', 'ETH', '#627EEA'], ['Solana', 'SOL', '#14A37F'], ['Avalanche', 'AVAX', '#E84142'], ['Polkadot', 'DOT', '#E6007A'],
-              ['Cosmos Hub', 'ATOM', '#2E3148'], ['Polygon PoS', 'POL', '#7B3FE4'], ['Celo', 'CELO', '#2DB37D'], ['Autheo', 'THEO', '#0D0D10']];
+const NETS = [['Ethereum', 'ETH', '#627EEA', '3.84%', '32 ETH'], ['Solana', 'SOL', '#14A37F', '7.12%', '1 SOL'],
+              ['Avalanche', 'AVAX', '#E84142', '8.23%', '25 AVAX'], ['Cosmos', 'ATOM', '#2E3148', '15.8%', '10 ATOM'],
+              ['Celestia', 'TIA', '#7B2BF9', '14.21%', '50 TIA'], ['Cardano', 'ADA', '#0033AD', '4.56%', '10 ADA'],
+              ['Sentinel', 'DVPN', '#1A4FD6', '9.7%', '1000 DVPN'], ['Autheo', 'THEO', '#0D0D10', '10%', '1000 THEO']];
 const step = (t1, t2, rt = '') => `<div class="stp"><div class="ic"><div class="pu"></div><div class="ck">${CHECK}</div></div>
   <div class="tx"><div class="t1">${t1}</div><div class="t2">${t2}</div></div><div class="rt">${rt}</div><div class="fill"></div></div>`;
 const zi = (icon, bg, fg, text, tag = '') => `<div class="zi"><span class="zic" style="background:${bg};color:${fg}">${ico(icon)}</span>${text}<span class="tg">${tag}</span></div>`;
 const TITLE = { oneclick: 'One-Click Nodes', provision: 'Your node', boundary: 'Validator · Ethereum', rules: 'Before you pick a node', x402: 'AgenticRPC' };
 const UI = {
   oneclick: `
+    <div class="hd" data-r><b>Stake tokens. We run the node.</b>
+      <div class="chips"><span>99.98% uptime over 90 days</span><span>No Slashing Risk</span><span>No Custody - You own the keys</span></div></div>
     <div class="pnl" data-r><h4>1 · Choose a network</h4>
-      <div class="net">${NETS.map(n => `<div class="nt" data-n="${n[1]}"><span class="ck3">${CHECK}</span><span class="nl" style="background:${n[2]}">${n[1][0]}</span><b>${n[0]}</b><small>${n[1]}</small></div>`).join('')}</div></div>
+      <div class="net">${NETS.map(n => `<div class="nt" data-n="${n[1]}"><span class="ck3">${CHECK}</span><span class="nl" style="background:${n[2]}">${n[1][0]}</span><b>${n[0]}</b><small><i>${n[3]}</i> APR</small><small>Min ${n[4]}</small></div>`).join('')}</div></div>
     <div class="pnl" data-r><h4>2 · Subscription period</h4>
-      <div class="seg" id="seg"><span class="knob"></span><div>1 month</div><div>3 months</div><div>6 months</div><div>12 months</div></div></div>
+      <div class="seg" id="seg"><span class="knob"></span><div>1 Month</div><div>6 Months</div><div>12 Months</div></div></div>
     <div class="pnl" data-r><h4>Order summary</h4>
-      <div class="sumr"><span>Node</span><b>Dedicated validator node</b></div>
-      <div class="sumr"><span>Network</span><b id="snet">Choose a network</b></div>
-      <div class="sumr"><span>Period</span><b id="sper">Choose a period</b></div>
-      <div class="sumr" style="border:0"><span>Endpoint</span><b>Dedicated URL</b></div>
-      <div class="cta" id="cta">Proceed to checkout</div></div>`,
+      <div class="sumr"><span>Node</span><b id="snet">Choose a network</b></div>
+      <div class="sumr"><span>Price</span><b id="spri">-</b></div>
+      <div class="sumr"><span>Period</span><b id="sper">-</b></div>
+      <div class="sumr" style="border:0"><span>Total</span><b id="stot">-</b></div>
+      <div class="cta" id="cta">Proceed to Checkout</div></div>`,
   provision: `
     <div class="pnl" data-r><h4>Provisioning</h4><div class="steps">
-      ${step('Order confirmed', 'Ethereum validator node, 6 months', '<span class="badge ok" data-ok>Paid</span>')}
-      ${step('Node provisioned', 'Dedicated infrastructure for you alone', '<span class="badge ok" data-ok>Ready</span>')}
-      ${step('Dedicated URL issued', 'Your own node endpoint', '<span class="badge vio" data-ok><i class="live"></i>Live</span>')}
+      ${step('Payment confirmed', 'Charged today $1314.00', '<span class="badge ok" data-ok>Paid</span>')}
+      ${step('Node provisioned', 'Ethereum · Validator · Started on Oct 29, 2026', '<span class="badge ok" data-ok><i class="live"></i>Running</span>')}
+      ${step('Node URL issued', 'Your own dedicated endpoint', '<span class="badge vio" data-ok>Active</span>')}
     </div></div>
-    <div class="pnl" data-r><h4>Time to ready</h4>
-      <div class="row"><div class="h mono" style="font-size:56px;font-weight:500;letter-spacing:-.02em" id="clock">00:00</div>
-        <span class="badge vio" style="margin-left:auto">Under 10 minutes</span></div>
-      <div class="bar" style="margin-top:18px"><i id="cbar"></i></div></div>
-    <div class="pnl" data-r><h4>Dedicated endpoint</h4>
+    <div class="pnl" data-r><h4>Ethereum Validator</h4>
+      <div class="sumr"><span>Status</span><b id="pst" style="color:#0F7A4A">Active</b></div>
+      <div class="sumr"><span>End Date</span><b>29/04/2027</b></div>
+      <div class="sumr" style="border:0"><span>Expires in</span><b>182 days</b></div>
+      <div class="row" style="margin-top:14px"><span class="badge vio">Under 10 minutes</span></div></div>
+    <div class="pnl" data-r><h4>Node URL</h4>
       <div class="url" id="url1"><span id="urlt"></span><span class="cp" id="cpb">Copy</span></div>
-      <div class="fine" style="margin-top:12px">Illustrative endpoint</div></div>`,
+      <div class="fine" style="margin-top:12px">API key hidden</div></div>`,
   boundary: `
     <div class="zone you" data-r><h5>YOUR SIDE</h5>
       ${zi('Key', '#0D0D10', '#fff', 'Validator keys, created by you', '<span class="badge">Never shared</span>')}
@@ -324,10 +341,10 @@ const UI = {
   rules: `
     <div class="pnl" data-r><h4>Each network sets its own rules</h4>
       <table class="tbl"><tr><th>Network</th><th class="r" data-c="min">Minimum stake</th><th class="r" data-c="wait">Waiting period</th></tr>
-      ${[['Ethereum', 'ETH', '32 ETH', 'Exit queue + ~27 h'], ['Avalanche', 'AVAX', '2,000 AVAX', '14 days to 1 year'], ['Polkadot', 'DOT', 'Nominate, or 10K DOT', '24 to 48 hours'], ['Cosmos Hub', 'ATOM', 'No minimum (delegate)', '21 days']].map(r =>
+      ${[['Ethereum', 'ETH', '32 ETH', 'Exit queue + ~27 h'], ['Solana', 'SOL', '1 SOL', '1 epoch, ~2 days'], ['Avalanche', 'AVAX', '25 AVAX', '14 days to 1 year'], ['Cosmos', 'ATOM', '10 ATOM', '21 days']].map(r =>
         `<tr><td><span class="row" style="gap:12px"><span style="width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:14px;font-weight:700;font-family:JBM,monospace;background:${NETS.find(n => n[1] === r[1])[2]}">${r[1][0]}</span>${r[0]}</span></td>
          <td class="r mono" data-c="min">${r[2]}</td><td class="r mono" data-c="wait">${r[3]}</td></tr>`).join('')}
-      </table><div class="fine" style="margin-top:14px">Protocol parameters, as listed on instanodes.io. They change when a network upgrades.</div></div>
+      </table><div class="fine" style="margin-top:14px">Minimum stake as shown in the InstaNodes app. Waiting periods from instanodes.io.</div></div>
     <div class="pnl" id="shown" data-r><div class="row"><span class="badge vio">Shown at selection</span><span style="font-size:20px;color:#0D0D10">You see these before you pick a node.</span></div></div>`,
   x402: `
     <div class="pnl" data-r><h4>Agent-to-agent payment · x402</h4>
@@ -364,7 +381,7 @@ function planLife() {
     const park = [700, 1040];
     o.way = []; o.clicks = []; o.rings = []; o.foc = [];
     if (o.u.id === 'oneclick') {
-      const segs = $$(o.el, '#seg > div'), sb = relBox(segs[2]);
+      const segs = $$(o.el, '#seg > div'), sb = relBox(segs[1]);
       const eth = at('.nt[data-n="ETH"]'), six = [sb.cx, sb.cy + 4], cta = at('#cta', .5, .6);
       o.way = [[o.u.in + .6, park], [c.pick + .05, eth], [c.period + .05, six], [c.checkout - .05, cta]];
       o.clicks = [[c.pick + .1, eth], [c.period + .1, six], [c.checkout, cta]];
@@ -444,24 +461,24 @@ const R = {
       css(n, 'background', on && pk > .5 ? '#FBF8FF' : '#fff');
       if (on) { tf($(n, '.ck3'), `scale(${pk.toFixed(3)})`); press(n, t, c.pick + .1); } else op(n, 1 - .35 * pk);
     });
-    txt($(o.el, '#snet'), pk > .5 ? 'Ethereum' : 'Choose a network');
+    txt($(o.el, '#snet'), pk > .5 ? 'Ethereum · Validator Node' : 'Choose a network');
     const seg = $(o.el, '#seg'), knob = $(seg, '.knob'), labs = $$(seg, 'div'), X = o.segX;
     const kq = eio(p(t, c.period + .1, c.period + .6));
     op(knob, eo(p(t, c.period - .1, c.period + .3)));
-    css(knob, 'width', X[2][1] + 'px'); tf(knob, `translateX(${(X[0][0] + (X[2][0] - X[0][0]) * kq).toFixed(1)}px)`);
-    labs.forEach((l, i) => css(l, 'color', i === 2 && kq > .5 ? '#0D0D10' : '#76767E'));
-    txt($(o.el, '#sper'), kq > .5 ? '6 months' : 'Choose a period');
+    css(knob, 'width', X[1][1] + 'px'); tf(knob, `translateX(${(X[0][0] + (X[1][0] - X[0][0]) * kq).toFixed(1)}px)`);
+    labs.forEach((l, i) => css(l, 'color', i === 1 && kq > .5 ? '#0D0D10' : '#76767E'));
+    const six = kq > .5;
+    txt($(o.el, '#sper'), pk > .5 ? (six ? '6 Months' : '1 Month') : '-');
+    txt($(o.el, '#spri'), pk > .5 ? (six ? '$219.00' : '$250.00') : '-');
+    txt($(o.el, '#stot'), pk > .5 ? (six ? '$1314.00' : '$250.00') : '-');
     const cta = $(o.el, '#cta'); press(cta, t, c.checkout);
-    txt(cta, t > c.checkout + .3 ? 'Processing…' : 'Proceed to checkout');
+    txt(cta, t > c.checkout + .3 ? 'Processing...' : 'Proceed to Checkout');
     css(cta, 'background', t > c.checkout + .3 ? '#6E1FD6' : '#8C2EFF');
   },
   provision(o, t, c) {
     const stps = $$(o.el, '.stp'), at = [o.u.in + .9, c.provisions, c.url];
     stps.forEach((s, i) => stepState(s, t, at[i], i === stps.length - 1));
-    const k = eio(p(t, o.u.in + .9, c.url)), secs = Math.round(k * 446);       // illustrative: lands on 07:26
-    txt($(o.el, '#clock'), `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`);
-    css($(o.el, '#cbar'), 'width', (k * 74.3).toFixed(2) + '%');
-    const u = 'https://eth-validator-7f3a.instanodes.io', n = Math.round(u.length * eo(p(t, c.url + .1, c.url + 1.3)));
+    const u = 'https://chain.instanodes.io/eth-mainnet/?apikey=••••••••', n = Math.round(u.length * eo(p(t, c.url + .1, c.url + 1.3)));
     txt($(o.el, '#urlt'), u.slice(0, n) + (n < u.length && n > 0 ? '▍' : ''));
     css($(o.el, '#url1'), 'borderColor', n === u.length ? '#8C2EFF' : 'rgba(13,13,16,.1)');
   },

@@ -26,6 +26,9 @@ for w in W:
 W = _fix
 # v3 cut (medium.en on the denoised voice): a "Thanks." in a pause, "matrix." for "metrics", a stray "You" before "Next,"
 W = [w for w in W if not (w["src"] == "spoken" and w["w"] == "Thanks.")]
+# v6 (take 1053 in the first half): Whisper filled the pauses with stock phrases; none of them is in the script
+HALLU = ("Thanks", "watching!", "Bye.", "For", "more", "information,", "please", "visit", "www", ".plastics", "-car", ".com", ".")
+W = [w for w in W if not (w["src"] == "spoken" and w["w"] in HALLU)]
 W = [w for i, w in enumerate(W) if not (w["w"] == "You" and i + 1 < len(W) and W[i + 1]["w"] == "Next,")]
 for w in W:
     if w["w"] == "matrix.":
@@ -88,7 +91,7 @@ def split(start, end, pad_in=.35, pad_out=.45):
     return {"in": round(at(start) - pad_in, 3), "out": round(end_(end) + pad_out, 3)}
 
 splits = [
-    split("This is the One-Click", "dedicated validator node"),
+    split("This is One-Click", "dedicated node endpoint"),
     split("You can pick the network", "10 minutes."),
     split("So InstaNodes can only", "monitor your node."),
     split("Each network sets", "selecting the node."),
@@ -121,7 +124,7 @@ statements = [
     stmt(["Staking looks simple.", "Running a validator", "is not."], "is not.", "Staking looks simple", at("It must stay online,") - .25),
     stmt(["Build a DevOps team,", "or hand control", "to a custodian."], "to a custodian.", "Build a dedicated", at("We came up") - .2),
     stmt(["We came up", "with a third."], "with a third.", "We came up", at("InstaNodes runs the validator") - .2),
-    stmt(["InstaNodes runs the validator.", "You keep your keys."], "You keep your keys.", "InstaNodes runs the validator", s1["in"]),
+    stmt(["InstaNodes runs", "the validator.", "You keep your keys."], "You keep your keys.", "InstaNodes runs the validator", s1["in"]),
     stmt(["You create the keys", "on your side."], "on your side.", "You create the keys", s3["in"]),
     stmt(["You are responsible for", "keeping your keys safe."], "keeping your keys safe.", "You are responsible", s4["in"]),
     stmt(["As AI agents do the real work,", "they will need to pay each other."], "they will need to pay each other.", "As AI agents", s5["in"]),
