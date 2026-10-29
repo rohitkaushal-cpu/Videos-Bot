@@ -28,6 +28,25 @@ Add `--vertical` for 9:16. The script tests:
 
 It also writes contact sheets and a frame either side of every hard cut into `unit-tests/<name>/`.
 
+**Design tests (camera films, mandatory).** The unit tests above passed InstaNodes v1, which Rohit rated 2/10 ("QA 0/10"). Technical checks do not catch design defects, so every camera film also runs:
+```
+python -X utf8 scripts/video_design_tests.py --film-dir <project> --mp4 <render.mp4> --ovl <project>/work/ovl \
+  --logo <official product svg>@<intro time> --logo <official product svg>@<end-card time> \
+  --voice <project>/work/voice.wav --ref <SAP presenter wav> --ref <SAP presenter wav>
+```
+It must report every test PASS:
+- **logo_exact:** the official SVG matches as a whole and part by part. This is what catches a misassembled mark.
+- **flat_fields:** no blob or glow backgrounds.
+- **face_clear:** no graphic over his face.
+- **speaker_on:** no full-screen UI.
+- **offscreen_max:** at most 3 s without him.
+- **split_len:** at most 14 s.
+- **edge_clip:** no box cut by the frame edge.
+- **voice_noise:** bottles and room noise gone.
+- **voice_tone:** within 2.5 dB of the SAP presenters.
+
+Every one of these failed on v1 when run in proof.
+
 Then run the platform delivery check from the installed `ffmpeg-skill`. Run it without `-I`, because its scripts import their own helper modules. Put the full FFmpeg on the PATH first:
 ```
 export PATH="$LOCALAPPDATA/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin:$PATH"

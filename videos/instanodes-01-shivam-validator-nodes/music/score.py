@@ -246,17 +246,19 @@ def weight():
 
 
 put(bloom(1.4, 48), .2, -22)                                  # logos build
-put(bloom(1.2), INTRO - .95, -23)                             # slow wipe to camera
+put(bloom(1.0), INTRO - .5, -24)                              # the ink lifts to camera
 L3 = TL["lower"]; put(tick(), L3["in"] + .05, -29)
 for c in cards:
-    put(bloom(1.1), c["in"], -22)
-    put(bloom(1.0, 44), c["out"] - .85, -26)
+    put(bloom(1.1), c["in"] - .05, -22)
 for s in TL["statements"]:
     put(tick(), s["in"] + .05, -33)
 for _, t in TL["close"]["items"]:
     put(tick(), t - .05, -32)
+for sp in TL["splits"]:                                       # v2: the camera eases into the split and back
+    put(bloom(1.0), sp["in"] - .1, -24)
+    if not sp.get("hard_out"):
+        put(bloom(.9, 44), sp["out"] - TL["SPLIT_T"] - .1, -27)
 for u in TL["ui"]:
-    put(bloom(1.1), u["in"], -22); put(bloom(1.0, 44), u["out"] - .85, -26)
     cu = u["cues"]
     for k, v in cu.items():                                   # InstaNodes scenes: a muted tick on each state change
         put(tick(), v + .12, -31)

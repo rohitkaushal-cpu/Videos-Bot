@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Abstraxn Agent Infrastructure – Overlay</title>
+<style>
+@font-face {
+  font-family: 'Figtree';
+  src: url('assets/Figtree-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1920px; height: 1080px;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Figtree', 'Inter', system-ui, sans-serif;
+}
+
+/* ── Tokens ──────────────────────────────────────────────────── */
+:root {
+  --ink:      #0A1628;
+  --blue:     #0B76DA;
+  --blue-dim: rgba(11,118,218,0.15);
+  --green:    #3ECF8E;
+  --white:    #FFFFFF;
+  --dim:      rgba(255,255,255,0.7);
+  --muted:    rgba(255,255,255,0.45);
+  --card-bg:  rgba(8,16,32,0.94);
+  --beat-bg:  rgba(3,6,14,0.96);
+}
+
+/* ── Bug ─────────────────────────────────────────────────────── */
+#bug {
+  position: absolute;
+  top: 42px; left: 44px;
+  display: flex; align-items: center; gap: 0;
+  opacity: 0; transition: opacity 0.4s ease;
+  height: 34px;
+}
+#bug.show { opacity: 1; }
+#bug .antier-logo { height: 22px; }
+#bug .pipe {
+  width: 1px; height: 26px;
+  background: rgba(255,255,255,0.3);
+  margin: 0 14px;
+}
+#bug .abstraxn-logo { height: 18px; }
+
+/* ── URL tag ─────────────────────────────────────────────────── */
+#url-tag {
+  position: absolute;
+  top: 46px; right: 44px;
+  font-size: 15px; font-weight: 500; letter-spacing: 0.03em;
+  color: rgba(255,255,255,0.72);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+#url-tag.show { opacity: 1; }
+
+/* ── Caption bar ─────────────────────────────────────────────── */
+#caption {
+  position: absolute;
+  bottom: 64px;
+  left: 0; right: 0;
+  display: flex; justify-content: center;
+  opacity: 0; transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+#caption.show { opacity: 1; }
+#caption .inner {
+  background: rgba(8,14,28,0.78);
+  border-radius: 4px;
+  padding: 12px 28px;
+  max-width: 1400px;
+  font-size: 22px; font-weight: 400; line-height: 1.4;
+  color: var(--white);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* ── Name card ───────────────────────────────────────────────── */
+#name-card {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: rgba(8,14,28,0.88);
+  border-top: 1px solid rgba(11,118,218,0.3);
+  display: flex; align-items: center;
+  padding: 0 48px;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+#name-card.show { opacity: 1; transform: translateY(0); }
+#name-card::before {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--blue);
+}
+#name-card .name {
+  font-size: 18px; font-weight: 700; letter-spacing: 0.06em;
+  color: var(--white); text-transform: uppercase; margin-right: 20px;
+}
+#name-card .role {
+  font-size: 14px; font-weight: 400;
+  color: var(--dim);
+}
+
+/* ── Statement card ─────────────────────────────────────────── */
+#stmt-card {
+  position: absolute;
+  right: 56px; top: 50%; transform: translateY(-50%) translateX(40px);
+  width: 520px;
+  background: var(--card-bg);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 6px 6px 0;
+  padding: 36px 36px 36px 40px;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+#stmt-card.show {
+  opacity: 1; transform: translateY(-50%) translateX(0);
+}
+#stmt-card .stmt-title {
+  font-size: 30px; font-weight: 700; line-height: 1.2;
+  color: var(--white); margin-bottom: 14px;
+}
+#stmt-card .stmt-sub {
+  font-size: 16px; font-weight: 400; line-height: 1.5;
+  color: var(--dim);
+}
+
+/* ── Beat card ───────────────────────────────────────────────── */
+#beat-card {
+  position: absolute;
+  top: 0; left: 0; width: 1920px; height: 1080px;
+  background: var(--beat-bg);
+  display: flex; align-items: center;
+  padding-left: 140px;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+#beat-card.show { opacity: 1; }
+#beat-card::before {
+  content: ''; position: absolute;
+  left: 100px; top: 50%; transform: translateY(-50%);
+  width: 4px; height: 180px;
+  background: var(--blue);
+}
+#beat-card .beat-text {
+  font-size: 68px; font-weight: 700; line-height: 1.18;
+  color: var(--white); white-space: pre-line;
+}
+#beat-card .beat-sub {
+  margin-top: 20px;
+  font-size: 22px; font-weight: 400;
+  color: var(--dim);
+}
+
+/* ── Protocol card ───────────────────────────────────────────── */
+#protocol-card {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 820px;
+  background: rgba(4, 8, 18, 0.97);
+  border-left: 3px solid var(--green);
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 0 72px;
+  opacity: 0; transform: translateX(60px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+#protocol-card.show {
+  opacity: 1; transform: translateX(0);
+}
+#protocol-card .card-num {
+  font-size: 80px; font-weight: 700; line-height: 1;
+  color: var(--green); margin-bottom: 8px;
+}
+#protocol-card .card-title {
+  font-size: 28px; font-weight: 700; line-height: 1.2;
+  color: var(--white); margin-bottom: 16px;
+  white-space: pre-line;
+}
+#protocol-card .card-divider {
+  width: 72px; height: 2px;
+  background: var(--blue); margin-bottom: 16px;
+}
+#protocol-card .card-sub {
+  font-size: 16px; font-weight: 400; line-height: 1.6;
+  color: rgba(255,255,255,0.6);
+}
+
+/* ── Stat card (full-screen) ─────────────────────────────────── */
+#stat-card {
+  position: absolute;
+  top: 0; left: 0; width: 1920px; height: 1080px;
+  background: rgba(3,5,12,0.98);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+#stat-card.show { opacity: 1; }
+#stat-card .stat-num {
+  font-size: 144px; font-weight: 700; line-height: 1;
+  color: var(--blue); letter-spacing: -0.02em;
+}
+#stat-card .stat-sub {
+  margin-top: 20px;
+  font-size: 22px; font-weight: 400; line-height: 1.6;
+  color: rgba(255,255,255,0.45); text-align: center;
+}
+
+/* ── Split stat card ─────────────────────────────────────────── */
+#split-stat {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 820px;
+  background: rgba(4, 8, 18, 0.97);
+  border-left: 3px solid var(--blue);
+  display: flex; flex-direction: column;
+  justify-content: center; padding: 0 72px;
+  opacity: 0; transform: translateX(60px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+#split-stat.show { opacity: 1; transform: translateX(0); }
+#split-stat .ss-num {
+  font-size: 88px; font-weight: 700; line-height: 1;
+  color: var(--blue); letter-spacing: -0.02em;
+}
+#split-stat .ss-sub {
+  margin-top: 16px;
+  font-size: 16px; font-weight: 400; line-height: 1.7;
+  color: rgba(255,255,255,0.5);
+}
+#split-stat .ss-source {
+  margin-top: 24px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.06em;
+  color: rgba(11,118,218,0.7); text-transform: uppercase;
+}
+
+/* ── Claude UI split ─────────────────────────────────────────── */
+#ui-split {
+  position: absolute;
+  right: 0; top: 0; bottom: 0; width: 820px;
+  background: rgba(8,12,22,0.96);
+  border-left: 1px solid rgba(255,255,255,0.06);
+  display: flex; flex-direction: column;
+  justify-content: center; padding: 0 48px;
+  opacity: 0; transform: translateX(60px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+#ui-split.show { opacity: 1; transform: translateX(0); }
+#ui-split .ui-header {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.35); text-transform: uppercase;
+  margin-bottom: 20px;
+}
+#ui-split .ui-prompt {
+  background: rgba(11,118,218,0.15);
+  border: 1px solid rgba(11,118,218,0.25);
+  border-radius: 8px; padding: 14px 18px;
+  font-size: 15px; color: var(--dim); margin-bottom: 16px;
+}
+#ui-split .ui-response {
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px; padding: 14px 18px;
+  font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.55);
+}
+#ui-split .ui-stop {
+  margin-top: 16px;
+  font-size: 13px; font-weight: 600;
+  color: rgba(11,118,218,0.8);
+  border-left: 2px solid var(--blue); padding-left: 12px;
+}
+
+/* ── Roadmap card ────────────────────────────────────────────── */
+#roadmap-card {
+  position: absolute;
+  right: 56px; top: 50%; transform: translateY(-50%) translateX(40px);
+  width: 480px;
+  background: var(--card-bg);
+  border-left: 3px solid rgba(11,118,218,0.5);
+  border-radius: 0 6px 6px 0;
+  padding: 28px 32px 28px 36px;
+  opacity: 0; transition: opacity 0.4s ease, transform 0.4s ease;
+}
+#roadmap-card.show {
+  opacity: 1; transform: translateY(-50%) translateX(0);
+}
+#roadmap-card .rm-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--blue); text-transform: uppercase; margin-bottom: 12px;
+}
+#roadmap-card .rm-protocols {
+  font-size: 20px; font-weight: 600; line-height: 1.6;
+  color: var(--dim);
+}
+#roadmap-card .rm-note {
+  margin-top: 12px;
+  font-size: 12px; font-weight: 400;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ── Count ghost ─────────────────────────────────────────────── */
+#count-ghost {
+  position: absolute;
+  right: 80px; top: 50%; transform: translateY(-52%);
+  font-size: 320px; font-weight: 700; line-height: 1;
+  color: rgba(62,207,142,0.09);
+  user-select: none; pointer-events: none;
+  opacity: 0; transition: opacity 0.6s ease;
+}
+#count-ghost.show { opacity: 1; }
+
+/* ── End card ────────────────────────────────────────────────── */
+#end-card {
+  position: absolute;
+  top: 0; left: 0; width: 1920px; height: 1080px;
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0;
+  opacity: 0; transition: opacity 0.7s ease;
+}
+#end-card.show { opacity: 1; }
+#end-card .end-lockup {
+  display: flex; align-items: center; gap: 0; margin-bottom: 28px;
+}
+#end-card .end-lockup .ant { height: 28px; }
+#end-card .end-lockup .pipe-end {
+  width: 1px; height: 32px;
+  background: rgba(255,255,255,0.25); margin: 0 18px;
+}
+#end-card .end-lockup .abs { height: 22px; }
+#end-card .end-rule {
+  width: 360px; height: 1px;
+  background: rgba(11,118,218,0.4); margin-bottom: 28px;
+}
+#end-card .end-tagline {
+  font-size: 24px; font-weight: 400; line-height: 1.4;
+  color: rgba(255,255,255,0.55); margin-bottom: 20px;
+  text-align: center;
+}
+#end-card .end-url {
+  font-size: 16px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--blue);
+}
+
+/* ── Ghost mark (end card bg) ───────────────────────────────── */
+#end-card::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(11,118,218,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Bug -->
+<div id="bug">
+  <img class="antier-logo" src="assets/antier-white.svg" alt="antier">
+  <div class="pipe"></div>
+  <img class="abstraxn-logo" src="assets/abstraxn-dark.svg" alt="abstraxn">
+</div>
+
+<!-- URL tag -->
+<div id="url-tag">www.abstraxn.com</div>
+
+<!-- Caption -->
+<div id="caption"><div class="inner" id="caption-text"></div></div>
+
+<!-- Name card -->
+<div id="name-card">
+  <span class="name">Ankit Bhatia</span>
+  <span class="role">Co-Founder &amp; CXO, Abstraxn</span>
+</div>
+
+<!-- Statement card -->
+<div id="stmt-card">
+  <div class="stmt-title" id="stmt-title"></div>
+  <div class="stmt-sub"  id="stmt-sub"></div>
+</div>
+
+<!-- Beat card -->
+<div id="beat-card">
+  <div>
+    <div class="beat-text" id="beat-text"></div>
+    <div class="beat-sub"  id="beat-sub"></div>
+  </div>
+</div>
+
+<!-- Protocol card -->
+<div id="protocol-card">
+  <div class="card-num"   id="pc-num"></div>
+  <div class="card-title" id="pc-title"></div>
+  <div class="card-divider"></div>
+  <div class="card-sub"   id="pc-sub"></div>
+</div>
+
+<!-- Stat card (full) -->
+<div id="stat-card">
+  <div class="stat-num" id="stat-num"></div>
+  <div class="stat-sub" id="stat-sub"></div>
+</div>
+
+<!-- Split stat card -->
+<div id="split-stat">
+  <div class="ss-num"    id="ss-num"></div>
+  <div class="ss-sub"    id="ss-sub"></div>
+  <div class="ss-source" id="ss-source"></div>
+</div>
+
+<!-- UI split panel -->
+<div id="ui-split">
+  <div class="ui-header">AI Agent</div>
+  <div class="ui-prompt">find the best coffee shop near me</div>
+  <div class="ui-response">
+    I found 3 great options within 0.5 km. Blue Tokai, Third Wave Coffee, and Dyu Art Cafe.
+    <br><br>
+    Ha, no. I can't place the order or pay for you.
+  </div>
+  <div class="ui-stop">Stops where action begins.</div>
+</div>
+
+<!-- Roadmap card -->
+<div id="roadmap-card">
+  <div class="rm-label">Coming next</div>
+  <div class="rm-protocols">ACP · UCP<br>UAP (NPCI pending)</div>
+  <div class="rm-note">Not in production yet</div>
+</div>
+
+<!-- Count ghost -->
+<div id="count-ghost">5</div>
+
+<!-- End card -->
+<div id="end-card">
+  <div class="end-lockup">
+    <img class="ant" src="assets/antier-white.svg" alt="antier">
+    <div class="pipe-end"></div>
+    <img class="abs" src="assets/abstraxn-dark.svg" alt="abstraxn">
+  </div>
+  <div class="end-rule"></div>
+  <div class="end-tagline">One integration away.</div>
+  <div class="end-url">abstraxn.com</div>
+</div>
+
+<script>
+// ── Scene type helpers ──────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const ELS = ['bug','url-tag','caption','name-card','stmt-card','beat-card',
+             'protocol-card','stat-card','split-stat','ui-split','roadmap-card',
+             'count-ghost','end-card'];
+
+function hideAll() {
+  ELS.forEach(id => $( id ).classList.remove('show'));
+}
+
+function show(...ids) { ids.forEach(id => $(id).classList.add('show')); }
+
+function setCaption(text) {
+  $('caption-text').textContent = text || '';
+}
+
+function applyScene(s) {
+  hideAll();
+  if (!s) return;
+
+  const type = s.type || 'cam';
+  setCaption(s.caption || '');
+
+  if (type === 'cam') {
+    show('bug','url-tag');
+    if (s.caption) show('caption');
+  }
+
+  else if (type === 'cam-name') {
+    show('bug','url-tag','name-card');
+    if (s.caption) show('caption');
+  }
+
+  else if (type === 'cam-count') {
+    show('bug','url-tag','count-ghost');
+    if (s.caption) show('caption');
+  }
+
+  else if (type === 'cam-stmt') {
+    $('stmt-title').textContent = s.stmtTitle || '';
+    $('stmt-sub').textContent   = s.stmtSub   || '';
+    show('bug','url-tag','stmt-card');
+    if (s.caption) show('caption');
+  }
+
+  else if (type === 'cam-ui') {
+    show('bug','url-tag','ui-split');
+    if (s.caption) show('caption');
+  }
+
+  else if (type === 'cam-protocol') {
+    $('pc-num').textContent   = s.cardNum   || '';
+    $('pc-title').textContent = s.cardTitle || '';
+    $('pc-sub').textContent   = s.cardSub   || '';
+    show('bug','url-tag','protocol-card');
+    if (s.caption) show('caption');
+  }
+
+  else if (type === 'cam-roadmap') {
+    show('bug','url-tag','roadmap-card');
+    if (s.caption) show('caption');
+  }
+
+  else if (type === 'beat') {
+    $('beat-text').textContent = s.beatText || '';
+    $('beat-sub').textContent  = s.beatSub  || '';
+    show('beat-card');
+  }
+
+  else if (type === 'stat') {
+    $('stat-num').textContent = s.statNum || '';
+    $('stat-sub').textContent = s.statSub || '';
+    show('stat-card');
+  }
+
+  else if (type === 'stat-split') {
+    $('ss-num').textContent    = s.statNum    || '';
+    $('ss-sub').textContent    = s.statSub    || '';
+    $('ss-source').textContent = s.statSource || '';
+    show('bug','url-tag','split-stat');
+    if (s.caption) show('caption');
+  }
+
+  else if (type === 'broll') {
+    if (s.caption) { show('caption'); }
+  }
+
+  else if (type === 'end') {
+    show('end-card');
+  }
+}
+
+// ── Timeline ────────────────────────────────────────────────────
+// Populated by edl.py after transcription. Each entry:
+// { t, dur, type, caption?, stmtTitle?, stmtSub?,
+//   beatText?, beatSub?, cardNum?, cardTitle?, cardSub?,
+//   statNum?, statSub?, statSource? }
+
+window.TIMELINE = [
+  // Generated by edl.py from src_words.json (faster-whisper timestamps)
+  // Total duration: 144.64s (2:24)
+
+  { t:   0.00, dur:  4.00, type:'end', scene:'01-intro' },
+
+  { t:   4.00, dur:  6.98, type:'cam', scene:'02-hook',
+    caption:'Today if you ask Claude or ChatGPT to find you the cafe serving the best coffee in the city, it will.' },
+
+  { t:  10.98, dur:  7.54, type:'cam-ui', scene:'03-cannotpay',
+    caption:'But it cannot place an order. It cannot pay, in stablecoins or in fiat.' },
+
+  { t:  18.52, dur:  4.00, type:'beat', scene:'04-beat',
+    beatText:'It stops where\nthe action begins.', beatSub:'' },
+
+  { t:  22.52, dur:  3.92, type:'cam-stmt', scene:'05-infra',
+    stmtTitle:'Not a model\nproblem.', stmtSub:'An infrastructure problem.',
+    caption:'And that is not a model problem. It\'s an infrastructure problem.' },
+
+  { t:  26.44, dur:  7.92, type:'cam-stmt', scene:'06-rails',
+    stmtTitle:'Agents can reason.\nThey cannot transact.', stmtSub:'Nobody built the rails.',
+    caption:'Agents can reason, but they cannot transact. Because nobody built the rails for them to transact on.' },
+
+  { t:  34.36, dur:  6.78, type:'cam-name', scene:'07-abstraxn-name',
+    caption:'So that\'s what we\'ve been building with Abstraxn. Abstraxn gives agents 5 things.' },
+
+  { t:  41.14, dur:  3.30, type:'cam-protocol', scene:'08-card01',
+    cardNum:'01', cardTitle:'WALLET', cardSub:'Holds and moves agent funds',
+    caption:'One: a wallet where they can hold and move funds.' },
+
+  { t:  44.44, dur:  6.08, type:'cam-protocol', scene:'09-card02',
+    cardNum:'02', cardTitle:'IDENTITY', cardSub:'ERC-8004, verified before spend',
+    caption:'An identity in the form of ERC-8004 so they can be verified before they spend.' },
+
+  { t:  50.52, dur:  4.56, type:'cam-protocol', scene:'10-card03',
+    cardNum:'03', cardTitle:'DISCOVERY', cardSub:'MCP, finds services and tools',
+    caption:'A discovery to find services and tools over MCP.' },
+
+  { t:  55.08, dur:  6.55, type:'cam-protocol', scene:'11-card04',
+    cardNum:'04', cardTitle:'PAYMENT', cardSub:'X402 and MPP, protocol-agnostic',
+    caption:'A payment from which it can pay using X402 or MPP.' },
+
+  { t:  61.63, dur:  5.74, type:'cam-protocol', scene:'12-card05',
+    cardNum:'05', cardTitle:'SETTLEMENT\nLAYER', cardSub:'Base, Solana, Polygon, Abstraxn web3 stack',
+    caption:'And a settlement layer that can power those transactions via Abstraxn web3 stack.' },
+
+  { t:  67.37, dur:  4.00, type:'beat', scene:'13-beat',
+    beatText:'This is not\na roadmap.', beatSub:'' },
+
+  { t:  71.37, dur: 13.37, type:'cam', scene:'14-200m-proof',
+    caption:'Abstraxn is already powering microtransactions through stablecoins. Microtransactions are the shape of agentic commerce.' },
+
+  { t:  84.74, dur:  8.00, type:'stat', scene:'15-200m-stat',
+    statNum:'200M+', statSub:'transactions via X402\nBase  ·  Solana  ·  Polygon' },
+
+  { t:  92.74, dur: 10.00, type:'broll', scene:'16-broll-card',
+    caption:'Card rails are not ready to process transactions worth cents.' },
+
+  { t: 102.74, dur: 10.70, type:'stat-split', scene:'17-juniper',
+    statNum:'$1.5T', statSub:'Agentic Commerce\nglobally by 2030',
+    statSource:'Juniper Research',
+    caption:'Juniper Research expects agentic commerce to reach $1.5 trillion globally by 2030.' },
+
+  { t: 113.44, dur: 14.20, type:'cam-roadmap', scene:'18-roadmap',
+    caption:'We are adding support for ACP and UCP next. And UAP, once NPCI launches it.' },
+
+  { t: 127.64, dur:  8.00, type:'beat', scene:'19-beat-sdk',
+    beatText:'One SDK.\nOne integration.', beatSub:'Agents integrate once. We handle the rest.' },
+
+  { t: 135.64, dur:  9.00, type:'end', scene:'20-end' },
+];
+
+// ── goto(t) — called by render.py for each frame ────────────────
+function goto(t) {
+  let active = null;
+  for (const s of window.TIMELINE) {
+    if (t >= s.t && t < s.t + s.dur) { active = s; break; }
+  }
+  applyScene(active);
+}
+
+// ── Render mode (no transitions) ────────────────────────────────
+// When ?render=1 or ?notransition is passed, disable all CSS transitions
+// so Playwright captures instantaneous scene state.
+const params = new URLSearchParams(window.location.search);
+if (params.has('render') || params.has('notransition')) {
+  const style = document.createElement('style');
+  style.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+  document.head.appendChild(style);
+  window.__RENDER_MODE = true;
+}
+
+// ── Dev preview ─────────────────────────────────────────────────
+if (window.location.search) {
+  const t = parseFloat(params.get('t') || '0');
+  if (t || params.has('t')) goto(t);
+}
+</script>
+</body>
+</html>

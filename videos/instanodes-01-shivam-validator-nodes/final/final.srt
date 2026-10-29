@@ -1,139 +1,116 @@
 1
-00:00:03,450 --> 00:00:05,020
+00:00:02,350 --> 00:00:03,920
 I'm Shivam Pandya, product
 
 2
-00:00:05,070 --> 00:00:06,580
+00:00:03,970 --> 00:00:05,480
 manager at InstaNodes.
 
 3
-00:00:13,250 --> 00:00:14,860
+00:00:12,150 --> 00:00:13,760
 And most crucially, it must
 
 4
-00:00:16,870 --> 00:00:19,080
+00:00:15,770 --> 00:00:17,980
 or the network takes part of your stake.
 
 5
-00:00:19,130 --> 00:00:21,690
-Companies usually have two options.
-
-6
-00:00:31,850 --> 00:00:35,130
+00:00:30,750 --> 00:00:34,030
 This is the One-Click Nodes dashboard,
 
-7
-00:00:35,390 --> 00:00:37,260
+6
+00:00:34,290 --> 00:00:36,160
 where each user gets their own
 
-8
-00:00:37,310 --> 00:00:39,760
+7
+00:00:36,210 --> 00:00:38,660
 dedicated validator node endpoint
 
-9
-00:00:39,810 --> 00:00:41,860
+8
+00:00:38,710 --> 00:00:40,760
 to start their validator journey.
 
-10
-00:00:41,910 --> 00:00:44,280
+9
+00:00:40,810 --> 00:00:43,180
 You can pick the network and the
 
-11
-00:00:44,330 --> 00:00:46,290
+10
+00:00:43,230 --> 00:00:45,190
 time period of the subscription.
 
-12
-00:00:46,430 --> 00:00:48,580
+11
+00:00:45,330 --> 00:00:47,480
 Then proceed to checkout.
 
-13
-00:00:48,630 --> 00:00:50,440
+12
+00:00:47,530 --> 00:00:49,340
 After that, InstaNodes provisions
 
-14
-00:00:50,490 --> 00:00:52,020
+13
+00:00:49,390 --> 00:00:50,920
 the node and provides a
 
-15
-00:00:52,070 --> 00:00:54,680
+14
+00:00:50,970 --> 00:00:53,580
 dedicated URL under 10 minutes.
 
-16
-00:00:54,730 --> 00:00:57,140
-You create the keys on your side
-
-17
-00:00:57,190 --> 00:01:00,000
+15
+00:00:56,090 --> 00:00:58,900
 and stake on the selected network.
 
-18
-00:01:00,050 --> 00:01:02,000
+16
+00:00:58,950 --> 00:01:00,900
 So InstaNodes can only run the
 
-19
-00:01:02,050 --> 00:01:04,800
+17
+00:01:00,950 --> 00:01:03,700
 validator and monitor your node.
 
-20
-00:01:04,850 --> 00:01:07,770
-We keep the trade-offs
-real and transparent.
-
-21
-00:01:07,910 --> 00:01:09,120
-You are responsible for
-
-22
-00:01:09,170 --> 00:01:10,540
-keeping your keys safe.
-
-23
-00:01:10,590 --> 00:01:12,680
+18
+00:01:09,490 --> 00:01:11,580
 Each network sets its own minimum
 
-24
-00:01:12,730 --> 00:01:15,000
+19
+00:01:11,630 --> 00:01:13,900
 stake and its own waiting period.
 
-25
-00:01:15,050 --> 00:01:17,720
+20
+00:01:13,950 --> 00:01:16,620
 We show these data and metrics at
 
-26
-00:01:17,770 --> 00:01:19,940
+21
+00:01:16,670 --> 00:01:18,840
 the time of selecting the node.
 
-27
-00:01:19,990 --> 00:01:26,110
-Next, InstaNodes is building agentic
-commerce for AI agents using our
-AgenticRPC.
+22
+00:01:18,890 --> 00:01:21,240
+Next, InstaNodes is building
 
-28
-00:01:26,530 --> 00:01:28,820
-As AI agents do the real work,
+23
+00:01:21,290 --> 00:01:22,760
+agentic commerce for AI
 
-29
-00:01:28,870 --> 00:01:31,140
-they will need to pay each other for it.
+24
+00:01:22,810 --> 00:01:25,380
+agents using our AgenticRPC.
 
-30
-00:01:31,190 --> 00:01:33,440
+25
+00:01:30,090 --> 00:01:32,340
 AgenticRPC lets them make those
 
-31
-00:01:33,490 --> 00:01:35,840
+26
+00:01:32,390 --> 00:01:34,740
 payments in crypto, using a
 
-32
-00:01:35,890 --> 00:01:38,240
+27
+00:01:34,790 --> 00:01:37,140
 payment standard called x402.
 
-33
-00:01:38,290 --> 00:01:40,040
+28
+00:01:37,190 --> 00:01:38,940
 You can learn more about it on
 
-34
-00:01:40,090 --> 00:01:42,130
+29
+00:01:38,990 --> 00:01:41,030
 InstaNodes official website.
 

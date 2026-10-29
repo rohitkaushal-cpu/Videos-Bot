@@ -8,8 +8,8 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
-INTRO, OUTRO = 3.3, 7.0
-INTRO_V = 4.0
+INTRO, OUTRO = 2.2, 6.0
+INTRO_V = 2.2
 W = json.load(open(HERE / "work/cut_words.json", encoding="utf8"))["words"]
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 # Whisper hallucinates short sign-offs at island ends ("Thank you for joining me.", "Cool."): drop near-zero-length words
@@ -51,91 +51,97 @@ def find(phrase, after=0.0):
 
 T = lambda x: round(x + INTRO, 3)
 at = lambda phrase, after=0.0: T(find(phrase, after)[0])
+end_ = lambda phrase, after=0.0: T(find(phrase, after)[1])
 LAST = find("official website.")[1]
 END = round(T(LAST) + OUTRO, 2)
 
-# ---- section cards: the line, revealed word by word as he says it; holds until the last word has been read ----
-def card(num, line):
-    s, e = find(line)
-    words = [w for w in W if s - .01 <= w["a"]][:len(line.split())]
-    ws = [[w["w"], T(w["a"])] for w in words]
-    return {"num": num, "in": T(s - .7), "out": round(ws[-1][1] + 1.65, 3), "words": ws}
+# ---- his face, per shot (work/faces.py), in film time: graphics keep clear of it, the split crop centres on it ----
+faces = [{"in": T(f["t0"]), "out": T(f["t1"]), "framing": f["framing"], "box": f["box"]}
+         for f in json.load(open(HERE / "work/faces.json"))]
+face_at = lambda t: next((f for f in faces if f["in"] <= t < f["out"]), faces[-1])
+_cuts = [f["in"] for f in faces]
+side_of = lambda box: "r" if (box[0] + box[2]) / 2 < 860 else "l"     # the open side of the frame
+
+# ---- v2 structure (SAP "What is" grammar): full-frame Shivam carries the callouts, product moments are a 50/50 split
+# with Shivam kept on screen in an inset, section cards are short flat headings. Nothing covers his face.
+# section cards: a short heading taken from his line, hard cut in on the line, ~2.5 s
+def card(num, text, hi, phrase, hold=2.5):
+    a = at(phrase)
+    return {"num": num, "text": text, "hi": hi, "in": round(a - .2, 3), "out": round(a - .2 + hold, 3)}
 
 cards = [
-    card("01", "Companies usually have two options."),
-    card("02", "We keep the trade-offs real and transparent."),
-    card("03", "Next, InstaNodes is building agentic commerce for AI agents using our AgenticRPC."),
+    card("01", "Companies usually have two options.", "two options.", "Companies usually have"),
+    card("02", "We keep the trade-offs real and transparent.", "real and transparent.", "We keep the trade-offs", 2.7),
+    card("03", "Agentic commerce for AI agents", "for AI agents", "Next, InstaNodes is building", 2.7),
 ]
 
-# ---- product UI cutaways: every state change lands on his word ----
-def scene(id_, start, end, cues, pad_in=.9, pad_out=.8):
-    return {"id": id_, "in": round(at(start) - pad_in, 3), "out": round(T(find(end)[1]) + pad_out, 3),
-            "cues": {k: at(v) for k, v in cues.items()}}
+# split screens: the camera eases into a left inset and the product window rises on the right; each one is a beat of
+# his explanation (at most ~12.5 s) with full-frame Shivam between them
+SPLIT_T = .7
+def split(start, end, pad_in=.35, pad_out=.45):
+    return {"in": round(at(start) - pad_in, 3), "out": round(end_(end) + pad_out, 3)}
 
-ui = [
-    scene("oneclick", "This is the One-Click", "proceed to checkout.",
-          {"pick": "pick the network", "period": "time period", "checkout": "checkout."}),
-    scene("provision", "After that,", "10 minutes.", {"provisions": "provisions", "url": "dedicated URL"}),
-    scene("boundary", "You create the keys", "monitor your node.",
-          {"keys": "create the keys", "sign": "on your side", "stake": "stake on", "run": "run the validator", "monitor": "monitor"}),
-    scene("rules", "You are responsible", "selecting the node.",
-          {"safe": "keys safe.", "min": "minimum stake", "wait": "waiting period."}),
-    scene("x402", "As AI agents", "called x402.", {"agents": "real work,", "pay": "pay each other", "crypto": "crypto,", "x402": "x402."}),
+splits = [
+    split("This is the One-Click", "dedicated validator node"),
+    split("You can pick the network", "10 minutes."),
+    split("So InstaNodes can only", "monitor your node."),
+    split("Each network sets", "selecting the node."),
+    split("AgenticRPC lets them", "called x402."),
 ]
-
-# chained scenes: a scene that starts while (or just after) the previous one is up wipes in over it, and the one
-# underneath leaves only once covered; a section card (drawn above the scenes) covers the scene it interrupts
-for prev, nxt in zip(ui, ui[1:]):
-    if nxt["in"] < prev["out"] + 1.2:
-        prev["out"] = round(nxt["in"] + .9, 3)
-for u in ui:
+for sp in splits:                          # a section card never meets a split mid-move
     for c in cards:
-        if c["in"] < u["out"] and u["in"] < c["in"]:
-            u["out"] = round(c["in"] + .9, 3)
+        if c["in"] - SPLIT_T < sp["out"] < c["in"] + SPLIT_T:
+            sp["out"] = round(c["in"], 3); sp["hard_out"] = True
 
-# ---- statements: white on ink, the closing words in pale violet ----
+# the product window's content inside each split (one window changes scene on his word)
+def scene(id_, a, b, cues):
+    return {"id": id_, "in": round(a, 3), "out": round(b, 3), "cues": {k: at(v) for k, v in cues.items()}}
+
+s1, s2, s3, s4, s5 = splits
+_prov = at("After that,") - .25
+ui = [
+    scene("oneclick", s1["in"], _prov, {"pick": "pick the network", "period": "time period", "checkout": "checkout."}),
+    scene("provision", _prov, s2["out"], {"provisions": "provisions", "url": "dedicated URL"}),
+    scene("boundary", s3["in"], s3["out"], {"run": "run the validator", "monitor": "monitor your node."}),
+    scene("rules", s4["in"], s4["out"], {"min": "minimum stake", "wait": "waiting period.", "show": "We show these"}),
+    scene("x402", s5["in"], s5["out"], {"agents": "AgenticRPC lets them", "pay": "those payments", "crypto": "crypto,", "x402": "x402."}),
+]
+
+# ---- callouts: a solid ink box beside him, the key words in violet, on the open side of his face ----
 def stmt(lines, hi, at_, out):
-    return {"lines": lines, "hi": hi, "in": T(find(at_)[0] - .1), "out": T(out)}
+    return {"lines": lines, "hi": hi, "in": T(find(at_)[0] - .1), "out": round(out, 3)}
 
 statements = [
-    stmt(["Staking looks simple.", "Running a validator", "is not."], "is not.", "Staking looks simple", find("It must stay online,")[0] - .25),
-    stmt(["Build a DevOps team,", "or hand control", "to a custodian."], "to a custodian.", "Build a dedicated", find("We came up")[0] - .2),
-    stmt(["We came up", "with a third."], "with a third.", "We came up", find("InstaNodes runs the validator")[0] - .2),
-    stmt(["InstaNodes runs the validator.", "You keep your keys."], "You keep your keys.", "InstaNodes runs the validator", find("This is the One-Click")[0] - .3),
+    stmt(["Staking looks simple.", "Running a validator", "is not."], "is not.", "Staking looks simple", at("It must stay online,") - .25),
+    stmt(["Build a DevOps team,", "or hand control", "to a custodian."], "to a custodian.", "Build a dedicated", at("We came up") - .2),
+    stmt(["We came up", "with a third."], "with a third.", "We came up", at("InstaNodes runs the validator") - .2),
+    stmt(["InstaNodes runs the validator.", "You keep your keys."], "You keep your keys.", "InstaNodes runs the validator", s1["in"]),
+    stmt(["You create the keys", "on your side."], "on your side.", "You create the keys", s3["in"]),
+    stmt(["You are responsible for", "keeping your keys safe."], "keeping your keys safe.", "You are responsible", s4["in"]),
+    stmt(["As AI agents do the real work,", "they will need to pay each other."], "they will need to pay each other.", "As AI agents", s5["in"]),
 ]
-for _s in statements:                      # never on top of a section card
-    for _c in cards:
+for _s in statements:
+    for _c in cards:                       # never on top of a section card
         if _c["in"] < _s["in"] < _c["out"] + .05:
             _s["in"] = round(_c["out"] + .05, 3)
-    for _u in ui:                          # hand over to a UI scene under its wipe
-        if _s["in"] < _u["in"] < _s["out"]:
-            _s["out"] = round(_u["in"] + .4, 3)
-
-# never straddle a camera cut: hold to the cut and leave with the picture
-_plan = json.load(open(HERE / "work/plan.json"))
-_cuts, _t = [], 0
-for s in _plan:
-    _cuts.append(T(_t / 30)); _t += s["n"]
-for _s in statements:
-    nxt = [c for c in _cuts if c > _s["in"] + .3]
+    for sp in splits:                      # waits for a split to leave; leaves as a split starts
+        if sp["in"] <= _s["in"] < sp["out"] + .15:
+            _s["in"] = round(sp["out"] + .15, 3)
+        if _s["in"] < sp["in"] < _s["out"] + .35:
+            _s["out"] = round(sp["in"] - .4, 3)
+    nxt = [c for c in _cuts if c > _s["in"] + .3]    # never straddle a camera cut: hold to it, leave with the picture
     if nxt and _s["out"] + .5 > nxt[0]:
         _s["out"] = round(nxt[0] - 1 / 30, 3); _s["hard"] = True
+    _s["face"] = face_at(_s["in"] + .05)["box"]; _s["side"] = side_of(_s["face"])
 
-# on the side angle he sits left of frame: the statement moves to the right side
-_starts, _t = [], 0
-for sh in _plan:
-    _starts.append((T(_t / 30), sh["framing"])); _t += sh["n"]
-for _s in statements:
-    fr = [f for t0, f in _starts if t0 <= _s["in"] + .05][-1]
-    if fr == "S":
-        _s["side"] = "r"
-
-# ---- the three musts stack as he says them (the engine's "close" box) ----
+# ---- the three musts stack as he says them (the engine's "close" box), following him across the cut to the side angle ----
 close = {"items": [[x, at(a)] for x, a in [("Stay online.", "stay online,"), ("Stay up to date.", "up to date."),
                                            ("Never sign the same block twice.", "never sign")]],
          "hi": "Never sign the same block twice.", "out": T(find("takes part of your stake.")[1] + .4)}
+close["moves"] = [{"t": f["in"], "face": f["box"], "side": side_of(f["box"])} for f in faces
+                  if f["out"] > close["items"][0][1] - .2 and f["in"] < close["out"]]
 
-lower = {"in": round(INTRO_V + .15, 3), "out": T(find("Staking looks")[0] - .3), "name": "Shivam Pandya",
+lower = {"in": round(INTRO_V + .35, 3), "out": T(find("Staking looks")[0] - .3), "name": "Shivam Pandya",
          "role": "Product Manager, InstaNodes"}
 
 # ---- captions: one sentence at a time, balanced lines of <= 42 chars, preferring breaks after commas ----
@@ -166,16 +172,14 @@ def split(g):
 
 
 caps = [c for sn in sents for c in split(sn)]
-card_times = {t for c in cards for _, t in c["words"]}
 captions = []
 for i, g in enumerate(caps):
     a, b = T(g[0]["a"]), T(g[-1]["b"])
     nxt = T(caps[i + 1][0]["a"]) if i + 1 < len(caps) else b + .8
     b = min(nxt - .05, b + .7) if nxt - b < 1.2 else b + .35
-    if a not in card_times:                                    # the card already shows these words
-        captions.append([round(a, 3), round(b, 3), " ".join(x["w"] for x in g)])
+    captions.append([round(a, 3), round(b, 3), " ".join(x["w"] for x in g)])
 # never say it twice: drop a caption while a box shows the same words
-boxes = [(x["in"], x["out"], " ".join(x["lines"])) for x in statements] + \
+boxes = [(x["in"], x["out"], " ".join(x["lines"])) for x in statements] + [(c["in"], c["out"], c["text"]) for c in cards] + \
         [(close["items"][0][1] - .15, close["out"], "It must stay online. It must stay up to date. never sign the same block twice")]
 _w = lambda s: {norm(x) for x in s.split() if norm(x)}
 kept = []
@@ -188,8 +192,12 @@ for c in captions:
 captions = kept
 
 json.dump({"INTRO": INTRO, "INTRO_V": INTRO_V, "END": END, "OUTRO_LEN": round(END - T(LAST + .35), 2), "CUT_END": CUT_END,
-           "cards": cards, "pills": [], "ui": ui, "statements": statements, "close": close, "lower": lower, "captions": captions},
+           "cards": cards, "pills": [], "ui": ui, "splits": splits, "SPLIT_T": SPLIT_T, "faces": faces, "statements": statements,
+           "close": close, "lower": lower, "captions": captions},
           open(HERE / "film/timeline.json", "w", encoding="utf8"), indent=1, ensure_ascii=False)
 for c in captions:
     print(f"{c[0]:7.2f}-{c[1]:7.2f} {len(c[2]):3} {c[2]}")
-print("END", END, "cards", [(c["in"], c["out"]) for c in cards], "ui", [(u["id"], u["in"], u["out"]) for u in ui])
+print("END", END, "cards", [(c["in"], c["out"]) for c in cards])
+print("splits", [(sp["in"], sp["out"], round(sp["out"] - sp["in"], 1)) for sp in splits])
+print("ui", [(u["id"], u["in"], u["out"]) for u in ui])
+print("statements", [(x["in"], x["out"], x["side"], x["lines"][0]) for x in statements])

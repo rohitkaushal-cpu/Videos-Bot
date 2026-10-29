@@ -8,6 +8,15 @@ HERE = Path(__file__).parent
 A = HERE / "assets"
 
 
+def in_mark():
+    """The cube mark exactly as in the official instanodes.svg: its two faces, the sphere (with its own transform) and the
+    gradients, wordmark paths dropped, viewBox cropped to the mark. Nothing is redrawn or re-positioned."""
+    s = (A / "instanodes.svg").read_text(encoding="utf8")
+    keep = [m for m in re.findall(r"<(?:path|ellipse)[^>]*/>", s) if not re.search(r'd="M(?:[6-9]\d|[12]\d\d)\.', m)]
+    defs = re.search(r"<defs>.*</defs>", s, re.S).group(0)
+    return '<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">' + "".join(keep) + defs + "</svg>"
+
+
 def svg(name, cls="", recolor=None):
     s = (A / name).read_text(encoding="utf8")
     s = re.sub(r'\s(width|height)="[^"]*"', "", s, count=2)          # size from CSS, keep the viewBox
@@ -20,13 +29,10 @@ tl = json.load(open(HERE / "timeline.json", encoding="utf8"))
 rep = {
     "FONT": base64.b64encode((A / "Inter-latin.woff2").read_bytes()).decode(),          # InstaNodes: Inter for film type and UI
     "FONT_MONO": base64.b64encode((A / "JetBrainsMono-latin.woff2").read_bytes()).decode(),  # spaced-caps labels and numbers
-    "FONT_SERIF": base64.b64encode((A / "Newsreader-latin.woff2").read_bytes()).decode(),    # the site's display serif
-    "ANTIER_NAVY": svg("antier-navy.svg", recolor={"#0A1628": "#022446"}),
     "ANTIER_FULL_WHITE": svg("antier-full.svg", recolor={"#022446": "#FFFFFF"}),   # with tagline; the dot stays cyan
     "IN_DARK": svg("instanodes.svg", recolor={'fill="white"': 'fill="#0D0D10"'}),  # the SVG ships with a white wordmark
-    "IN_WHITE": svg("instanodes.svg", "t"),
-    "IN_WHITE2": svg("instanodes.svg", "t2"),
-    "MARK_WHITE": svg("in-mark-white.svg"),
+    "IN_LOGO": svg("instanodes.svg"),                                             # official, untouched (white wordmark)
+    "IN_MARK": in_mark(),
     "TIMELINE": json.dumps(tl, ensure_ascii=False),
 }
 h = (HERE / "index.src.html").read_text(encoding="utf8")

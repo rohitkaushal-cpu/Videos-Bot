@@ -1,181 +1,329 @@
 {
- "INTRO": 3.3,
- "INTRO_V": 4.0,
- "END": 108.43,
- "OUTRO_LEN": 6.65,
+ "INTRO": 2.2,
+ "INTRO_V": 2.2,
+ "END": 106.33,
+ "OUTRO_LEN": 5.65,
  "CUT_END": 98.433,
  "cards": [
   {
    "num": "01",
-   "in": 18.43,
-   "out": 22.54,
-   "words": [
-    [
-     "Companies",
-     19.13
-    ],
-    [
-     "usually",
-     19.77
-    ],
-    [
-     "have",
-     20.33
-    ],
-    [
-     "two",
-     20.61
-    ],
-    [
-     "options.",
-     20.89
-    ]
-   ]
+   "text": "Companies usually have two options.",
+   "hi": "two options.",
+   "in": 17.83,
+   "out": 20.33
   },
   {
    "num": "02",
-   "in": 64.15,
-   "out": 68.62,
-   "words": [
-    [
-     "We",
-     64.85
-    ],
-    [
-     "keep",
-     65.15
-    ],
-    [
-     "the",
-     65.43
-    ],
-    [
-     "trade-offs",
-     65.67
-    ],
-    [
-     "real",
-     66.07
-    ],
-    [
-     "and",
-     66.53
-    ],
-    [
-     "transparent.",
-     66.97
-    ]
-   ]
+   "text": "We keep the trade-offs real and transparent.",
+   "hi": "real and transparent.",
+   "in": 63.55,
+   "out": 66.25
   },
   {
    "num": "03",
-   "in": 79.29,
-   "out": 86.96,
-   "words": [
-    [
-     "Next,",
-     79.99
-    ],
-    [
-     "InstaNodes",
-     80.95
-    ],
-    [
-     "is",
-     81.77
-    ],
-    [
-     "building",
-     82.09
-    ],
-    [
-     "agentic",
-     82.39
-    ],
-    [
-     "commerce",
-     82.84
-    ],
-    [
-     "for",
-     83.29
-    ],
-    [
-     "AI",
-     83.63
-    ],
-    [
-     "agents",
-     83.91
-    ],
-    [
-     "using",
-     84.67
-    ],
-    [
-     "our",
-     85.09
-    ],
-    [
-     "AgenticRPC.",
-     85.31
-    ]
-   ]
+   "text": "Agentic commerce for AI agents",
+   "hi": "for AI agents",
+   "in": 78.69,
+   "out": 81.39
   }
  ],
  "pills": [],
  "ui": [
   {
    "id": "oneclick",
-   "in": 30.95,
-   "out": 48.63,
+   "in": 30.4,
+   "out": 47.28,
    "cues": {
-    "pick": 42.37,
-    "period": 44.33,
-    "checkout": 47.99
+    "pick": 41.27,
+    "period": 43.23,
+    "checkout": 46.89
    }
   },
   {
    "id": "provision",
-   "in": 47.73,
-   "out": 54.73,
+   "in": 47.28,
+   "out": 53.76,
    "cues": {
-    "provisions": 49.99,
-    "url": 52.07
+    "provisions": 48.89,
+    "url": 50.97
    }
   },
   {
    "id": "boundary",
-   "in": 53.83,
-   "out": 65.05,
+   "in": 58.6,
+   "out": 63.55,
    "cues": {
-    "keys": 55.17,
-    "sign": 56.01,
-    "stake": 57.51,
-    "run": 61.59,
-    "monitor": 63.09
+    "run": 60.49,
+    "monitor": 61.99
    }
   },
   {
    "id": "rules",
-   "in": 67.01,
-   "out": 80.19,
+   "in": 69.14,
+   "out": 78.69,
    "cues": {
-    "safe": 69.71,
-    "min": 72.43,
-    "wait": 73.93
+    "min": 71.33,
+    "wait": 72.83,
+    "show": 73.95
    }
   },
   {
    "id": "x402",
-   "in": 85.63,
-   "out": 98.73,
+   "in": 89.74,
+   "out": 97.28,
    "cues": {
-    "agents": 88.07,
-    "pay": 89.49,
-    "crypto": 94.35,
-    "x402": 97.17
+    "agents": 90.09,
+    "pay": 92.07,
+    "crypto": 93.25,
+    "x402": 96.07
    }
+  }
+ ],
+ "splits": [
+  {
+   "in": 30.4,
+   "out": 38.0
+  },
+  {
+   "in": 40.46,
+   "out": 53.76
+  },
+  {
+   "in": 58.6,
+   "out": 63.55,
+   "hard_out": true
+  },
+  {
+   "in": 69.14,
+   "out": 78.69,
+   "hard_out": true
+  },
+  {
+   "in": 89.74,
+   "out": 97.28
+  }
+ ],
+ "SPLIT_T": 0.7,
+ "faces": [
+  {
+   "in": 2.2,
+   "out": 5.4,
+   "framing": "M",
+   "box": [
+    876,
+    381,
+    1070,
+    625
+   ]
+  },
+  {
+   "in": 5.4,
+   "out": 9.167,
+   "framing": "C",
+   "box": [
+    859,
+    345,
+    1088,
+    652
+   ]
+  },
+  {
+   "in": 9.167,
+   "out": 12.067,
+   "framing": "M",
+   "box": [
+    869,
+    380,
+    1061,
+    628
+   ]
+  },
+  {
+   "in": 12.067,
+   "out": 17.933,
+   "framing": "C",
+   "box": [
+    861,
+    346,
+    1092,
+    654
+   ]
+  },
+  {
+   "in": 17.933,
+   "out": 20.4,
+   "framing": "S",
+   "box": [
+    586,
+    281,
+    776,
+    535
+   ]
+  },
+  {
+   "in": 20.4,
+   "out": 24.767,
+   "framing": "S",
+   "box": [
+    598,
+    282,
+    777,
+    536
+   ]
+  },
+  {
+   "in": 24.767,
+   "out": 26.6,
+   "framing": "C51",
+   "box": [
+    855,
+    354,
+    1084,
+    662
+   ]
+  },
+  {
+   "in": 26.6,
+   "out": 30.667,
+   "framing": "M51",
+   "box": [
+    873,
+    380,
+    1065,
+    622
+   ]
+  },
+  {
+   "in": 30.667,
+   "out": 40.733,
+   "framing": "C",
+   "box": [
+    866,
+    339,
+    1095,
+    650
+   ]
+  },
+  {
+   "in": 40.733,
+   "out": 47.467,
+   "framing": "C",
+   "box": [
+    858,
+    339,
+    1092,
+    650
+   ]
+  },
+  {
+   "in": 47.467,
+   "out": 53.567,
+   "framing": "M",
+   "box": [
+    875,
+    382,
+    1067,
+    627
+   ]
+  },
+  {
+   "in": 53.567,
+   "out": 63.7,
+   "framing": "C",
+   "box": [
+    864,
+    341,
+    1093,
+    649
+   ]
+  },
+  {
+   "in": 63.7,
+   "out": 66.633,
+   "framing": "M",
+   "box": [
+    872,
+    383,
+    1064,
+    627
+   ]
+  },
+  {
+   "in": 66.633,
+   "out": 69.467,
+   "framing": "S",
+   "box": [
+    591,
+    277,
+    778,
+    536
+   ]
+  },
+  {
+   "in": 69.467,
+   "out": 78.867,
+   "framing": "C",
+   "box": [
+    864,
+    344,
+    1091,
+    648
+   ]
+  },
+  {
+   "in": 78.867,
+   "out": 79.833,
+   "framing": "M",
+   "box": [
+    879,
+    390,
+    1069,
+    628
+   ]
+  },
+  {
+   "in": 79.833,
+   "out": 85.433,
+   "framing": "M",
+   "box": [
+    876,
+    385,
+    1068,
+    625
+   ]
+  },
+  {
+   "in": 85.433,
+   "out": 90.067,
+   "framing": "C",
+   "box": [
+    866,
+    348,
+    1092,
+    659
+   ]
+  },
+  {
+   "in": 90.067,
+   "out": 97.2,
+   "framing": "C",
+   "box": [
+    871,
+    341,
+    1097,
+    650
+   ]
+  },
+  {
+   "in": 97.2,
+   "out": 100.633,
+   "framing": "M",
+   "box": [
+    874,
+    390,
+    1071,
+    633
+   ]
   }
  ],
  "statements": [
@@ -186,9 +334,16 @@
     "is not."
    ],
    "hi": "is not.",
-   "in": 6.53,
-   "out": 10.234,
-   "hard": true
+   "in": 5.43,
+   "out": 9.134,
+   "hard": true,
+   "face": [
+    859,
+    345,
+    1088,
+    652
+   ],
+   "side": "l"
   },
   {
    "lines": [
@@ -197,9 +352,15 @@
     "to a custodian."
    ],
    "hi": "to a custodian.",
-   "in": 22.59,
-   "out": 25.834,
+   "in": 20.41,
+   "out": 24.734,
    "hard": true,
+   "face": [
+    598,
+    282,
+    777,
+    536
+   ],
    "side": "r"
   },
   {
@@ -208,9 +369,16 @@
     "with a third."
    ],
    "hi": "with a third.",
-   "in": 25.87,
-   "out": 27.667,
-   "hard": true
+   "in": 24.77,
+   "out": 26.567,
+   "hard": true,
+   "face": [
+    855,
+    354,
+    1084,
+    662
+   ],
+   "side": "l"
   },
   {
    "lines": [
@@ -218,189 +386,265 @@
     "You keep your keys."
    ],
    "hi": "You keep your keys.",
-   "in": 27.67,
-   "out": 31.734,
-   "hard": true
+   "in": 26.57,
+   "out": 30.0,
+   "face": [
+    873,
+    380,
+    1065,
+    622
+   ],
+   "side": "l"
+  },
+  {
+   "lines": [
+    "You create the keys",
+    "on your side."
+   ],
+   "hi": "on your side.",
+   "in": 53.91,
+   "out": 58.2,
+   "face": [
+    864,
+    341,
+    1093,
+    649
+   ],
+   "side": "l"
+  },
+  {
+   "lines": [
+    "You are responsible for",
+    "keeping your keys safe."
+   ],
+   "hi": "keeping your keys safe.",
+   "in": 66.71,
+   "out": 68.74,
+   "face": [
+    591,
+    277,
+    778,
+    536
+   ],
+   "side": "r"
+  },
+  {
+   "lines": [
+    "As AI agents do the real work,",
+    "they will need to pay each other."
+   ],
+   "hi": "they will need to pay each other.",
+   "in": 85.33,
+   "out": 89.34,
+   "face": [
+    876,
+    385,
+    1068,
+    625
+   ],
+   "side": "l"
   }
  ],
  "close": {
   "items": [
    [
     "Stay online.",
-    10.85
+    9.75
    ],
    [
     "Stay up to date.",
-    12.49
+    11.39
    ],
    [
     "Never sign the same block twice.",
-    14.91
+    13.81
    ]
   ],
   "hi": "Never sign the same block twice.",
-  "out": 19.19
+  "out": 18.09,
+  "moves": [
+   {
+    "t": 9.167,
+    "face": [
+     869,
+     380,
+     1061,
+     628
+    ],
+    "side": "l"
+   },
+   {
+    "t": 12.067,
+    "face": [
+     861,
+     346,
+     1092,
+     654
+    ],
+    "side": "l"
+   },
+   {
+    "t": 17.933,
+    "face": [
+     586,
+     281,
+     776,
+     535
+    ],
+    "side": "r"
+   }
+  ]
  },
  "lower": {
-  "in": 4.15,
-  "out": 6.33,
+  "in": 2.55,
+  "out": 5.23,
   "name": "Shivam Pandya",
   "role": "Product Manager, InstaNodes"
  },
  "captions": [
   [
-   3.45,
-   5.02,
+   2.35,
+   3.92,
    "I'm Shivam Pandya, product"
   ],
   [
-   5.07,
-   6.58,
+   3.97,
+   5.48,
    "manager at InstaNodes."
   ],
   [
-   13.25,
-   14.86,
+   12.15,
+   13.76,
    "And most crucially, it must"
   ],
   [
-   16.87,
-   19.08,
+   15.77,
+   17.98,
    "or the network takes part of your stake."
   ],
   [
-   31.85,
-   35.13,
+   30.75,
+   34.03,
    "This is the One-Click Nodes dashboard,"
   ],
   [
-   35.39,
-   37.26,
+   34.29,
+   36.16,
    "where each user gets their own"
   ],
   [
-   37.31,
-   39.76,
+   36.21,
+   38.66,
    "dedicated validator node endpoint"
   ],
   [
-   39.81,
-   41.86,
+   38.71,
+   40.76,
    "to start their validator journey."
   ],
   [
-   41.91,
-   44.28,
+   40.81,
+   43.18,
    "You can pick the network and the"
   ],
   [
-   44.33,
-   46.29,
+   43.23,
+   45.19,
    "time period of the subscription."
   ],
   [
-   46.43,
-   48.58,
+   45.33,
+   47.48,
    "Then proceed to checkout."
   ],
   [
-   48.63,
-   50.44,
+   47.53,
+   49.34,
    "After that, InstaNodes provisions"
   ],
   [
-   50.49,
-   52.02,
+   49.39,
+   50.92,
    "the node and provides a"
   ],
   [
-   52.07,
-   54.68,
+   50.97,
+   53.58,
    "dedicated URL under 10 minutes."
   ],
   [
-   54.73,
-   57.14,
-   "You create the keys on your side"
-  ],
-  [
-   57.19,
-   60.0,
+   56.09,
+   58.9,
    "and stake on the selected network."
   ],
   [
-   60.05,
-   62.0,
+   58.95,
+   60.9,
    "So InstaNodes can only run the"
   ],
   [
-   62.05,
-   64.8,
+   60.95,
+   63.7,
    "validator and monitor your node."
   ],
   [
-   67.91,
-   69.12,
-   "You are responsible for"
-  ],
-  [
-   69.17,
-   70.54,
-   "keeping your keys safe."
-  ],
-  [
-   70.59,
-   72.68,
+   69.49,
+   71.58,
    "Each network sets its own minimum"
   ],
   [
-   72.73,
-   75.0,
+   71.63,
+   73.9,
    "stake and its own waiting period."
   ],
   [
-   75.05,
-   77.72,
+   73.95,
+   76.62,
    "We show these data and metrics at"
   ],
   [
-   77.77,
-   79.94,
+   76.67,
+   78.84,
    "the time of selecting the node."
   ],
   [
-   86.53,
-   88.82,
-   "As AI agents do the real work,"
+   78.89,
+   81.24,
+   "Next, InstaNodes is building"
   ],
   [
-   88.87,
-   91.14,
-   "they will need to pay each other for it."
+   81.29,
+   82.76,
+   "agentic commerce for AI"
   ],
   [
-   91.19,
-   93.44,
+   82.81,
+   85.38,
+   "agents using our AgenticRPC."
+  ],
+  [
+   90.09,
+   92.34,
    "AgenticRPC lets them make those"
   ],
   [
-   93.49,
-   95.84,
+   92.39,
+   94.74,
    "payments in crypto, using a"
   ],
   [
-   95.89,
-   98.24,
+   94.79,
+   97.14,
    "payment standard called x402."
   ],
   [
-   98.29,
-   100.04,
+   97.19,
+   98.94,
    "You can learn more about it on"
   ],
   [
-   100.09,
-   102.13,
+   98.99,
+   101.03,
    "InstaNodes official website."
   ]
  ]

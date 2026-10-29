@@ -1,0 +1,168 @@
+[
+  {
+    "scene": "01-intro",
+    "type": "end",
+    "beatText": "",
+    "beatSub": "",
+    "t": 0.0,
+    "dur": 4.0
+  },
+  {
+    "scene": "02-hook",
+    "type": "cam",
+    "caption": "Today if you ask Claude or ChatGPT to find you the cafe serving the best coffee in the city, it will.",
+    "t": 4.0,
+    "dur": 6.98
+  },
+  {
+    "scene": "03-cannotpay",
+    "type": "cam-ui",
+    "caption": "But it cannot place an order. It cannot pay, in stablecoins or in fiat.",
+    "t": 10.98,
+    "dur": 7.54
+  },
+  {
+    "scene": "04-beat",
+    "type": "beat",
+    "beatText": "It stops where\nthe action begins.",
+    "beatSub": "",
+    "t": 18.52,
+    "dur": 4.0
+  },
+  {
+    "scene": "05-infra",
+    "type": "cam-stmt",
+    "stmtTitle": "Not a model\nproblem.",
+    "stmtSub": "An infrastructure problem.",
+    "caption": "And that is not a model problem. It's an infrastructure problem.",
+    "t": 22.52,
+    "dur": 3.92
+  },
+  {
+    "scene": "06-rails",
+    "type": "cam-stmt",
+    "stmtTitle": "Agents can reason.\nThey cannot transact.",
+    "stmtSub": "Nobody built the rails.",
+    "caption": "Agents can reason, but they cannot transact. Because nobody built the rails for them to transact on.",
+    "t": 26.44,
+    "dur": 7.92
+  },
+  {
+    "scene": "07-abstraxn-name",
+    "type": "cam-name",
+    "caption": "So that's what we've been building with Abstraxn. Abstraxn gives agents 5 things.",
+    "t": 34.36,
+    "dur": 6.78
+  },
+  {
+    "scene": "08-card01",
+    "type": "cam-protocol",
+    "cardNum": "01",
+    "cardTitle": "WALLET",
+    "cardSub": "Holds and moves agent funds",
+    "caption": "One: a wallet where they can hold and move funds.",
+    "t": 41.14,
+    "dur": 3.3
+  },
+  {
+    "scene": "09-card02",
+    "type": "cam-protocol",
+    "cardNum": "02",
+    "cardTitle": "IDENTITY",
+    "cardSub": "ERC-8004, verified before spend",
+    "caption": "An identity in the form of ERC-8004 so they can be verified before they spend.",
+    "t": 44.44,
+    "dur": 6.08
+  },
+  {
+    "scene": "10-card03",
+    "type": "cam-protocol",
+    "cardNum": "03",
+    "cardTitle": "DISCOVERY",
+    "cardSub": "MCP, finds services and tools",
+    "caption": "A discovery to find services and tools over MCP.",
+    "t": 50.52,
+    "dur": 4.56
+  },
+  {
+    "scene": "11-card04",
+    "type": "cam-protocol",
+    "cardNum": "04",
+    "cardTitle": "PAYMENT",
+    "cardSub": "X402 and MPP, protocol-agnostic",
+    "caption": "A payment from which it can pay using X402 or MPP.",
+    "t": 55.08,
+    "dur": 6.55
+  },
+  {
+    "scene": "12-card05",
+    "type": "cam-protocol",
+    "cardNum": "05",
+    "cardTitle": "SETTLEMENT\nLAYER",
+    "cardSub": "Base, Solana, Polygon, Abstraxn web3 stack",
+    "caption": "And a settlement layer that can power those transactions via Abstraxn web3 stack.",
+    "t": 61.63,
+    "dur": 5.74
+  },
+  {
+    "scene": "13-beat",
+    "type": "beat",
+    "beatText": "This is not\na roadmap.",
+    "beatSub": "",
+    "t": 67.37,
+    "dur": 4.0
+  },
+  {
+    "scene": "14-200m-proof",
+    "type": "cam",
+    "caption": "Abstraxn is already powering microtransactions through stablecoins. Microtransactions are the shape of agentic commerce.",
+    "t": 71.37,
+    "dur": 13.37
+  },
+  {
+    "scene": "15-200m-stat",
+    "type": "stat",
+    "statNum": "200M+",
+    "statSub": "transactions via X402\nBase  \u00b7  Solana  \u00b7  Polygon",
+    "t": 84.74,
+    "dur": 8.0
+  },
+  {
+    "scene": "16-broll-card",
+    "type": "broll",
+    "caption": "Card rails are not ready to process transactions worth cents.",
+    "t": 92.74,
+    "dur": 10.0
+  },
+  {
+    "scene": "17-juniper",
+    "type": "stat-split",
+    "statNum": "$1.5T",
+    "statSub": "Agentic Commerce\nglobally by 2030",
+    "statSource": "Juniper Research",
+    "caption": "Juniper Research expects agentic commerce to reach $1.5 trillion globally by 2030.",
+    "t": 102.74,
+    "dur": 10.7
+  },
+  {
+    "scene": "18-roadmap",
+    "type": "cam-roadmap",
+    "caption": "We are adding support for ACP and UCP next. And UAP, once NPCI launches it.",
+    "t": 113.44,
+    "dur": 14.2
+  },
+  {
+    "scene": "19-beat-sdk",
+    "type": "beat",
+    "beatText": "One SDK.\nOne integration.",
+    "beatSub": "Agents integrate once. We handle the rest.",
+    "t": 127.64,
+    "dur": 8.0
+  },
+  {
+    "scene": "20-end",
+    "type": "end",
+    "t": 135.64,
+    "dur": 9.0
+  }
+]

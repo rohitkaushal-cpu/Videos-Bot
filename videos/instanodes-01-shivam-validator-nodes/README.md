@@ -1,8 +1,15 @@
 # InstaNodes: One-Click validator nodes (Shivam Pandya)
 
-A 1:48 talking-head film for InstaNodes. Shivam Pandya (Product Manager, InstaNodes) explains why running a validator is hard, the two usual options (a DevOps team or a custodian), and the InstaNodes third way: InstaNodes runs the validator, the customer keeps the keys. It closes on AgenticRPC and x402. Built on the Tokel Prashant pipeline (`../tokel-prashant-when-it-fails/`), extended to cut across many camera clips.
+A 1:46 talking-head film (v2; v1 was 1:48) for InstaNodes. Shivam Pandya (Product Manager, InstaNodes) explains why running a validator is hard, the two usual options (a DevOps team or a custodian), and the InstaNodes third way: InstaNodes runs the validator, the customer keeps the keys. It closes on AgenticRPC and x402. Built on the Tokel Prashant pipeline (`../tokel-prashant-when-it-fails/`), extended to cut across many camera clips.
 
-Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v1).mp4` (+ `.srt`, also in `final/`).
+Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v2).mp4` (+ `.srt`, also in `final/`).
+
+## v2 (2026-10-29, after Rohit rated v1 2/10)
+- SAP "What is" grammar. Flat ink intro and end cards, no blobs, no wipe bars. Callouts sit beside his face, placed from per-shot face boxes (`work/faces.py`). Product moments are 50/50 splits: `comp.py` eases the frame into a left inset, and the page draws the UI card on the right.
+- Logos: the official `instanodes.svg`, untouched. v1's logo animation had wiped the sphere's own SVG transform.
+- Voice: ClearerVoice MossFormer2_SE_48K denoise (`work/cv_denoise.py`, py3.12 venv), soft pause expander, EQ fitted to SAP presenters (`work/voice_v2.py`). Music bed ducks 10 dB and is carved at 1.2 and 3 kHz.
+- QA: `scripts/video_design_tests.py` 11/11 PASS (`work/design-report.json`). Unit tests 11/13: the two FAILs are the flat-ink section cards read as black, and Whisper small hearing "InstaNodes" as "Insanad".
+- Storyboard v2: `work/storyboard_v2.py` (stills + Figma plugin).
 Figma storyboard: file QKW0G67TZjbvpMYwvmsUDh, frame 15917:30139 (https://www.figma.com/design/QKW0G67TZjbvpMYwvmsUDh/?node-id=15917-30139).
 
 Raw footage (not in the repo): `E:\Videos\Shivam Pandya\Raw Data for Video`. Front camera iPhone 13 Pro 4K HLG (IMG_10xx), side camera iPhone 16e 1080p SDR (IMG_00xx).
@@ -14,6 +21,8 @@ The scripts expect to run from a project folder that also holds the raw-footage 
 ```
 python -I -X utf8 clips.py             # speech islands + word times per front clip, side-camera offsets -> work/clips.json
 python -I -X utf8 work/match.py        # side camera colour match -> work/side_grade.txt
+python -I -X utf8 work/faces.py        # face box per shot (YuNet) -> work/faces.json
+work/venv312/Scripts/python work/cv_denoise.py; python -I -X utf8 work/voice_v2.py --measure   # v2 voice
 python -I -X utf8 edit.py              # edl.json (multi-clip) -> renders/camera.mp4, work/plan.json, work/cut16k.wav
 python -I -X utf8 words_cut.py         # word times on the final cut (whisper medium.en) -> work/cut_words.json
 python -I -X utf8 timeline.py          # cards, UI scenes, statements, captions -> film/timeline.json

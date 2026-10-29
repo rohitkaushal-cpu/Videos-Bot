@@ -1,0 +1,169 @@
+{
+  "total_duration": 144.64,
+  "src_video": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+  "broll_video": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\gemini_generated_video_37354918.mp4",
+  "segments": [
+    {
+      "out_start": 0.0,
+      "out_end": 4.0,
+      "type": "overlay",
+      "scene": "01-intro"
+    },
+    {
+      "out_start": 4.0,
+      "out_end": 10.98,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 12.74,
+      "src_end": 19.72,
+      "scene": "02-hook"
+    },
+    {
+      "out_start": 10.98,
+      "out_end": 18.52,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 20.04,
+      "src_end": 27.58,
+      "scene": "03-cannotpay"
+    },
+    {
+      "out_start": 18.52,
+      "out_end": 22.52,
+      "type": "overlay",
+      "scene": "04-beat"
+    },
+    {
+      "out_start": 22.52,
+      "out_end": 26.44,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 28.89,
+      "src_end": 32.81,
+      "scene": "05-infra"
+    },
+    {
+      "out_start": 26.44,
+      "out_end": 34.36,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 32.93,
+      "src_end": 40.85,
+      "scene": "06-rails"
+    },
+    {
+      "out_start": 34.36,
+      "out_end": 41.14,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 41.01,
+      "src_end": 47.79,
+      "scene": "07-abstraxn-name"
+    },
+    {
+      "out_start": 41.14,
+      "out_end": 44.44,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 47.69,
+      "src_end": 50.99,
+      "scene": "08-card01"
+    },
+    {
+      "out_start": 44.44,
+      "out_end": 50.52,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 51.37,
+      "src_end": 57.45,
+      "scene": "09-card02"
+    },
+    {
+      "out_start": 50.52,
+      "out_end": 55.08,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 57.65,
+      "src_end": 62.21,
+      "scene": "10-card03"
+    },
+    {
+      "out_start": 55.08,
+      "out_end": 61.63,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 61.91,
+      "src_end": 68.46,
+      "scene": "11-card04"
+    },
+    {
+      "out_start": 61.63,
+      "out_end": 67.37,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 68.42,
+      "src_end": 74.16,
+      "scene": "12-card05"
+    },
+    {
+      "out_start": 67.37,
+      "out_end": 71.37,
+      "type": "overlay",
+      "scene": "13-beat"
+    },
+    {
+      "out_start": 71.37,
+      "out_end": 84.74,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 111.92,
+      "src_end": 125.29,
+      "scene": "14-200m-proof"
+    },
+    {
+      "out_start": 84.74,
+      "out_end": 92.74,
+      "type": "overlay",
+      "scene": "15-200m-stat"
+    },
+    {
+      "out_start": 92.74,
+      "out_end": 102.74,
+      "type": "broll",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\gemini_generated_video_37354918.mp4",
+      "src_start": 0.0,
+      "src_end": 10.0,
+      "scene": "16-broll-card"
+    },
+    {
+      "out_start": 102.74,
+      "out_end": 113.44,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 171.39,
+      "src_end": 182.09,
+      "scene": "17-juniper"
+    },
+    {
+      "out_start": 113.44,
+      "out_end": 127.64,
+      "type": "cam",
+      "src": "E:\\Videos\\Ankit Bhatia\\Vid 2 Raw Data\\IMG_E3259.MOV",
+      "src_start": 182.53,
+      "src_end": 196.73,
+      "scene": "18-roadmap"
+    },
+    {
+      "out_start": 127.64,
+      "out_end": 135.64,
+      "type": "overlay",
+      "scene": "19-beat-sdk"
+    },
+    {
+      "out_start": 135.64,
+      "out_end": 144.64,
+      "type": "overlay",
+      "scene": "20-end"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+[
+ {
+  "test": "logo_exact",
+  "pass": true,
+  "detail": "instanodes.svg at 1.20s: NCC 0.979, weakest part 0.919 (cell (1, 0)), width 550 px",
+  "ncc": 0.9786,
+  "worst_cell": 0.9195,
+  "svg": "C:/Users/Rohit-ATR456/Antier-Video/shivam-instanodes/film/assets/instanodes.svg",
+  "t": 1.2
+ },
+ {
+  "test": "logo_exact",
+  "pass": true,
+  "detail": "instanodes.svg at 103.50s: NCC 0.975, weakest part 0.893 (cell (1, 0)), width 620 px",
+  "ncc": 0.9755,
+  "worst_cell": 0.893,
+  "svg": "C:/Users/Rohit-ATR456/Antier-Video/shivam-instanodes/film/assets/instanodes.svg",
+  "t": 103.5
+ },
+ {
+  "test": "flat_fields",
+  "pass": true,
+  "detail": "intro at 1.10s: 98% of pixels on the field colour (8, 8, 12) (RGB)",
+  "share": 0.981
+ },
+ {
+  "test": "flat_fields",
+  "pass": true,
+  "detail": "end at 103.50s: 97% of pixels on the field colour (8, 8, 12) (RGB)",
+  "share": 0.966
+ },
+ {
+  "test": "face_clear",
+  "pass": true,
+  "detail": "0 sampled frames with graphics over his face; worst 0.0% at Nones",
+  "frames": []
+ },
+ {
+  "test": "speaker_on",
+  "pass": true,
+  "detail": "he is missing outside intro/cards/end for 0.2s in total; longest gap 0.2s (ends 100.66666666666667s)",
+  "missing_s": 0.17,
+  "longest": 0.17
+ },
+ {
+  "test": "offscreen_max",
+  "pass": true,
+  "detail": "longest stretch without him (intro and end excluded): 2.7s (ends 66.16666666666667s)",
+  "longest": 2.67
+ },
+ {
+  "test": "split_len",
+  "pass": true,
+  "detail": "5 splits, longest 13.3s",
+  "longest": 13.3
+ },
+ {
+  "test": "edge_clip",
+  "pass": true,
+  "detail": "0 graphics touching the frame edge",
+  "frames": []
+ },
+ {
+  "test": "voice_noise",
+  "pass": true,
+  "detail": "pause floor -85.6 dBFS, loudest pause sound -42.5 dBFS (-31.5 dB under speech), 50 pauses",
+  "floor": -85.6,
+  "peak_rel": -31.5
+ },
+ {
+  "test": "voice_tone",
+  "pass": true,
+  "detail": "mean octave-band deviation from the reference presenters 1.62 dB",
+  "dev": 1.62
+ }
+]

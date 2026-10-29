@@ -1,0 +1,38 @@
+Today if you ask Claude or ChatGPT to find you the cafe serving the best coffee in the city, it will.
+But it cannot place an order, it cannot pay, neither in stablecoins nor in fiat.
+It will stop exactly where the action begins.
+
+And that is not a model problem, it's an infrastructure problem.
+So agents can reason but they cannot transact.
+Because nobody built the rails for them to transact on.
+
+So that's what we have been building with Abstraxn.
+Abstraxn gives agents 5 things.
+
+One, a wallet where they can hold and move funds.
+Two, an identity in the form of ERC 8004 so that they can be verified before they spend.
+Three, a discovery to find services and tools over MCP.
+Four, a payment from which it can pay using X402 or MPP.
+And five, a settlement layer that can power those transactions via Abstraxn web3 stack.
+
+This is not a roadmap.
+Abstraxn is already powering microtransactions through stablecoins.
+And microtransactions are the shape of agentic commerce.
+So close to 200 million transactions are being executed through the X402 on the Base, Solana, Polygon ecosystem.
+And almost all of them are worth less than a dollar.
+And some are even in cents.
+So the card rails are not ready to process transactions that are worth cents.
+
+So that is not the rail that cards are built for.
+And it's very early.
+Juniper Research expects agentic commerce to reach about 1.5 trillion dollars globally by 2030.
+
+And we are also adding support for ACP and UCP next.
+And UAP, that is not in production yet, but NPCI is expected to launch that.
+So we'll be adding the support for that as well, once the release is there.
+
+So agents should not have to pick a protocol.
+They integrate once with us and we can handle the rest.
+So one SDK, one integration.
+
+So if you want your agent to not just think but act and pay as well, you are just one integration away.

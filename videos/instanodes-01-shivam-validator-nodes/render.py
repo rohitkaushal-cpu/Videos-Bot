@@ -76,7 +76,7 @@ async def main():
                 f.unlink()
             await worker(browser, times, out, [0])
             await browser.close()
-            sheet(out, times)
+            subprocess.run([sys.executable, "-I", "-X", "utf8", str(HERE / "comp.py"), "stills", *sys.argv[2:]], check=True)   # v2: composite like the delivery
             return
         workers = int(sys.argv[2]) if len(sys.argv) > 2 else 6
         frames = list(range(int(math.ceil(TL["END"] * FPS))))
