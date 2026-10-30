@@ -28,6 +28,6 @@
   {"clip": "1075", "in": 5.66,  "out": 9.90,  "fr": "W", "beat": "agentic_ui"},
   {"clip": "1075", "in": 11.36, "out": 15.15, "fr": "W", "beat": "agentic_ui"},
   {"clip": "1075", "in": 15.50, "out": 18.30, "fr": "M", "beat": "agentic_ui"},
-  {"clip": "1075", "in": 18.66, "out": 21.05, "fr": "W", "beat": "cta"}
+  {"clip": "1075", "in": 18.66, "out": 22.30, "fr": "W", "beat": "cta"}
  ]
 }

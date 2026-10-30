@@ -35,7 +35,7 @@ CAPS = {
  11: ("or your <v>tokens.</v>", False),
  12: ("We show every data and trade-off<br><v>transparently, on the dashboard.</v>", True),
  14: ("We're also building <v>agentic commerce</v><br>for AI agents, with our <v>agentic RPC.</v>", True),
- 18: ("Learn more on the<br><v>InstaNodes website.</v>", False),
+ 18: ("Learn more about it on the<br><v>InstaNodes official website.</v>", True),
 }
 
 # captions 12 spans takes 12-13 (transparency)

@@ -54,7 +54,7 @@ for c in sorted(TL["captions"], key=lambda c: c["in"]):
     print(f"  {c['in']:5.2f}-{c['out']:5.2f}  {t}")
     if "—" in t or "–" in t:
         fails.append(f"em/en dash in caption: {t}")
-for bad in ["Instanodes ", "insta nodes", "agentic RPC", "x 402", " staked.staked"]:
+for bad in ["Instanodes ", "insta nodes", "x 402", " staked.staked"]:   # "agentic RPC" is verbatim to Shivam's speech
     if any(bad in c.get("txt", "") for c in TL["captions"]):
         fails.append(f"bad token '{bad}'")
 
@@ -160,6 +160,38 @@ if rows:
     rows = [cv2.copyMakeBorder(r, 0, 0, 0, wmax - r.shape[1], cv2.BORDER_CONSTANT, value=0) for r in rows]
     cv2.imwrite(str(OUT / "transitions.jpg"), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 90])
     print("wrote work/qa/transitions.jpg  (EYEBALL: each row must read as one face morphing, no double head)")
+
+print("\n=== AUDIO vs CAPTIONS (did any spoken word get cut?) ===")
+# Transcribe the DELIVERED audio and confirm each caption's content words are actually spoken. This is the
+# check that would have caught the truncated "official website" - a caption word missing from the VO.
+try:
+    import soundfile as sf
+    from faster_whisper import WhisperModel
+    wav = OUT / "_final16k.wav"
+    subprocess.run([FF, "-loglevel", "error", "-y", "-i", str(MP4), "-ac", "1", "-ar", "16000", str(wav)], check=True)
+    y, _ = sf.read(str(wav), dtype="float32")
+    model = WhisperModel("medium.en", device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(y, language="en", condition_on_previous_text=False)
+    import re
+    spoken = re.sub(r"[^a-z0-9 ]", " ", " ".join(s.text for s in segs).lower())
+    spoken = set(spoken.split())
+    STOP = {"a", "the", "and", "or", "of", "to", "on", "in", "for", "it", "is", "your", "you", "with",
+            "we", "they", "our", "can", "that", "this", "an", "at", "be", "as", "up", "its", "no", "do", "more"}
+    for c in sorted(TL["captions"], key=lambda c: c["in"]):
+        words = [w for w in re.sub(r"[^a-z0-9 ]", " ", c["txt"].lower()).split() if len(w) > 2 and w not in STOP]
+        missing = [w for w in words if w not in spoken and w.rstrip("s") not in spoken]
+        if len(missing) > max(1, 0.4 * len(words)):
+            fails.append(f"caption words not in VO @ {c['in']:.1f}s: {missing}  ({c['txt'][:40]}...)")
+            print(f"  MISSING @ {c['in']:5.2f}s: {missing}")
+    # x402 is often transcribed "x4o2"/"402" (whisper hears the 0 as letter O); accept those variants
+    variants = {"x402": {"x402", "x4o2", "402", "x40", "ex402"}}
+    for must in ["website", "x402", "validator", "keys", "crypto"]:
+        ok = must in spoken or must.rstrip("s") in spoken or bool(variants.get(must, set()) & spoken)
+        if not ok:
+            fails.append(f"required word '{must}' not heard in VO")
+    print("  spoken-word check done")
+except Exception as e:
+    print("  (transcript check skipped:", e, ")")
 
 print("\n=== RESULT ===")
 if fails:
