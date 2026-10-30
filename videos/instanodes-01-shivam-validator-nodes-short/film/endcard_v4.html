@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+@font-face{font-family:'Inter';src:url('assets/Inter-latin.woff2') format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'JBM';src:url('assets/JetBrainsMono-latin.woff2') format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'Newsreader';src:url('assets/Newsreader-latin.woff2') format('woff2');font-weight:200 700;font-display:block}
+:root{--violet:#8C2EFF;--v1:#5730FF;--v2:#FA5EFF;--paper:#F4F3EE}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+.frame{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 85% at 50% 38%,#17121F 0%,#0D0D10 55%,#08070B 100%)}
+.tilebg{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(115deg,var(--violet) 1px,transparent 1px),linear-gradient(205deg,var(--violet) 1px,transparent 1px);background-size:132px 132px}
+.halo{position:absolute;left:50%;top:38%;width:980px;height:980px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(140,46,255,.26) 0%,rgba(140,46,255,0) 62%)}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:40px}
+.lk img{width:680px;height:auto;display:block;filter:drop-shadow(0 18px 50px rgba(140,46,255,.45))}
+.tag{font:300 64px/1.15 'Newsreader';color:#EDE9F7;text-align:center;margin:54px 0 70px}
+.tag b{font-weight:500;font-style:italic;color:var(--v2)}
+.cta{display:flex;align-items:center;background:#fff;color:#0D0D10;padding:30px 54px;border-radius:999px;font:700 38px/1 'JBM';letter-spacing:.01em;box-shadow:0 16px 48px rgba(0,0,0,.5)}
+/* co-brand chip */
+.cobrand{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:20px}
+.cobrand .by{font:700 22px/1 'JBM';letter-spacing:.3em;color:rgba(216,207,255,.5);text-transform:uppercase}
+.cobrand .chip{background:var(--paper);border-radius:22px;padding:26px 48px;box-shadow:0 14px 44px rgba(0,0,0,.5)}
+.cobrand .chip img{height:74px;display:block}
+</style></head>
+<body>
+<div class="frame">
+  <div class="tilebg"></div><div class="halo"></div>
+  <div class="wrap">
+    <div class="lk"><img src="assets/instanodes.svg"></div>
+    <div class="tag">Your node. Your <b>keys.</b></div>
+    <div class="cta">instanodes.io</div>
+  </div>
+  <div class="cobrand">
+    <div class="by">An Antier product</div>
+    <div class="chip"><img src="assets/antier-full.svg"></div>
+  </div>
+</div>
+</body></html>

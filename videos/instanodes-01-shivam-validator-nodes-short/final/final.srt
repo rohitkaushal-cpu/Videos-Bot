@@ -1,0 +1,60 @@
+1
+00:00:00,040 --> 00:00:01,667
+Run a validator yourself.
+
+2
+00:00:01,707 --> 00:00:05,700
+One mistake, and you lose your stake.
+
+3
+00:00:05,740 --> 00:00:08,967
+It must stay online every hour.
+
+4
+00:00:09,007 --> 00:00:11,300
+Never sign a block twice.
+
+5
+00:00:11,340 --> 00:00:14,800
+Most never signed up for that job.
+
+6
+00:00:14,840 --> 00:00:16,933
+InstaNodes One-Click Nodes.
+
+7
+00:00:16,973 --> 00:00:18,833
+Takes the job off your hands.
+
+8
+00:00:19,133 --> 00:00:25,467
+Pick a chain, checkout. Three clicks, and a validator node is running for you.
+
+9
+00:00:25,507 --> 00:00:27,267
+Your keys stay with you.
+
+10
+00:00:27,307 --> 00:00:29,267
+We never hold your keys
+
+11
+00:00:29,307 --> 00:00:30,267
+or your tokens.
+
+12
+00:00:30,307 --> 00:00:35,900
+Every trade-off, out in the open.
+
+13
+00:00:35,940 --> 00:00:40,500
+We're building agentic commerce.
+
+14
+00:00:40,800 --> 00:00:51,333
+Agents pay each other in crypto, with the x402 payment standard.
+
+15
+00:00:51,373 --> 00:00:53,733
+Learn more at instanodes.io
+

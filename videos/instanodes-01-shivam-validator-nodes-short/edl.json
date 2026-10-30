@@ -1,0 +1,33 @@
+{
+ "clips": {
+  "1057": {"front": "E:/Videos/Shivam Pandya/Raw Data for Reel/IMG_1057.MOV"},
+  "1058": {"front": "E:/Videos/Shivam Pandya/Raw Data for Reel/IMG_1058.MOV"},
+  "1060": {"front": "E:/Videos/Shivam Pandya/Raw Data for Reel/IMG_1060.MOV"},
+  "1062": {"front": "E:/Videos/Shivam Pandya/Raw Data for Reel/IMG_1062.MOV"},
+  "1067": {"front": "E:/Videos/Shivam Pandya/Raw Data for Reel/IMG_1067.MOV"},
+  "1069": {"front": "E:/Videos/Shivam Pandya/Raw Data for Reel/IMG_1069.MOV"},
+  "1075": {"front": "E:/Videos/Shivam Pandya/Raw Data for Reel/IMG_1075.MOV"}
+ },
+ "framing": {"W": {"z": 1.0}, "M": {"z": 1.1}},
+ "takes": [
+  {"clip": "1057", "in": 0.27,  "out": 1.95,  "fr": "W", "beat": "hook"},
+  {"clip": "1058", "in": 1.22,  "out": 5.25,  "fr": "W", "beat": "hook"},
+  {"clip": "1058", "in": 8.52,  "out": 11.80, "fr": "W", "beat": "problem"},
+  {"clip": "1058", "in": 12.16, "out": 14.50, "fr": "M", "beat": "problem"},
+  {"clip": "1060", "in": 11.50, "out": 15.00, "fr": "W", "beat": "problem"},
+  {"clip": "1062", "in": 0.08,  "out": 2.20,  "fr": "W", "beat": "product"},
+  {"clip": "1062", "in": 2.46,  "out": 4.35,  "fr": "W", "beat": "product"},
+  {"clip": "1067", "in": 1.16,  "out": 4.30,  "fr": "W", "beat": "product_ui"},
+  {"clip": "1067", "in": 4.70,  "out": 8.20,  "fr": "W", "beat": "product_ui"},
+  {"clip": "1069", "in": 0.44,  "out": 2.25,  "fr": "W", "beat": "trust"},
+  {"clip": "1069", "in": 2.26,  "out": 4.25,  "fr": "W", "beat": "trust"},
+  {"clip": "1069", "in": 4.36,  "out": 5.35,  "fr": "M", "beat": "trust"},
+  {"clip": "1069", "in": 5.84,  "out": 9.85,  "fr": "W", "beat": "transparency"},
+  {"clip": "1069", "in": 9.86,  "out": 11.50, "fr": "W", "beat": "transparency"},
+  {"clip": "1075", "in": 0.76,  "out": 5.35,  "fr": "W", "beat": "agentic"},
+  {"clip": "1075", "in": 5.66,  "out": 9.90,  "fr": "W", "beat": "agentic_ui"},
+  {"clip": "1075", "in": 11.36, "out": 15.15, "fr": "W", "beat": "agentic_ui"},
+  {"clip": "1075", "in": 15.50, "out": 18.30, "fr": "M", "beat": "agentic_ui"},
+  {"clip": "1075", "in": 18.66, "out": 21.05, "fr": "W", "beat": "cta"}
+ ]
+}
