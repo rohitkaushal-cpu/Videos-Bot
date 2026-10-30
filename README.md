@@ -22,6 +22,9 @@ New folders are named `videos/<product>-<nn>-<slug>`.
 | `.claude/agents/video-unit-tester.md` | Tests any render piece by piece, fixes, re-renders and delivers the final file |
 | `.claude/agents/video-qa.md` | Report-only review for the Abstraxn HTML films |
 | `scripts/video_unit_tests.py` | Format, frames, black/frozen, loudness, dead air, speech vs script, subtitles |
+| `scripts/cut_check.py` | Every cut on the render: flash frames, section loudness, cuts to listen to, `cuts_sheet.jpg` (idea from browser-use/video-use, MIT) |
+| `scripts/font_check.py` | Web fonts that silently fell back, or a synthesised faux bold |
+| `scripts/transcribe_scribe.py` | Optional ElevenLabs Scribe word-level transcript (needs `ELEVENLABS_API_KEY`); see `docs/EDIT-CRAFT-FROM-VIDEO-USE.md` |
 | `.claude/skills/ffmpeg-skill/` | Platform delivery checks (`check.py --platform youtube --content`), contact sheets (kajisho5/ffmpeg-skill, MIT) |
 | `.claude/skills/video-critic-gauntlet/` | Fresh-critic loop and quality bar (echris6/motion-video-kit, MIT) |
 

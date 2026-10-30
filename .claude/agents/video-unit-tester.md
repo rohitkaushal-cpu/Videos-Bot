@@ -49,6 +49,15 @@ It must report every test PASS:
 
 Every one of these failed on v1 when run in proof.
 
+**Cut and font checks (every film).** These come from browser-use/video-use; see `docs/EDIT-CRAFT-FROM-VIDEO-USE.md`.
+```
+python -I -X utf8 scripts/cut_check.py --mp4 <render.mp4> --film-dir <project>
+python -I -X utf8 scripts/font_check.py <project>/film/index.html
+```
+- **flash_frame** and **section_level** must PASS. section_level fails when the intro or end card is more than 8 dB off the body.
+- **fonts_loaded** must PASS. It fails on a system-font fallback or a synthesised (faux) bold.
+- **cut_click** is advisory. Listen at the 3 cuts it names, and look at every row of `qa/cuts_sheet.jpg`: a jump, a double head, a flash, or a waveform spike at the orange line.
+
 Then run the platform delivery check from the installed `ffmpeg-skill`. Run it without `-I`, because its scripts import their own helper modules. Put the full FFmpeg on the PATH first:
 ```
 export PATH="$LOCALAPPDATA/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin:$PATH"
