@@ -1,116 +1,184 @@
 1
-00:00:03,550 --> 00:00:05,100
-I'm Shivam Pandya, product
+00:00:03,600 --> 00:00:04,820
+I am Shivam Pandya,
 
 2
-00:00:05,150 --> 00:00:06,680
-manager at InstaNodes.
+00:00:04,870 --> 00:00:06,820
+product manager at Instanodes.
 
 3
-00:00:13,350 --> 00:00:14,960
-And most crucially, it must
+00:00:06,870 --> 00:00:09,300
+Staking looks simple from the outside.
 
 4
-00:00:16,970 --> 00:00:19,220
-or the network takes part of your stake.
+00:00:09,350 --> 00:00:10,800
+Running a validator is not.
 
 5
-00:00:31,610 --> 00:00:34,910
-This is the One-Click Nodes dashboard,
+00:00:10,850 --> 00:00:12,460
+It must stay online.
 
 6
-00:00:35,150 --> 00:00:37,040
-where each user gets their own
+00:00:12,510 --> 00:00:13,760
+It must stay up to date.
 
 7
-00:00:37,090 --> 00:00:39,520
-dedicated validator node endpoint
+00:00:13,810 --> 00:00:15,700
+And most crucially, it must
 
 8
-00:00:39,570 --> 00:00:41,620
-to start their validator journey.
+00:00:15,750 --> 00:00:17,520
+never sign the same block twice,
 
 9
-00:00:41,670 --> 00:00:44,060
-You can pick the network and the
+00:00:17,570 --> 00:00:19,840
+or the network takes part of your stake.
 
 10
-00:00:44,110 --> 00:00:46,070
-time period of the subscription.
+00:00:19,890 --> 00:00:22,360
+Companies usually have two options.
 
 11
-00:00:46,190 --> 00:00:48,340
-Then proceed to checkout.
+00:00:22,410 --> 00:00:24,800
+Build a dedicated DevOps team,
 
 12
-00:00:48,390 --> 00:00:50,220
-After that, InstaNodes provisions
+00:00:24,850 --> 00:00:26,940
+or hand control to a custodian.
 
 13
-00:00:50,270 --> 00:00:51,780
-the node and provides a
+00:00:26,990 --> 00:00:28,860
+We came up with a third.
 
 14
-00:00:51,830 --> 00:00:54,460
-dedicated URL under 10 minutes.
+00:00:28,910 --> 00:00:31,400
+Instanodes runs the validator,
 
 15
-00:00:56,970 --> 00:00:59,760
-and stake on the selected network.
+00:00:31,450 --> 00:00:33,540
+you keep control of your keys.
 
 16
-00:00:59,810 --> 00:01:01,760
-So InstaNodes can only run the
+00:00:33,590 --> 00:00:36,560
+This is One-Click Nodes dashboard, where
 
 17
-00:01:01,810 --> 00:01:04,580
-validator and monitor your node.
+00:00:36,610 --> 00:00:39,460
+each user gets their own dedicated node
 
 18
-00:01:11,070 --> 00:01:13,160
-Each network sets its own minimum
+00:00:39,510 --> 00:00:42,620
+endpoint to start their validator journey.
 
 19
-00:01:13,210 --> 00:01:15,480
-stake and its own waiting period.
+00:00:42,670 --> 00:00:44,280
+You can pick the network and the
 
 20
-00:01:15,530 --> 00:01:18,200
-We show these data and metrics at
+00:00:44,330 --> 00:00:46,490
+time period of the subscription.
 
 21
-00:01:18,250 --> 00:01:20,420
-the time of selecting the node.
+00:00:46,550 --> 00:00:48,380
+Then proceed to checkout.
 
 22
-00:01:20,470 --> 00:01:22,820
-Next, InstaNodes is building
+00:00:48,430 --> 00:00:49,660
+After that, Instanodes
 
 23
-00:01:22,870 --> 00:01:24,340
-agentic commerce for AI
+00:00:49,710 --> 00:00:52,120
+provisions a node and provides a
 
 24
-00:01:24,390 --> 00:01:26,960
-agents using our AgenticRPC.
+00:00:52,170 --> 00:00:54,960
+dedicated URL under 10 minutes.
 
 25
-00:01:31,670 --> 00:01:33,920
-AgenticRPC lets them make those
+00:00:55,010 --> 00:00:57,420
+You create the keys on your side
 
 26
-00:01:33,970 --> 00:01:36,320
-payments in crypto, using a
+00:00:57,470 --> 00:01:00,280
+and stake on the selected network.
 
 27
-00:01:36,370 --> 00:01:38,720
-payment standard called x402.
+00:01:00,330 --> 00:01:02,280
+So Instanodes can only run the
 
 28
-00:01:38,770 --> 00:01:40,520
-You can learn more about it on
+00:01:02,330 --> 00:01:05,080
+validator and monitor your node.
 
 29
-00:01:40,570 --> 00:01:42,610
-InstaNodes official website.
+00:01:05,130 --> 00:01:06,320
+We keep the trade-offs
+
+30
+00:01:06,370 --> 00:01:08,200
+real and transparent.
+
+31
+00:01:08,250 --> 00:01:09,880
+You are responsible for
+
+32
+00:01:09,930 --> 00:01:11,540
+keeping your keys safe.
+
+33
+00:01:11,590 --> 00:01:13,680
+Each network sets its own minimum
+
+34
+00:01:13,730 --> 00:01:15,980
+stake and its own waiting period.
+
+35
+00:01:16,030 --> 00:01:18,720
+We show these data and metrics at
+
+36
+00:01:18,770 --> 00:01:20,940
+the time of selecting the node.
+
+37
+00:01:20,990 --> 00:01:23,340
+Next, Instanodes is building
+
+38
+00:01:23,390 --> 00:01:24,840
+agentic commerce for AI
+
+39
+00:01:24,890 --> 00:01:27,480
+agents using our AgenticRPC.
+
+40
+00:01:27,530 --> 00:01:29,820
+As AI agents do the real work,
+
+41
+00:01:29,870 --> 00:01:32,120
+they will need to pay each other for it.
+
+42
+00:01:32,170 --> 00:01:34,420
+AgenticRPC lets them make those
+
+43
+00:01:34,470 --> 00:01:36,820
+payments in crypto, using a
+
+44
+00:01:36,870 --> 00:01:39,240
+payment standard called x402.
+
+45
+00:01:39,290 --> 00:01:41,040
+You can learn more about it on
+
+46
+00:01:41,090 --> 00:01:43,130
+Instanodes official website.
 

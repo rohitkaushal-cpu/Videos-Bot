@@ -1,7 +1,7 @@
 """YouTube thumbnails: type, logos and the UI card over the photo plates (plates.py), rendered with headless Chrome.
     python -I -X utf8 render.py   -> out/v1..v4 (2560x1440 PNG + 1280x720 JPG)
 Copy is verbatim from the film: the title "One-Click validator nodes" and his line
-"InstaNodes runs the validator. You keep your keys." """
+"Instanodes runs the validator. You keep your keys." """
 import subprocess
 from pathlib import Path
 from PIL import Image
@@ -48,7 +48,7 @@ V = {
 <div class="seam"><b style="left:0;background:#8C2EFF;opacity:.9"></b><b style="left:9px;background:#0C9EDA;opacity:.75"></b><b style="left:16px;background:#8C2EFF;opacity:.45"></b></div>
 {lockup(48).replace('class="lk"', 'class="lk" style="right:56px;top:52px;gap:22px"', 1)}
 <h1 style="left:764px;top:196px;font-size:84px;color:#fff">One-Click<br><span style="color:{VI_DARK}">Validator</span><br>Nodes</h1>
-<div class="sub" style="left:766px;top:480px;font-size:27px;color:#B9C6DB">InstaNodes runs the validator.<br><b style="color:#fff;font-weight:700">You keep your keys.</b></div>
+<div class="sub" style="left:766px;top:480px;font-size:27px;color:#B9C6DB">Instanodes runs the validator.<br><b style="color:#fff;font-weight:700">You keep your keys.</b></div>
 """,
  # 2. light (front): warm white panel, Antier logo in its original colours
  "v2": f"""
@@ -60,13 +60,13 @@ V = {
 <div class="panel"></div><div class="edge"></div>
 {lockup(48, light=True).replace('class="lk"', 'class="lk" style="right:56px;top:52px;gap:22px"', 1)}
 <h1 style="left:756px;top:196px;font-size:84px;color:#0D0D10">One-Click<br><span style="color:{VI_INK}">Validator</span><br>Nodes</h1>
-<div class="sub" style="left:758px;top:480px;font-size:27px;color:#5A5A62">InstaNodes runs the validator.<br><b style="color:#0D0D10;font-weight:700">You keep your keys.</b></div>
+<div class="sub" style="left:758px;top:480px;font-size:27px;color:#5A5A62">Instanodes runs the validator.<br><b style="color:#0D0D10;font-weight:700">You keep your keys.</b></div>
 """,
  # 3. hook (side close-up): his line, large
  "v3": f"""
 <img class="plate" src="plate_v3.png">
 {lockup(48).replace('class="lk"', 'class="lk" style="right:56px;top:52px;gap:22px"', 1)}
-<div class="sub" style="left:772px;top:206px;font-size:28px;color:#C3CEE0;font-weight:600">InstaNodes runs the validator.</div>
+<div class="sub" style="left:772px;top:206px;font-size:28px;color:#C3CEE0;font-weight:600">Instanodes runs the validator.</div>
 <h1 style="left:768px;top:258px;font-size:96px;color:#fff">You keep<br><span style="color:{VI_DARK}">your keys.</span></h1>
 <div class="sub" style="left:772px;top:500px;font-size:22px;color:#8FA0BC;font-weight:600;letter-spacing:.01em">One-Click validator nodes</div>
 """,

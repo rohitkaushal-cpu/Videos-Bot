@@ -165,7 +165,7 @@ svg{display:block}
 .mk .qc i{position:absolute;border-radius:50%;background:var(--ac)}
 /* v8 end card (Rohit picked the centred navy card): the tiles cover the camera and stay as the navy field */
 #ecombo{position:absolute;left:50%;top:457px;display:flex;align-items:center;gap:72px;transform:translate(-50%,-50%)}
-#ecombo .a svg{height:166px;width:auto}#ecombo .t svg{height:101.5px;width:auto}             /* equal visible width: the InstaNodes SVG carries ~3% padding */
+#ecombo .a svg{height:166px;width:auto}#ecombo .t svg{height:101.5px;width:auto}             /* equal visible width: the Instanodes SVG carries ~3% padding */
 #ecombo .d{width:2px;height:150px;background:rgba(255,255,255,.4);transform-origin:50% 50%}
 #etag{position:absolute;left:0;right:0;top:640px;text-align:center;color:#fff;font-size:34px;font-weight:500;opacity:0}
 #erule{position:absolute;left:50%;top:731px;width:902px;height:1px;margin-left:-451px;background:rgba(255,255,255,.4);transform:scaleX(0)}
@@ -285,7 +285,7 @@ const cards = TL.cards.map((c, n) => {
   return { c, el, wp: $(el, '.wp'), wn: $(el, '.wn'), num: $(el, '.num'), ws: $$(el, '.ln span') };
 });
 
-// ---------- product card: InstaNodes console (sample data illustrative; network rules from instanodes.io) ----------
+// ---------- product card: Instanodes console (sample data illustrative; network rules from instanodes.io) ----------
 const ICON = {
   Key: 'M7 14a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5.6-4A5 5 0 1 0 12.6 14H15v3h3v-3h3v-4z',
   Lock: 'M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z',
@@ -347,7 +347,7 @@ const UI = {
       ${[['Ethereum', 'ETH', '32 ETH', 'Exit queue + ~27 h'], ['Solana', 'SOL', '1 SOL', '1 epoch, ~2 days'], ['Avalanche', 'AVAX', '25 AVAX', '14 days to 1 year'], ['Cosmos', 'ATOM', '10 ATOM', '21 days']].map(r =>
         `<tr><td><span class="row" style="gap:12px"><span style="width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:14px;font-weight:700;font-family:JBM,monospace;background:${NETS.find(n => n[1] === r[1])[2]}">${r[1][0]}</span>${r[0]}</span></td>
          <td class="r mono" data-c="min">${r[2]}</td><td class="r mono" data-c="wait">${r[3]}</td></tr>`).join('')}
-      </table><div class="fine" style="margin-top:14px">Minimum stake as shown in the InstaNodes app. Waiting periods from instanodes.io.</div></div>
+      </table><div class="fine" style="margin-top:14px">Minimum stake as shown in the Instanodes app. Waiting periods from instanodes.io.</div></div>
     <div class="pnl" id="shown" data-r><div class="row"><span class="badge vio">Shown at selection</span><span style="font-size:20px;color:#0D0D10">You see these before you pick a node.</span></div></div>`,
   x402: `
     <div class="pnl" data-r><h4>Agent-to-agent payment · x402</h4>
@@ -602,7 +602,7 @@ function renderIntro(t) {
   [qA, qB].forEach(q => op(q, t < 1.5 ? 1 : 0));
   { const D = G.D, cr = lerp(S / 2, D.width / 2, m), cx = lerp(MX, D.left + D.width / 2 + sh, m), cy = lerp(MY, D.top + D.height / 2, m) - Math.sin(Math.PI * m) * 70;
     box(idot, cx - cr, cy - cr, 2 * cr, 2 * cr); op(idot, t >= 1.5 && !landed ? 1 : 0); css(G.dotP, 'opacity', landed ? '1' : '0'); }
-  // 5) the wordmark opens out from the t, the tagline rises, the divider grows and InstaNodes wipes on
+  // 5) the wordmark opens out from the t, the tagline rises, the divider grows and Instanodes wipes on
   { const k = eio(p(t, 1.85, 2.35)), half = 560 * k; G.wrc.setAttribute('x', (540 - half).toFixed(1)); G.wrc.setAttribute('width', (2 * half).toFixed(1));
     css(G.word, 'opacity', k > 0 ? '1' : '0'); }
   G.tag.forEach((e, i) => { const q = eo(p(t, 2.1 + i * .01, 2.45 + i * .01)); css(e, 'opacity', q.toFixed(3)); css(e, 'transform', q < 1 ? `translateY(${((1 - q) * 18).toFixed(2)}px)` : 'none'); });
@@ -616,7 +616,7 @@ function renderIntro(t) {
 
 function renderEnd(t) {
   // v8 end card: 0-.46 the navy tiles cover the camera in the diagonal wave and stay as the field; .55 Antier wipes on
-  // from the left and settles; .8 the divider grows; .95 InstaNodes wipes on; 1.3 the line rises; 1.5 the rule draws;
+  // from the left and settles; .8 the divider grows; .95 Instanodes wipes on; 1.3 the line rises; 1.5 the rule draws;
   // 1.7 the call to action and the URL rise; the last .7 s fade to black
   const e = t - endIn;
   op(enav, sio(p(e, 0, .45)));                            // the camera dips to navy (no tiles)
@@ -656,6 +656,8 @@ function render(t) {
       let L = close.L[0]; for (const m of close.L) if (t >= m.t - .01) L = m;
       css(close.el, 'left', L.x + 'px'); css(close.el, 'top', L.y + 'px');
       stIn(close, t, a0, out, false);
+      // v10: across a camera dissolve the stack dips out on the old side and back in on the new one (never crosses his face)
+      for (const c of TL.xfades) { const d = Math.abs(t - c) / (TL.XF_D / 2); if (d < 1) op(close.el, +close.el.style.opacity * sio(d)); }
       const H = close.el.offsetHeight, bot = i => close.ls[i].offsetTop + close.ls[i].offsetHeight + 30;
       let n = 0; while (n + 1 < it.length && t >= it[n + 1][1] - .15) n++;
       const g = n === 0 ? bot(0) : bot(n - 1) + (bot(n) - bot(n - 1)) * eo(p(t, it[n][1] - .15, it[n][1] + .3));

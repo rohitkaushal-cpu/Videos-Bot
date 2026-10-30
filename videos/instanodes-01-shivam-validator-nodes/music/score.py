@@ -266,7 +266,7 @@ def cascade(t0, dur, n=14, g=-34, f0=300, f1=420):            # tiles growing / 
 
 I = INTRO
 # opening (renderIntro): the big square lands, the second meets it, the circle fills, the field breaks, the mark lands,
-# InstaNodes wipes on, the lockup settles, the tile cut to camera
+# Instanodes wipes on, the lockup settles, the tile cut to camera
 put(bloom(1.0, 46), 0, -24); put(weight(), .78, -24)
 put(tick(), 1.08, -24); put(weight(), 1.1, -29)
 put(chime(), 1.08, -27)
@@ -304,7 +304,7 @@ for u in TL["ui"]:
         for t in (max(cu["agents"], u["in"] + 1.0), cu["pay"], cu["crypto"], cu["x402"] - .2):   # the rings in life()
             put(tick(), t + .05, -27)
         put(weight(), cu["x402"] + .2, -29)
-# end card (renderEnd, v8): tiles cover the camera, Antier wipes on, the divider, InstaNodes, the line, the rule, the CTA
+# end card (renderEnd, v8): tiles cover the camera, Antier wipes on, the divider, Instanodes, the line, the rule, the CTA
 put(bloom(1.6, 46), endIn, -23)
 put(tick(), endIn + .57, -26); put(tick(), endIn + .82, -29); put(tick(), endIn + .97, -26)
 put(weight(), endIn + 1.15, -26)

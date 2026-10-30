@@ -46,14 +46,14 @@ def plan():
     return out
 
 
-def render_shot(i, s):
+def render_shot(i, s, dst=None):
     fr, cl = E["framing"][s["framing"]], E["clips"][s["clip"]]
     if fr.get("side"):
         src, t0, tone = cl["side"], s["in"] + cl["offset"], SIDE_GRADE
     else:
         src, t0, tone = cl["front"], s["in"], TONE
     vf = f"crop={fr['w']}:{fr['h']}:{fr['x']}:{fr['y']},{tone},scale=1920:1080:flags=lanczos,fps={FPS},setsar=1"
-    dst = SEG / f"{i:03d}.mp4"
+    dst = dst or SEG / f"{i:03d}.mp4"
     subprocess.run([FF, "-loglevel", "error", "-y", "-ss", f"{t0:.3f}", "-i", src, "-frames:v", str(s["n"]), "-an",
                     "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p",
                     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", str(FPS), str(dst)],

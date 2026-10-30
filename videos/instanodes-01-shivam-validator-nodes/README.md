@@ -4,6 +4,18 @@ A 1:48 talking-head film (v3) for InstaNodes. Shivam Pandya (Product Manager, In
 
 Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v4).mp4` (+ `.srt`, also in `final/`).
 
+## v10 (2026-10-30)
+Rohit's v9 feedback: smooth the side-to-front angle change (0:17), audio "sharp and distorted" on every device, "Instanodes" with a small n.
+- **Angle changes**: all six side/front cuts (10.7, 17.6, 26.9, 28.9, 42.4, 48.2 s) dissolve over 0.6 s on real handles from both
+  cameras (comp.py `handles()`), with both pictures framed so his face sits at one point and size, travelling from the old framing
+  to the new. The "three musts" stack dips out and back on the open side; statements that held to a cut fade with the picture.
+- **Voice**: the front mic recorded hard-clipped (~1,100 flat-topped runs per take, RMS -13.7 dBFS); v3's adeclip never fired.
+  `work/voice_v10.py`: Janssen AR declip (3,244 runs) -> ClearerVoice (input kept under full scale) -> flat chain (no treble boost;
+  shelf cancels the compressor's +4 dB above 5 kHz). 5-12 kHz now within 0.8 dB of the recording (v3 +6 dB); crackle at the clipped
+  peaks -51 dB vs -39 dB. Pitch was never shifted (sync lag constant). Master limiter attack 1 -> 5 ms.
+- **Spelling**: Instanodes everywhere in captions, statements, lower third, UI note, SRT and thumbnails (the logo SVG is untouched).
+- Design tests 8/8 pass.
+
 ## v9 (2026-10-30)
 - No tiles anywhere (Rohit: "the box animation looks cheap"): the opening's navy gives way to white through a circle grown from the mark's circle (white squares outside, a navy copy inside the circle, so no grey in-between); the lockup dissolves to camera with a slight push; the end card dips to navy. Tile sounds replaced by a soft swell.
 - Top-bar Antier logo smaller (125 px vs InstaNodes 143 px) after he called it large; opening and end-card lockups stay equal width.

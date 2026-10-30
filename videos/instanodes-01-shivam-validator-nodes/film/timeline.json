@@ -335,8 +335,7 @@
    ],
    "hi": "is not.",
    "in": 6.77,
-   "out": 10.7,
-   "hard": true,
+   "out": 10.433,
    "face": [
     861,
     363,
@@ -353,8 +352,7 @@
    ],
    "hi": "to a custodian.",
    "in": 22.49,
-   "out": 26.9,
-   "hard": true,
+   "out": 26.633,
    "face": [
     870,
     354,
@@ -370,8 +368,7 @@
    ],
    "hi": "with a third.",
    "in": 26.89,
-   "out": 28.834,
-   "hard": true,
+   "out": 28.567,
    "face": [
     582,
     223,
@@ -382,7 +379,7 @@
   },
   {
    "lines": [
-    "InstaNodes runs",
+    "Instanodes runs",
     "the validator.",
     "You keep your keys."
    ],
@@ -502,7 +499,7 @@
   "in": 3.95,
   "out": 6.57,
   "name": "Shivam Pandya",
-  "role": "Product Manager, InstaNodes"
+  "role": "Product Manager, Instanodes"
  },
  "captions": [
   [
@@ -513,7 +510,7 @@
   [
    4.87,
    6.82,
-   "product manager at InstaNodes."
+   "product manager at Instanodes."
   ],
   [
    17.57,
@@ -553,7 +550,7 @@
   [
    48.43,
    49.66,
-   "After that, InstaNodes"
+   "After that, Instanodes"
   ],
   [
    49.71,
@@ -573,7 +570,7 @@
   [
    60.33,
    62.28,
-   "So InstaNodes can only run the"
+   "So Instanodes can only run the"
   ],
   [
    62.33,
@@ -603,7 +600,7 @@
   [
    80.99,
    83.34,
-   "Next, InstaNodes is building"
+   "Next, Instanodes is building"
   ],
   [
    83.39,
@@ -638,7 +635,7 @@
   [
    101.09,
    103.13,
-   "InstaNodes official website."
+   "Instanodes official website."
   ]
  ],
  "subs": [
@@ -650,7 +647,7 @@
   [
    4.87,
    6.82,
-   "product manager at InstaNodes."
+   "product manager at Instanodes."
   ],
   [
    6.87,
@@ -710,7 +707,7 @@
   [
    28.91,
    31.4,
-   "InstaNodes runs the validator,"
+   "Instanodes runs the validator,"
   ],
   [
    31.45,
@@ -750,7 +747,7 @@
   [
    48.43,
    49.66,
-   "After that, InstaNodes"
+   "After that, Instanodes"
   ],
   [
    49.71,
@@ -775,7 +772,7 @@
   [
    60.33,
    62.28,
-   "So InstaNodes can only run the"
+   "So Instanodes can only run the"
   ],
   [
    62.33,
@@ -825,7 +822,7 @@
   [
    80.99,
    83.34,
-   "Next, InstaNodes is building"
+   "Next, Instanodes is building"
   ],
   [
    83.39,
@@ -870,7 +867,16 @@
   [
    101.09,
    103.13,
-   "InstaNodes official website."
+   "Instanodes official website."
   ]
- ]
+ ],
+ "xfades": [
+  10.733,
+  17.567,
+  26.933,
+  28.867,
+  42.433,
+  48.167
+ ],
+ "XF_D": 0.6
 }

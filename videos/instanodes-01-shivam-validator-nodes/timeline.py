@@ -14,6 +14,9 @@ W = json.load(open(HERE / "work/cut_words.json", encoding="utf8"))["words"]
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 # Whisper hallucinates short sign-offs at island ends ("Thank you for joining me.", "Cool."): drop near-zero-length words
 # that are not in the script; and split the one fused word back into the script's two
+# v10 (Rohit): the brand is written "Instanodes" (small n), as on instanodes.io
+for w in W:
+    w["w"] = w["w"].replace("InstaNodes", "Instanodes")
 W = [w for w in W if not (w["src"] == "spoken" and w["b"] - w["a"] < .12)]
 W = [w for w in W if not (w["src"] == "spoken" and w["w"] in ("Okay.", "Thank", "you", "for", "joining", "me.", "time.", "tricks.", "Cool."))]
 _fix = []
@@ -39,7 +42,7 @@ for w in W:
         w["w"] = "metrics"
 # Whisper splits/expands some words the script writes as one: merge them back (same speech, script spelling)
 MERGE = {("One", "-Click"): "One-Click", ("trade", "-offs"): "trade-offs", ("I", "am"): "I am", ("x", "402."): "x402.",
-         ("Agentic", "RPC."): "AgenticRPC.", ("Agentic", "RPC"): "AgenticRPC", ("Insta", "Nodes"): "InstaNodes"}
+         ("Agentic", "RPC."): "AgenticRPC.", ("Agentic", "RPC"): "AgenticRPC", ("Insta", "Nodes"): "Instanodes"}
 out, i = [], 0
 while i < len(W):
     for k, v in MERGE.items():
@@ -74,6 +77,10 @@ faces = [{"in": T(f["t0"]), "out": T(f["t1"]), "framing": f["framing"], "box": f
 face_at = lambda t: next((f for f in faces if f["in"] <= t < f["out"]), faces[-1])
 _cuts = [f["in"] for f in faces]
 side_of = lambda box: "r" if (box[0] + box[2]) / 2 < 860 else "l"     # the open side of the frame
+# v10 (Rohit: "the transition from the side angle to the main angle should be smooth"): every change between the side
+# camera and the front camera dissolves over XF_D, centred on the cut (comp.py renders real handles from both cameras)
+XF_D = .6
+xfades = [b["in"] for a, b in zip(faces, faces[1:]) if (a["framing"] == "S") != (b["framing"] == "S")]
 
 # ---- v2 structure (SAP "What is" grammar): full-frame Shivam carries the callouts, product moments are a 50/50 split
 # with Shivam kept on screen in an inset, section cards are short flat headings. Nothing covers his face.
@@ -85,7 +92,7 @@ def card(num, text, hi, phrase, hold=3.0):
 cards = [
     card("01", "Companies usually have two options.", "two options.", "Companies usually have"),
     card("02", "We keep the trade-offs real and transparent.", "real and transparent.", "We keep the trade-offs"),
-    card("03", "Agentic commerce for AI agents", "for AI agents", "Next, InstaNodes is building"),
+    card("03", "Agentic commerce for AI agents", "for AI agents", "Next, Instanodes is building"),
 ]
 
 # split screens: the camera eases into a left inset and the product window rises on the right; each one is a beat of
@@ -97,7 +104,7 @@ def split(start, end, pad_in=.35, pad_out=.45):
 splits = [
     split("This is One-Click", "dedicated node endpoint"),
     split("You can pick the network", "10 minutes."),
-    split("So InstaNodes can only", "monitor your node."),
+    split("So Instanodes can only", "monitor your node."),
     split("Each network sets", "selecting the node."),
     split("AgenticRPC lets them", "called x402."),
 ]
@@ -127,8 +134,8 @@ def stmt(lines, hi, at_, out):
 statements = [
     stmt(["Staking looks simple.", "Running a validator", "is not."], "is not.", "Staking looks simple", at("It must stay online,") - .25),
     stmt(["Build a DevOps team,", "or hand control", "to a custodian."], "to a custodian.", "Build a dedicated", at("We came up") - .2),
-    stmt(["We came up", "with a third."], "with a third.", "We came up", at("InstaNodes runs the validator") - .2),
-    stmt(["InstaNodes runs", "the validator.", "You keep your keys."], "You keep your keys.", "InstaNodes runs the validator", s1["in"]),
+    stmt(["We came up", "with a third."], "with a third.", "We came up", at("Instanodes runs the validator") - .2),
+    stmt(["Instanodes runs", "the validator.", "You keep your keys."], "You keep your keys.", "Instanodes runs the validator", s1["in"]),
     stmt(["You create the keys", "on your side."], "on your side.", "You create the keys", s3["in"]),
     stmt(["You are responsible for", "keeping your keys safe."], "keeping your keys safe.", "You are responsible", s4["in"]),
     stmt(["As AI agents do the real work,", "they will need to pay each other."], "they will need to pay each other.", "As AI agents", s5["in"]),
@@ -144,7 +151,10 @@ for _s in statements:
             _s["out"] = round(sp["in"] - .4, 3)
     nxt = [c for c in _cuts if c > _s["in"] + .3]    # never straddle a camera cut: hold to it, leave with the picture
     if nxt and _s["out"] + .5 > nxt[0]:
-        _s["out"] = round(nxt[0] - 1 / 30, 3); _s["hard"] = True
+        if nxt[0] in xfades:               # v10: across a camera dissolve it fades out with the picture instead
+            _s["out"] = round(nxt[0] - .3, 3)
+        else:
+            _s["out"] = round(nxt[0] - 1 / 30, 3); _s["hard"] = True
     _s["face"] = face_at(_s["in"] + .05)["box"]; _s["side"] = side_of(_s["face"])
 
 # ---- the three musts stack as he says them (the engine's "close" box), following him across the cut to the side angle ----
@@ -155,7 +165,7 @@ close["moves"] = [{"t": f["in"], "face": f["box"], "side": side_of(f["box"])} fo
                   if f["out"] > close["items"][0][1] - .2 and f["in"] < close["out"]]
 
 lower = {"in": round(INTRO_V + .35, 3), "out": T(find("Staking looks")[0] - .3), "name": "Shivam Pandya",
-         "role": "Product Manager, InstaNodes"}
+         "role": "Product Manager, Instanodes"}
 
 # ---- captions: one sentence at a time, balanced lines of <= 42 chars, preferring breaks after commas ----
 sents, cur = [], []
@@ -209,7 +219,7 @@ captions = [c for c, d in zip(captions, drop) if not d]
 
 json.dump({"INTRO": INTRO, "INTRO_V": INTRO_V, "END": END, "OUTRO_LEN": round(END - T(LAST + .35), 2), "CUT_END": CUT_END,
            "cards": cards, "pills": [], "ui": ui, "splits": splits, "SPLIT_T": SPLIT_T, "faces": faces, "statements": statements,
-           "close": close, "lower": lower, "captions": captions, "subs": subs},
+           "close": close, "lower": lower, "captions": captions, "subs": subs, "xfades": xfades, "XF_D": XF_D},
           open(HERE / "film/timeline.json", "w", encoding="utf8"), indent=1, ensure_ascii=False)
 for c in captions:
     print(f"{c[0]:7.2f}-{c[1]:7.2f} {len(c[2]):3} {c[2]}")
@@ -217,3 +227,4 @@ print("END", END, "cards", [(c["in"], c["out"]) for c in cards])
 print("splits", [(sp["in"], sp["out"], round(sp["out"] - sp["in"], 1)) for sp in splits])
 print("ui", [(u["id"], u["in"], u["out"]) for u in ui])
 print("statements", [(x["in"], x["out"], x["side"], x["lines"][0]) for x in statements])
+print("xfades", xfades)

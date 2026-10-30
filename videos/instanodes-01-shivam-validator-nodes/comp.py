@@ -52,20 +52,35 @@ def shot_at(t):
     return TL["faces"][0] if t < TL["faces"][0]["in"] else TL["faces"][-1]
 
 
-def geometry(t):
-    """(dest rect x,y,w,h, radius, crop x,y,w,h in camera px, k) at film time t."""
+def geometry(t, sh=None, tgt=None):
+    """(dest rect x,y,w,h, radius, crop x,y,w,h in camera px, k) at film time t.
+    v10 dissolves: sh frames another shot; tgt (x, y, h in window px) puts his face there at that height, as far as the frame
+    allows (never below cover; zooms in when it needs room to pan)."""
     k = split_k(t)
     x0, y0, w0, h0 = INSET
     dx, dy = round(x0 * k), round(y0 * k)
     dw, dh = round(W + (w0 - W) * k), round(H + (h0 - H) * k)
-    sh = shot_at(t); b = sh["box"]
+    sh = sh or shot_at(t); b = sh["box"]
     fcx, fcy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
     z = 1 + PUSH * clamp((t - sh["in"]) / max(.5, sh["out"] - sh["in"]))
     ch = H / z; cw = ch * dw / dh
     if cw > W:
         cw = W; ch = cw * dh / dw
     cx = clamp(fcx, cw / 2, W - cw / 2); cy = clamp(fcy + 40, ch / 2, H - ch / 2)
+    if tgt is not None:
+        px, py, fh = tgt
+        s = max(fh / (b[3] - b[1]), dw / W, dh / H,                 # face height; cover
+                px / fcx, (dw - px) / (W - fcx), py / fcy, (dh - py) / (H - fcy))     # room to put the face at (px, py)
+        cw, ch = dw / s, dh / s
+        return (dx, dy, dw, dh), R_IN * k, (clamp(fcx - px / s, 0, W - cw), clamp(fcy - py / s, 0, H - ch), cw, ch), k
     return (dx, dy, dw, dh), R_IN * k, (cx - cw / 2, cy - ch / 2, cw, ch), k
+
+
+def face_on_screen(t, sh):
+    """(x, y, height) of his face in window px under the shot's own framing."""
+    (_, _, dw, dh), _, (cx, cy, cw, ch), _ = geometry(t, sh)
+    b = sh["box"]; s = dw / cw
+    return ((b[0] + b[2]) / 2 - cx) * s, ((b[1] + b[3]) / 2 - cy) * s, (b[3] - b[1]) * s
 
 
 _masks = {}
@@ -90,15 +105,25 @@ def rmask(w, h, r):
     return _masks[key]
 
 
-def compose(t, cam, ovl):
-    """cam: graded BGR camera frame (or None), ovl: BGRA overlay -> BGR output frame."""
-    (dx, dy, dw, dh), r, (cx, cy, cw, ch), k = geometry(t)
+def window(cam, dw, dh, crop):
+    cx, cy, cw, ch = crop
+    M = np.float32([[dw / cw, 0, -cx * dw / cw], [0, dh / ch, -cy * dh / ch]])     # sub-pixel crop + scale
+    return cv2.warpAffine(cam, M, (dw, dh), flags=cv2.INTER_CUBIC if dw / cw > 1 else cv2.INTER_AREA,
+                          borderMode=cv2.BORDER_REPLICATE)
+
+
+def compose(t, cam, ovl, xf=None):
+    """cam: graded BGR camera frame (or None), ovl: BGRA overlay -> BGR output frame.
+    xf: (other camera frame, its shot, its weight, this shot, face target) while a camera dissolve runs."""
+    (dx, dy, dw, dh), r, crop, k = geometry(t, *((xf[3], xf[4]) if xf else ()))
     out = np.empty((H, W, 3), np.uint8)
     out[:] = INK if k > 0 else (0, 0, 0)
     if cam is not None:
-        M = np.float32([[dw / cw, 0, -cx * dw / cw], [0, dh / ch, -cy * dh / ch]])     # sub-pixel crop + scale
-        win = cv2.warpAffine(cam, M, (dw, dh), flags=cv2.INTER_CUBIC if dw / cw > 1 else cv2.INTER_AREA,
-                             borderMode=cv2.BORDER_REPLICATE)
+        win = window(cam, dw, dh, crop)
+        if xf is not None:
+            cam2, sh2, a2, _, tg = xf
+            win2 = window(cam2, dw, dh, geometry(t, sh2, tg)[2])
+            win = cv2.addWeighted(win2, a2, win, 1 - a2, 0)
         if r < .5 and dw == W:
             out[:] = win
         else:
@@ -111,6 +136,54 @@ def compose(t, cam, ovl):
         a = ovl[..., 3:4].astype(np.float32) / 255
         out = (ovl[..., :3] * a + out * (1 - a)).astype(np.uint8)
     return out
+
+
+def xfade_at(t):
+    """v10: (cut, weight of the incoming shot) inside a camera dissolve, else None. Smoothstep over XF_D, centred on the cut."""
+    for c in TL.get("xfades", []):
+        if c - TL["XF_D"] / 2 <= t < c + TL["XF_D"] / 2:
+            return c, eio((t - c + TL["XF_D"] / 2) / TL["XF_D"])
+    return None
+
+
+def handles():
+    """For each camera dissolve, real footage past the outgoing shot's end and before the incoming shot's start, framed and
+    tone-mapped exactly as edit.py does -> {cut: (post frames of the outgoing, pre frames of the incoming)}."""
+    sys.path.insert(0, str(HERE)); import edit                   # run with -I, so the folder is not on the path
+    plan = json.load(open(HERE / "work/plan.json")); nh = int(np.ceil(TL["XF_D"] / 2 * FPS)) + 1
+    starts = np.cumsum([0] + [s["n"] for s in plan]) / FPS + INTRO
+    hd = HERE / "work/handles"; hd.mkdir(exist_ok=True); out = {}
+    for c in TL.get("xfades", []):
+        j = int(np.argmin(np.abs(starts - c))); a, b = plan[j - 1], plan[j]
+        post = {**a, "in": round(a["in"] + a["n"] / FPS, 3), "n": nh}
+        pre = {**b, "in": round(b["in"] - nh / FPS, 3), "n": nh}
+        fr = []
+        for nm, s in (("post", post), ("pre", pre)):
+            dst = hd / f"{c:.3f}_{nm}.mp4"
+            edit.render_shot(0, s, dst)
+            r = subprocess.run([FF, "-loglevel", "error", "-i", str(dst), "-vf", GRADE, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                               capture_output=True).stdout
+            fr.append([np.frombuffer(r[i * W * H * 3:(i + 1) * W * H * 3], np.uint8).reshape(H, W, 3) for i in range(len(r) // (W * H * 3))])
+        out[c] = tuple(fr)
+    return out
+
+
+def xf_args(t, hs):
+    """compose()'s xf for film time t: the other camera's frame, both shots' framing and the blend weights."""
+    x = xfade_at(t)
+    if x is None or hs is None:
+        return None
+    c, a = x; post, pre = hs[c]
+    sh_out, sh_in = shot_at(c - 1e-3), shot_at(c + 1e-3)
+    # both pictures put his face at one point and size, travelling from the outgoing framing to the incoming one, so the two
+    # angles overlap on him and the change reads as one move rather than two heads
+    fo, fi = face_on_screen(t, sh_out), face_on_screen(t, sh_in)
+    tg = (fo[0] + (fi[0] - fo[0]) * a, fo[1] + (fi[1] - fo[1]) * a, fo[2] * (fi[2] / fo[2]) ** a)
+    if t < c:                                                     # the outgoing shot is on the main reader; mix in the incoming
+        other = pre[min(len(pre) - 1, max(0, len(pre) + round((t - c) * FPS)))]
+        return other, sh_in, a, sh_out, tg
+    other = post[min(len(post) - 1, max(0, round((t - c) * FPS)))]  # the incoming is on the main reader; mix in the outgoing
+    return other, sh_out, 1 - a, sh_in, tg
 
 
 def cam_index(t):
@@ -174,6 +247,7 @@ def final(audio, dst):
                             "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", str(dst)], stdin=subprocess.PIPE)
     rd = cam_reader(); cur = next(rd); first = cur[1].copy(); last = first
     pre = preroll_frames()
+    hs = handles()
     for f in range(nfr):
         t = f / FPS
         ci = cam_index(t); cam = None
@@ -186,7 +260,7 @@ def final(audio, dst):
             if cur is not None:
                 last = cur[1]
         ovl = cv2.imread(str(HERE / f"work/ovl/{f:05d}.png"), cv2.IMREAD_UNCHANGED)
-        enc.stdin.write(compose(t, cam, ovl).tobytes())
+        enc.stdin.write(compose(t, cam, ovl, xf_args(t, hs) if cam is not None and ci >= 0 else None).tobytes())
         if f % 300 == 0:
             print(f"  {f}/{nfr}", flush=True)
     enc.stdin.close(); enc.wait()
@@ -207,9 +281,11 @@ def grab(t):
 
 def stills(times):
     out = HERE / "renders/stills"; ims = []
+    hs = handles() if any(xfade_at(t) for t in times) else None
     for t in times:
         ovl = cv2.imread(str(out / f"t{int(round(t * 100)):05d}.png"), cv2.IMREAD_UNCHANGED)
-        im = compose(t, grab(t), ovl)
+        cam = grab(t)
+        im = compose(t, cam, ovl, xf_args(t, hs) if cam is not None and cam_index(t) >= 0 else None)
         cv2.imwrite(str(out / f"c{int(round(t * 100)):05d}.jpg"), im, [cv2.IMWRITE_JPEG_QUALITY, 92])
         sm = cv2.resize(im, (640, 360), interpolation=cv2.INTER_AREA)
         cv2.putText(sm, f"{t:.2f}", (10, 350), cv2.FONT_HERSHEY_SIMPLEX, .7, (0, 255, 255), 2)

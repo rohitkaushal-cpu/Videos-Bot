@@ -92,7 +92,7 @@ def integrated(path):
 
 
 master = HERE / "work/mix.wav"
-LIM = ",aresample=192000,alimiter=limit=0.84:attack=1:release=60:level=false,aresample=48000"
+LIM = ",aresample=192000,alimiter=limit=0.84:attack=5:release=80:level=false,aresample=48000"
 g = -14 - integrated(raw)
 for _ in range(2):
     subprocess.run([FF, "-loglevel", "error", "-y", "-i", str(raw), "-af", f"volume={g:.2f}dB" + LIM, "-ar", "48000", str(master)], check=True)
