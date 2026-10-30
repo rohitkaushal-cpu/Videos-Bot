@@ -14,10 +14,12 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   live-dot pulse, cursor press, "Node is live" success glow; agentic packet light-trail, node/x402 glow, typed-wipe log.
 - **x402 is spoken** — the earlier cut truncated the word at 17.0s; take extended to 18.3s so "…a payment standard called x402"
   is in the VO, and the x402 pill pops in sync (`x402_at` in `film/timeline.json`).
-- **Smooth cuts:** short soft-cut crossfade at every shot boundary (`comp.py` `soften_cut`), live side kept moving.
+- **Smooth cuts:** true **optical-flow morph** at every shot boundary (`comp.py` `morph_cam`): dense DIS flow both ways,
+  pixels of each shot warped into the other so features move into place — no double-exposure ghost. `qa.py` scores every
+  boundary and writes `work/qa/transitions.jpg` to eyeball (the real gate; the number alone can't tell warble from a cut).
 - **Voice:** broadcast chain — two-pass tracked denoise, de-mud/de-box EQ, clarity exciter, de-ess, two-stage leveller.
-- **End card:** InstaNodes lockup + "Your node. Your keys." + instanodes.io, then **"An Antier product"** with the full
-  Antier logo (navy/cyan + tagline) on a light chip.
+- **End card:** InstaNodes lockup + "Your node. Your keys." + instanodes.io, then the full Antier logo (navy/cyan +
+  tagline) on a light chip. (The "An Antier product" caption line was removed per review.)
 
 Deliverable handed off to `E:\Downloads\InstaNodes - Shivam Pandya - Short (v4).mp4` (+ `.srt`).
 Render frames, `.mp4`, per-clip wavs and caches are git-ignored (rebuildable).

@@ -120,6 +120,47 @@ print(f"  max overlay-text jitter: {mx:.3f} px")
 if mx > 0.4:
     fails.append(f"shake {mx:.3f}px > 0.4 (text shimmer)")
 
+print("\n=== TRANSITIONS (smoothness at every shot boundary) ===")
+# A hard/visible cut shows up as ONE dominant frame-to-frame jump at the boundary; a true morph spreads the
+# change across the window. We flag any boundary whose peak jump dwarfs its neighbours, and always write a
+# montage straddling each cut so the morph is EYEBALLED (a double-face ghost can't be trusted to a number).
+def gray_small(t):
+    im = frame(t)
+    if im is None:
+        return None
+    # central head band only: excludes captions and the docked UI sheet, which legitimately change at beats
+    # and would otherwise read as a "cut". This isolates the camera morph itself.
+    return cv2.resize(cv2.cvtColor(im[150:950, 300:780], cv2.COLOR_BGR2GRAY), (200, 333)).astype(np.float32)
+
+rows = []
+for p in PLAN[1:]:
+    bi = round(p["cut_start"] * FPS)
+    gs = [gray_small((bi + o) / FPS) for o in range(-5, 6)]
+    gs = [g for g in gs if g is not None]
+    if len(gs) < 6:
+        continue
+    diffs = [float(np.mean(np.abs(gs[i + 1] - gs[i]))) for i in range(len(gs) - 1)]
+    rest = sorted(diffs)[:-1]
+    peak = max(diffs) / (np.mean(rest) + 1e-6)          # >~5 => one dominant jump => a visible cut
+    print(f"  cut@{p['cut_start']:5.2f}s  peak/avg jump = {peak:4.1f}")
+    # NB: background warble + fast head motion also lift this, so the montage below is the real gate.
+    # Only a genuinely un-morphed hard cut spikes this far; eyeball transitions.jpg for everything else.
+    if peak > 30:
+        fails.append(f"possible hard cut at {p['cut_start']:.2f}s (jump ratio {peak:.1f}) - check transitions.jpg")
+    # montage strip for this boundary
+    strip = [frame((bi + o) / FPS) for o in range(-3, 4)]
+    strip = [cv2.resize(s, (150, 267)) for s in strip if s is not None]
+    if strip:
+        row = np.hstack(strip)
+        cv2.putText(row, f"{p['beat'][:10]} @{p['cut_start']:.1f}", (6, 20),
+                    cv2.FONT_HERSHEY_SIMPLEX, .5, (0, 255, 0), 1)
+        rows.append(row)
+if rows:
+    wmax = max(r.shape[1] for r in rows)
+    rows = [cv2.copyMakeBorder(r, 0, 0, 0, wmax - r.shape[1], cv2.BORDER_CONSTANT, value=0) for r in rows]
+    cv2.imwrite(str(OUT / "transitions.jpg"), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 90])
+    print("wrote work/qa/transitions.jpg  (EYEBALL: each row must read as one face morphing, no double head)")
+
 print("\n=== RESULT ===")
 if fails:
     print("FAIL:")

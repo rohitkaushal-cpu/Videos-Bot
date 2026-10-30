@@ -138,8 +138,19 @@ def cam_index(t):
 
 
 PLAN = json.load(open(HERE / "work/plan.json", encoding="utf8"))
-SOFT = 4       # morph radius: a 2*SOFT-frame window centred on every shot boundary
-PEAK_SIG = 6   # light blur (px) at the boundary to hide residual ghosting; the face-glide does the real work
+SOFT = 5       # morph radius: a 2*SOFT-frame window (~0.33s) centred on every shot boundary
+PEAK_SIG = 2.0  # tiny blur only at the midpoint to hide flow seams
+
+_GX, _GY = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+
+
+def _flow(a, b):
+    """Dense optical flow a->b on greyscale (DIS medium: fast + robust for talking-head motion)."""
+    ga = cv2.cvtColor(a, cv2.COLOR_BGR2GRAY)
+    gb = cv2.cvtColor(b, cv2.COLOR_BGR2GRAY)
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    dis.setUseSpatialPropagation(True)
+    return dis.calc(ga, gb, None)
 
 
 def grab_idx(i):
@@ -150,29 +161,29 @@ def grab_idx(i):
 
 
 def build_dissolves():
-    """Per cut, pre-build the two composed camera layers (outgoing @ bi-1, incoming @ bi) and each one's
-    face centre in composed space, so the transition can lock the face position across the boundary."""
+    """Per cut, pre-build the two composed camera layers (outgoing @ bi-1, incoming @ bi) plus dense optical
+    flow both ways, so the transition can WARP one shot's pixels into the other (true morph, no ghost double)."""
     d = {}
     for p in PLAN[1:]:
         bi = round(p["cut_start"] * FPS)
         A, B = grab_idx(bi - 1), grab_idx(bi)
         if A is None or B is None:
             continue
-        ta, tb = (bi - 1) / FPS, bi / FPS
-        d[bi] = (cam_base(ta, A), cam_base(tb, B), face_comp(ta), face_comp(tb))
+        cA, cB = cam_base((bi - 1) / FPS, A), cam_base(bi / FPS, B)
+        d[bi] = (cA, cB, _flow(cA, cB), _flow(cB, cA))   # fwd A->B, bwd B->A
     return d
 
 
 def morph_cam(ci, dissolves):
-    """Face-locked morph cut: translate both shots so the face glides from its outgoing position to the
-    incoming one (no jump), crossfade across the window, and blur lightly to hide residual ghosting."""
-    for bi, (A, B, fa, fb) in dissolves.items():
+    """Optical-flow morph cut: push A's pixels toward B and B's toward A along the estimated motion, then
+    blend. Features move into place instead of fading over each other, so there is no double-exposure."""
+    for bi, (A, B, fwd, bwd) in dissolves.items():
         if bi - SOFT <= ci < bi + SOFT:
             a = smoothstep((ci - (bi - SOFT) + 0.5) / (2 * SOFT))
-            P = fa * (1 - a) + fb * a                          # where the face sits this frame
-            dA, dB = P - fa, P - fb
-            wA = cv2.warpAffine(A, np.float32([[1, 0, dA[0]], [0, 1, dA[1]]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
-            wB = cv2.warpAffine(B, np.float32([[1, 0, dB[0]], [0, 1, dB[1]]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+            mAx = _GX - a * fwd[..., 0]; mAy = _GY - a * fwd[..., 1]
+            mBx = _GX - (1 - a) * bwd[..., 0]; mBy = _GY - (1 - a) * bwd[..., 1]
+            wA = cv2.remap(A, mAx, mAy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            wB = cv2.remap(B, mBx, mBy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             res = wA.astype(np.float32) * (1 - a) + wB.astype(np.float32) * a
             sig = PEAK_SIG * smoothstep(1 - abs(ci - bi + 0.5) / SOFT)
             if sig > 0.4:
@@ -200,7 +211,7 @@ def final(audio, dst):
                             "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                             "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", str(dst)], stdin=subprocess.PIPE)
-    print("  building face-locked morph cuts...", flush=True)
+    print("  building optical-flow morph cuts...", flush=True)
     dissolves = build_dissolves()
     rd = cam_reader(); cur = next(rd, None); last = cur[1].copy() if cur else None
     for f in range(nfr):
