@@ -121,7 +121,8 @@ def cam_index(t):
 
 
 PLAN = json.load(open(HERE / "work/plan.json", encoding="utf8"))
-SOFT = 3   # soft-cut radius: a 2*SOFT-frame crossfade centred on every shot boundary
+SOFT = 4       # soft-cut radius: a 2*SOFT-frame window centred on every shot boundary
+PEAK_SIG = 9   # max gaussian blur (px) at the boundary: masks the positional jump so the cut reads as a soft bloom
 
 
 def grab_idx(i):
@@ -143,14 +144,21 @@ def build_dissolves():
 
 
 def soften_cut(ci, cam, dissolves):
-    """Crossfade across a short window at a cut; the live side keeps moving, only the partner is frozen (no stutter)."""
+    """Premium soft cut: crossfade (live side keeps moving) + a blur bloom peaking at the boundary that
+    masks the positional jump, so the shot change reads as a dreamy dissolve rather than a hard cut."""
     if cam is None:
         return cam
     for bi, (A, B) in dissolves.items():
         if bi - SOFT <= ci < bi + SOFT:
             a = smoothstep((ci - (bi - SOFT) + 0.5) / (2 * SOFT))
             out, inc = (cam, B) if ci < bi else (A, cam)
-            return (out.astype(np.float32) * (1 - a) + inc.astype(np.float32) * a).astype(np.uint8)
+            res = out.astype(np.float32) * (1 - a) + inc.astype(np.float32) * a
+            prox = smoothstep(1 - abs(ci - bi + 0.5) / SOFT)   # ~1 at the boundary, 0 at window edges
+            sig = PEAK_SIG * prox
+            if sig > 0.4:
+                res = cv2.GaussianBlur(res, (0, 0), sig)
+                res *= (1 + 0.05 * prox)                        # faint bloom lift hides any residual ghosting
+            return np.clip(res, 0, 255).astype(np.uint8)
     return cam
 
 
