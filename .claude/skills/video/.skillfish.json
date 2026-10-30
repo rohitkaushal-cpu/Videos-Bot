@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "video",
+  "owner": "naveedharri",
+  "repo": "benai-skills",
+  "path": "plugins/all-skills/skills/video",
+  "branch": "develop",
+  "sha": "f831762f17c346042f32a67a0c8ad73de482b9ce",
+  "source": "manual"
+}
