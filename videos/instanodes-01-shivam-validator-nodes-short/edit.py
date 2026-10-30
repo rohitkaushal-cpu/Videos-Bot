@@ -69,16 +69,17 @@ def build_audio(pl):
     fade = int(.04 * SR); a[:fade] *= np.linspace(0, 1, fade); a[-int(.2 * SR):] *= np.linspace(1, 0, int(.2 * SR))
     raw = HERE / "work" / "voice_raw.wav"
     sf.write(raw, a, SR, subtype="FLOAT")
-    # enhance, never change the voice: declip, rumble cut, 2-pass tracked denoise (office), de-mud/de-box,
-    # warmth, intelligibility, presence, air, de-ess, a subtle clarity exciter, then a 2-stage leveller for even dialogue
-    chain = ("adeclip,highpass=f=85,"
-             "afftdn=nr=12:nf=-50:tn=1,afftdn=nr=6:nf=-55:tn=1,"
-             "equalizer=f=200:t=q:w=1.0:g=-2.0,equalizer=f=300:t=q:w=1.3:g=-1.6,"
-             "equalizer=f=150:t=q:w=0.9:g=1.0,"
-             "equalizer=f=2600:t=q:w=1.5:g=1.6,equalizer=f=4200:t=q:w=1.4:g=2.2,"
-             "highshelf=f=10000:g=2.5,deesser=i=0.4,aexciter=amount=1.2:blend=1.5:freq=5500,"
-             "acompressor=threshold=-24dB:ratio=2.8:attack=6:release=140:makeup=2,"
-             "acompressor=threshold=-15dB:ratio=3:attack=4:release=90:makeup=1")
+    # enhance + DE-REVERB (the room was "hall"-y): declip, rumble cut, tracked denoise, then downward expansion
+    # + a soft gate to pull the reverb tails down, de-box EQ, modest presence (NO big air/exciter - that lifted the
+    # room), then a single compressor. Tuned so soft word endings survive (no choppy/"missing words").
+    chain = ("adeclip,highpass=f=95,"
+             "afftdn=nr=14:nf=-48:tn=1,"
+             "compand=attacks=0.003:decays=0.12:points=-90/-115|-58/-82|-42/-50|-28/-28|0/0:soft-knee=6,"
+             "agate=threshold=0.014:range=0.1:ratio=2.5:attack=6:release=130:knee=5,"
+             "equalizer=f=300:t=q:w=1.2:g=-2.2,equalizer=f=450:t=q:w=1.4:g=-1.6,"
+             "equalizer=f=2500:t=q:w=1.4:g=1.2,equalizer=f=4000:t=q:w=1.3:g=1.0,"
+             "highshelf=f=9000:g=0.8,deesser=i=0.35,"
+             "acompressor=threshold=-20dB:ratio=3:attack=8:release=160:makeup=2")
     p1 = subprocess.run([FF, "-hide_banner", "-i", str(raw), "-af", chain + ",loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json",
                          "-f", "null", "-"], capture_output=True, text=True).stderr
     js = json.loads(p1[p1.rindex("{"):p1.rindex("}") + 1])

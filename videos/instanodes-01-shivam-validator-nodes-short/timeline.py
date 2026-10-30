@@ -21,20 +21,21 @@ CUT_END = round(pl[-1]["cut_end"], 3)
 END = round(CUT_END + OUTRO_LEN, 3)
 
 # caption per take index (html; <v> = violet keyword; sm = smaller size). None = no full-frame caption (split carries it).
+# verbatim to Shivam's spoken words (transcribed medium.en), chunked to each take window
 CAPS = {
- 0: ("Run a validator<br>yourself.", False),
- 1: ("One mistake,<br>and you lose <v>your stake.</v>", False),
- 2: ("It must stay<br>online <v>every hour.</v>", True),
- 3: ("Never sign a<br>block <v>twice.</v>", False),
- 4: ("Most never signed<br>up for <v>that job.</v>", True),
- 5: ("InstaNodes<br><v>One-Click Nodes.</v>", False),
- 6: ("Takes the job<br><v>off your hands.</v>", False),
+ 0: ("Run a validator<br>yourself,", False),
+ 1: ("and one mistake can cost you<br><v>part of the money you staked.</v>", True),
+ 2: ("It must stay online<br><v>every hour of the day,</v>", True),
+ 3: ("and it must never<br>sign a <v>block twice.</v>", False),
+ 4: ("Most people who stake<br><v>never signed up for that job.</v>", True),
+ 5: ("InstaNodes<br><v>One-Click Nodes</v>", False),
+ 6: ("takes the job<br><v>off your hands.</v>", False),
  9: ("Your keys stay<br><v>with you.</v>", False),
- 10: ("We never hold<br>your <v>keys</v>", True),
+ 10: ("We never take control<br>of your <v>keys</v>", True),
  11: ("or your <v>tokens.</v>", False),
- 12: ("Every trade-off,<br><v>out in the open.</v>", True),
- 14: ("We're building<br><v>agentic commerce.</v>", True),
- 18: ("Learn more at<br><v>instanodes.io</v>", False),
+ 12: ("We show every data and trade-off<br><v>transparently, on the dashboard.</v>", True),
+ 14: ("We're also building <v>agentic commerce</v><br>for AI agents, with our <v>agentic RPC.</v>", True),
+ 18: ("Learn more on the<br><v>InstaNodes website.</v>", False),
 }
 
 # captions 12 spans takes 12-13 (transparency)
@@ -53,13 +54,13 @@ for i, p in enumerate(pl):
 splits = [
  {"in": round(pl[7]["cut_start"], 3), "out": round(pl[8]["cut_end"], 3), "kind": "ui"},
  {"in": round(pl[15]["cut_start"], 3), "out": round(pl[17]["cut_end"], 3), "kind": "flow",
-  "cap": "Agents that<br><v>pay</v> each other."},
+  "cap": "They pay each other in crypto,<br>with the <v>x402 standard.</v>"},
 ]
-# srt also needs the split/flow captions
+# srt carries Shivam's full verbatim words across the split sections
 captions.append({"in": round(pl[7]["cut_start"] + 0.3, 3), "out": round(pl[8]["cut_end"], 3),
-                 "html": "", "sm": False, "txt": "Pick a chain, checkout. Three clicks, and a validator node is running for you."})
+                 "html": "", "sm": False, "txt": "Pick a chain, choose your setup, and hit checkout. Three clicks, and a validator node is running for you."})
 captions.append({"in": round(pl[15]["cut_start"] + 0.3, 3), "out": round(pl[17]["cut_end"], 3),
-                 "html": "", "sm": False, "txt": "Agents pay each other in crypto, with the x402 payment standard."})
+                 "html": "", "sm": False, "txt": "As AI agents start doing real work, they need to pay each other. With agentic RPC, they can pay each other in crypto, using a payment standard called x402."})
 
 # face boxes per clip (measured from stills, in 1080x1920 px) -> inset centring + full-frame push
 CLIP_FACE = {
