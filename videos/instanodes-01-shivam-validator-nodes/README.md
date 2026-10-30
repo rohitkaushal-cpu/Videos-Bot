@@ -9,6 +9,7 @@ Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator node
 - Top-bar Antier logo smaller (125 px vs InstaNodes 143 px) after he called it large; opening and end-card lockups stay equal width.
 - Found in QA: a v7 comment had swallowed the line hiding the lockup squares before landing (the tiles had masked it).
 - QA: design tests 14/14, -14.1 LUFS, peak -1.4 dB.
+- Storyboard in Figma updated to v9 (frame 15917:30139).
 
 ## v8 (2026-10-29)
 - End card: the centred navy card Rohit picked (white Antier with tagline | InstaNodes, "Infrastructure that never sleeps", rule, CTA, URL), animated in over the tile cover. No scale drift (it softened the logo: logo_exact 0.846 -> 0.968).
@@ -51,7 +52,7 @@ Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator node
 - Voice: ClearerVoice MossFormer2_SE_48K denoise (`work/cv_denoise.py`, py3.12 venv), soft pause expander, EQ fitted to SAP presenters (`work/voice_v2.py`). Music bed ducks 10 dB and is carved at 1.2 and 3 kHz.
 - QA: `scripts/video_design_tests.py` 11/11 PASS (`work/design-report.json`). Unit tests 11/13: the two FAILs are the flat-ink section cards read as black, and Whisper small hearing "InstaNodes" as "Insanad".
 - Storyboard v2: `work/storyboard_v2.py` (stills + Figma plugin).
-Figma storyboard: file QKW0G67TZjbvpMYwvmsUDh, frame 15917:30139 (https://www.figma.com/design/QKW0G67TZjbvpMYwvmsUDh/?node-id=15917-30139).
+Figma storyboard: file QKW0G67TZjbvpMYwvmsUDh, frame 15917:30139 (https://www.figma.com/design/QKW0G67TZjbvpMYwvmsUDh/?node-id=15917-30139), updated to v9 on 2026-10-30 (22 beats, stills from the v9 render via `work/storyboard_v9.py`, uploaded into the board with the Figma MCP). The v1 board is kept beside it as 16148:30139.
 
 Raw footage (not in the repo): `E:\Videos\Shivam Pandya\Raw Data for Video`. Front camera iPhone 13 Pro 4K HLG (IMG_10xx), side camera iPhone 16e 1080p SDR (IMG_00xx).
 
