@@ -101,3 +101,6 @@ python -I -X utf8 final.py             # mix + grade + composite -> renders/fina
 - Console scenes are built in the site's style with illustrative data; the real app is behind a login. Network rules use real min-stake and unbonding figures from the site.
 - AgenticRPC and x402 are not on the site yet.
 - The music is the Antier film bed; licence unconfirmed.
+
+## YouTube thumbnails (2026-10-30)
+Four 1280x720 variations in `thumbnail/` (v1..v4.jpg), also in `E:\Downloads\InstaNodes - Shivam Pandya - YouTube thumbnails\` and on the SM-Antier Figma page "YouTube Thumbnails" (section 1860:486, frames 1860:487..490). V1 split panel (side angle, Antier navy panel), V2 light panel (original-colour Antier logo), V3 "You keep your keys." (side close-up), V4 the real "Your node" card from the film. Copy is verbatim from the film. Frames: side camera IMG_0013 at 59.92 s (take 1053) and front IMG_1054 at 99.00 s (4K, tone-mapped with the film grade); rembg isnet cutouts (a chair arm was erased from the side matte). `plates.py` builds the photo plates, `render.py` sets type and logos in HTML and shoots them with headless Chrome at 2x.
