@@ -117,7 +117,7 @@ svg{display:block}
 .pkt{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--vio);opacity:0}
 .log{display:flex;flex-direction:column;gap:12px}
 .lg2{display:flex;align-items:center;gap:16px;border:1px solid rgba(13,13,16,.08);border-radius:12px;padding:16px 18px;background:#fff;font-size:21px;color:var(--ink);opacity:0}
-.lg2 .code{font-family:JBM,monospace;font-weight:600;font-size:18px;border-radius:8px;padding:6px 10px;flex:none}
+.lg2 .code{font-family:JBM,monospace;font-weight:600;font-size:18px;border-radius:8px;padding:6px 10px;flex:none;min-width:72px;text-align:center}
 .lg2 .tm{margin-left:auto;font-family:JBM,monospace;font-size:16px;color:var(--mute)}
 .fine{font-size:15px;color:var(--mute)}
 
@@ -358,7 +358,7 @@ const UI = {
       </div></div>
     <div class="pnl" data-r><h4>Request log</h4><div class="log">
       <div class="lg2"><span class="code" style="background:#F4F3EE;color:#3A3A40">GET</span>Agent A requests the work<span class="tm">via AgenticRPC</span></div>
-      <div class="lg2"><span class="code" style="background:#FFF1DB;color:#9A5B00">402</span>Payment required<span class="tm">x402</span></div>
+      <div class="lg2"><span class="code" style="background:#FFF1DB;color:#9A5B00">x402</span>Payment required<span class="tm">x402</span></div>
       <div class="lg2"><span class="code" style="background:#F3ECFF;color:#8C2EFF">PAY</span>Agent A pays in crypto<span class="tm">settled on-chain</span></div>
       <div class="lg2"><span class="code" style="background:#E3F2EA;color:#0F7A4A">200</span>The request goes through<span class="tm">done</span></div>
     </div></div>`,

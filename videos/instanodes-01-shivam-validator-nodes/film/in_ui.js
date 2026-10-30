@@ -96,7 +96,7 @@ const UI = {
       </div></div>
     <div class="pnl" id="plog"><h4>Request log</h4><div class="log">
       <div class="lg2" data-l="0"><span class="code" style="background:#F4F3EE;color:#3A3A40">GET</span>Agent A requests the work<span class="tm">via AgenticRPC</span></div>
-      <div class="lg2" data-l="1"><span class="code" style="background:#FFF1DB;color:#9A5B00">402</span>Payment required<span class="tm">x402</span></div>
+      <div class="lg2" data-l="1"><span class="code" style="background:#FFF1DB;color:#9A5B00">x402</span>Payment required<span class="tm">x402</span></div>
       <div class="lg2" data-l="2"><span class="code" style="background:#F3ECFF;color:#8C2EFF">PAY</span>Agent A pays in crypto<span class="tm">settled on-chain</span></div>
       <div class="lg2" data-l="3"><span class="code" style="background:#E3F2EA;color:#0F7A4A">200</span>The request goes through<span class="tm">done</span></div>
     </div></div>`),

@@ -65,7 +65,7 @@
 .pkt{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#8C2EFF;box-shadow:0 0 0 6px rgba(140,46,255,.18);opacity:0}
 .log{display:flex;flex-direction:column;gap:12px}
 .lg2{display:flex;align-items:center;gap:16px;border:1px solid rgba(13,13,16,.08);border-radius:12px;padding:14px 18px;background:#fff;font-size:19px;color:#0D0D10;opacity:0;will-change:transform,opacity}
-.lg2 .code{font-family:JBM,monospace;font-weight:600;font-size:17px;border-radius:8px;padding:6px 10px;flex:none}
+.lg2 .code{font-family:JBM,monospace;font-weight:600;font-size:17px;border-radius:8px;padding:6px 10px;flex:none;min-width:68px;text-align:center}
 .lg2 .tm{margin-left:auto;font-family:JBM,monospace;font-size:15px;color:#76767E}
 /* Instanodes film type: statements and cards carry the site's violet serif phrase */
 .st div.hi,.card .ln span.hi{color:var(--pale)}

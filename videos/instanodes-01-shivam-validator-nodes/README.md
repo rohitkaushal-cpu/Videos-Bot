@@ -4,6 +4,9 @@ A 1:48 talking-head film (v3) for InstaNodes. Shivam Pandya (Product Manager, In
 
 Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v4).mp4` (+ `.srt`, also in `final/`).
 
+## v11 (2026-10-30)
+Rohit: the x402 scene's "402" badge reads "x402". Log badges get one width (72 px) so the rows stay aligned.
+
 ## v10 (2026-10-30)
 Rohit's v9 feedback: smooth the side-to-front angle change (0:17), audio "sharp and distorted" on every device, "Instanodes" with a small n.
 - **Angle changes**: all six side/front cuts (10.7, 17.6, 26.9, 28.9, 42.4, 48.2 s) dissolve over 0.6 s on real handles from both
