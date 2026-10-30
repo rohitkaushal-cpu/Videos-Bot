@@ -270,11 +270,10 @@ I = INTRO
 put(bloom(1.0, 46), 0, -24); put(weight(), .78, -24)
 put(tick(), 1.08, -24); put(weight(), 1.1, -29)
 put(chime(), 1.08, -27)
-cascade(1.47, .5, 16, -33, 280, 380)
+put(bloom(.8, 58), 1.42, -25)                                 # v9: the white circle opens out of the mark
 put(tick(), 1.98, -23); put(click() * .6, 2.0, -27)
 put(tick(), 2.42, -27); put(weight(), 2.82, -27)
-cascade(I - .65, .36, 12, -32, 330, 430); cascade(I - .3, .3, 10, -34, 430, 330)
-put(bloom(.9), I - .45, -27)
+put(bloom(.9), I - .55, -27)                                  # the lockup dissolves to camera
 # lower third, statements, the close stack, cards, splits
 L3 = TL["lower"]; put(tick(), L3["in"] + .05, -27)
 for s_ in TL["statements"]:
@@ -306,7 +305,6 @@ for u in TL["ui"]:
             put(tick(), t + .05, -27)
         put(weight(), cu["x402"] + .2, -29)
 # end card (renderEnd, v8): tiles cover the camera, Antier wipes on, the divider, InstaNodes, the line, the rule, the CTA
-cascade(endIn, .46, 14, -32, 320, 440)
 put(bloom(1.6, 46), endIn, -23)
 put(tick(), endIn + .57, -26); put(tick(), endIn + .82, -29); put(tick(), endIn + .97, -26)
 put(weight(), endIn + 1.15, -26)

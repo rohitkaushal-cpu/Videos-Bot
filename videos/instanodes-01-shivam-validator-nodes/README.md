@@ -4,6 +4,12 @@ A 1:48 talking-head film (v3) for InstaNodes. Shivam Pandya (Product Manager, In
 
 Delivered as `E:\Downloads\InstaNodes - Shivam Pandya - One-Click validator nodes (v4).mp4` (+ `.srt`, also in `final/`).
 
+## v9 (2026-10-30)
+- No tiles anywhere (Rohit: "the box animation looks cheap"): the opening's navy gives way to white through a circle grown from the mark's circle (white squares outside, a navy copy inside the circle, so no grey in-between); the lockup dissolves to camera with a slight push; the end card dips to navy. Tile sounds replaced by a soft swell.
+- Top-bar Antier logo smaller (125 px vs InstaNodes 143 px) after he called it large; opening and end-card lockups stay equal width.
+- Found in QA: a v7 comment had swallowed the line hiding the lockup squares before landing (the tiles had masked it).
+- QA: design tests 14/14, -14.1 LUFS, peak -1.4 dB.
+
 ## v8 (2026-10-29)
 - End card: the centred navy card Rohit picked (white Antier with tagline | InstaNodes, "Infrastructure that never sleeps", rule, CTA, URL), animated in over the tile cover. No scale drift (it softened the logo: logo_exact 0.846 -> 0.968).
 - Antier and InstaNodes are the same visible width everywhere: opening 620/621 px, end card 518/519 px, top bar 143/143 px (InstaNodes scaled up 3.2% for its SVG padding).

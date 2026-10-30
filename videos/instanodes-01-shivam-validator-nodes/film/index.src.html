@@ -16,7 +16,7 @@ svg{display:block}
 /* top bar on full-frame shots (as in the Antier house films): both logos left, the URL right, a soft scrim for legibility */
 #scrim{display:none}
 #bar{gap:18px !important;left:44px;top:36px;background:#fff;border-radius:12px;padding:11px 20px;box-shadow:0 2px 10px rgba(2,36,70,.14);display:flex;align-items:center;gap:22px;opacity:0}
-#bar .a svg{height:46px;width:auto}#bar .d{width:1.5px;height:32px;background:rgba(2,36,70,.25)}#bar .t svg{height:28.2px;width:auto}
+#bar .a svg{height:40px;width:auto}#bar .d{width:1.5px;height:32px;background:rgba(2,36,70,.25)}#bar .t svg{height:28.2px;width:auto}
 #burl{right:44px;top:36px;background:#fff;color:#022446;border-radius:12px;padding:0 22px;height:68px;display:flex;align-items:center;font-size:21px;font-weight:600;letter-spacing:.01em;box-shadow:0 2px 10px rgba(2,36,70,.14);opacity:0}
 /* lower third: ink bar, violet block, slides in */
 #lt{left:96px;bottom:118px;display:flex;align-items:stretch;opacity:0}
@@ -149,6 +149,8 @@ svg{display:block}
    squares of the mark, the circle rolls in to the i, and the same tiles cut to camera and back to the end card. ---------- */
 #intro,#end{inset:0;visibility:hidden}
 .fld{position:absolute;inset:0;background:#fff}
+/* v9 no tiles: plain navy fields; the white arrives through a growing circle */
+.nav{position:absolute;inset:0;background:var(--ab)}
 .tiles{position:absolute;inset:0}
 .tiles i{position:absolute;width:122px;height:122px;margin:-1px 0 0 -1px;background:var(--ab);transform-origin:50% 50%}
 #lock{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:64px}
@@ -158,6 +160,7 @@ svg{display:block}
 /* v7 opening: the house mark (white squares, cyan circle) builds on the navy tile field */
 .mk{position:absolute;left:0;top:0;width:0;height:0}
 .mk .sq,.mk .gh{position:absolute;background:#fff}
+#imk2{inset:0;width:auto;height:auto}#imk2 .sq{background:var(--ab)}
 .mk .qc{position:absolute;overflow:hidden}
 .mk .qc i{position:absolute;border-radius:50%;background:var(--ac)}
 /* v8 end card (Rohit picked the centred navy card): the tiles cover the camera and stay as the navy field */
@@ -187,15 +190,16 @@ svg{display:block}
 <div id="lt" class="abs"><div class="bx"><div class="n"></div><div class="r"></div></div><div class="vb"></div></div>
 <div id="cap" class="abs"><span></span></div>
 <div id="intro" class="layer">
-  <div class="fld"></div>
-  <div id="lock"><span class="a">{{ANTIER_FULL}}</span><span class="d"></span><span class="t">{{IN_DARK}}</span></div>
-  <div class="tiles"></div>
+  <div class="nav"></div>
   <div class="mk" id="imk"><div class="gh"></div><div class="gh"></div><div class="sq" id="sqA"></div><div class="sq" id="sqB"></div>
     <div class="qc" id="qA"><i></i></div><div class="qc" id="qB"><i></i></div></div>
+  <div class="fld"></div>
+  <div class="mk" id="imk2"><div class="sq" id="sqA2"></div><div class="sq" id="sqB2"></div></div>
+  <div id="lock"><span class="a">{{ANTIER_FULL}}</span><span class="d"></span><span class="t">{{IN_DARK}}</span></div>
   <i id="idot"></i>
 </div>
 <div id="end" class="layer">
-  <div class="tiles"></div>
+  <div class="nav" id="enav"></div>
   <div id="ecombo"><span class="a">{{ANTIER_FULL_WHITE}}</span><span class="d"></span><span class="t">{{IN_LOGO}}</span></div>
   <div id="etag">Infrastructure that never sleeps</div>
   <div id="erule"></div>
@@ -516,9 +520,10 @@ const intro = document.getElementById('intro'), lock = document.getElementById('
 const imk = document.getElementById('imk'), sqA = document.getElementById('sqA'), sqB = document.getElementById('sqB'), ghs = $$(imk, '.gh');
 const qA = document.getElementById('qA'), qB = document.getElementById('qB');
 const S = 120, MX = 960, MY = 540;
+const imk2 = document.getElementById('imk2'), sqA2 = document.getElementById('sqA2'), sqB2 = document.getElementById('sqB2');
 const end = document.getElementById('end'), fade = document.getElementById('fade');
 const ecombo = document.getElementById('ecombo'), etag = document.getElementById('etag'), erule = document.getElementById('erule');
-const econ = [...document.getElementById('econ').children], ifld = $(intro, '.fld');
+const econ = [...document.getElementById('econ').children], ifld = $(intro, '.fld'), inav = $(intro, '.nav'), enav = document.getElementById('enav');
 cards.forEach(o => stage.appendChild(o.el));
 const pce = mk('', 'pce abs');
 // the Antier grid: 16 x 9 tiles of 120 px fill the frame exactly
@@ -531,7 +536,7 @@ function tileSet(host) {
   }
   return a;
 }
-const iT = tileSet($(intro, '.tiles')), eT = tileSet($(end, '.tiles'));
+// v9: no tiles in the film any more (Rohit: the box animation looked cheap)
 const tileK = (o, k) => { op(o.el, k > .001 ? 1 : 0); tf(o.el, `scale(${k.toFixed(4)})`); };
 // the cut through the grid: tiles grow in a diagonal wave (top-left first), the field behind is swapped, they shrink away
 const diag = o => (o.c + o.r) / 23;
@@ -563,17 +568,14 @@ function layout() {
 const box = (el, x, y, w, h) => { css(el, 'left', `${x.toFixed(2)}px`); css(el, 'top', `${y.toFixed(2)}px`); css(el, 'width', `${w.toFixed(2)}px`); css(el, 'height', `${h.toFixed(2)}px`); };
 
 function renderIntro(t) {
-  // v7 opening, on INTRO (3.6 s). 0-1.45 the house mark builds on navy; 1.45-2.0 the navy breaks into tiles and the mark
-  // flies into the lockup; 1.85-2.8 the lockup completes; INTRO-.65 the tile cut takes it to camera.
-  const cut0 = INTRO - .65, back = t >= INTRO - .3;
-  const gm = eio(p(t, 2.3, 2.85)), sh = (1 - gm) * G.sh, dr = 1 + .015 * sio(p(t, 2.6, INTRO));
+  // v9 opening, on INTRO (3.6 s). 0-1.45 the house mark builds on navy; 1.45-1.95 white grows out of the mark's circle
+  // while the mark flies into the lockup; 1.85-2.8 the lockup completes; INTRO-.55 the lockup dissolves to camera.
+  const dis = sio(p(t, INTRO - .55, INTRO - .05)), back = t >= INTRO - .05;
+  const gm = eio(p(t, 2.3, 2.85)), sh = (1 - gm) * G.sh, dr = 1 + .035 * dis;
   tf(lock, `translate(-50%,-50%) translateX(${sh.toFixed(2)}px) scale(${dr.toFixed(4)})`);
-  // the navy field is the tile grid: whole until 1.45, then it falls away from the mark outwards; it returns for the cut
-  for (const o of iT) {
-    const d = Math.hypot(o.x - MX, o.y - MY) / 1100, k0 = 1 - eo(p(t, 1.45 + d * .4, 1.75 + d * .4));
-    const g = eo(p(t, cut0 + diag(o) * .22, cut0 + diag(o) * .22 + .16)), sOut = 1 - eio(p(t, INTRO - .3 + diag(o) * .14, INTRO - .3 + diag(o) * .14 + .16));
-    tileK(o, t < cut0 ? k0 : back ? sOut : g);
-  }
+  // the white field arrives through a circle centred on the mark's circle (the shared corner of the two squares)
+  css(ifld, 'clipPath', `circle(${(1150 * eio(p(t, 1.45, 1.95))).toFixed(1)}px at ${MX}px ${MY}px)`);
+  op(ifld, 1 - dis); op(lock, 1 - dis); op(inav, t < 1.95 ? 1 : 0);
   // 1) a giant square pulls back with two ghost trails and lands top-left of centre (as the house opener)
   const z = k => 1 + 17 * (1 - eo5(k));
   [[ghs[0], .16, .35], [ghs[1], .08, .55], [sqA, 0, 1]].forEach(([el, lag, a]) => {
@@ -589,15 +591,14 @@ function renderIntro(t) {
   const ck = eo(p(t, 1.05, 1.45)), R = S / 2 * ck;
   [[qA, S, S], [qB, 0, 0]].forEach(([q, cx, cy]) => { const i = $(q, 'i'); box(i, cx - R, cy - R, 2 * R, 2 * R); });
   // 4) the field turns white: the squares turn navy and fly into the t of the lockup; the circle leaves as the i dot
-  const m = eio(p(t, 1.5, 2.0)), nav = p(t, 1.5, 1.72);
-  const col = `rgb(${Math.round(lerp(255, 2, nav))},${Math.round(lerp(255, 36, nav))},${Math.round(lerp(255, 70, nav))})`;
-  [sqA, sqB].forEach(e => css(e, 'background', col));
+  const m = eio(p(t, 1.5, 2.0));
   if (t >= 1.5) {
     [[sqA, G.A, MX - S, MY - S], [sqB, G.B, MX, MY]].forEach(([e, R2, x0, y0]) =>
       box(e, lerp(x0, R2.left + sh, m), lerp(y0, R2.top, m), lerp(S, R2.width, m), lerp(S, R2.height, m)));
   }
   const landed = t >= 2.0;
-  op(sqA, landed ? 0 : 1); op(sqB, landed ? 0 : p(t, .75, .85));   // sqB only appears as it flies in G.sq.forEach(e => css(e, 'opacity', landed ? '1' : '0'));
+  op(sqA, landed ? 0 : 1); op(sqB, landed ? 0 : p(t, .75, .85));   // sqB only appears as it flies in
+  G.sq.forEach(e => css(e, 'opacity', landed ? '1' : '0'));          // the lockup's own squares take over on landing
   [qA, qB].forEach(q => op(q, t < 1.5 ? 1 : 0));
   { const D = G.D, cr = lerp(S / 2, D.width / 2, m), cx = lerp(MX, D.left + D.width / 2 + sh, m), cy = lerp(MY, D.top + D.height / 2, m) - Math.sin(Math.PI * m) * 70;
     box(idot, cx - cr, cy - cr, 2 * cr, 2 * cr); op(idot, t >= 1.5 && !landed ? 1 : 0); css(G.dotP, 'opacity', landed ? '1' : '0'); }
@@ -607,7 +608,10 @@ function renderIntro(t) {
   G.tag.forEach((e, i) => { const q = eo(p(t, 2.1 + i * .01, 2.45 + i * .01)); css(e, 'opacity', q.toFixed(3)); css(e, 'transform', q < 1 ? `translateY(${((1 - q) * 18).toFixed(2)}px)` : 'none'); });
   tf($(lock, '.d'), `scaleY(${eo(p(t, 2.3, 2.6)).toFixed(3)})`);
   clipR($(lock, '.t'), eo(p(t, 2.4, 2.8)));
-  vis(ifld, !back); vis(lock, !back); vis(imk, !back && t < 2.05);
+  // the navy copy of the squares: same boxes, seen only inside the white circle (white on navy outside, navy on white inside)
+  [[sqA, sqA2], [sqB, sqB2]].forEach(([a, b]) => ['left', 'top', 'width', 'height', 'opacity'].forEach(k => css(b, k, a.style[k])));
+  css(imk2, 'clipPath', ifld.style.clipPath);
+  vis(ifld, !back); vis(lock, !back); vis(imk, t < 2.05); vis(imk2, t >= 1.45 && t < 2.05);
 }
 
 function renderEnd(t) {
@@ -615,7 +619,7 @@ function renderEnd(t) {
   // from the left and settles; .8 the divider grows; .95 InstaNodes wipes on; 1.3 the line rises; 1.5 the rule draws;
   // 1.7 the call to action and the URL rise; the last .7 s fade to black
   const e = t - endIn;
-  for (const o of eT) tileK(o, eo(p(e, diag(o) * .26, diag(o) * .26 + .2)));
+  op(enav, sio(p(e, 0, .45)));                            // the camera dips to navy (no tiles)
   const a = $(ecombo, '.a'), dv = $(ecombo, '.d'), lg = $(ecombo, '.t'), q = eo(p(e, .55, 1.1));
   op(ecombo, e > .5 ? 1 : 0);
   clipR(a, q); tf(a, `translateY(${((1 - eo(p(e, .55, 1.0))) * 14).toFixed(2)}px)`);
