@@ -223,6 +223,9 @@ def cam_reader():
         n += 1
 
 
+MORPH = False   # Rohit 2026-10-30: clean hard cuts only (morph/dissolve ghosted + stuttered). No blend at cuts.
+
+
 def final(audio, dst):
     nfr = int(round(END * FPS))
     enc = subprocess.Popen([FF, "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -230,8 +233,8 @@ def final(audio, dst):
                             "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                             "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", str(dst)], stdin=subprocess.PIPE)
-    print("  building optical-flow morph cuts...", flush=True)
-    dissolves = build_dissolves()
+    print("  clean hard cuts (no morph)..." if not MORPH else "  building optical-flow morph cuts...", flush=True)
+    dissolves = build_dissolves() if MORPH else {}
     rd = cam_reader(); cur = next(rd, None); last = cur[1].copy() if cur else None
     for f in range(nfr):
         t = f / FPS

@@ -69,15 +69,22 @@ def build_audio(pl):
     fade = int(.04 * SR); a[:fade] *= np.linspace(0, 1, fade); a[-int(.2 * SR):] *= np.linspace(1, 0, int(.2 * SR))
     raw = HERE / "work" / "voice_raw.wav"
     sf.write(raw, a, SR, subtype="FLOAT")
-    # enhance + DE-REVERB (the room was "hall"-y): declip, rumble cut, tracked denoise, then downward expansion
-    # + a soft gate to pull the reverb tails down, de-box EQ, modest presence (NO big air/exciter - that lifted the
-    # room), then a single compressor. Tuned so soft word endings survive (no choppy/"missing words").
-    chain = ("adeclip,highpass=f=95,"
-             "afftdn=nr=14:nf=-48:tn=1,"
-             "compand=attacks=0.003:decays=0.12:points=-90/-115|-58/-82|-42/-50|-28/-28|0/0:soft-knee=6,"
-             "agate=threshold=0.014:range=0.1:ratio=2.5:attack=6:release=130:knee=5,"
-             "equalizer=f=300:t=q:w=1.2:g=-2.2,equalizer=f=450:t=q:w=1.4:g=-1.6,"
-             "equalizer=f=2500:t=q:w=1.4:g=1.2,equalizer=f=4000:t=q:w=1.3:g=1.0,"
+    # DE-REVERB (the room was "hall"-y): spectral de-reverb/denoise with noisereduce (noise profile = quietest
+    # 0.4 s), then a ffmpeg tone chain + downward expansion (compand) to pull the remaining reverb tails down.
+    # NO big air/exciter (that lifted the room). Tuned so soft word endings survive (verified by re-transcribing).
+    import noisereduce as nr
+    hop = int(0.02 * SR)
+    rr = np.array([np.sqrt(np.mean(a[i:i + hop] ** 2) + 1e-9) for i in range(0, len(a) - hop, hop)])
+    qi = int(np.argmin(np.convolve(rr, np.ones(20) / 20, "same"))) * hop
+    noise = a[max(0, qi - int(0.2 * SR)):qi + int(0.2 * SR)]
+    red = nr.reduce_noise(y=a, sr=SR, y_noise=noise, stationary=False, prop_decrease=0.8, n_fft=1024, time_mask_smooth_ms=48)
+    nrw = HERE / "work" / "voice_nr.wav"
+    sf.write(nrw, red.astype("float32"), SR)
+    raw = nrw   # the ffmpeg chain + loudnorm now run on the de-reverbed signal
+    chain = ("highpass=f=95,"
+             "compand=attacks=0.003:decays=0.12:points=-90/-115|-56/-80|-40/-46|-26/-26|0/0:soft-knee=6,"
+             "equalizer=f=300:t=q:w=1.2:g=-2.0,equalizer=f=450:t=q:w=1.4:g=-1.4,"
+             "equalizer=f=2500:t=q:w=1.4:g=1.3,equalizer=f=4000:t=q:w=1.3:g=1.0,"
              "highshelf=f=9000:g=0.8,deesser=i=0.35,"
              "acompressor=threshold=-20dB:ratio=3:attack=8:release=160:makeup=2")
     p1 = subprocess.run([FF, "-hide_banner", "-i", str(raw), "-af", chain + ",loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json",
