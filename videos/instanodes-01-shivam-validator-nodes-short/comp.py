@@ -91,7 +91,8 @@ def rmask(w, h, r):
     return _masks[key]
 
 
-def compose(t, cam, ovl):
+def cam_base(t, cam):
+    """The camera layer (on the INK/black background), before the overlay is composited on top."""
     (dx, dy, dw, dh), r, (cx, cy, cw, ch), k = geometry(t)
     out = np.empty((H, W, 3), np.uint8)
     out[:] = INK if k > 0 else (0, 0, 0)
@@ -105,12 +106,28 @@ def compose(t, cam, ovl):
             m = rmask(dw, dh, r)
             reg = out[dy:dy + dh, dx:dx + dw].astype(np.float32)
             out[dy:dy + dh, dx:dx + dw] = (win * m + reg * (1 - m)).astype(np.uint8)
+    return out
+
+
+def face_comp(t):
+    """The shot's face-box centre mapped into composed (final-frame) coordinates."""
+    (dx, dy, dw, dh), r, (cx, cy, cw, ch), k = geometry(t)
+    sh = shot_at(t); b = sh["box"]
+    fcx, fcy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    return np.float32([dx + (fcx - cx) * dw / cw, dy + (fcy - cy) * dh / ch])
+
+
+def overlay_on(base, ovl):
     if ovl is not None and ovl.shape[2] == 3:
         return ovl.copy()
     if ovl is not None:
         a = ovl[..., 3:4].astype(np.float32) / 255
-        out = (ovl[..., :3] * a + out * (1 - a)).astype(np.uint8)
-    return out
+        return (ovl[..., :3] * a + base * (1 - a)).astype(np.uint8)
+    return base
+
+
+def compose(t, cam, ovl):
+    return overlay_on(cam_base(t, cam), ovl)
 
 
 def cam_index(t):
@@ -121,8 +138,8 @@ def cam_index(t):
 
 
 PLAN = json.load(open(HERE / "work/plan.json", encoding="utf8"))
-SOFT = 4       # soft-cut radius: a 2*SOFT-frame window centred on every shot boundary
-PEAK_SIG = 9   # max gaussian blur (px) at the boundary: masks the positional jump so the cut reads as a soft bloom
+SOFT = 4       # morph radius: a 2*SOFT-frame window centred on every shot boundary
+PEAK_SIG = 6   # light blur (px) at the boundary to hide residual ghosting; the face-glide does the real work
 
 
 def grab_idx(i):
@@ -133,33 +150,35 @@ def grab_idx(i):
 
 
 def build_dissolves():
-    """Pre-grab the last outgoing frame (A) and first incoming frame (B) at each cut, keyed by boundary cam-index."""
+    """Per cut, pre-build the two composed camera layers (outgoing @ bi-1, incoming @ bi) and each one's
+    face centre in composed space, so the transition can lock the face position across the boundary."""
     d = {}
     for p in PLAN[1:]:
         bi = round(p["cut_start"] * FPS)
         A, B = grab_idx(bi - 1), grab_idx(bi)
-        if A is not None and B is not None:
-            d[bi] = (A, B)
+        if A is None or B is None:
+            continue
+        ta, tb = (bi - 1) / FPS, bi / FPS
+        d[bi] = (cam_base(ta, A), cam_base(tb, B), face_comp(ta), face_comp(tb))
     return d
 
 
-def soften_cut(ci, cam, dissolves):
-    """Premium soft cut: crossfade (live side keeps moving) + a blur bloom peaking at the boundary that
-    masks the positional jump, so the shot change reads as a dreamy dissolve rather than a hard cut."""
-    if cam is None:
-        return cam
-    for bi, (A, B) in dissolves.items():
+def morph_cam(ci, dissolves):
+    """Face-locked morph cut: translate both shots so the face glides from its outgoing position to the
+    incoming one (no jump), crossfade across the window, and blur lightly to hide residual ghosting."""
+    for bi, (A, B, fa, fb) in dissolves.items():
         if bi - SOFT <= ci < bi + SOFT:
             a = smoothstep((ci - (bi - SOFT) + 0.5) / (2 * SOFT))
-            out, inc = (cam, B) if ci < bi else (A, cam)
-            res = out.astype(np.float32) * (1 - a) + inc.astype(np.float32) * a
-            prox = smoothstep(1 - abs(ci - bi + 0.5) / SOFT)   # ~1 at the boundary, 0 at window edges
-            sig = PEAK_SIG * prox
+            P = fa * (1 - a) + fb * a                          # where the face sits this frame
+            dA, dB = P - fa, P - fb
+            wA = cv2.warpAffine(A, np.float32([[1, 0, dA[0]], [0, 1, dA[1]]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+            wB = cv2.warpAffine(B, np.float32([[1, 0, dB[0]], [0, 1, dB[1]]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+            res = wA.astype(np.float32) * (1 - a) + wB.astype(np.float32) * a
+            sig = PEAK_SIG * smoothstep(1 - abs(ci - bi + 0.5) / SOFT)
             if sig > 0.4:
                 res = cv2.GaussianBlur(res, (0, 0), sig)
-                res *= (1 + 0.05 * prox)                        # faint bloom lift hides any residual ghosting
             return np.clip(res, 0, 255).astype(np.uint8)
-    return cam
+    return None
 
 
 def cam_reader():
@@ -181,7 +200,7 @@ def final(audio, dst):
                             "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                             "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", str(dst)], stdin=subprocess.PIPE)
-    print("  pre-grabbing cut frames for soft transitions...", flush=True)
+    print("  building face-locked morph cuts...", flush=True)
     dissolves = build_dissolves()
     rd = cam_reader(); cur = next(rd, None); last = cur[1].copy() if cur else None
     for f in range(nfr):
@@ -193,9 +212,11 @@ def final(audio, dst):
             cam = cur[1] if cur is not None else last
             if cur is not None:
                 last = cur[1]
-            cam = soften_cut(ci, cam, dissolves)
         ovl = cv2.imread(str(HERE / f"work/ovl/{f:05d}.png"), cv2.IMREAD_UNCHANGED)
-        enc.stdin.write(compose(t, cam, ovl).tobytes())
+        base = morph_cam(ci, dissolves) if ci is not None else None
+        if base is None:
+            base = cam_base(t, cam)
+        enc.stdin.write(overlay_on(base, ovl).tobytes())
         if f % 300 == 0:
             print(f"  {f}/{nfr}", flush=True)
     enc.stdin.close(); enc.wait()
