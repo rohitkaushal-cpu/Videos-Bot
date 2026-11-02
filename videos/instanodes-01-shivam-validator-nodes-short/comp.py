@@ -53,6 +53,18 @@ def shot_at(t):
     return TL["faces"][0] if t < TL["faces"][0]["in"] else TL["faces"][-1]
 
 
+_FACES = TL["faces"]
+PUNCH = 0.11   # alternate wider/tighter framing per shot so adjacent cuts never match (kills jump cuts)
+
+
+def shot_zoom(sh):
+    try:
+        i = _FACES.index(sh)
+    except ValueError:
+        i = 0
+    return 1.0 + PUNCH * (i % 2)
+
+
 def geometry(t):
     k = split_k(t)
     x0, y0, w0, h0 = INSET
@@ -60,8 +72,8 @@ def geometry(t):
     dw, dh = round(W + (w0 - W) * k), round(H + (h0 - H) * k)
     sh = shot_at(t); b = sh["box"]
     fcx, fcy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-    # slow push per shot + a gentle global "breathing" so held frames stay alive (Joule-style)
-    z = 1 + PUSH * clamp((t - sh["in"]) / max(.5, sh["out"] - sh["in"])) + 0.006 * (1 - np.cos(2 * np.pi * t / 6.0)) / 2
+    # per-shot framing (alternates wide/tight so no two adjacent shots match) + slow push + gentle breathing
+    z = shot_zoom(sh) + PUSH * clamp((t - sh["in"]) / max(.5, sh["out"] - sh["in"])) + 0.006 * (1 - np.cos(2 * np.pi * t / 6.0)) / 2
     ch = H / z; cw = ch * dw / dh
     if cw > W:
         cw = W; ch = cw * dh / dw
