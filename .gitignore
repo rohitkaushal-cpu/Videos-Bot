@@ -50,3 +50,8 @@ references/*/zoom/*.wav
 # downloaded reference videos (SAP's copyright, large): keep sheets and transcripts only
 references/sap-channel/dl/
 references/sap-channel/out/*/shot[0-9]*.jpg
+
+# EP2 film render artefacts
+videos/*/film/renders/
+videos/*/film/work/
+videos/*/film/*.mp4
