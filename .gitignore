@@ -55,3 +55,8 @@ references/sap-channel/out/*/shot[0-9]*.jpg
 videos/*/film/renders/
 videos/*/film/work/
 videos/*/film/*.mp4
+
+# EP2 film2 render artefacts
+videos/*/film2/renders/
+videos/*/film2/work/
+videos/*/film2/*.mp4

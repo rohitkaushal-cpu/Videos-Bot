@@ -1,0 +1,80 @@
+1
+00:00:00,500 --> 00:00:09,296
+An AI agent just bought a rain jacket. Size medium. Under ninety dollars. It took nine seconds.
+
+2
+00:00:09,746 --> 00:00:14,185
+Here's the part nobody shows you. How did it find anything at all?
+
+3
+00:00:14,935 --> 00:00:25,525
+The web was built for human eyes. Pop-ups. Banners. Pages that rearrange themselves. An agent just sees noise.
+
+4
+00:00:25,975 --> 00:00:30,982
+So the good stores started leaving a second entrance. A machine-readable one.
+
+5
+00:00:31,382 --> 00:00:32,615
+There are three ways in.
+
+6
+00:00:33,215 --> 00:00:41,619
+First, find the store. At a fixed address on the site, a profile spells out what the store supports, and where to send each request.
+
+7
+00:00:41,969 --> 00:00:49,555
+That's the UCP profile. Beside it, an A2A agent card names the store's own agent, and how to reach it.
+
+8
+00:00:50,105 --> 00:00:58,175
+Then, search the shelves. Some stores expose their catalog as tools the agent can call. That's MCP
+
+9
+00:00:58,525 --> 00:01:05,859
+Others push their whole catalog to the app ahead of time, as a product feed. So an assistant already knows what's in stock.
+
+10
+00:01:06,409 --> 00:01:14,213
+And when it's faster to just ask, one agent talks to another, and gets a clean, structured answer back. That's A2A.
+
+11
+00:01:14,763 --> 00:01:21,857
+Find the store. Search the shelves. Ask its agent. That is discovery.
+
+12
+00:01:22,557 --> 00:01:25,028
+But being found is not the same as being trusted.
+
+13
+00:01:25,478 --> 00:01:35,466
+The agent turns up a store you've never heard of. Cheaper. Its profile looks flawless. Written, of course, by the store.
+
+14
+00:01:35,966 --> 00:01:43,923
+Every protocol here answers one question. What can I find. None of them answer, where am I allowed to buy.
+
+15
+00:01:44,473 --> 00:01:48,351
+That is a different question. And it needs a different check.
+
+16
+00:01:48,801 --> 00:01:53,888
+KYI One signed mandate, checked before every agent payment.
+
+17
+00:01:54,338 --> 00:01:58,955
+Off your list? Denied. With a signed receipt.
+
+18
+00:01:59,405 --> 00:02:05,944
+On your list, inside your limit? Allowed. The same receipt, every time.
+
+19
+00:02:06,544 --> 00:02:11,117
+Agents can reach any store. Your intent decides which ones.
+
+20
+00:02:11,667 --> 00:02:15,775
+Agentic Commerce, explained. By Abstraxn.
+

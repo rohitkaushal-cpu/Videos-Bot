@@ -1,0 +1,200 @@
+{
+ "END": 137.175,
+ "fps": 30,
+ "W": 1920,
+ "H": 1080,
+ "scenes": [
+  {
+   "id": "HOOK",
+   "in": 0.5,
+   "out": 14.935
+  },
+  {
+   "id": "NOISE",
+   "in": 14.935,
+   "out": 31.382
+  },
+  {
+   "id": "WAYS",
+   "in": 31.382,
+   "out": 33.215
+  },
+  {
+   "id": "FIND",
+   "in": 33.215,
+   "out": 50.105
+  },
+  {
+   "id": "SEARCH",
+   "in": 50.105,
+   "out": 66.409
+  },
+  {
+   "id": "ASK",
+   "in": 66.409,
+   "out": 74.763
+  },
+  {
+   "id": "MAP",
+   "in": 74.763,
+   "out": 82.557
+  },
+  {
+   "id": "TWIST",
+   "in": 82.557,
+   "out": 104.473
+  },
+  {
+   "id": "KYI",
+   "in": 104.473,
+   "out": 126.544
+  },
+  {
+   "id": "END",
+   "in": 126.544,
+   "out": 137.175
+  }
+ ],
+ "lines": [
+  {
+   "scene": "HOOK",
+   "in": 0.5,
+   "out": 9.296,
+   "spoken": "An A.I. agent just bought a rain jacket. Size medium. Under ninety dollars. It took nine seconds.",
+   "cap": "An AI agent just bought a rain jacket. Size medium. Under ninety dollars. It took nine seconds."
+  },
+  {
+   "scene": "HOOK",
+   "in": 9.746,
+   "out": 14.185,
+   "spoken": "Here's the part nobody shows you. How did it find anything at all?",
+   "cap": "Here's the part nobody shows you. How did it find anything at all?"
+  },
+  {
+   "scene": "NOISE",
+   "in": 14.935,
+   "out": 25.525,
+   "spoken": "The web was built for human eyes. Pop-ups. Banners. Pages that rearrange themselves. An agent just sees noise.",
+   "cap": "The web was built for human eyes. Pop-ups. Banners. Pages that rearrange themselves. An agent just sees noise."
+  },
+  {
+   "scene": "NOISE",
+   "in": 25.975,
+   "out": 30.982,
+   "spoken": "So the good stores started leaving a second entrance. A machine-readable one.",
+   "cap": "So the good stores started leaving a second entrance. A machine-readable one."
+  },
+  {
+   "scene": "WAYS",
+   "in": 31.382,
+   "out": 32.615,
+   "spoken": "There are three ways in.",
+   "cap": "There are three ways in."
+  },
+  {
+   "scene": "FIND",
+   "in": 33.215,
+   "out": 41.619,
+   "spoken": "First, find the store. At a fixed address on the site, a profile spells out what the store supports, and where to send each request.",
+   "cap": "First, find the store. At a fixed address on the site, a profile spells out what the store supports, and where to send each request."
+  },
+  {
+   "scene": "FIND",
+   "in": 41.969,
+   "out": 49.555,
+   "spoken": "That's the U.C.P. profile. Beside it, an A-two-A agent card names the store's own agent, and how to reach it.",
+   "cap": "That's the UCP profile. Beside it, an A2A agent card names the store's own agent, and how to reach it."
+  },
+  {
+   "scene": "SEARCH",
+   "in": 50.105,
+   "out": 58.175,
+   "spoken": "Then, search the shelves. Some stores expose their catalog as tools the agent can call. That's M.C.P.",
+   "cap": "Then, search the shelves. Some stores expose their catalog as tools the agent can call. That's MCP"
+  },
+  {
+   "scene": "SEARCH",
+   "in": 58.525,
+   "out": 65.859,
+   "spoken": "Others push their whole catalog to the app ahead of time, as a product feed. So an assistant already knows what's in stock.",
+   "cap": "Others push their whole catalog to the app ahead of time, as a product feed. So an assistant already knows what's in stock."
+  },
+  {
+   "scene": "ASK",
+   "in": 66.409,
+   "out": 74.213,
+   "spoken": "And when it's faster to just ask, one agent talks to another, and gets a clean, structured answer back. That's A-two-A.",
+   "cap": "And when it's faster to just ask, one agent talks to another, and gets a clean, structured answer back. That's A2A."
+  },
+  {
+   "scene": "MAP",
+   "in": 74.763,
+   "out": 81.857,
+   "spoken": "Find the store. Search the shelves. Ask its agent. That is discovery.",
+   "cap": "Find the store. Search the shelves. Ask its agent. That is discovery."
+  },
+  {
+   "scene": "TWIST",
+   "in": 82.557,
+   "out": 85.028,
+   "spoken": "But being found is not the same as being trusted.",
+   "cap": "But being found is not the same as being trusted."
+  },
+  {
+   "scene": "TWIST",
+   "in": 85.478,
+   "out": 95.466,
+   "spoken": "The agent turns up a store you've never heard of. Cheaper. Its profile looks flawless. Written, of course, by the store.",
+   "cap": "The agent turns up a store you've never heard of. Cheaper. Its profile looks flawless. Written, of course, by the store."
+  },
+  {
+   "scene": "TWIST",
+   "in": 95.966,
+   "out": 103.923,
+   "spoken": "Every protocol here answers one question. What can I find. None of them answer, where am I allowed to buy.",
+   "cap": "Every protocol here answers one question. What can I find. None of them answer, where am I allowed to buy."
+  },
+  {
+   "scene": "KYI",
+   "in": 104.473,
+   "out": 108.351,
+   "spoken": "That is a different question. And it needs a different check.",
+   "cap": "That is a different question. And it needs a different check."
+  },
+  {
+   "scene": "KYI",
+   "in": 108.801,
+   "out": 113.888,
+   "spoken": "K.Y.I. One signed mandate, checked before every agent payment.",
+   "cap": "KYI One signed mandate, checked before every agent payment."
+  },
+  {
+   "scene": "KYI",
+   "in": 114.338,
+   "out": 118.955,
+   "spoken": "Off your list? Denied. With a signed receipt.",
+   "cap": "Off your list? Denied. With a signed receipt."
+  },
+  {
+   "scene": "KYI",
+   "in": 119.405,
+   "out": 125.944,
+   "spoken": "On your list, inside your limit? Allowed. The same receipt, every time.",
+   "cap": "On your list, inside your limit? Allowed. The same receipt, every time."
+  },
+  {
+   "scene": "END",
+   "in": 126.544,
+   "out": 131.117,
+   "spoken": "Agents can reach any store. Your intent decides which ones.",
+   "cap": "Agents can reach any store. Your intent decides which ones."
+  },
+  {
+   "scene": "END",
+   "in": 131.667,
+   "out": 135.775,
+   "spoken": "Agentic Commerce, explained. By Abstraxn.",
+   "cap": "Agentic Commerce, explained. By Abstraxn."
+  }
+ ]
+}

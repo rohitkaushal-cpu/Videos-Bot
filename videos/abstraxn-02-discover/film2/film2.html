@@ -1,0 +1,174 @@
+<!doctype html><html><head><meta charset="utf-8"><title>EP2 film2</title>
+<style>
+@font-face{font-family:'Fig';src:url('fonts/Figtree-Variable.ttf');font-weight:100 900;}
+@font-face{font-family:'Mono';src:url('fonts/JetBrainsMono-Variable.ttf');font-weight:100 900;}
+:root{--ink:#0A0E13;--ink2:#0E141B;--g:#3ECF8E;--g2:#68F4B5;--gd:#1F9D69;--tx:#EAF0EE;--sl:#7E8A94;--red:#FF5C5C;--line:rgba(255,255,255,0.06);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#000;}
+#stage{width:1920px;height:1080px;position:relative;background:var(--ink);overflow:hidden;font-family:'Fig';}
+#grid{position:absolute;inset:-100px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.55;}
+#glow{position:absolute;width:1200px;height:1200px;border-radius:50%;background:radial-gradient(circle,rgba(62,207,142,0.12),transparent 62%);filter:blur(30px);left:360px;top:-60px;}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 46%,transparent 40%,rgba(0,0,0,0.55) 100%);pointer-events:none;}
+.scene{position:absolute;inset:0;opacity:0;}
+.r{opacity:0;will-change:transform,opacity,filter;}
+.node{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--g2),var(--g));box-shadow:0 0 22px 4px rgba(62,207,142,.55),0 0 60px 10px rgba(62,207,142,.25);}
+.node.big{width:40px;height:40px;}
+.ring{position:absolute;border:1.5px solid rgba(62,207,142,.5);border-radius:50%;}
+.big{position:absolute;font-family:'Fig';font-weight:800;color:var(--tx);letter-spacing:-0.01em;line-height:1.02;}
+.sub{position:absolute;font-family:'Fig';font-weight:500;color:var(--sl);}
+.ey{position:absolute;font-family:'Mono';font-weight:600;letter-spacing:.22em;color:var(--g);font-size:20px;}
+.mod{position:absolute;border:1.5px solid rgba(62,207,142,.38);background:rgba(255,255,255,0.025);border-radius:14px;padding:20px 24px;backdrop-filter:blur(2px);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 20px 60px rgba(0,0,0,.35);}
+.mod .mt{font-family:'Mono';font-weight:800;font-size:30px;color:var(--tx);letter-spacing:.01em;}
+.mod .ms{font-family:'Mono';font-weight:500;font-size:16px;color:var(--sl);margin:4px 0 10px;}
+.mod .mb{font-family:'Fig';font-weight:500;font-size:25px;line-height:1.25;color:#C7D0CC;}
+.mod .dot{position:absolute;top:22px;right:22px;width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g);}
+.chip{position:absolute;font-family:'Mono';font-weight:700;font-size:19px;color:var(--tx);border:1.4px solid rgba(62,207,142,.45);background:rgba(62,207,142,.06);border-radius:9px;padding:9px 14px;}
+.ql{position:absolute;font-family:'Mono';font-weight:500;font-size:26px;color:var(--g2);background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:10px;padding:14px 20px;white-space:pre;}
+.addr{position:absolute;font-family:'Mono';font-weight:600;font-size:26px;color:var(--tx);border:1.5px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03);border-radius:40px;padding:12px 26px;}
+.gate{position:absolute;border:2px solid var(--g);border-radius:20px;box-shadow:0 0 40px rgba(62,207,142,.35),inset 0 0 40px rgba(62,207,142,.08);background:rgba(62,207,142,0.03);}
+.stamp{position:absolute;font-family:'Mono';font-weight:800;font-size:34px;letter-spacing:.1em;padding:8px 20px;border:3px solid;border-radius:10px;}
+.stamp.deny{color:var(--red);border-color:var(--red);box-shadow:0 0 24px rgba(255,92,92,.35);}
+.stamp.allow{color:var(--g2);border-color:var(--g);box-shadow:0 0 24px rgba(62,207,142,.4);}
+.receipt{position:absolute;font-family:'Mono';font-size:18px;line-height:1.55;color:#AEB8B4;background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:10px;padding:14px 18px;white-space:pre;}
+.pkt{position:absolute;width:16px;height:16px;border-radius:3px;background:var(--g);box-shadow:0 0 10px var(--g);}
+.mark{position:absolute;filter:drop-shadow(0 0 20px rgba(62,207,142,.5));}
+.cap{position:absolute;left:0;width:1920px;text-align:center;font-family:'Fig';font-weight:600;font-size:30px;color:#C7D0CC;}
+.redline{position:absolute;height:3px;background:var(--red);box-shadow:0 0 14px rgba(255,92,92,.5);border-radius:2px;}
+.store{position:absolute;border:1.5px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03);border-radius:12px;padding:14px 18px;font-family:'Mono';font-weight:600;font-size:22px;color:var(--tx);}
+.store.red{border-color:rgba(255,92,92,.5);color:#FFD9D9;box-shadow:0 0 22px rgba(255,92,92,.18);}
+.winbox{position:absolute;border:1px solid var(--line);background:rgba(255,255,255,0.02);border-radius:8px;}
+</style></head>
+<body><div id="stage"><div id="grid"></div><div id="glow"></div><div id="vig"></div></div>
+<script>
+const G='#3ECF8E';
+function E(h){const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild;}
+function R(el,t0,dur,dy,dx,bl){el.classList.add('r');el.dataset.r=[t0,dur,dy==null?30:dy,dx||0,bl==null?8:bl].join(' ');return el;}
+const stage=document.getElementById('stage');
+const SC={};
+function scene(id){const s=E(`<div class="scene" id="s-${id}"></div>`);stage.appendChild(s);SC[id]={el:s};return s;}
+function add(s,e){s.appendChild(e);return e;}
+function node(s,x,y,big,t0){const n=E(`<div class="node ${big?'big':''}" style="left:${x}px;top:${y}px"></div>`);return add(s,R(n,t0||0,0.6,0,0,10));}
+function svg(s,inner,cls){const n=E(`<svg class="${cls||''}" style="position:absolute;left:0;top:0;pointer-events:none" width="1920" height="1080">${inner}</svg>`);return add(s,n);}
+
+/* HOOK */
+(()=>{const s=scene('HOOK');
+ const nd=node(s,947,260,true,0.2);nd.dataset.out='6.6 0.5';
+ const rg=add(s,R(E(`<div class="ring" style="left:905px;top:218px;width:120px;height:120px"></div>`),0.4,0.8,0,0,0));rg.dataset.out='6.6 0.5';
+ const c9=add(s,R(E(`<div class="big countup" data-count="9 2.0 s" style="left:0;top:400px;width:1920px;text-align:center;font-size:150px">9s</div>`),0.6,0.6,20));c9.dataset.out='6.6 0.5';
+ const sb=add(s,R(E(`<div class="sub" style="left:0;top:600px;width:1920px;text-align:center;font-size:32px">An AI agent bought a rain jacket. Size M. Under $90.</div>`),2.6,0.7,24));sb.dataset.out='6.6 0.5';
+ const st=add(s,R(E(`<div class="store" style="left:710px;top:680px;color:#C7D0CC">✓ Rain jacket · M · $84 · bought</div>`),3.4,0.6,20));st.dataset.out='6.6 0.5';
+ add(s,R(E(`<div class="big" style="left:0;top:430px;width:1920px;text-align:center;font-size:72px">How did it find<br>anything at all?</div>`),7.4,0.8,30));
+})();
+/* NOISE */
+(()=>{const s=scene('NOISE');
+ // cluttered faint UI boxes
+ let boxes='';const B=[[300,180,360,90],[720,150,260,120],[1120,200,380,80],[400,320,300,70],[980,360,420,110],[640,470,300,90],[1180,470,260,140],[320,560,420,80],[820,600,340,70],[1200,640,240,90]];
+ B.forEach((b,i)=>{boxes+=`<div class="winbox r" data-r="${0.2+i*0.12} 0.5 0 0 10" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></div>`;});
+ const wrap=E(`<div style="position:absolute;inset:0;opacity:.5;filter:blur(1px)">${boxes}</div>`);add(s,wrap);
+ add(s,R(E(`<div class="big" style="left:0;top:120px;width:1920px;text-align:center;font-size:62px">The web was built for human eyes.</div>`),0.4,0.8,30));
+ add(s,R(E(`<div class="big" style="left:0;top:430px;width:1920px;text-align:center;font-size:110px;color:#7E8A94">noise.</div>`),5.2,0.7,20));
+ // second entrance portal
+ add(s,R(E(`<div class="gate" style="left:1360px;top:640px;width:210px;height:300px"></div>`),10.2,0.9,0,60));
+ add(s,R(E(`<div class="ey" style="left:1360px;top:960px;width:210px;text-align:center">/.well-known/</div>`),11.0,0.6,16));
+ add(s,R(E(`<div class="sub" style="left:0;top:820px;width:1200px;text-align:center;font-size:30px">A second entrance. Machine-readable.</div>`),11.2,0.7,20));
+ add(s,node(s,1455,780,false,10.6));
+})();
+/* WAYS */
+(()=>{const s=scene('WAYS');
+ add(s,R(E(`<div class="big" style="left:0;top:150px;width:1920px;text-align:center;font-size:72px">Three ways in.</div>`),0.1,0.5,24));
+ svg(s,`<path class="draw" data-draw="0.3 0.8" d="M960 330 L520 560" stroke="${G}" stroke-width="2" fill="none"/><path class="draw" data-draw="0.5 0.8" d="M960 330 L960 560" stroke="${G}" stroke-width="2" fill="none"/><path class="draw" data-draw="0.7 0.8" d="M960 330 L1400 560" stroke="${G}" stroke-width="2" fill="none"/>`);
+ add(s,node(s,947,317,true,0.1));
+ ['FIND','SEARCH','ASK'].forEach((t,i)=>{add(s,R(E(`<div class="chip" style="left:${[460,900,1340][i]}px;top:566px;font-size:24px">${t}</div>`),0.9+i*0.18,0.5,16));});
+})();
+/* FIND */
+(()=>{const s=scene('FIND');
+ add(s,R(E(`<div class="ey" style="left:120px;top:90px">DISCOVER / FIND</div>`),0.1,0.5,10));
+ add(s,R(E(`<div class="addr" style="left:120px;top:200px">example-store.com<span style="color:${G}">/.well-known/</span></div>`),0.6,0.6,20));
+ add(s,R(E(`<div class="big" style="left:120px;top:320px;font-size:52px;width:900px">A profile at a fixed<br>address. Not a web page.</div>`),1.4,0.7,24));
+ add(s,node(s,760,470,false,2.0));
+ add(s,R(E(`<div class="mod" style="left:1060px;top:170px;width:720px"><div class="dot"></div><div class="mt">UCP profile</div><div class="ms">Universal Commerce Protocol · Google, Shopify, Etsy, Target, Walmart</div><div class="mb">What the store supports, and where to send each request.</div></div>`),6.0,0.7,30));
+ add(s,R(E(`<div class="mod" style="left:1060px;top:430px;width:720px"><div class="dot"></div><div class="mt">A2A agent card</div><div class="ms">Google · now at the Agentic AI Foundation</div><div class="mb">Names the store's own agent, and how to reach it.</div></div>`),10.5,0.7,30));
+})();
+/* SEARCH */
+(()=>{const s=scene('SEARCH');
+ add(s,R(E(`<div class="ey" style="left:120px;top:90px">DISCOVER / SEARCH</div>`),0.1,0.5,10));
+ add(s,R(E(`<div class="ql" style="left:120px;top:190px">search_catalog("rain jacket", size:"M", max:90)</div>`),0.8,0.5,16));
+ add(s,R(E(`<div class="ql" style="left:120px;top:280px;color:#AEB8B4">→ Storm Shell · M · $84 · in stock</div>`),2.2,0.5,16));
+ add(s,R(E(`<div class="mod" style="left:120px;top:400px;width:720px"><div class="dot"></div><div class="mt">MCP</div><div class="ms">Anthropic · now at the Agentic AI Foundation</div><div class="mb">Stores expose catalog search as tools an agent can call.</div></div>`),3.0,0.7,30));
+ // push: store -> app packets
+ add(s,R(E(`<div class="store" style="left:980px;top:210px">Store catalog</div>`),8.0,0.6,20));
+ add(s,R(E(`<div class="store" style="left:1560px;top:210px">AI app</div>`),8.0,0.6,20));
+ for(let i=0;i<4;i++){const p=E(`<div class="pkt flow" data-flow="8.6 ${i*0.35} 1150 1560 248"></div>`);add(s,p);}
+ add(s,R(E(`<div class="mod" style="left:980px;top:400px;width:800px"><div class="dot"></div><div class="mt">ACP product feeds</div><div class="ms">Agentic Commerce Protocol · Stripe, OpenAI, Meta</div><div class="mb">The store pushes its whole catalog to the app ahead of time.</div></div>`),9.0,0.7,30));
+})();
+/* ASK */
+(()=>{const s=scene('ASK');
+ add(s,R(E(`<div class="ey" style="left:120px;top:90px">DISCOVER / ASK</div>`),0.1,0.5,10));
+ add(s,node(s,560,470,true,0.5));add(s,node(s,1340,470,true,0.5));
+ add(s,R(E(`<div class="sub" style="left:460px;top:540px;width:200px;text-align:center;font-size:22px;color:#AEB8B4">agent</div>`),0.7,0.4,10));
+ add(s,R(E(`<div class="sub" style="left:1240px;top:540px;width:200px;text-align:center;font-size:22px;color:#AEB8B4">store's agent</div>`),0.7,0.4,10));
+ svg(s,`<path class="draw" data-draw="1.6 1.0" d="M600 483 L1340 483" stroke="${G}" stroke-width="2" fill="none"/>`);
+ const p=E(`<div class="pkt flow" data-flow="2.8 0 600 1340 476"></div>`);add(s,p);
+ add(s,R(E(`<div class="ql" style="left:700px;top:600px">{ jacket: "Storm Shell", price: 84, stock: true }</div>`),4.2,0.5,16));
+ add(s,R(E(`<div class="chip" style="left:900px;top:330px;font-size:22px">A2A</div>`),5.4,0.5,14));
+ add(s,R(E(`<div class="big" style="left:0;top:160px;width:1920px;text-align:center;font-size:48px">When it's faster, it just asks.</div>`),0.3,0.7,24));
+})();
+/* MAP */
+(()=>{const s=scene('MAP');
+ add(s,R(E(`<div class="ey" style="left:0;top:110px;width:1920px;text-align:center">DISCOVER</div>`),0.2,0.5,10));
+ const cols=[['FIND',['UCP profile','A2A card'],300],['SEARCH',['MCP','ACP feeds'],810],['ASK',['A2A'],1320]];
+ cols.forEach(([t,chips,x],i)=>{add(s,R(E(`<div class="big" style="left:${x}px;top:260px;width:300px;text-align:center;font-size:46px;color:${G}">${t}</div>`),0.6+i*0.25,0.6,24));svg(s,`<path class="draw" data-draw="${0.6+i*0.25} 0.6" d="M${x+150} 340 L${x+150} 440" stroke="rgba(62,207,142,.4)" stroke-width="2" fill="none"/>`);chips.forEach((c,k)=>{add(s,R(E(`<div class="chip" style="left:${x+150-80}px;top:${450+k*64}px;width:160px;text-align:center">${c}</div>`),1.0+i*0.25+k*0.15,0.5,16));});});
+ add(s,R(E(`<div class="big" style="left:0;top:720px;width:1920px;text-align:center;font-size:56px">That is discovery.</div>`),5.6,0.7,24));
+})();
+/* TWIST */
+(()=>{const s=scene('TWIST');
+ add(s,R(E(`<div class="big" style="left:0;top:150px;width:1920px;text-align:center;font-size:60px">Being found is not the<br>same as being trusted.</div>`),0.3,0.8,30));
+ add(s,R(E(`<div class="store" style="left:620px;top:470px">RunHaus · $84</div>`),3.4,0.5,20));
+ add(s,R(E(`<div class="store red" style="left:1020px;top:470px">DealDen · $59  ?</div>`),4.2,0.6,20));
+ add(s,R(E(`<div class="sub" style="left:0;top:580px;width:1920px;text-align:center;font-size:28px;color:#8A95A0">a store you have never heard of · profile written by the store</div>`),5.6,0.7,20));
+ add(s,R(E(`<div class="big" style="left:300px;top:720px;width:560px;text-align:center;font-size:40px;color:${G}">what can I find</div>`),8.6,0.7,24));
+ add(s,R(E(`<div class="big" style="left:1060px;top:720px;width:560px;text-align:center;font-size:40px;color:#FF8A8A">where am I allowed<br>to buy</div>`),12.0,0.7,24));
+ add(s,R(E(`<div class="redline" style="left:1060px;top:840px;width:560px"></div>`),13.4,0.6,0,0,0));
+})();
+/* KYI */
+(()=>{const s=scene('KYI');
+ add(s,R(E(`<div class="gate" style="left:710px;top:150px;width:500px;height:360px"></div>`),0.6,0.9,0,0,10));
+ add(s,R(E(`<div class="ey" style="left:710px;top:210px;width:500px;text-align:center;font-size:24px">KYI · KNOW YOUR INTENT</div>`),1.2,0.6,16));
+ add(s,R(E(`<div class="mod" style="left:735px;top:270px;width:450px"><div class="mt" style="font-family:Fig;font-weight:700;font-size:26px">Signed mandate</div><div class="mb" style="margin-top:6px">Stores: RunHaus, Sole Shack<br>Max $120 per order</div><div class="ms" style="color:${G};margin-top:8px">● SIGNED · v2</div></div>`),1.8,0.7,24));
+ // deny
+ add(s,R(E(`<div class="store red" style="left:180px;top:620px">Cart · DealDen · $59</div>`),6.2,0.5,18));
+ add(s,R(E(`<div class="stamp deny slam" data-slam="7.0" style="left:210px;top:710px">DENIED</div>`),0,0,0));
+ add(s,R(E(`<div class="receipt" style="left:180px;top:800px">decision: deny\nrule:     vendor\nreceipt:  0x5e2a…c41b</div>`),7.4,0.4,18));
+ // allow
+ add(s,R(E(`<div class="store" style="left:1320px;top:620px">Cart · RunHaus · $84</div>`),11.0,0.5,18));
+ add(s,R(E(`<div class="stamp allow slam" data-slam="11.8" style="left:1360px;top:710px">ALLOWED</div>`),0,0,0));
+ add(s,R(E(`<div class="receipt" style="left:1320px;top:800px">decision: allow\npassed:   vendor, limit\nreceipt:  0x8d07…3fe6</div>`),12.2,0.4,18));
+})();
+/* END */
+(()=>{const s=scene('END');
+ add(s,R(E(`<div class="big" style="left:0;top:230px;width:1920px;text-align:center;font-size:58px">Agents can reach any store.<br><span style="color:${G}">Your intent decides which ones.</span></div>`),0.3,0.9,34));
+ add(s,R(E(`<svg class="mark" style="position:absolute;left:908px;top:560px" width="104" height="101" viewBox="0 0 551 534"><path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0L550.862 419.915Z" fill="${G}"/><path d="M550.871 419.915L275.44 265.932L433.996 0L550.871 419.915Z" fill="#68F4B5" opacity=".8"/><path d="M155.425 523.434L117.124 533.313L103.413 484.07L143.017 478.854L155.425 523.434ZM116.618 383.247L134.326 446.846L93.8349 448.885L74.3081 378.727L116.618 383.247ZM203.057 390.656L217.239 441.597L177.321 444.288L161.084 387.36L203.057 390.656ZM88.4114 283.329L105.973 346.419L62.6526 338.26L43.2267 268.487L88.4114 283.329ZM247.59 263.779L258.146 301.72L212.804 285.236L200.251 241.22L247.59 263.779ZM60.0026 181.391L77.3511 243.712L31.1446 225.221L12.2129 156.604L60.0026 181.391Z" fill="${G}"/></svg>`),5.2,0.7,20));
+ add(s,R(E(`<div class="big" style="left:0;top:700px;width:1920px;text-align:center;font-size:40px">Agentic Commerce, explained.</div>`),5.8,0.6,18));
+ add(s,R(E(`<div class="ey" style="left:0;top:770px;width:1920px;text-align:center">ABSTRAXN.COM</div>`),6.4,0.6,14));
+})();
+
+/* ---- engine ---- */
+let TL=null;
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3);}
+window.init=function(tl){TL=tl;return TL.END;};
+window.render=function(t){
+ if(!TL)return;
+ document.getElementById('grid').style.transform=`translate(${(-t*6)%64}px,${(-t*3)%64}px)`;
+ document.getElementById('glow').style.transform=`translate(${Math.sin(t*0.2)*120}px,${Math.cos(t*0.15)*60}px)`;
+ let cur=TL.scenes[0];for(const sc of TL.scenes){if(t>=sc.in)cur=sc;}
+ for(const sc of TL.scenes)SC[sc.id].el.style.display=(sc.id==cur.id)?'block':'none';
+ const el=SC[cur.id].el,lt=t-cur.in,dur=cur.out-cur.in;
+ el.style.opacity=ease(lt/0.5)*(lt>dur-0.35?ease((dur-lt)/0.35):1);
+ el.querySelectorAll('.r').forEach(e=>{const p=e.dataset.r.split(' ').map(Number);const pr=ease((lt-p[0])/p[1]);let op=pr,ey=0;if(e.dataset.out){const o=e.dataset.out.split(' ').map(Number);if(lt>o[0]){const q=ease((lt-o[0])/o[1]);op=pr*(1-q);ey=-26*q;}}e.style.opacity=op;e.style.transform=`translate(${p[3]*(1-pr)}px,${p[2]*(1-pr)+ey}px)`;e.style.filter=p[4]?`blur(${p[4]*(1-pr)}px)`:'';});
+ el.querySelectorAll('.countup').forEach(e=>{const d=e.dataset.count.split(' ');const p=ease(Math.min(1,Math.max(0,(lt-0.6)/parseFloat(d[1]))));e.textContent=Math.round(parseFloat(d[0])*p)+(d[2]||'');});
+ el.querySelectorAll('.draw').forEach(e=>{const d=e.dataset.draw.split(' ').map(Number);const len=e.getTotalLength?e.getTotalLength():700;const p=ease((lt-d[0])/d[1]);e.style.strokeDasharray=len;e.style.strokeDashoffset=len*(1-p);e.style.opacity=lt>d[0]?1:0;});
+ el.querySelectorAll('.slam').forEach(e=>{const t0=+e.dataset.slam;const p=ease(Math.min(1,Math.max(0,(lt-t0)/0.22)));e.style.opacity=p;e.style.transform=`rotate(-8deg) scale(${1.8-0.8*p})`;});
+ el.querySelectorAll('.flow').forEach(e=>{const d=e.dataset.flow.split(' ').map(Number);const [st,off,x0,x1,y]=d;const span=1.1;let k=((lt-st-off)%span)/span;if(lt<st+off||k<0){e.style.opacity=0;return;}e.style.opacity=1;e.style.left=(x0+(x1-x0)*k)+'px';e.style.top=y+'px';e.style.transform=`scale(${0.6+0.4*Math.sin(k*Math.PI)})`;});
+};
+window.__ready=true;
+</script></body></html>
