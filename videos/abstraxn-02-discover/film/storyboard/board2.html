@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Mono';src:url('../fonts/JetBrainsMono-Variable.ttf');font-weight:100 900;}
+@font-face{font-family:'Sans';src:url('../fonts/Figtree-Variable.ttf');font-weight:100 900;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{width:1720px;background:#F4F2EC;font-family:'Sans';color:#23201B;padding:56px 56px 72px;}
+.head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;}
+.h1{font-weight:800;font-size:46px;letter-spacing:-.01em;}
+.h2{font-family:'Mono';font-weight:500;font-size:22px;color:#8A847A;margin-top:12px;}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo img{width:230px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;}
+.panel{background:#fff;border:2.5px solid #23201B;border-radius:16px;overflow:hidden;}
+.shot{width:100%;aspect-ratio:16/9;background:#EDEAE3 center/cover no-repeat;border-bottom:2.5px solid #23201B;}
+.cap{padding:18px 22px 20px;}
+.tag{font-family:'Mono';font-weight:800;font-size:22px;letter-spacing:.03em;}
+.beat{font-family:'Mono';font-weight:500;font-size:17px;color:#8A847A;margin:2px 0 12px;}
+.line{font-size:21px;line-height:1.32;margin:3px 0;}
+.line b{font-weight:700;}
+.line.sam b{color:#23201B;} .line.pip b{color:#1F9D69;} .line.nar b{color:#8A847A;font-weight:600;}
+.card{font-family:'Mono';font-size:16px;color:#1F9D69;background:#E3F6EC;border:1.5px solid #36C98A;border-radius:7px;padding:3px 9px;display:inline-block;margin:6px 6px 0 0;}
+</style></head>
+<body>
+<div class="head">
+  <div><div class="h1">Agentic Commerce, Explained &middot; EP2 &middot; Discover</div>
+  <div class="h2">Storyboard &middot; final cut &middot; 10 scenes &middot; 1:54 &middot; 1920&times;1080 &middot; voices + music matched to EP1</div></div>
+  <div class="logo"><img src="../assets/abstraxn-logo-dark.svg" style="filter:invert(1) hue-rotate(180deg) brightness(.3);width:230px"></div>
+</div>
+<div class="grid" id="g"></div>
+<script>
+const S=[
+ ["S0","Cold open &middot; rain &middot; 0:00",[["sam","Pip, rain jacket for Saturday. Size M, under $90."],["pip","On it."]],[]],
+ ["S1","Title + the question",[["sam","Wait. How do you even find the right store?"],["pip","Watch."]],[]],
+ ["S2","Discover &middot; intro + step rail",[["pip","The web is built for human eyes. Not mine."],["sam","So how do you read a store?"]],[]],
+ ["S3","Discover &middot; FIND &middot; profiles at the back door",[["pip","Good stores leave a card by the back door."],["sam","A back door, just for agents."]],["UCP profile","A2A agent card"]],
+ ["S4","Discover &middot; SEARCH &middot; the catalog",[["sam","And you searched their shelves?"],["pip","Their catalog speaks my language."]],["MCP","Product feeds"]],
+ ["S5","Discover &middot; ASK &middot; agent to agent",[["sam","Robots talking to robots now?"],["pip","I asked their agent. Saved us a lot of clicking."]],["A2A"]],
+ ["S6","Discover &middot; recap map",[["pip","Find the store. Search the shelves. Ask its agent."],["pip","That&rsquo;s discovery."]],[]],
+ ["S7","The gap &middot; found is not trusted",[["pip","Found one cheaper. DealDen. $59."],["sam","Written by them."],["pip","I can find anyone. I can&rsquo;t tell you who to trust."],["sam","So who decides where you can buy?"]],[]],
+ ["S8","Again, with KYI &middot; deny / allow",[["pip","Let&rsquo;s run that again. With KYI."],["nar","Signed mandate &rarr; DealDen DENY, RunHaus ALLOW, each with a receipt"],["pip","Buying there is your call."]],[]],
+ ["S9","End card",[["nar","Agentic Commerce, Explained."],["nar","Next: how a store knows your agent is for real."]],[]],
+];
+const spk={sam:"Sam",pip:"Pip",nar:""};
+document.getElementById('g').innerHTML=S.map(([id,beat,lines,cards])=>`
+ <div class="panel">
+  <div class="shot" style="background-image:url('frames/${id}.png')"></div>
+  <div class="cap"><div class="tag">${id}</div><div class="beat">${beat}</div>
+   ${lines.map(([w,t])=>`<div class="line ${w}">${spk[w]?`<b>${spk[w]}:</b> `:''}${t}</div>`).join('')}
+   ${cards.length?`<div>${cards.map(c=>`<span class="card">${c}</span>`).join('')}</div>`:''}
+  </div></div>`).join('');
+window.__ready=true;
+</script></body></html>
