@@ -10,9 +10,9 @@ html,body{background:#000;}
 .scene{position:absolute;inset:0;opacity:0;will-change:transform,opacity;}
 .scene.dark{background:var(--dark);}
 .cam{position:absolute;inset:0;will-change:transform;transform-origin:50% 46%;}
-svg.art{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;will-change:transform;}
+svg.art{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;will-change:transform;filter:url(#rough);}
 .r{opacity:0;will-change:transform,opacity;}
-.pill{position:absolute;font-family:'Mono';font-weight:800;font-size:34px;letter-spacing:.04em;color:var(--ink);border:3px solid var(--ink);border-radius:40px;padding:11px 28px;background:var(--cream);}
+.pill{position:absolute;font-family:'Mono';font-weight:800;font-size:25px;letter-spacing:.06em;color:var(--ink);border:2.4px solid var(--ink);border-radius:30px;padding:8px 18px;background:var(--cream);}
 .bubble{position:absolute;font-family:'Hand';font-size:42px;line-height:1.1;color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:18px 26px;background:var(--cream);}
 .bubble .txt{white-space:pre-line;display:block;min-height:46px;}
 .bubble .tail{position:absolute;width:24px;height:24px;background:var(--cream);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);}
@@ -43,6 +43,11 @@ svg.art{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;wi
 .pricerow{position:absolute;font-family:'Hand';font-size:40px;color:var(--ink);}
 </style></head>
 <body><div id="stage"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="2" seed="5" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs></svg>
 <script>
 const INK='#23201B',CREAM='#F4F2EC',GREEN='#36C98A';
 function L(a,b,c,d,w,col){return `<path d="M${a} ${b}L${c} ${d}" fill="none" stroke="${col||INK}" stroke-width="${w||3.4}" stroke-linecap="round"/>`;}
@@ -74,7 +79,18 @@ function pip(cx,hy,s,m){const bulb=m=='frozen'?'#9aa0a0':GREEN;let p=SH(cx,hy+12
  else if(m=='worried'||m=='frozen')p+=Pt(`M${cx-15*s} ${hy+38*s} Q ${cx} ${hy+30*s} ${cx+15*s} ${hy+38*s}`,'none','#fff',3.2);
  else p+=L(cx-15*s,hy+34*s,cx+15*s,hy+34*s,3.4,'#fff');
  return p;}
-function couch(x,y,w){return Rr(x,y,w,86,20,'#fff')+Rr(x-6,y+6,42,120,16,'#fff')+Rr(x+w-36,y+6,42,120,16,'#fff')+L(x+24,y+86,x+22,y+150,4)+L(x+w-24,y+86,x+w-22,y+150,4);}
+function couch(x,y,w){ // y = seat-top line
+ return Rr(x-4,y-64,w+8,70,24,'#fff')          // backrest
+   +Rr(x-16,y,w+32,80,22,'#fff')               // seat
+   +Rr(x-16,y-40,48,120,18,'#fff')             // left arm
+   +Rr(x+w-32,y-40,48,120,18,'#fff')           // right arm
+   +L(x+22,y+80,x+22,y+104,5)+L(x+w-22,y+80,x+w-22,y+104,5);} // short feet
+function samSit(cx,hy,s,arm){ // hy = head centre; legs hidden behind couch
+ let p=Cc(cx,hy,35*s,CREAM,3.4)+Dw(cx-12*s,hy-8*s,3.6*s,INK)+Dw(cx+12*s,hy-8*s,3.6*s,INK)+L(cx-11*s,hy+15*s,cx+11*s,hy+15*s,2.8);
+ p+=L(cx,hy+35*s,cx,hy+156*s,3.6);
+ if(arm=='phone')p+=L(cx,hy+74*s,cx-46*s,hy+104*s,3.6)+L(cx,hy+74*s,cx+40*s,hy+96*s,3.6)+Rr(cx+32*s,hy+80*s,20*s,30*s,3,'#fff',INK,2.6);
+ else p+=L(cx,hy+74*s,cx-46*s,hy+108*s,3.6)+L(cx,hy+74*s,cx+46*s,hy+108*s,3.6);
+ return p;}
 function shop(x,y,w){return Pt(`M${x} ${y+44} L${x+w/2} ${y} L${x+w} ${y+44}`,'none',INK,3.4)+Rr(x+6,y+44,w-12,130,8)+Rr(x+w/2-30,y+104,60,70,5)+Rr(x+18,y+64,46,34,4)+Rr(x+w-64,y+64,46,34,4);}
 function artSvg(inner,cls){return `<svg class="art ${cls||''}" viewBox="0 0 1920 1080">${inner}</svg>`;}
 function E(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
@@ -89,7 +105,8 @@ function bub(x,y,w,text,side){const b=E(`<div class="bubble" style="left:${x}px;
  b.dataset.full=text;const tl=b.querySelector('.tail');
  const pos={bl:'left:40px;bottom:-13px;transform:rotate(45deg)',br:'right:40px;bottom:-13px;transform:rotate(45deg)',
             tl:'left:40px;top:-13px;transform:rotate(225deg)',tr:'right:40px;top:-13px;transform:rotate(225deg)',
-            l:'left:-13px;top:44px;transform:rotate(135deg)',r:'right:-13px;top:44px;transform:rotate(-45deg)'}[side||'bl'];
+            l:'left:-13px;top:44px;transform:rotate(135deg)',r:'right:-13px;top:44px;transform:rotate(-45deg)',
+            bc:'left:50%;bottom:-13px;transform:translateX(-50%) rotate(45deg)',tc:'left:50%;top:-13px;transform:translateX(-50%) rotate(225deg)'}[side||'bl'];
  tl.setAttribute('style',pos);b.dataset.type='0 32';R(b,0,0.18,10,0,0.97);return b;}
 function card(x,y,w,nm,sub,body,tag){const c=E(`<div class="card" style="left:${x}px;top:${y}px;width:${w}px">${tag?`<div class="tag">${tag}</div>`:''}<div class="nm">${nm}</div><div class="sub">${sub}</div><div class="body">${body}</div></div>`);R(c,0,0.42,-38,0,1,1);return c;}
 function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}" style="left:${x}px;top:${y}px;${o.size?`font-size:${o.size}px;`:''}${o.bg?`background:${o.bg};color:${o.fg||'#fff'};border-color:${o.bg};`:''}">${txt}</div>`);}
@@ -97,7 +114,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
 /* ---------------- scenes ---------------- */
 // S0 — home, rain
 (()=>{const c=scene('S0');
- add(c,E(artSvg(couch(250,840,440)+sam(470,900,1.42,'neutral','phone')
+ add(c,E(artSvg(samSit(470,585,1.5,'phone')+couch(250,820,440)
    +Rr(1470,120,360,430,10,'#F7FBFF')+L(1650,120,1650,550,2.6)+L(1470,335,1830,335,2.6)+Rr(1458,540,384,16,4,'#ECE9E2')
    +L(170,1012,1870,1012,3,'#CFC9BE'))));
  let rain='<defs><clipPath id="win"><rect x="1470" y="120" width="360" height="430"/></clipPath></defs><g clip-path="url(#win)">';
@@ -106,8 +123,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  for(let i=0;i<10;i++){const x=120+((i*191)%1300);rain+=`<line class="rdrop" data-s="${260+(i%4)*40}" data-seed="${(i*131)%1120}" data-span="1120" x1="${x}" y1="-40" x2="${x-10}" y2="-10" stroke="#CDD7DD" stroke-width="2" stroke-linecap="round"/>`;}
  add(c,E(artSvg(rain)));
  add(c,E(artSvg(pip(1120,560,1.18,'neutral'))));
- add(c,cue(bub(150,150,520,'Pip, rain jacket for Saturday.\nSize M, under $90.','bl'),0));
- add(c,cue(bub(980,360,220,'On it.','br'),1));
+ add(c,cue(bub(230,350,520,'Pip, rain jacket for Saturday.\nSize M, under $90.','bc'),0));
+ add(c,cue(bub(1010,380,220,'On it.','bc'),1));
 })();
 // S1 — title + first question
 (()=>{const c=scene('S1');
@@ -116,8 +133,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  add(c,R(E(`<div class="title" style="top:150px;font-size:86px">How does an agent<br>find what to buy?</div>`),0.1,0.55,22));
  add(c,E(`<svg class="art"><path class="draw" data-draw="0.7 0.6" d="M700 380 Q 960 366 1220 384" fill="none" stroke="${GREEN}" stroke-width="6" stroke-linecap="round"/></svg>`));
  add(c,R(E(`<div class="series" style="top:430px;font-size:24px">AGENTIC COMMERCE, EXPLAINED  ·  EP 2</div>`),1.0,0.5,14));
- add(c,cue(bub(300,560,470,'Wait. How do you even\nfind the right store?','bl'),0));
- add(c,cue(bub(1120,560,210,'Watch.','br'),1));
+ add(c,cue(bub(405,430,470,'Wait. How do you even\nfind the right store?','bc'),0));
+ add(c,cue(bub(925,560,210,'Watch.','bc'),1));
 })();
 // S2 — DISCOVER intro
 (()=>{const c=scene('S2');
@@ -127,8 +144,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  const items=[['DISCOVER','on'],['TRUST',''],['AUTHORIZE',''],['CHECKOUT',''],['PAY',''],['SETTLE','']];
  const rail=add(c,E(`<div class="rail" style="left:90px;top:560px"></div>`));
  items.forEach(([t,st],k)=>{const b=E(`<div class="b ${st}">${t}</div>`);R(b,0.3+k*0.12,0.3,-8,0,1);rail.appendChild(b);});
- add(c,cue(bub(1130,250,430,'The web is built for\nhuman eyes. Not mine.','br'),0));
- add(c,cue(bub(150,470,360,'So how do you\nread a store?','bl'),1));
+ add(c,cue(bub(905,250,430,'The web is built for\nhuman eyes. Not mine.','bc'),0));
+ add(c,cue(bub(345,440,360,'So how do you\nread a store?','bc'),1));
 })();
 // S3 — FIND (profiles at the back door)
 (()=>{const c=scene('S3');
@@ -137,10 +154,10 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  add(c,E(artSvg(pip(330,700,1.0,'happy'))));
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · FIND</div>`),0.1,0.3,12));
  add(c,cue(R(lbl(150,864,'/.well-known/',{size:20}),0,0.3,10),0));
- add(c,cue(bub(120,520,380,'Good stores leave a card\nby the back door.','bl'),0));
+ add(c,cue(bub(60,340,520,'Good stores leave a card\nby the back door.','bc'),0));
  add(c,cue(card(900,220,960,'UCP profile','Universal Commerce Protocol','What the store supports, and where to send each request.','ALSO IN CHECKOUT'),1));
  add(c,cue(card(900,500,960,'A2A agent card','Agent-to-Agent','The store own agent: its name, skills and address.'),2));
- add(c,cue(bub(470,250,430,'A back door,\njust for agents.','bl'),3));
+ add(c,cue(bub(470,240,430,'A back door,\njust for agents.','bc'),3));
 })();
 // S4 — SEARCH (catalog as tools / feeds)
 (()=>{const c=scene('S4');
@@ -149,8 +166,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  add(c,E(artSvg(Rr(150,470,260,320,12,'#fff')+Rr(176,500,208,20,4,'#E7E4DC')+Rr(176,540,208,14,3,'#EDEAE2')+Rr(176,566,160,14,3,'#EDEAE2')+Rr(176,606,208,14,3,'#EDEAE2')+Rr(176,632,140,14,3,'#EDEAE2'))));
  add(c,E(`<svg class="art"><line class="scan" data-scan="0.4 2.4 470 320" x1="150" y1="470" x2="410" y2="470" stroke="${GREEN}" stroke-width="4"/></svg>`));
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · SEARCH</div>`),0.1,0.3,12));
- add(c,cue(bub(140,250,420,'And you searched\ntheir shelves?','bl'),0));
- add(c,cue(bub(460,560,340,'Their catalog\nspeaks my language.','l'),1));
+ add(c,cue(bub(430,250,440,'And you searched\ntheir shelves?','bc'),0));
+ add(c,cue(bub(80,360,420,'Their catalog\nspeaks my language.','bc'),1));
  add(c,cue(card(900,220,960,'MCP','Model Context Protocol','The agent searches the catalog as tools it can call.'),2));
  add(c,cue(card(900,500,960,'Product feeds','Sent ahead of time','The store pushes its whole catalog to the AI app in advance.','ALSO IN CHECKOUT'),3));
 })();
@@ -163,8 +180,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  add(c,cue(R(lbl(560,556,'rain jacket · M · < $90',{size:20}),0,0.3,0,40),0,0.1));
  add(c,cue(R(lbl(752,512,'Storm Shell · M · $84',{plain:true,size:22}),0,0.3,8),1,0.2));
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · ASK</div>`),0.1,0.3,12));
- add(c,cue(bub(70,430,400,'Robots talking\nto robots now?','bl'),0));
- add(c,cue(bub(470,250,430,'I asked their agent.\nSaved us a lot of clicking.','br'),1));
+ add(c,cue(bub(0,420,420,'Robots talking\nto robots now?','bc'),0));
+ add(c,cue(bub(240,350,470,'I asked their agent.\nSaved us a lot of clicking.','bc'),1));
  add(c,cue(card(1000,470,840,'A2A','Agent-to-Agent','One agent asks another, and gets a clean, structured answer back.'),2));
 })();
 // S6 — recap map
@@ -211,15 +228,15 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  add(c,cue(R(lbl(760,440,'Cart · RunHaus · $84',{size:24}),0,0.3,12),3));
  const al=add(c,E(`<div class="stamp allow slam" style="left:790px;top:520px">ALLOW</div>`));al.dataset.slam='0';cue(al,3,0.25);
  add(c,cue(R(E(`<div class="receipt" style="left:760px;top:620px">decision: allow\npassed:   vendor, budget\nreceipt:  0x8d07…3fe6</div>`),0,0.35,18),3,0.4));
- add(c,cue(bub(1360,640,430,'Can you still\nshow me DealDen?','br'),4));
- add(c,cue(bub(380,300,400,'Buying there\nis your call.','l'),5));
+ add(c,cue(bub(1340,500,440,'Can you still\nshow me DealDen?','bc'),4));
+ add(c,cue(bub(380,280,420,'Buying there\nis your call.','l'),5));
 })();
 // S9 — end card (dark)
 (()=>{const c=scene('S9',true);
  let fig=sam(1720,1010,0.3,'smile','none')+pip(1830,955,0.26,'happy');
  fig=fig.split(INK).join('#fff').split('#1b1916').join('none').split('#262320').join('none').split('#3a3631').join('#fff').split('rgba(0,0,0,0.08)').join('rgba(255,255,255,0.06)');
  add(c,R(E(artSvg(fig)),1.6,0.5,0));
- add(c,R(E(`<svg style="position:absolute;left:900px;top:150px" width="120" height="116" viewBox="0 0 551 534"><path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0L550.862 419.915Z" fill="#fff"/><path d="M550.871 419.915L275.44 265.932L433.996 0L550.871 419.915Z" fill="#fff" opacity="0.72"/><path d="M155.425 523.434L117.124 533.313L103.413 484.07L143.017 478.854L155.425 523.434ZM116.618 383.247L134.326 446.846L93.8349 448.885L74.3081 378.727L116.618 383.247ZM203.057 390.656L217.239 441.597L177.321 444.288L161.084 387.36L203.057 390.656ZM88.4114 283.329L105.973 346.419L62.6526 338.26L43.2267 268.487L88.4114 283.329ZM247.59 263.779L258.146 301.72L212.804 285.236L200.251 241.22L247.59 263.779ZM60.0026 181.391L77.3511 243.712L31.1446 225.221L12.2129 156.604L60.0026 181.391Z" fill="#fff"/></svg>`),0.3,0.6,-22,0,0.7));
+ add(c,R(E(`<svg style="position:absolute;left:900px;top:150px" width="120" height="116" viewBox="0 0 551 534"><path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0L550.862 419.915Z" fill="#3ECF8E"/><path d="M550.871 419.915L275.44 265.932L433.996 0L550.871 419.915Z" fill="#68F4B5"/><path d="M155.425 523.434L117.124 533.313L103.413 484.07L143.017 478.854L155.425 523.434ZM116.618 383.247L134.326 446.846L93.8349 448.885L74.3081 378.727L116.618 383.247ZM203.057 390.656L217.239 441.597L177.321 444.288L161.084 387.36L203.057 390.656ZM88.4114 283.329L105.973 346.419L62.6526 338.26L43.2267 268.487L88.4114 283.329ZM247.59 263.779L258.146 301.72L212.804 285.236L200.251 241.22L247.59 263.779ZM60.0026 181.391L77.3511 243.712L31.1446 225.221L12.2129 156.604L60.0026 181.391Z" fill="#3ECF8E"/></svg>`),0.3,0.6,-22,0,0.7));
  add(c,cue(R(E(`<div class="ec-title" style="top:330px;font-size:58px">Agentic Commerce, Explained.</div>`),0,0.5,16),0));
  add(c,cue(R(E(`<div class="ec-sub" style="top:430px;font-size:28px">Next: how a store knows your agent is for real.</div>`),0,0.5,12),1));
  add(c,R(E(`<div class="ec-url" style="top:496px;font-size:28px">abstraxn.com</div>`),2.1,0.5,12));

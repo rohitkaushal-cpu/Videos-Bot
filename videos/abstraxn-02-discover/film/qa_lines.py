@@ -18,7 +18,7 @@ if "1920x1080" not in meta: fails.append("not 1920x1080")
 if "30 fps" not in meta and "30 tbr" not in meta: fails.append("not 30fps")
 eb = subprocess.run([FF,"-hide_banner","-i",str(MP4),"-af","ebur128=framelog=quiet","-f","null","-"],capture_output=True,text=True).stderr
 I = float(eb[eb.rindex("I:")+2:].split()[0]); print("loudness",I,"LUFS")
-if abs(I+14)>1.2: fails.append(f"loudness {I} not ~-14")
+if abs(I+16)>1.2: fails.append(f"loudness {I} not ~-16 (EP1-matched)")
 
 wav = HERE/"work"/"qa"/"final16k.wav"; wav.parent.mkdir(parents=True,exist_ok=True)
 subprocess.run([FF,"-loglevel","error","-y","-i",str(MP4),"-ac","1","-ar","16000",str(wav)],check=True)
