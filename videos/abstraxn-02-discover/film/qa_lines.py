@@ -28,7 +28,8 @@ m = WhisperModel("medium.en",device="cpu",compute_type="int8")
 segs,_ = m.transcribe(y,language="en",condition_on_previous_text=False)
 spoken = re.sub(r"[^a-z0-9 ]"," "," ".join(s.text for s in segs).lower())
 spoken = set(spoken.split())
-STOP = {"a","the","and","or","of","to","on","in","for","it","is","your","you","with","we","they","our","can","that","this","an","at","be","as","up","its","no","do","more","so","how","does","i","my","me","their","them","not","but","s","t"}
+STOP = {"a","the","and","or","of","to","on","in","for","it","is","your","you","with","we","they","our","can","that","this","an","at","be","as","up","its","no","do","more","so","how","does","i","my","me","their","them","not","but","s","t",
+        "ninety","fifty","nine","six","one","two","dollars"}  # numbers/units are shown as digits, ASR normalizes them
 # acronym variants whisper mangles
 VAR = {"ucp":{"ucp","u","c","p","youcp"},"a2a":{"a2a","a","2a","atoa","a-to-a","ato"},"mcp":{"mcp","m","c","p"},
        "acp":{"acp","a","c","p"},"kyi":{"kyi","k","y","i","chi","ky"},"api":{"api","apis","a","p"},
@@ -36,7 +37,7 @@ VAR = {"ucp":{"ucp","u","c","p","youcp"},"a2a":{"a2a","a","2a","atoa","a-to-a","
 print("\n=== per-line spoken check ===")
 missing_total=0
 for l in TL["lines"]:
-    words=[w for w in re.sub(r"[^a-z0-9 ]"," ",l["spoken"].lower()).split() if len(w)>2 and w not in STOP]
+    words=[w for w in re.sub(r"[^a-z0-9 ]"," ",l["cap"].lower()).split() if len(w)>2 and w not in STOP]
     miss=[]
     for w in words:
         ok = w in spoken or w.rstrip("s") in spoken or (w in VAR and VAR[w]&spoken)

@@ -17,19 +17,23 @@ svg.art{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;wi
 .bubble .sizer{white-space:pre-line;display:block;visibility:hidden;}
 .bubble .txt{white-space:pre-line;display:block;position:absolute;left:28px;top:18px;right:28px;}
 .bubble .tail{position:absolute;width:24px;height:24px;background:var(--cream);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);}
-.card{position:absolute;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:24px 32px 26px;}
-.card .nm{font-family:'Mono';font-weight:800;font-size:50px;color:var(--ink);line-height:1;}
-.card .sub{font-family:'Mono';font-weight:500;font-size:22px;color:var(--soft);margin:8px 0 14px;}
-.card .body{font-family:'Sans';font-weight:500;font-size:38px;line-height:1.2;color:#2c2924;}
-.card .tag{position:absolute;top:22px;right:24px;font-family:'Mono';font-weight:700;font-size:16px;letter-spacing:.06em;color:var(--greendk);border:2px solid var(--green);border-radius:20px;padding:5px 12px;background:var(--gw);}
-.cap{position:absolute;font-family:'Sans';font-weight:600;font-size:36px;text-align:center;line-height:1.25;color:var(--ink);background:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:20px 34px;}
+.card{position:absolute;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:22px 30px 24px;}
+.card .nm{font-family:'Mono';font-weight:800;font-size:46px;color:var(--ink);line-height:1;}
+.card .sub{font-family:'Mono';font-weight:500;font-size:20px;color:var(--soft);margin:7px 0 12px;}
+.card .body{font-family:'Sans';font-weight:500;font-size:33px;line-height:1.22;color:#2c2924;}
+.card .tag{position:absolute;top:20px;right:22px;font-family:'Mono';font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--greendk);border:2px solid var(--green);border-radius:20px;padding:4px 11px;background:var(--gw);}
+.cap{position:absolute;font-family:'Sans';font-weight:600;font-size:34px;text-align:center;line-height:1.25;color:var(--ink);background:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:18px 30px;}
 .lbl{position:absolute;font-family:'Mono';font-weight:600;font-size:22px;color:var(--ink);background:#fff;border:2.4px solid var(--ink);border-radius:10px;padding:8px 14px;}
 .lbl.plain{background:none;border:none;}
-.rail{position:absolute;display:flex;flex-direction:column;gap:11px;}
-.rail .b{font-family:'Mono';font-weight:700;font-size:24px;letter-spacing:.04em;color:var(--soft);border:2.6px solid #CFC9BE;border-radius:11px;padding:11px 18px;width:250px;background:var(--cream);}
+.lbl.pop{background:#fff;}
+.rail{position:absolute;display:flex;flex-direction:column;gap:10px;}
+.rail .b{font-family:'Mono';font-weight:700;font-size:22px;letter-spacing:.04em;color:var(--soft);border:2.4px solid #CFC9BE;border-radius:10px;padding:9px 16px;width:230px;background:var(--cream);}
 .rail .b.on{color:var(--ink);border-color:var(--green);background:var(--gw);box-shadow:0 0 0 2px var(--green) inset;}
-.receipt{position:absolute;font-family:'Mono';font-size:22px;line-height:1.5;color:#2c2924;background:#fff;border:2.6px solid var(--ink);border-radius:12px;padding:16px 20px;white-space:pre;}
-.stamp{position:absolute;font-family:'Mono';font-weight:800;font-size:44px;letter-spacing:.08em;padding:8px 22px;border:4px solid;border-radius:10px;background:var(--cream);}
+.stack{position:absolute;display:flex;flex-direction:column;gap:14px;width:520px;}
+.stack .b{font-family:'Mono';font-weight:800;font-size:30px;letter-spacing:.05em;color:var(--soft);border:3px solid #CFC9BE;border-radius:14px;padding:16px 24px;background:var(--cream);text-align:center;}
+.stack .b.on{color:var(--ink);border-color:var(--green);background:var(--gw);box-shadow:0 0 0 3px var(--green) inset;}
+.receipt{position:absolute;font-family:'Mono';font-size:21px;line-height:1.5;color:#2c2924;background:#fff;border:2.6px solid var(--ink);border-radius:12px;padding:15px 19px;white-space:pre;}
+.stamp{position:absolute;font-family:'Mono';font-weight:800;font-size:42px;letter-spacing:.08em;padding:8px 22px;border:4px solid;border-radius:10px;background:var(--cream);}
 .stamp.deny{color:var(--red);border-color:var(--red);}
 .stamp.allow{color:var(--greendk);border-color:var(--green);}
 .title{position:absolute;font-family:'Hand';color:var(--ink);text-align:center;width:1920px;line-height:1.03;}
@@ -38,10 +42,11 @@ svg.art{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;wi
 .ec-title{position:absolute;width:1920px;text-align:center;font-family:'Sans';font-weight:800;color:#fff;}
 .ec-sub{position:absolute;width:1920px;text-align:center;font-family:'Sans';font-weight:500;color:#9a978f;}
 .ec-url{position:absolute;width:1920px;text-align:center;font-family:'Mono';font-weight:600;color:var(--green);}
-.chip{position:absolute;font-family:'Mono';font-weight:700;font-size:26px;color:var(--ink);background:#fff;border:2.6px solid var(--ink);border-radius:11px;padding:10px 16px;}
+.chip{position:absolute;font-family:'Mono';font-weight:700;font-size:24px;color:var(--ink);background:#fff;border:2.6px solid var(--ink);border-radius:11px;padding:9px 15px;}
 .chip.grey{color:#B8B2A7;border-color:#D4CEC3;background:var(--cream);}
-.mapbox{position:absolute;background:#EAF8F1;border:3px solid var(--green);border-radius:18px;}
+.wb{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:10px;font-family:'Hand';color:var(--ink);}
 .pricerow{position:absolute;font-family:'Hand';font-size:40px;color:var(--ink);}
+.ghost{position:absolute;font-family:'Mono';font-weight:700;letter-spacing:.05em;color:#CFC9BE;}
 </style></head>
 <body><div id="stage"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -68,6 +73,11 @@ function sam(cx,fy,s,m,arm){let p=SH(cx,fy+4,46*s)+Cc(cx,fy-214*s,35*s,CREAM,3.4
  else p+=L(cx,fy-152*s,cx-46*s,fy-110*s,3.6)+L(cx,fy-152*s,cx+46*s,fy-110*s,3.6);
  p+=L(cx,fy-80*s,cx-38*s,fy,3.6)+L(cx,fy-80*s,cx+38*s,fy,3.6);
  return p;}
+function samSit(cx,hy,s,arm){let p=Cc(cx,hy,35*s,CREAM,3.4)+Dw(cx-12*s,hy-8*s,3.6*s,INK)+Dw(cx+12*s,hy-8*s,3.6*s,INK)+L(cx-11*s,hy+15*s,cx+11*s,hy+15*s,2.8);
+ p+=L(cx,hy+35*s,cx,hy+156*s,3.6);
+ if(arm=='phone')p+=L(cx,hy+74*s,cx-46*s,hy+104*s,3.6)+L(cx,hy+74*s,cx+40*s,hy+96*s,3.6)+Rr(cx+32*s,hy+80*s,20*s,30*s,3,'#fff',INK,2.6);
+ else p+=L(cx,hy+74*s,cx-46*s,hy+108*s,3.6)+L(cx,hy+74*s,cx+46*s,hy+108*s,3.6);
+ return p;}
 function pip(cx,hy,s,m){const bulb=m=='frozen'?'#9aa0a0':GREEN;let p=SH(cx,hy+120*s,72*s);
  p+=L(cx,hy-60*s,cx,hy-106*s,3,GREEN)+Pt(`M${cx-9*s} ${hy-130*s} L${cx+9*s} ${hy-130*s} L${cx+3*s} ${hy-152*s} Z`,GREEN,GREEN,1)+`<circle class="bulb" data-r0="${12*s}" cx="${cx}" cy="${hy-114*s}" r="${12*s}" fill="${bulb}"/>`;
  p+=Pt(`M${cx-48*s} ${hy+58*s} L${cx+48*s} ${hy+58*s} L${cx+38*s} ${hy+114*s} L${cx-38*s} ${hy+114*s} Z`,'#fff',INK,3.4)
@@ -75,24 +85,13 @@ function pip(cx,hy,s,m){const bulb=m=='frozen'?'#9aa0a0':GREEN;let p=SH(cx,hy+12
    +Rr(cx-78*s,hy-62*s,156*s,124*s,36*s,'#1b1916',INK,3.4)+Rr(cx-64*s,hy-36*s,128*s,60*s,24*s,'#262320','#3a3631',1.6);
  if(m=='happy')p+=Pt(`M${cx-45*s} ${hy-4*s} Q ${cx-31*s} ${hy-18*s} ${cx-17*s} ${hy-4*s}`,'none','#fff',4.4)+Pt(`M${cx+17*s} ${hy-4*s} Q ${cx+31*s} ${hy-18*s} ${cx+45*s} ${hy-4*s}`,'none','#fff',4.4);
  else if(m=='frozen')p+=Pt(`M${cx-40*s} ${hy-12*s} L${cx-22*s} ${hy+6*s} M${cx-22*s} ${hy-12*s} L${cx-40*s} ${hy+6*s}`,'none','#fff',3.2)+Pt(`M${cx+22*s} ${hy-12*s} L${cx+40*s} ${hy+6*s} M${cx+40*s} ${hy-12*s} L${cx+22*s} ${hy+6*s}`,'none','#fff',3.2);
+ else if(m=='spiral')p+=`<path d="M${cx-30*s} ${hy-4*s} a 5 5 0 1 1 -5 5 a 10 10 0 1 0 10 -10" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M${cx+30*s} ${hy-4*s} a 5 5 0 1 1 -5 5 a 10 10 0 1 0 10 -10" fill="none" stroke="#fff" stroke-width="2.6"/>`;
  else p+=Dw(cx-30*s,hy-4*s,9*s,'#fff')+Dw(cx+30*s,hy-4*s,9*s,'#fff');
  if(m=='happy')p+=Pt(`M${cx-16*s} ${hy+32*s} Q ${cx} ${hy+44*s} ${cx+16*s} ${hy+32*s}`,'none','#fff',3.6);
  else if(m=='worried'||m=='frozen')p+=Pt(`M${cx-15*s} ${hy+38*s} Q ${cx} ${hy+30*s} ${cx+15*s} ${hy+38*s}`,'none','#fff',3.2);
  else p+=L(cx-15*s,hy+34*s,cx+15*s,hy+34*s,3.4,'#fff');
  return p;}
-function couch(x,y,w){ // y = seat-top line
- return Rr(x-4,y-64,w+8,70,24,'#fff')          // backrest
-   +Rr(x-16,y,w+32,80,22,'#fff')               // seat
-   +Rr(x-16,y-40,48,120,18,'#fff')             // left arm
-   +Rr(x+w-32,y-40,48,120,18,'#fff')           // right arm
-   +L(x+22,y+80,x+22,y+104,5)+L(x+w-22,y+80,x+w-22,y+104,5);} // short feet
-function samSit(cx,hy,s,arm){ // hy = head centre; legs hidden behind couch
- let p=Cc(cx,hy,35*s,CREAM,3.4)+Dw(cx-12*s,hy-8*s,3.6*s,INK)+Dw(cx+12*s,hy-8*s,3.6*s,INK)+L(cx-11*s,hy+15*s,cx+11*s,hy+15*s,2.8);
- p+=L(cx,hy+35*s,cx,hy+156*s,3.6);
- if(arm=='phone')p+=L(cx,hy+74*s,cx-46*s,hy+104*s,3.6)+L(cx,hy+74*s,cx+40*s,hy+96*s,3.6)+Rr(cx+32*s,hy+80*s,20*s,30*s,3,'#fff',INK,2.6);
- else p+=L(cx,hy+74*s,cx-46*s,hy+108*s,3.6)+L(cx,hy+74*s,cx+46*s,hy+108*s,3.6);
- return p;}
-function shop(x,y,w){return Pt(`M${x} ${y+44} L${x+w/2} ${y} L${x+w} ${y+44}`,'none',INK,3.4)+Rr(x+6,y+44,w-12,130,8)+Rr(x+w/2-30,y+104,60,70,5)+Rr(x+18,y+64,46,34,4)+Rr(x+w-64,y+64,46,34,4);}
+function couch(x,y,w){return Rr(x-4,y-64,w+8,70,24,'#fff')+Rr(x-16,y,w+32,80,22,'#fff')+Rr(x-16,y-40,48,120,18,'#fff')+Rr(x+w-32,y-40,48,120,18,'#fff')+L(x+22,y+80,x+22,y+104,5)+L(x+w-22,y+80,x+w-22,y+104,5);}
 function artSvg(inner,cls){return `<svg class="art ${cls||''}" viewBox="0 0 1920 1080">${inner}</svg>`;}
 function E(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
 
@@ -117,10 +116,10 @@ function bub(cx,topY,text,side){side=side||'bc';
  b.querySelector('.tail').setAttribute('style',pos);
  R(b,0,0.18,10,0,0.97);return b;}
 function card(x,y,w,nm,sub,body,tag){const c=E(`<div class="card" style="left:${x}px;top:${y}px;width:${w}px">${tag?`<div class="tag">${tag}</div>`:''}<div class="nm">${nm}</div><div class="sub">${sub}</div><div class="body">${body}</div></div>`);R(c,0,0.42,-38,0,1,1);return c;}
-function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}" style="left:${x}px;top:${y}px;${o.size?`font-size:${o.size}px;`:''}${o.bg?`background:${o.bg};color:${o.fg||'#fff'};border-color:${o.bg};`:''}">${txt}</div>`);}
+function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} ${o.cls||''}" style="left:${x}px;top:${y}px;${o.size?`font-size:${o.size}px;`:''}${o.w?`width:${o.w}px;`:''}${o.bg?`background:${o.bg};color:${o.fg||'#fff'};border-color:${o.bg};`:''}">${txt}</div>`);}
 
 /* ---------------- scenes ---------------- */
-// S0 — home, rain
+// S0 — cold open, rain, Pip zips off
 (()=>{const c=scene('S0');
  add(c,E(artSvg(samSit(470,585,1.5,'phone')+couch(250,820,440)
    +Rr(1470,120,360,430,10,'#F7FBFF')+L(1650,120,1650,550,2.6)+L(1470,335,1830,335,2.6)+Rr(1458,540,384,16,4,'#ECE9E2')
@@ -128,126 +127,143 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  let rain='<defs><clipPath id="win"><rect x="1470" y="120" width="360" height="430"/></clipPath></defs><g clip-path="url(#win)">';
  for(let i=0;i<26;i++){const x=1470+((i*53)%360);rain+=`<line class="rdrop" data-s="${320+(i%5)*50}" data-seed="${(i*97)%470}" data-span="470" x1="${x}" y1="100" x2="${x-9}" y2="128" stroke="#9fc2d6" stroke-width="2.4" stroke-linecap="round"/>`;}
  rain+='</g>';
- for(let i=0;i<10;i++){const x=120+((i*191)%1300);rain+=`<line class="rdrop" data-s="${260+(i%4)*40}" data-seed="${(i*131)%1120}" data-span="1120" x1="${x}" y1="-40" x2="${x-10}" y2="-10" stroke="#CDD7DD" stroke-width="2" stroke-linecap="round"/>`;}
  add(c,E(artSvg(rain)));
- add(c,E(artSvg(pip(1120,560,1.18,'neutral'))));
- add(c,cue(bub(490,330,'Pip, rain jacket for Saturday.\nSize M, under $90.','bc'),0));
- add(c,cue(bub(1120,380,'On it.','bc'),1));
+ const pw=add(c,E(`<div class="zipwrap" style="position:absolute;inset:0">${artSvg(pip(1120,560,1.18,'neutral'))}</div>`));pw.classList.add('zip');
+ add(c,cue(bub(490,330,'Pip, rain jacket for Saturday.\nSize M. Under $90.','bc'),0));
+ add(c,cue(bub(1120,380,'On it!','bc'),1));
 })();
-// S1 — title + first question
+// S1 — title
 (()=>{const c=scene('S1');
- add(c,E(artSvg(sam(640,980,1.18,'neutral','none'))));
- add(c,E(artSvg(pip(1030,720,1.0,'neutral'))));
- add(c,R(E(`<div class="title" style="top:150px;font-size:86px">How does an agent<br>find what to buy?</div>`),0.1,0.55,22));
- add(c,E(`<svg class="art"><path class="draw" data-draw="0.7 0.6" d="M700 380 Q 960 366 1220 384" fill="none" stroke="${GREEN}" stroke-width="6" stroke-linecap="round"/></svg>`));
- add(c,R(E(`<div class="series" style="top:430px;font-size:24px">AGENTIC COMMERCE, EXPLAINED  ·  EP 2</div>`),1.0,0.5,14));
- add(c,cue(bub(640,500,'Wait. How do you even\nfind the right store?','bc'),0));
- add(c,cue(bub(1030,560,'Watch.','bc'),1));
+ add(c,R(E(`<div class="title" style="top:300px;font-size:96px">How does an agent<br>find what to buy?</div>`),0.1,0.55,24));
+ add(c,E(`<svg class="art"><path class="draw" data-draw="0.7 0.6" d="M760 560 Q 960 548 1160 562" fill="none" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/></svg>`));
+ add(c,R(E(`<div class="series" style="top:620px;font-size:26px">AGENTIC COMMERCE, EXPLAINED  ·  EP 2</div>`),1.0,0.5,14));
 })();
-// S2 — DISCOVER intro
+// S2 — recap + zoom into DISCOVER, rail forms, Pip zips back
 (()=>{const c=scene('S2');
- add(c,E(artSvg(sam(560,940,1.5,'surprise','none'))));
- add(c,E(artSvg(pip(1120,540,1.25,'neutral'))));
- add(c,R(E(`<div class="pill" style="left:80px;top:60px">1 / DISCOVER</div>`),0.2,0.4,12));
  const items=[['DISCOVER','on'],['TRUST',''],['AUTHORIZE',''],['CHECKOUT',''],['PAY',''],['SETTLE','']];
- const rail=add(c,E(`<div class="rail" style="left:90px;top:560px"></div>`));
- items.forEach(([t,st],k)=>{const b=E(`<div class="b ${st}">${t}</div>`);R(b,0.3+k*0.12,0.3,-8,0,1);rail.appendChild(b);});
- add(c,cue(bub(1120,250,'The web is built for\nhuman eyes. Not mine.','bc'),0));
- add(c,cue(bub(560,430,'So how do you\nread a store?','bc'),1));
+ const st=add(c,E(`<div class="stack stackzoom" data-sz="3.5 5.8" data-szcue="1 2" style="left:700px;top:150px"></div>`));
+ items.forEach(([t,s],k)=>{const b=E(`<div class="b ${s}">${t}</div>`);R(b,0.2+k*0.14,0.3,-12,0,1);st.appendChild(b);});
+ // rail (forms after zoom)
+ const rail=add(c,E(`<div class="rail" style="left:90px;top:150px"></div>`));
+ items.forEach(([t,s],k)=>{const b=E(`<div class="b ${s}">${t}</div>`);R(b,0,0.3,0,-20,1);cue(b,2,-0.3+k*0.04);rail.appendChild(b);});
+ const pill=add(c,R(E(`<div class="pill" style="left:80px;top:60px">1 / DISCOVER</div>`),0,0.3,10));cue(pill,2,-0.2);
+ add(c,E(artSvg(sam(560,940,1.3,'surprise','none'))));
+ const pw=add(c,E(`<div class="zipin" style="position:absolute;inset:0">${artSvg(pip(1120,560,1.2,'worried'))}</div>`));R(pw,0,0.4,0,160,1);cue(pw,3,-0.5);
+ add(c,cue(bub(560,430,'Back already?','bc'),2));
+ add(c,cue(bub(1120,250,'The internet\nwasn’t built for me.','bc'),3));
 })();
-// S3 — FIND (profiles at the back door)
+// S3 — FIND: cluttered site -> spiral -> back door -> cards
 (()=>{const c=scene('S3');
- add(c,E(artSvg(Rr(190,560,260,320,8)+Rr(240,620,160,260,6,'#F3EFE7')+Dw(378,750,6,INK))));
- add(c,E(artSvg(sam(700,960,1.44,'neutral','none'),'toback')));
- add(c,E(artSvg(pip(330,740,1.0,'happy'))));
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · FIND</div>`),0.1,0.3,12));
- add(c,cue(R(lbl(240,892,'/.well-known/',{size:20}),0,0.3,10),0));
- add(c,cue(bub(330,410,'Good stores leave a card\nby the back door.','bc'),0));
- add(c,cue(card(900,220,960,'UCP profile','Universal Commerce Protocol','What the store supports, and where to send each request.','ALSO IN CHECKOUT'),1));
- add(c,cue(card(900,500,960,'A2A agent card','Agent-to-Agent','The store own agent: its name, skills and address.'),2));
- add(c,cue(bub(700,230,'A back door,\njust for agents.','bc'),3));
+ // messy human website (left), dims out when cards come
+ const site=add(c,E(artSvg(Rr(120,250,520,620,12,'#fff')+L(120,320,640,320,2.6)+Dw(150,285,7,INK)+Dw(176,285,7,INK)+Dw(202,285,7,INK),'toback')));
+ const pops=[['Accept cookies?',150,360,''],['10% OFF! Sign up',360,430,'g'],['Chat with us!',200,560,''],['◼ carousel ▶',380,620,''],['Newsletter ✕',170,700,'']];
+ pops.forEach(([t,x,y,g],k)=>{const e=lbl(x,y,t,g=='g'?{bg:GREEN,fg:'#fff',size:20,cls:'toback'}:{size:20,cls:'toback'});R(e,0.5+k*0.22,0.22,10,0,0.9);add(c,e);});
+ // Pip: spirals at the clutter, then happy at the door
+ const pA=add(c,E(artSvg(pip(380,470,0.92,'spiral'),'')));pA.dataset.showuntil='2.6';
+ add(c,E(artSvg(Rr(190,560,150,300,8)+Rr(214,600,100,250,6,'#F3EFE7')+Dw(300,730,6,INK),'toback')));
+ const pB=add(c,E(artSvg(pip(300,730,0.98,'happy'),'')));pB.dataset.showfrom='2.6';
+ add(c,cue(R(lbl(214,862,'/.well-known/',{size:19}),0,0.3,10),1,-0.1));
+ add(c,E(artSvg(sam(760,960,1.35,'neutral','none'),'toback')));
+ add(c,cue(bub(760,230,'So how do you\nread a store?','bc'),0));
+ add(c,cue(bub(300,360,'Good stores leave a card\nby the back door.','bc'),1));
+ add(c,cue(card(880,210,980,'UCP profile','Universal Commerce Protocol · Google, Shopify, Etsy, Target…','A file at /.well-known/ucp: what the store supports, and where to send each request.','ALSO IN: CHECKOUT'),3,-0.1));
+ add(c,cue(card(880,500,980,'A2A agent card','Created by Google · now at the Agentic AI Foundation','A file at /.well-known/agent-card.json: the store agent’s name, skills and address.'),4,-0.1));
 })();
-// S4 — SEARCH (catalog as tools / feeds)
+// S4 — SEARCH: MCP socket printout + product-feed van + cards + caption
 (()=>{const c=scene('S4');
- add(c,E(artSvg(sam(640,960,1.44,'neutral','none'),'toback')));
- add(c,E(artSvg(pip(300,640,1.0,'happy'))));
- add(c,E(artSvg(Rr(150,470,260,320,12,'#fff')+Rr(176,500,208,20,4,'#E7E4DC')+Rr(176,540,208,14,3,'#EDEAE2')+Rr(176,566,160,14,3,'#EDEAE2')+Rr(176,606,208,14,3,'#EDEAE2')+Rr(176,632,140,14,3,'#EDEAE2'))));
- add(c,E(`<svg class="art"><line class="scan" data-scan="0.4 2.4 470 320" x1="150" y1="470" x2="410" y2="470" stroke="${GREEN}" stroke-width="4"/></svg>`));
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · SEARCH</div>`),0.1,0.3,12));
- add(c,cue(bub(650,250,'And you searched\ntheir shelves?','bc'),0));
- add(c,cue(bub(290,330,'Their catalog\nspeaks my language.','bc'),1));
- add(c,cue(card(900,220,960,'MCP','Model Context Protocol','The agent searches the catalog as tools it can call.'),2));
- add(c,cue(card(900,500,960,'Product feeds','Sent ahead of time','The store pushes its whole catalog to the AI app in advance.','ALSO IN CHECKOUT'),3));
+ add(c,E(artSvg(sam(700,960,1.3,'surprise','none'),'toback')));
+ add(c,E(artSvg(pip(300,620,0.98,'happy'),'')));
+ // MCP socket + printout slip
+ add(c,E(artSvg(Rr(150,470,120,150,10,'#fff')+Dw(190,520,7,INK)+Dw(230,520,7,INK)+L(210,560,210,620,3),'toback')));
+ add(c,R(lbl(158,436,'MCP',{size:18}),0.4,0.3,10));
+ const slip=add(c,E(`<div class="lbl plain" style="left:300px;top:480px;font-size:18px;white-space:pre"><span class="sizer" style="visibility:hidden">search_catalog: rain jacket · M · <$90\nStorm Shell · M · $84 · in stock</span><span class="txt" style="position:absolute;left:14px;top:8px"></span></div>`));
+ slip.dataset.full='search_catalog: rain jacket · M · <$90\nStorm Shell · M · $84 · in stock';slip.dataset.typeslip='0 30';cue(slip,1,0.1);R(slip,0,0.2,6);
+ // product-feed row: shops -> van -> AI app
+ const feedrow=add(c,cue(R(E(artSvg(Rr(150,760,120,90,8,'#fff')+Rr(290,760,120,90,8,'#fff')+Rr(430,760,120,90,8,'#fff')+Rr(1180,740,170,130,10,'#fff'),'')),0,0.5,0),3,0.1));
+ add(c,cue(R(lbl(1200,776,'AI APP',{size:18}),0,0.3,8),3,0.2));
+ const van=add(c,E(artSvg(Rr(0,768,140,74,10,'#fff')+Cc(32,850,20,'#fff')+Cc(112,850,20,'#fff')+Rr(20,780,70,24,3,'#EDEAE2'),'vandrive')));van.dataset.van='0 3.0 560 1140';cue(van,3,0.2);
+ add(c,cue(R(lbl(600,724,'PRODUCT FEED →',{plain:true,size:19}),0,0.3,8),3,0.3));
+ add(c,cue(bub(700,250,'You searched\ntheir shelves directly?','bc'),0));
+ add(c,cue(bub(300,300,'Their catalog\nspeaks my language.','bc'),1));
+ add(c,cue(card(880,190,980,'MCP','Created by Anthropic · now at the Agentic AI Foundation','Stores expose catalog search as tools an agent can call.'),2,-0.1));
+ add(c,cue(card(880,420,980,'ACP product feeds','Agentic Commerce Protocol · Stripe, OpenAI and Meta','Stores send their catalog to the AI app ahead of time.','ALSO IN: CHECKOUT'),3,-0.1));
+ add(c,cue(R(E(`<div class="cap" style="left:560px;top:930px;width:800px">Stores answer agents directly, or send their catalog ahead.</div>`),0,0.5,22),4,0.2));
 })();
-// S5 — ASK (one agent asks another)
+// S5 — ASK: Sole Shack kiosk redirects to RunHaus + cards
 (()=>{const c=scene('S5');
- add(c,E(artSvg(sam(160,980,1.12,'neutral','none'),'toback')));
- add(c,E(artSvg(pip(340,660,1.0,'happy'))));
- add(c,E(artSvg(Rr(700,460,300,230,16,'#fff')+Rr(726,486,248,124,10,'#EDEBE5',INK,2.6)+L(850,690,850,800,4)+Rr(785,798,130,16,4,'#ECE9E2'))));
- add(c,R(lbl(726,418,'store agent',{size:20}),0.1,0.3,10));
- add(c,cue(R(lbl(430,556,'rain jacket · M · < $90',{size:18}),0,0.3,0,36),0,0.1));
- add(c,cue(R(lbl(748,524,'Storm Shell · $84',{plain:true,size:19}),0,0.3,8),1,0.2));
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · ASK</div>`),0.1,0.3,12));
- add(c,cue(bub(200,430,'Robots talking\nto robots now?','bc'),0));
- add(c,cue(bub(340,300,'I asked their agent.\nSaved us a lot of clicking.','bc'),1));
- add(c,cue(card(1080,300,760,'A2A','Agent-to-Agent','One agent asks another, and gets a clean, structured answer back.'),2));
+ add(c,E(artSvg(sam(160,980,1.1,'neutral','none'),'toback')));
+ add(c,E(artSvg(pip(340,650,0.98,'happy'),'')));
+ // kiosk = store's own agent (ink only, no face)
+ add(c,E(artSvg(Rr(660,430,300,230,16,'#fff')+Rr(686,456,248,150,10,'#EDEBE5',INK,2.6)+L(810,660,810,790,4)+Rr(745,788,130,16,4,'#ECE9E2'),'')));
+ add(c,R(lbl(686,392,'Sole Shack · agent',{size:19}),0.2,0.3,10));
+ const msg=add(c,E(`<div class="lbl plain" style="left:702px;top:474px;font-size:20px;width:220px;white-space:pre-line"><span class="sizer" style="visibility:hidden">Shoes only.\nTry RunHaus\nfor jackets.</span><span class="txt" style="position:absolute;left:0;top:0"></span></div>`));
+ msg.dataset.full='Shoes only.\nTry RunHaus\nfor jackets.';msg.dataset.typeslip='0 26';cue(msg,1,0.0);R(msg,0,0.2,6);
+ add(c,cue(R(lbl(560,610,'RunHaus · agent-card.json',{size:17}),0,0.3,8),2,0.2));
+ add(c,cue(bub(200,440,'Robots talking\nto robots now?','bc'),0));
+ add(c,cue(bub(340,300,'Saves us both\na lot of clicking.','bc'),1));
+ add(c,cue(card(1040,250,820,'A2A','Created by Google · now at the Agentic AI Foundation','One agent asks another a question, and gets a structured answer back.'),2,-0.1));
+ add(c,cue(card(1040,520,820,'UCP','Google and retailers','Runs over plain APIs, A2A or MCP, so one store can serve many agents.','ALSO IN: CHECKOUT'),3,-0.1));
 })();
-// S6 — recap map
+// S6 — the discover map
 (()=>{const c=scene('S6');
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">1 / DISCOVER</div>`),0.1,0.3,12));
- add(c,R(E(`<div class="mapbox" style="left:120px;top:190px;width:1680px;height:430px"></div>`),0.3,0.5,24,0,0.98));
- add(c,R(E(`<div style="position:absolute;left:160px;top:224px;font-family:Mono;font-weight:800;font-size:34px;color:${INK}">DISCOVER</div>`),0.5,0.4,16));
- const cols=[['Find the store',['UCP profile','A2A card'],180],['Search the shelves',['MCP','Product feeds'],760],['Ask its agent',['A2A'],1340]];
+ add(c,R(E(`<div class="mapbox" style="position:absolute;left:120px;top:180px;width:1680px;height:440px;background:#EAF8F1;border:3px solid ${GREEN};border-radius:18px"></div>`),0.3,0.5,24,0,0.98));
+ add(c,R(E(`<div style="position:absolute;left:160px;top:214px;font-family:Mono;font-weight:800;font-size:32px;color:${INK}">DISCOVER</div>`),0.5,0.4,16));
+ const cols=[['Find the store',['UCP profile','A2A Agent Card'],180],['Search the shelves',['MCP','ACP feeds'],760],['Ask its agent',['A2A'],1340]];
  cols.forEach(([title,chips,cx],ci)=>{
-   add(c,cue(R(E(`<div style="position:absolute;left:${cx}px;top:300px;font-family:Hand;font-size:40px;color:${INK}">${title}</div>`),0,0.3,14),0,ci*0.5-0.1));
-   chips.forEach((ch,k)=>{add(c,cue(R(E(`<div class="chip" style="left:${cx}px;top:${372+k*66}px">${ch}</div>`),0,0.3,16),0,ci*0.5+0.15+k*0.15));});
+   add(c,cue(R(E(`<div style="position:absolute;left:${cx}px;top:290px;font-family:Hand;font-size:38px;color:${INK}">${title}</div>`),0,0.3,14),0,ci*0.4-0.1));
+   chips.forEach((ch,k)=>{add(c,cue(R(E(`<div class="chip" style="left:${cx}px;top:${360+k*64}px">${ch}</div>`),0,0.3,16),0,ci*0.4+0.15+k*0.12));});
  });
+ // connector linking the two A2A chips
+ add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.5" d="M330 440 C 700 560, 1200 560, 1392 424" fill="none" stroke="${GREEN}" stroke-width="3.4" stroke-dasharray="7 7"/></svg>`),0,1.6));
  ['TRUST','AUTHORIZE','CHECKOUT','PAY','SETTLE'].forEach((o,k)=>{add(c,R(E(`<div class="chip grey" style="left:${120+k*190}px;top:660px">${o}</div>`),0.4,0.3,10));});
  add(c,cue(R(E(`<div class="cap" style="left:560px;top:830px;width:800px">That is discovery.</div>`),0,0.5,22),1));
 })();
-// S7 — found vs trusted
+// S7 — the twist: whiteboard, frozen, silence
 (()=>{const c=scene('S7');
- add(c,E(artSvg(sam(440,970,1.4,'frown','none'))));
- add(c,E(artSvg(pip(1360,640,1.16,'neutral'))));
- add(c,E(artSvg(Rr(690,520,560,250,16,'#fff'))));
- add(c,R(E(`<div class="pricerow" style="left:730px;top:558px">RunHaus<span style="color:#8A847A"> · trusted</span></div>`),0.3,0.35,10));
- add(c,R(E(`<div class="pricerow" style="left:1150px;top:558px">$84</div>`),0.4,0.35,10));
- add(c,cue(R(E(`<div class="pricerow" style="left:730px;top:632px;color:${INK}">DealDen <span style="color:${GREEN}">★ $59</span></div>`),0,0.35,10),0));
- add(c,cue(R(E(`<div class="lbl plain" style="left:730px;top:702px;font-size:22px;color:#8A847A">profile written by the store</div>`),0,0.3,8),3));
- add(c,cue(bub(1360,250,'Found one cheaper.\nDealDen. $59.','bc'),0));
- add(c,cue(bub(440,250,'DealDen?\nNever heard of them.','bc'),1));
+ add(c,E(artSvg(sam(470,970,1.38,'frown','none'))));
+ add(c,E(artSvg('<g class="pipg">'+pip(1360,640,1.14,'neutral')+'</g>','pipS7')));
+ // Pip holds a whiteboard
+ const wb=add(c,E(`<div class="wb" style="left:1150px;top:470px;width:430px;height:170px;padding:18px 24px"><div style="font-size:36px">RunHaus · $84</div><div style="font-size:36px">DealDen · $59 <span style="color:${GREEN}">★</span></div></div>`));R(wb,0,0.4,-20,0,1,1);cue(wb,0,-0.1);
+ add(c,cue(bub(1360,250,'Found one cheaper.\nDealDen, $59!','bc'),0));
+ add(c,cue(bub(470,250,'DealDen?\nNever heard of them.','bc'),1));
  add(c,cue(bub(1360,250,'Their profile\nlooks great.','bc'),2));
- add(c,cue(bub(440,250,'Written by them.','bc'),3));
- add(c,cue(bub(1360,230,'I can find anyone.\nI can not tell you\nwho to trust.','bc'),4));
- add(c,cue(bub(440,250,'So who decides\nwhere you can buy?','bc'),5));
+ add(c,cue(bub(470,250,'Their profile.\nWritten by them.','bc'),3));
+ add(c,cue(bub(1340,230,'I can find anyone.\nI don’t know who\nyou trust.','bc'),4));
+ add(c,cue(bub(470,250,'So who decides\nwhere you can buy?','bc'),5));
 })();
 // S8 — AGAIN, WITH KYI
 (()=>{const c=scene('S8');
  add(c,E(artSvg(pip(250,330,0.92,'happy'))));
- add(c,E(artSvg(sam(1560,980,1.08,'smile','none'))));
+ add(c,E(artSvg(sam(1560,980,1.06,'smile','none'))));
  add(c,R(E(`<div class="lbl plain" style="left:80px;top:54px;font-size:26px">◀◀ AGAIN, WITH KYI</div>`),0.1,0.3,0));
  const fl=add(c,E(`<div class="flash"></div>`));fl.dataset.flash='0.1';
  const mk=add(c,E(`<svg class="kyidrop" style="position:absolute;left:224px;top:150px" width="48" height="48" viewBox="0 0 40 40"><path d="M6 28 L22 10 L34 16 L18 34 Z" fill="${GREEN}"/></svg>`));mk.dataset.kyidrop='0.3';
- const m=E(`<div class="card" style="left:560px;top:120px;width:800px"><div style="font-family:Hand;font-size:38px;color:${INK}">Stores: RunHaus, Sole Shack</div><div style="font-family:Hand;font-size:38px;color:${INK}">Max $120 per order</div><div style="font-family:Mono;font-weight:700;font-size:22px;color:#1F9D69;margin-top:12px">● SIGNED MANDATE · v2</div></div>`);
+ add(c,R(lbl(150,470,'KYI · Know Your Intent, by Abstraxn',{size:18,plain:true}),1.0,0.3,8));
+ const m=E(`<div class="card" style="left:560px;top:110px;width:760px"><div style="font-family:Hand;font-size:36px;color:${INK}">Stores: RunHaus, Sole Shack</div><div style="font-family:Hand;font-size:36px;color:${INK}">Max $120 per order</div><div style="font-family:Mono;font-weight:700;font-size:21px;color:#1F9D69;margin-top:10px">● SIGNED MANDATE · v2</div></div>`);
  add(c,cue(R(m,0,0.45,-30,0,1,1),0,0.2));
- add(c,cue(R(lbl(150,440,'Cart · DealDen · $59',{size:24}),0,0.3,12),2));
+ add(c,cue(R(lbl(150,440,'Cart · DealDen · $59',{size:22}),0,0.3,12),2));
  const d=add(c,E(`<div class="stamp deny slam" style="left:180px;top:520px">DENY</div>`));d.dataset.slam='0';cue(d,2,0.25);
- add(c,cue(R(E(`<div class="receipt" style="left:150px;top:620px">decision: deny\nrule:     vendor\nreceipt:  0x5e2a…c41b</div>`),0,0.35,18),2,0.4));
- add(c,cue(R(lbl(760,440,'Cart · RunHaus · $84',{size:24}),0,0.3,12),3));
+ add(c,cue(R(E(`<div class="receipt" style="left:150px;top:620px">decision: deny\nrule:     vendor\nversion:  2\nreceipt:  0x5e2a…c41b</div>`),0,0.35,18),2,0.4));
+ add(c,cue(R(lbl(760,440,'Cart · RunHaus · $84',{size:22}),0,0.3,12),3));
  const al=add(c,E(`<div class="stamp allow slam" style="left:790px;top:520px">ALLOW</div>`));al.dataset.slam='0';cue(al,3,0.25);
- add(c,cue(R(E(`<div class="receipt" style="left:760px;top:620px">decision: allow\npassed:   vendor, budget\nreceipt:  0x8d07…3fe6</div>`),0,0.35,18),3,0.4));
- add(c,cue(bub(1560,500,'Can you still\nshow me DealDen?','bc'),4));
- add(c,cue(bub(380,260,'Buying there\nis your call.','l'),5));
+ add(c,cue(R(E(`<div class="receipt" style="left:760px;top:620px">decision: allow\npassed:   vendor, per_order\nversion:  2\nreceipt:  0x8d07…3fe6</div>`),0,0.35,18),3,0.4));
+ add(c,cue(R(E(`<div class="cap" style="left:1180px;top:430px;width:640px">Agents can find any store.<br>Your mandate decides where they buy.</div>`),0,0.5,20),3,0.6));
+ add(c,cue(bub(1560,560,'You can still\nshow me DealDen?','bc'),4));
+ add(c,cue(bub(250,150,'Sure. Buying there\nis your call.','bc'),5));
 })();
-// S9 — end card (dark)
+// S9 — end card
 (()=>{const c=scene('S9',true);
  let fig=sam(1720,1010,0.3,'smile','none')+pip(1830,955,0.26,'happy');
  fig=fig.split(INK).join('#fff').split(CREAM).join('#141311').split('#1b1916').join('none').split('#262320').join('none').split('#3a3631').join('#fff').split('rgba(0,0,0,0.08)').join('rgba(255,255,255,0.06)');
  add(c,R(E(artSvg(fig)),1.6,0.5,0));
  add(c,R(E(`<img src="assets/abstraxn-logo-dark.svg" style="position:absolute;left:735px;top:175px;width:450px">`),0.3,0.6,-22,0,0.85));
  add(c,cue(R(E(`<div class="ec-title" style="top:330px;font-size:58px">Agentic Commerce, Explained.</div>`),0,0.5,16),0));
- add(c,cue(R(E(`<div class="ec-sub" style="top:430px;font-size:28px">Next: how a store knows your agent is for real.</div>`),0,0.5,12),1));
- add(c,R(E(`<div class="ec-url" style="top:470px;font-size:26px">abstraxn.com</div>`),2.1,0.5,12));
+ add(c,cue(R(E(`<div class="ec-sub" style="top:430px;font-size:28px">Next: how a store knows your agent is legit.</div>`),0,0.5,12),1));
+ add(c,R(E(`<div class="ec-url" style="top:496px;font-size:26px">abstraxn.com</div>`),2.1,0.5,12));
 })();
 
 /* ---------------- playback ---------------- */
@@ -256,15 +272,17 @@ function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3);}
 function easeBack(x){if(x<=0)return 0;if(x>=1)return 1;const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}
 window.init=function(tl){TL=tl;
  const byScene={};TL.lines.forEach(l=>{(byScene[l.scene]=byScene[l.scene]||[]).push(l.in);});
- TL.scenes.forEach(s=>{const base=s.in,cues=(byScene[s.id]||[]).map(x=>x-base);const el=SC[s.id].el;
-  const dur=s.out-s.in;
+ TL.scenes.forEach(s=>{const base=s.in,cues=(byScene[s.id]||[]).map(x=>x-base),dur=s.out-s.in;const el=SC[s.id].el;
   el.querySelectorAll('[data-cue]').forEach(e=>{const ci=+e.dataset.cue;const ct=(cues[ci]!=null?cues[ci]:0)+(e.dataset.lead!=null?+e.dataset.lead:-0.15);
    if(e.dataset.r){const p=e.dataset.r.split(' ');p[0]=Math.max(0,ct).toFixed(2);e.dataset.r=p.join(' ');}
    if(e.dataset.type){const q=e.dataset.type.split(' ');q[0]=Math.max(0,ct).toFixed(2);e.dataset.type=q.join(' ');
      const hide=(cues[ci+1]!=null?cues[ci+1]:dur)-0.03;e.dataset.hide=hide.toFixed(2);}
+   if(e.dataset.typeslip){const q=e.dataset.typeslip.split(' ');q[0]=Math.max(0,ct).toFixed(2);e.dataset.typeslip=q.join(' ');}
    if(e.dataset.slam!=null)e.dataset.slam=Math.max(0,ct).toFixed(2);
-   if(e.dataset.kyidrop!=null)e.dataset.kyidrop=Math.max(0,ct).toFixed(2);
-  });});
+   if(e.dataset.van!=null){const v=e.dataset.van.split(' ');v[0]=Math.max(0,ct).toFixed(2);e.dataset.van=v.join(' ');}
+  });
+  el.querySelectorAll('[data-szcue]').forEach(e=>{const [a,b]=e.dataset.szcue.split(' ').map(Number);const za=cues[a]!=null?cues[a]:3.5,zb=cues[b]!=null?cues[b]:5.8;e.dataset.sz=`${za.toFixed(2)} ${(zb-0.3).toFixed(2)}`;});
+  });
  return TL.END;};
 window.render=function(t){
  if(!TL)return;
@@ -276,7 +294,7 @@ window.render=function(t){
  const inp=ease(Math.min(1,lt/TR));
  curEl.style.opacity=inp;curEl.style.transform=`translateX(${110*(1-inp)}px)`;
  const dp=ease(Math.min(1,lt/Math.max(0.1,dur)));
- cam.style.transform=`scale(${1+0.018*dp}) translate(${-5*dp}px,${-8*dp}px)`;
+ cam.style.transform=`scale(${1+0.016*dp}) translate(${-5*dp}px,${-7*dp}px)`;
  curEl.querySelectorAll('.r').forEach(e=>{const p=e.dataset.r.split(' ').map(Number);const raw=(lt-p[0])/p[1];const pr=ease(raw);
    e.style.opacity=pr;const mp=p[5]==1?easeBack(Math.min(1,Math.max(0,raw))):pr;
    const dx=(p[3]*(1-mp)).toFixed(2),dy=(p[2]*(1-mp)).toFixed(2);
@@ -284,15 +302,29 @@ window.render=function(t){
    if(p[4]!=1)tf+=` scale(${(p[4]+(1-p[4])*mp).toFixed(3)})`;e.style.transform=tf;});
  curEl.querySelectorAll('.bubble').forEach(e=>{if(!e.dataset.type)return;const d=e.dataset.type.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));e.querySelector('.txt').textContent=(e.dataset.full||'').slice(0,n);
    if(e.dataset.hide){const h=+e.dataset.hide;if(lt>h){const o=Math.max(0,1-(lt-h)/0.25);e.style.opacity=o;e.style.transform=e.dataset.center?`translate(calc(-50% + 0px), ${(-18*(1-o)).toFixed(1)}px)`:`translateY(${(-18*(1-o)).toFixed(1)}px)`;}}});
- curEl.querySelectorAll('.toback').forEach(e=>{const q=Math.max(0,Math.min(1,(lt-0.45*dur)/(0.5*dur||1)));e.style.opacity=(1-0.6*q).toFixed(3);e.style.filter=`grayscale(${q.toFixed(2)})`;});
+ curEl.querySelectorAll('[data-typeslip]').forEach(e=>{const d=e.dataset.typeslip.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));const tx=e.querySelector('.txt');if(tx)tx.textContent=(e.dataset.full||'').slice(0,n);});
+ curEl.querySelectorAll('.toback').forEach(e=>{const q=Math.max(0,Math.min(1,(lt-0.42*dur)/(0.45*dur||1)));e.style.opacity=(1-0.5*q).toFixed(3);const isSvg=e.tagName.toLowerCase()==='svg';e.style.filter=(isSvg?'url(#rough) ':'')+`grayscale(${q.toFixed(2)}) blur(${(3.4*q).toFixed(2)}px)`;});
  curEl.querySelectorAll('.bulb').forEach((e,k)=>{const r0=+e.dataset.r0||10;e.setAttribute('r',(r0*(1+0.14*Math.sin(t*5+k))).toFixed(2));});
- curEl.querySelectorAll('svg.art').forEach((sv,k)=>{if(sv.querySelector('.bulb')&&!sv.querySelector('.rdrop')&&!sv.classList.contains('r')){sv.style.transform=`translateY(${(Math.sin(t*2.1+k)*5).toFixed(2)}px)`;}});
+ curEl.querySelectorAll('svg.art').forEach((sv,k)=>{if(sv.querySelector('.bulb')&&!sv.querySelector('.rdrop')&&!sv.classList.contains('r')&&!sv.closest('.zip')){sv.style.transform=`translateY(${(Math.sin(t*2.1+k)*5).toFixed(2)}px)`;}});
  curEl.querySelectorAll('.rdrop').forEach(e=>{const s=+e.dataset.s,seed=+e.dataset.seed,span=+e.dataset.span;const y=((t*s+seed)%span);e.setAttribute('transform',`translate(0 ${y.toFixed(1)})`);});
- curEl.querySelectorAll('.draw').forEach(e=>{const d=e.dataset.draw.split(' ').map(Number);const p=ease((lt-d[0])/d[1]);e.style.strokeDasharray=640;e.style.strokeDashoffset=640*(1-p);});
+ curEl.querySelectorAll('.draw').forEach(e=>{const d=e.dataset.draw.split(' ').map(Number);const p=ease((lt-d[0])/d[1]);e.style.strokeDasharray=e.getAttribute('stroke-dasharray')||900;e.style.strokeDashoffset=900*(1-p);});
  curEl.querySelectorAll('.scan').forEach(e=>{const d=e.dataset.scan.split(' ').map(Number);const raw=(lt-d[0])/d[1];if(raw<0||raw>1){e.style.opacity=0;return;}e.style.opacity=0.85;const yy=d[2]+d[3]*((raw*2)%1);e.setAttribute('y1',yy.toFixed(1));e.setAttribute('y2',yy.toFixed(1));});
  curEl.querySelectorAll('.slam').forEach(e=>{const t0=+e.dataset.slam;const k=(lt-t0)/0.22;const p=ease(Math.min(1,Math.max(0,k)));e.style.opacity=p;e.style.transform=`rotate(-8deg) scale(${(1.6-0.6*p).toFixed(3)})`;});
  curEl.querySelectorAll('.kyidrop').forEach(e=>{const t0=+e.dataset.kyidrop;const p=ease((lt-t0)/0.5);e.style.opacity=Math.max(0,Math.min(1,(lt-t0)/0.2));e.style.transform=`translateY(${(-150*(1-p)).toFixed(1)}px)`;});
  curEl.querySelectorAll('.flash').forEach(e=>{const t0=+e.dataset.flash;const k=(lt-t0);e.style.opacity=(k>0&&k<0.3)?(0.85*(1-k/0.3)):0;});
+ // S0 Pip zip off (last 0.7s)
+ curEl.querySelectorAll('.zip').forEach(e=>{const z=Math.max(0,(lt-(dur-0.7))/0.5);const p=ease(Math.min(1,z));e.style.opacity=1-p;e.style.transform=`translateX(${(p*1000).toFixed(0)}px)`;});
+ // S2 Pip zip in (reuse cue via .r? handle: zipin element slides from right)
+ curEl.querySelectorAll('.zipin').forEach(e=>{if(!e.dataset.cue)return;});
+ // stack zoom (S2): push then shrink to rail
+ curEl.querySelectorAll('.stackzoom').forEach(e=>{const d=e.dataset.sz.split(' ').map(Number);let s=1,o=1,tx=0;
+   if(lt<d[0]){s=1;} else if(lt<d[1]){const p=(lt-d[0])/(d[1]-d[0]);s=1+0.08*p;} else {const p=ease(Math.min(1,(lt-d[1])/0.7));s=1.08-0.5*p;o=1-p;tx=-260*p;}
+   e.style.opacity=o;e.style.transform=`translate(${tx}px,0) scale(${s.toFixed(3)})`;});
+ // van drive (S4)
+ curEl.querySelectorAll('.vandrive').forEach(e=>{const d=e.dataset.van.split(' ').map(Number);const raw=(lt-d[0])/d[1];if(raw<0){e.style.opacity=0;return;}const p=ease(Math.min(1,raw));e.style.opacity=1;e.setAttribute('transform',`translate(${(d[2]+(d[3]-d[2])*p).toFixed(0)} 0)`);});
+ // S3 pip swap (spiral -> happy)
+ curEl.querySelectorAll('[data-showuntil]').forEach(e=>{e.style.visibility=(lt<+e.dataset.showuntil)?'visible':'hidden';});
+ curEl.querySelectorAll('[data-showfrom]').forEach(e=>{e.style.visibility=(lt>=+e.dataset.showfrom)?'visible':'hidden';});
 };
 window.__ready=true;
 </script></body></html>
