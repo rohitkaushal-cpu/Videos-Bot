@@ -1,132 +1,132 @@
 1
-00:00:00,450 --> 00:00:04,280
+00:00:00,450 --> 00:00:04,441
 Pip, rain jacket for Saturday. Size M, under ninety.
 
 2
-00:00:04,580 --> 00:00:06,260
+00:00:04,741 --> 00:00:06,221
 On it.
 
 3
-00:00:06,960 --> 00:00:09,867
+00:00:06,921 --> 00:00:09,194
 Wait. How do you even find the right store?
 
 4
-00:00:10,167 --> 00:00:12,087
+00:00:09,494 --> 00:00:10,814
 Watch.
 
 5
-00:00:12,687 --> 00:00:15,734
+00:00:11,414 --> 00:00:14,771
 The web's built for human eyes. Not mine.
 
 6
-00:00:16,034 --> 00:00:17,641
+00:00:15,071 --> 00:00:17,751
 So how do you read a store?
 
 7
-00:00:18,091 --> 00:00:22,091
+00:00:18,201 --> 00:00:22,161
 Good stores leave a card by the back door.
 
 8
-00:00:22,491 --> 00:00:27,130
+00:00:22,561 --> 00:00:27,844
 UCP profile. What the store supports, and where to send each request.
 
 9
-00:00:27,480 --> 00:00:30,976
+00:00:28,194 --> 00:00:32,075
 A2A agent card. The store's own agent: its name and address.
 
 10
-00:00:31,326 --> 00:00:33,456
+00:00:32,425 --> 00:00:35,177
 A back door, just for agents.
 
 11
-00:00:34,006 --> 00:00:35,315
+00:00:35,727 --> 00:00:37,860
 And you searched their shelves?
 
 12
-00:00:35,615 --> 00:00:38,111
+00:00:38,160 --> 00:00:41,518
 Their catalog speaks my language.
 
 13
-00:00:38,511 --> 00:00:42,593
+00:00:41,918 --> 00:00:46,057
 MCP. The agent searches the catalog as tools it can call.
 
 14
-00:00:42,943 --> 00:00:46,845
+00:00:46,407 --> 00:00:49,589
 Product feeds. The store sends its catalog ahead of time.
 
 15
-00:00:47,395 --> 00:00:49,588
+00:00:50,139 --> 00:00:52,779
 Robots talking to robots now?
 
 16
-00:00:49,888 --> 00:00:53,348
+00:00:53,079 --> 00:00:57,839
 I asked their agent. Saved us both a lot of clicking.
 
 17
-00:00:53,748 --> 00:00:57,314
+00:00:58,239 --> 00:01:02,377
 A2A. One agent asks another, and gets a clean answer back.
 
 18
-00:00:57,864 --> 00:01:01,622
+00:01:02,927 --> 00:01:06,683
 Find the store. Search the shelves. Ask its agent.
 
 19
-00:01:01,972 --> 00:01:03,372
+00:01:07,033 --> 00:01:08,148
 That's discovery.
 
 20
-00:01:03,972 --> 00:01:07,682
+00:01:08,748 --> 00:01:12,148
 Found one cheaper. DealDen. Fifty-nine.
 
 21
-00:01:07,982 --> 00:01:11,244
+00:01:12,448 --> 00:01:15,448
 DealDen? Never heard of them.
 
 22
-00:01:11,494 --> 00:01:13,454
+00:01:15,698 --> 00:01:17,410
 Their profile looks great.
 
 23
-00:01:13,704 --> 00:01:16,543
+00:01:17,660 --> 00:01:20,049
 Written by them.
 
 24
-00:01:16,843 --> 00:01:19,923
+00:01:20,349 --> 00:01:23,549
 I can find anyone. I can't tell you who to trust.
 
 25
-00:01:20,223 --> 00:01:23,023
+00:01:23,849 --> 00:01:25,735
 So who decides where you can buy?
 
 26
-00:01:23,573 --> 00:01:26,490
+00:01:26,285 --> 00:01:29,038
 Let's run that again. With KYI.
 
 27
-00:01:26,890 --> 00:01:30,618
+00:01:29,438 --> 00:01:34,438
 KYI. Your signed mandate, checked before every agent payment.
 
 28
-00:01:30,968 --> 00:01:33,668
+00:01:34,788 --> 00:01:37,575
 Store off your list? Denied, with a receipt.
 
 29
-00:01:34,018 --> 00:01:37,398
+00:01:37,925 --> 00:01:41,785
 On your list, in budget? Allowed. Same receipt.
 
 30
-00:01:37,848 --> 00:01:39,411
+00:01:42,235 --> 00:01:44,275
 Can you still show me DealDen?
 
 31
-00:01:39,661 --> 00:01:41,791
+00:01:44,525 --> 00:01:47,285
 Sure. Buying there is your call.
 
 32
-00:01:42,391 --> 00:01:44,051
+00:01:47,885 --> 00:01:49,826
 Agentic Commerce, Explained.
 
 33
-00:01:44,501 --> 00:01:47,359
+00:01:50,276 --> 00:01:53,001
 Next: how a store knows your agent is for real.
 

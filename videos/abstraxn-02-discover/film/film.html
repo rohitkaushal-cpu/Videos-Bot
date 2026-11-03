@@ -13,8 +13,9 @@ html,body{background:#000;}
 svg.art{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;will-change:transform;filter:url(#rough);}
 .r{opacity:0;will-change:transform,opacity;}
 .pill{position:absolute;font-family:'Mono';font-weight:800;font-size:25px;letter-spacing:.06em;color:var(--ink);border:2.4px solid var(--ink);border-radius:30px;padding:8px 18px;background:var(--cream);}
-.bubble{position:absolute;font-family:'Hand';font-size:42px;line-height:1.1;color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:18px 26px;background:var(--cream);}
-.bubble .txt{white-space:pre-line;display:block;min-height:46px;}
+.bubble{position:absolute;font-family:'Hand';font-size:42px;line-height:1.12;color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:18px 28px;background:var(--cream);width:max-content;max-width:620px;}
+.bubble .sizer{white-space:pre-line;display:block;visibility:hidden;}
+.bubble .txt{white-space:pre-line;display:block;position:absolute;left:28px;top:18px;right:28px;}
 .bubble .tail{position:absolute;width:24px;height:24px;background:var(--cream);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);}
 .card{position:absolute;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:24px 32px 26px;}
 .card .nm{font-family:'Mono';font-weight:800;font-size:50px;color:var(--ink);line-height:1;}
@@ -101,13 +102,20 @@ function scene(id,dark){const s=E(`<div class="scene ${dark?'dark':''}" id="sc-$
 function add(cam,el){cam.appendChild(el);return el;}
 function R(el,t0,dur,dy,dx,sc,eo){el.classList.add('r');el.dataset.r=[t0,dur,dy==null?26:dy,dx||0,sc||1,eo||0].join(' ');return el;}
 function cue(el,ci,lead){el.dataset.cue=ci;if(lead!=null)el.dataset.lead=lead;return el;}
-function bub(x,y,w,text,side){const b=E(`<div class="bubble" style="left:${x}px;top:${y}px;width:${w}px"><div class="tail"></div><span class="txt"></span></div>`);
- b.dataset.full=text;const tl=b.querySelector('.tail');
- const pos={bl:'left:40px;bottom:-13px;transform:rotate(45deg)',br:'right:40px;bottom:-13px;transform:rotate(45deg)',
+function bub(cx,topY,text,side){side=side||'bc';
+ const b=E(`<div class="bubble"><div class="tail"></div><span class="sizer"></span><span class="txt"></span></div>`);
+ b.querySelector('.sizer').textContent=text; b.dataset.full=text; b.dataset.type='0 32'; b.style.top=topY+'px';
+ const centered=(side=='bc'||side=='tc');
+ if(centered){b.style.left=cx+'px';b.dataset.center='1';}
+ else if(side=='r'||side=='br'||side=='tr'){b.style.right=(1920-cx)+'px';}
+ else {b.style.left=cx+'px';}
+ const pos={bc:'left:50%;bottom:-13px;margin-left:-12px;transform:rotate(45deg)',
+            tc:'left:50%;top:-13px;margin-left:-12px;transform:rotate(225deg)',
+            bl:'left:40px;bottom:-13px;transform:rotate(45deg)',br:'right:40px;bottom:-13px;transform:rotate(45deg)',
             tl:'left:40px;top:-13px;transform:rotate(225deg)',tr:'right:40px;top:-13px;transform:rotate(225deg)',
-            l:'left:-13px;top:44px;transform:rotate(135deg)',r:'right:-13px;top:44px;transform:rotate(-45deg)',
-            bc:'left:50%;bottom:-13px;transform:translateX(-50%) rotate(45deg)',tc:'left:50%;top:-13px;transform:translateX(-50%) rotate(225deg)'}[side||'bl'];
- tl.setAttribute('style',pos);b.dataset.type='0 32';R(b,0,0.18,10,0,0.97);return b;}
+            l:'left:-13px;top:44px;transform:rotate(135deg)',r:'right:-13px;top:44px;transform:rotate(-45deg)'}[side];
+ b.querySelector('.tail').setAttribute('style',pos);
+ R(b,0,0.18,10,0,0.97);return b;}
 function card(x,y,w,nm,sub,body,tag){const c=E(`<div class="card" style="left:${x}px;top:${y}px;width:${w}px">${tag?`<div class="tag">${tag}</div>`:''}<div class="nm">${nm}</div><div class="sub">${sub}</div><div class="body">${body}</div></div>`);R(c,0,0.42,-38,0,1,1);return c;}
 function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}" style="left:${x}px;top:${y}px;${o.size?`font-size:${o.size}px;`:''}${o.bg?`background:${o.bg};color:${o.fg||'#fff'};border-color:${o.bg};`:''}">${txt}</div>`);}
 
@@ -123,8 +131,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  for(let i=0;i<10;i++){const x=120+((i*191)%1300);rain+=`<line class="rdrop" data-s="${260+(i%4)*40}" data-seed="${(i*131)%1120}" data-span="1120" x1="${x}" y1="-40" x2="${x-10}" y2="-10" stroke="#CDD7DD" stroke-width="2" stroke-linecap="round"/>`;}
  add(c,E(artSvg(rain)));
  add(c,E(artSvg(pip(1120,560,1.18,'neutral'))));
- add(c,cue(bub(230,350,520,'Pip, rain jacket for Saturday.\nSize M, under $90.','bc'),0));
- add(c,cue(bub(1010,380,220,'On it.','bc'),1));
+ add(c,cue(bub(490,330,'Pip, rain jacket for Saturday.\nSize M, under $90.','bc'),0));
+ add(c,cue(bub(1120,380,'On it.','bc'),1));
 })();
 // S1 — title + first question
 (()=>{const c=scene('S1');
@@ -133,8 +141,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  add(c,R(E(`<div class="title" style="top:150px;font-size:86px">How does an agent<br>find what to buy?</div>`),0.1,0.55,22));
  add(c,E(`<svg class="art"><path class="draw" data-draw="0.7 0.6" d="M700 380 Q 960 366 1220 384" fill="none" stroke="${GREEN}" stroke-width="6" stroke-linecap="round"/></svg>`));
  add(c,R(E(`<div class="series" style="top:430px;font-size:24px">AGENTIC COMMERCE, EXPLAINED  ·  EP 2</div>`),1.0,0.5,14));
- add(c,cue(bub(405,430,470,'Wait. How do you even\nfind the right store?','bc'),0));
- add(c,cue(bub(925,560,210,'Watch.','bc'),1));
+ add(c,cue(bub(640,500,'Wait. How do you even\nfind the right store?','bc'),0));
+ add(c,cue(bub(1030,560,'Watch.','bc'),1));
 })();
 // S2 — DISCOVER intro
 (()=>{const c=scene('S2');
@@ -144,20 +152,20 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  const items=[['DISCOVER','on'],['TRUST',''],['AUTHORIZE',''],['CHECKOUT',''],['PAY',''],['SETTLE','']];
  const rail=add(c,E(`<div class="rail" style="left:90px;top:560px"></div>`));
  items.forEach(([t,st],k)=>{const b=E(`<div class="b ${st}">${t}</div>`);R(b,0.3+k*0.12,0.3,-8,0,1);rail.appendChild(b);});
- add(c,cue(bub(905,250,430,'The web is built for\nhuman eyes. Not mine.','bc'),0));
- add(c,cue(bub(345,440,360,'So how do you\nread a store?','bc'),1));
+ add(c,cue(bub(1120,250,'The web is built for\nhuman eyes. Not mine.','bc'),0));
+ add(c,cue(bub(560,430,'So how do you\nread a store?','bc'),1));
 })();
 // S3 — FIND (profiles at the back door)
 (()=>{const c=scene('S3');
- add(c,E(artSvg(shop(120,470,300)+Rr(150,700,120,150,6,'#F3EFE7')+Dw(252,780,4,INK))));
+ add(c,E(artSvg(Rr(190,560,260,320,8)+Rr(240,620,160,260,6,'#F3EFE7')+Dw(378,750,6,INK))));
  add(c,E(artSvg(sam(700,960,1.44,'neutral','none'),'toback')));
- add(c,E(artSvg(pip(330,700,1.0,'happy'))));
+ add(c,E(artSvg(pip(330,740,1.0,'happy'))));
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · FIND</div>`),0.1,0.3,12));
- add(c,cue(R(lbl(150,864,'/.well-known/',{size:20}),0,0.3,10),0));
- add(c,cue(bub(60,340,520,'Good stores leave a card\nby the back door.','bc'),0));
+ add(c,cue(R(lbl(240,892,'/.well-known/',{size:20}),0,0.3,10),0));
+ add(c,cue(bub(330,410,'Good stores leave a card\nby the back door.','bc'),0));
  add(c,cue(card(900,220,960,'UCP profile','Universal Commerce Protocol','What the store supports, and where to send each request.','ALSO IN CHECKOUT'),1));
  add(c,cue(card(900,500,960,'A2A agent card','Agent-to-Agent','The store own agent: its name, skills and address.'),2));
- add(c,cue(bub(470,240,430,'A back door,\njust for agents.','bc'),3));
+ add(c,cue(bub(700,230,'A back door,\njust for agents.','bc'),3));
 })();
 // S4 — SEARCH (catalog as tools / feeds)
 (()=>{const c=scene('S4');
@@ -166,8 +174,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  add(c,E(artSvg(Rr(150,470,260,320,12,'#fff')+Rr(176,500,208,20,4,'#E7E4DC')+Rr(176,540,208,14,3,'#EDEAE2')+Rr(176,566,160,14,3,'#EDEAE2')+Rr(176,606,208,14,3,'#EDEAE2')+Rr(176,632,140,14,3,'#EDEAE2'))));
  add(c,E(`<svg class="art"><line class="scan" data-scan="0.4 2.4 470 320" x1="150" y1="470" x2="410" y2="470" stroke="${GREEN}" stroke-width="4"/></svg>`));
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · SEARCH</div>`),0.1,0.3,12));
- add(c,cue(bub(430,250,440,'And you searched\ntheir shelves?','bc'),0));
- add(c,cue(bub(80,360,420,'Their catalog\nspeaks my language.','bc'),1));
+ add(c,cue(bub(650,250,'And you searched\ntheir shelves?','bc'),0));
+ add(c,cue(bub(290,330,'Their catalog\nspeaks my language.','bc'),1));
  add(c,cue(card(900,220,960,'MCP','Model Context Protocol','The agent searches the catalog as tools it can call.'),2));
  add(c,cue(card(900,500,960,'Product feeds','Sent ahead of time','The store pushes its whole catalog to the AI app in advance.','ALSO IN CHECKOUT'),3));
 })();
@@ -180,8 +188,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  add(c,cue(R(lbl(560,556,'rain jacket · M · < $90',{size:20}),0,0.3,0,40),0,0.1));
  add(c,cue(R(lbl(752,512,'Storm Shell · M · $84',{plain:true,size:22}),0,0.3,8),1,0.2));
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · ASK</div>`),0.1,0.3,12));
- add(c,cue(bub(0,420,420,'Robots talking\nto robots now?','bc'),0));
- add(c,cue(bub(240,350,470,'I asked their agent.\nSaved us a lot of clicking.','bc'),1));
+ add(c,cue(bub(210,420,'Robots talking\nto robots now?','bc'),0));
+ add(c,cue(bub(475,340,'I asked their agent.\nSaved us a lot of clicking.','bc'),1));
  add(c,cue(card(1000,470,840,'A2A','Agent-to-Agent','One agent asks another, and gets a clean, structured answer back.'),2));
 })();
 // S6 — recap map
@@ -206,12 +214,12 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  add(c,R(E(`<div class="pricerow" style="left:1150px;top:558px">$84</div>`),0.4,0.35,10));
  add(c,cue(R(E(`<div class="pricerow" style="left:730px;top:632px;color:${INK}">DealDen <span style="color:${GREEN}">★ $59</span></div>`),0,0.35,10),0));
  add(c,cue(R(E(`<div class="lbl plain" style="left:730px;top:702px;font-size:22px;color:#8A847A">profile written by the store</div>`),0,0.3,8),3));
- add(c,cue(bub(1120,250,400,'Found one cheaper.\nDealDen. $59.','br'),0));
- add(c,cue(bub(120,250,420,'DealDen?\nNever heard of them.','bl'),1));
- add(c,cue(bub(1120,250,360,'Their profile\nlooks great.','br'),2));
- add(c,cue(bub(120,250,420,'Written by them.','bl'),3));
- add(c,cue(bub(1080,230,440,'I can find anyone.\nI can not tell you\nwho to trust.','br'),4));
- add(c,cue(bub(110,230,470,'So who decides\nwhere you can buy?','bl'),5));
+ add(c,cue(bub(1360,250,'Found one cheaper.\nDealDen. $59.','bc'),0));
+ add(c,cue(bub(440,250,'DealDen?\nNever heard of them.','bc'),1));
+ add(c,cue(bub(1360,250,'Their profile\nlooks great.','bc'),2));
+ add(c,cue(bub(440,250,'Written by them.','bc'),3));
+ add(c,cue(bub(1360,230,'I can find anyone.\nI can not tell you\nwho to trust.','bc'),4));
+ add(c,cue(bub(440,250,'So who decides\nwhere you can buy?','bc'),5));
 })();
 // S8 — AGAIN, WITH KYI
 (()=>{const c=scene('S8');
@@ -228,18 +236,18 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''}"
  add(c,cue(R(lbl(760,440,'Cart · RunHaus · $84',{size:24}),0,0.3,12),3));
  const al=add(c,E(`<div class="stamp allow slam" style="left:790px;top:520px">ALLOW</div>`));al.dataset.slam='0';cue(al,3,0.25);
  add(c,cue(R(E(`<div class="receipt" style="left:760px;top:620px">decision: allow\npassed:   vendor, budget\nreceipt:  0x8d07…3fe6</div>`),0,0.35,18),3,0.4));
- add(c,cue(bub(1340,500,440,'Can you still\nshow me DealDen?','bc'),4));
- add(c,cue(bub(380,280,420,'Buying there\nis your call.','l'),5));
+ add(c,cue(bub(1560,500,'Can you still\nshow me DealDen?','bc'),4));
+ add(c,cue(bub(380,260,'Buying there\nis your call.','l'),5));
 })();
 // S9 — end card (dark)
 (()=>{const c=scene('S9',true);
  let fig=sam(1720,1010,0.3,'smile','none')+pip(1830,955,0.26,'happy');
  fig=fig.split(INK).join('#fff').split('#1b1916').join('none').split('#262320').join('none').split('#3a3631').join('#fff').split('rgba(0,0,0,0.08)').join('rgba(255,255,255,0.06)');
  add(c,R(E(artSvg(fig)),1.6,0.5,0));
- add(c,R(E(`<svg style="position:absolute;left:900px;top:150px" width="120" height="116" viewBox="0 0 551 534"><path d="M550.862 419.915L275.431 265.932L0 111.949L433.987 0L550.862 419.915Z" fill="#3ECF8E"/><path d="M550.871 419.915L275.44 265.932L433.996 0L550.871 419.915Z" fill="#68F4B5"/><path d="M155.425 523.434L117.124 533.313L103.413 484.07L143.017 478.854L155.425 523.434ZM116.618 383.247L134.326 446.846L93.8349 448.885L74.3081 378.727L116.618 383.247ZM203.057 390.656L217.239 441.597L177.321 444.288L161.084 387.36L203.057 390.656ZM88.4114 283.329L105.973 346.419L62.6526 338.26L43.2267 268.487L88.4114 283.329ZM247.59 263.779L258.146 301.72L212.804 285.236L200.251 241.22L247.59 263.779ZM60.0026 181.391L77.3511 243.712L31.1446 225.221L12.2129 156.604L60.0026 181.391Z" fill="#3ECF8E"/></svg>`),0.3,0.6,-22,0,0.7));
+ add(c,R(E(`<img src="assets/abstraxn-logo-dark.svg" style="position:absolute;left:735px;top:175px;width:450px">`),0.3,0.6,-22,0,0.85));
  add(c,cue(R(E(`<div class="ec-title" style="top:330px;font-size:58px">Agentic Commerce, Explained.</div>`),0,0.5,16),0));
  add(c,cue(R(E(`<div class="ec-sub" style="top:430px;font-size:28px">Next: how a store knows your agent is for real.</div>`),0,0.5,12),1));
- add(c,R(E(`<div class="ec-url" style="top:496px;font-size:28px">abstraxn.com</div>`),2.1,0.5,12));
+ add(c,R(E(`<div class="ec-url" style="top:470px;font-size:26px">abstraxn.com</div>`),2.1,0.5,12));
 })();
 
 /* ---------------- playback ---------------- */
@@ -271,9 +279,11 @@ window.render=function(t){
  cam.style.transform=`scale(${1+0.018*dp}) translate(${-5*dp}px,${-8*dp}px)`;
  curEl.querySelectorAll('.r').forEach(e=>{const p=e.dataset.r.split(' ').map(Number);const raw=(lt-p[0])/p[1];const pr=ease(raw);
    e.style.opacity=pr;const mp=p[5]==1?easeBack(Math.min(1,Math.max(0,raw))):pr;
-   let tf=`translate(${(p[3]*(1-mp)).toFixed(2)}px,${(p[2]*(1-mp)).toFixed(2)}px)`;if(p[4]!=1)tf+=` scale(${(p[4]+(1-p[4])*mp).toFixed(3)})`;e.style.transform=tf;});
+   const dx=(p[3]*(1-mp)).toFixed(2),dy=(p[2]*(1-mp)).toFixed(2);
+   let tf=e.dataset.center?`translate(calc(-50% + ${dx}px), ${dy}px)`:`translate(${dx}px,${dy}px)`;
+   if(p[4]!=1)tf+=` scale(${(p[4]+(1-p[4])*mp).toFixed(3)})`;e.style.transform=tf;});
  curEl.querySelectorAll('.bubble').forEach(e=>{if(!e.dataset.type)return;const d=e.dataset.type.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));e.querySelector('.txt').textContent=(e.dataset.full||'').slice(0,n);
-   if(e.dataset.hide){const h=+e.dataset.hide;if(lt>h){const o=Math.max(0,1-(lt-h)/0.25);e.style.opacity=o;e.style.transform=`translateY(${(-18*(1-o)).toFixed(1)}px)`;}}});
+   if(e.dataset.hide){const h=+e.dataset.hide;if(lt>h){const o=Math.max(0,1-(lt-h)/0.25);e.style.opacity=o;e.style.transform=e.dataset.center?`translate(calc(-50% + 0px), ${(-18*(1-o)).toFixed(1)}px)`:`translateY(${(-18*(1-o)).toFixed(1)}px)`;}}});
  curEl.querySelectorAll('.toback').forEach(e=>{const q=Math.max(0,Math.min(1,(lt-0.45*dur)/(0.5*dur||1)));e.style.opacity=(1-0.6*q).toFixed(3);e.style.filter=`grayscale(${q.toFixed(2)})`;});
  curEl.querySelectorAll('.bulb').forEach((e,k)=>{const r0=+e.dataset.r0||10;e.setAttribute('r',(r0*(1+0.14*Math.sin(t*5+k))).toFixed(2));});
  curEl.querySelectorAll('svg.art').forEach((sv,k)=>{if(sv.querySelector('.bulb')&&!sv.querySelector('.rdrop')&&!sv.classList.contains('r')){sv.style.transform=`translateY(${(Math.sin(t*2.1+k)*5).toFixed(2)}px)`;}});
