@@ -130,7 +130,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  add(c,E(artSvg(rain)));
  const pw=add(c,E(`<div class="zipwrap" style="position:absolute;inset:0">${artSvg(pip(1120,560,1.18,'neutral'))}</div>`));pw.classList.add('zip');
  add(c,cue(bub(490,330,'Pip, rain jacket for Saturday.\nSize M. Under $90.','bc'),0));
- add(c,cue(bub(1120,380,'On it!','bc'),1));
+ const onit=cue(bub(1120,380,'On it!','bc'),1); onit.dataset.hideend='0.85'; add(c,onit);
 })();
 // S1 — title
 (()=>{const c=scene('S1');
@@ -220,16 +220,16 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
    chips.forEach((ch,k)=>{add(c,cue(R(E(`<div class="chip" style="left:${cx}px;top:${360+k*64}px">${ch}</div>`),0,0.3,16),0,ci*0.4+0.15+k*0.12));});
  });
  // connector linking the two A2A chips
- add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.5" d="M330 440 C 700 560, 1200 560, 1392 424" fill="none" stroke="${GREEN}" stroke-width="3.4" stroke-dasharray="7 7"/></svg>`),0,1.6));
+ add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.5" d="M300 482 C 660 600, 1160 560, 1372 414" fill="none" stroke="${GREEN}" stroke-width="3.4" stroke-dasharray="7 7"/></svg>`),0,1.6));
  ['TRUST','AUTHORIZE','CHECKOUT','PAY','SETTLE'].forEach((o,k)=>{add(c,R(E(`<div class="chip grey" style="left:${120+k*190}px;top:660px">${o}</div>`),0.4,0.3,10));});
  add(c,cue(R(E(`<div class="cap" style="left:560px;top:830px;width:800px">That is discovery.</div>`),0,0.5,22),1));
 })();
 // S7 — the twist: whiteboard, frozen, silence
 (()=>{const c=scene('S7');
- add(c,E(artSvg(sam(450,1000,1.62,'frown','none'))));
- add(c,E(artSvg('<g class="pipg">'+pip(1410,730,1.42,'neutral')+'</g>','pipS7')));
- // Pip holds a whiteboard
- const wb=add(c,E(`<div class="wb" style="left:1120px;top:470px;width:560px;height:220px;padding:24px 32px"><div style="font-size:46px">RunHaus · $84</div><div style="font-size:46px;margin-top:10px">DealDen · $59 <span style="color:${GREEN}">★</span></div></div>`));R(wb,0,0.4,-20,0,1,1);cue(wb,0,-0.1);
+ add(c,E(artSvg(sam(450,1000,1.58,'frown','none'))));
+ add(c,E(artSvg('<g class="pipg">'+pip(1410,790,1.32,'neutral')+'</g>','pipS7')));
+ // Pip holds a whiteboard UP, clear of its face
+ const wb=add(c,E(`<div class="wb" style="left:1130px;top:410px;width:540px;height:184px;padding:20px 30px"><div style="font-size:44px">RunHaus · $84</div><div style="font-size:44px;margin-top:6px">DealDen · $59 <span style="color:${GREEN}">★</span></div></div>`));R(wb,0,0.4,-20,0,1,1);cue(wb,0,-0.1);
  add(c,cue(bub(1410,250,'Found one cheaper.\nDealDen, $59!','bc'),0));
  add(c,cue(bub(450,250,'DealDen?\nNever heard of them.','bc'),1));
  add(c,cue(bub(1410,250,'Their profile\nlooks great.','bc'),2));
@@ -243,7 +243,6 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  add(c,E(artSvg(sam(1560,980,1.06,'smile','none'))));
  add(c,R(E(`<div class="lbl plain" style="left:80px;top:54px;font-size:26px">◀◀ AGAIN, WITH KYI</div>`),0.1,0.3,0));
  const fl=add(c,E(`<div class="flash"></div>`));fl.dataset.flash='0.1';
- const mk=add(c,E(`<svg class="kyidrop" style="position:absolute;left:224px;top:150px" width="48" height="48" viewBox="0 0 40 40"><path d="M6 28 L22 10 L34 16 L18 34 Z" fill="${GREEN}"/></svg>`));mk.dataset.kyidrop='0.3';
  add(c,R(lbl(150,470,'KYI · Know Your Intent, by Abstraxn',{size:18,plain:true}),1.0,0.3,8));
  const m=E(`<div class="card" style="left:560px;top:110px;width:760px"><div style="font-family:Hand;font-size:36px;color:${INK}">Stores: RunHaus, Sole Shack</div><div style="font-family:Hand;font-size:36px;color:${INK}">Max $120 per order</div><div style="font-family:Mono;font-weight:700;font-size:21px;color:#1F9D69;margin-top:10px">● SIGNED MANDATE · v2</div></div>`);
  add(c,cue(R(m,0,0.45,-30,0,1,1),0,0.2));
@@ -278,7 +277,9 @@ window.init=function(tl){TL=tl;
   el.querySelectorAll('[data-cue]').forEach(e=>{const ci=+e.dataset.cue;const ct=(cues[ci]!=null?cues[ci]:0)+(e.dataset.lead!=null?+e.dataset.lead:-0.15);
    if(e.dataset.r){const p=e.dataset.r.split(' ');p[0]=Math.max(0,ct).toFixed(2);e.dataset.r=p.join(' ');}
    if(e.dataset.type){const q=e.dataset.type.split(' ');q[0]=Math.max(0,ct).toFixed(2);e.dataset.type=q.join(' ');
-     const hide=(cues[ci+1]!=null?cues[ci+1]:dur)-0.03;e.dataset.hide=hide.toFixed(2);}
+     let hide=(cues[ci+1]!=null?cues[ci+1]:dur)-0.03;
+     if(e.dataset.hideend)hide=dur-(+e.dataset.hideend);
+     e.dataset.hide=hide.toFixed(2);}
    if(e.dataset.typeslip){const q=e.dataset.typeslip.split(' ');q[0]=Math.max(0,ct).toFixed(2);e.dataset.typeslip=q.join(' ');}
    if(e.dataset.slam!=null)e.dataset.slam=Math.max(0,ct).toFixed(2);
    if(e.dataset.van!=null){const v=e.dataset.van.split(' ');v[0]=Math.max(0,ct).toFixed(2);e.dataset.van=v.join(' ');}
