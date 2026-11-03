@@ -23,22 +23,23 @@ body{width:1720px;background:#F4F2EC;font-family:'Sans';color:#23201B;padding:56
 <body>
 <div class="head">
   <div><div class="h1">Agentic Commerce, Explained &middot; EP2 &middot; Discover</div>
-  <div class="h2">Storyboard &middot; final cut &middot; 10 scenes &middot; 2:27 &middot; 1920&times;1080 &middot; voices + music matched to EP1</div></div>
+  <div class="h2">Storyboard &middot; final cut &middot; intro + 10 scenes &middot; 2:29 &middot; 1920&times;1080 &middot; voices + music matched to EP1</div></div>
   <div class="logo"><img src="../assets/abstraxn-logo-dark.svg" style="filter:invert(1) hue-rotate(180deg) brightness(.3);width:230px"></div>
 </div>
 <div class="grid" id="g"></div>
 <script>
 const S=[
- ["S0","Cold open &middot; rain &middot; 0:00",[["sam","Pip, rain jacket for Saturday. Size M, under $90."],["pip","On it."]],[]],
- ["S1","Title + the question",[["sam","Wait. How do you even find the right store?"],["pip","Watch."]],[]],
- ["S2","Discover &middot; intro + step rail",[["pip","The web is built for human eyes. Not mine."],["sam","So how do you read a store?"]],[]],
- ["S3","Discover &middot; FIND &middot; profiles at the back door",[["pip","Good stores leave a card by the back door."],["sam","A back door, just for agents."]],["UCP profile","A2A agent card"]],
- ["S4","Discover &middot; SEARCH &middot; the catalog",[["sam","And you searched their shelves?"],["pip","Their catalog speaks my language."]],["MCP","Product feeds"]],
- ["S5","Discover &middot; ASK &middot; agent to agent",[["sam","Robots talking to robots now?"],["pip","I asked their agent. Saved us a lot of clicking."]],["A2A"]],
- ["S6","Discover &middot; recap map",[["pip","Find the store. Search the shelves. Ask its agent."],["pip","That&rsquo;s discovery."]],[]],
- ["S7","The gap &middot; found is not trusted",[["pip","Found one cheaper. DealDen. $59."],["sam","Written by them."],["pip","I can find anyone. I can&rsquo;t tell you who to trust."],["sam","So who decides where you can buy?"]],[]],
- ["S8","Again, with KYI &middot; deny / allow",[["pip","Let&rsquo;s run that again. With KYI."],["nar","Signed mandate &rarr; DealDen DENY, RunHaus ALLOW, each with a receipt"],["pip","Buying there is your call."]],[]],
- ["S9","End card",[["nar","Agentic Commerce, Explained."],["nar","Next: how a store knows your agent is for real."]],[]],
+ ["INTRO","2s branded sting (before the start)",[["nar","Agentic Commerce, Explained &middot; EP 2 &middot; DISCOVER"]],[]],
+ ["S0","Cold open &middot; rain",[["sam","Pip, rain jacket for Saturday. Size M. Under $90."],["pip","On it!"]],[]],
+ ["S1","Title",[["nar","How does an AI agent find what to buy?"]],[]],
+ ["S2","Recap &middot; zoom into DISCOVER",[["nar","Last time, six layers. Today we zoom into the first one. Discover."],["sam","Back already?"],["pip","The internet wasn't built for me."]],[]],
+ ["S3","Discover &middot; FIND &middot; the back door",[["sam","So how do you read a store?"],["pip","Good stores leave a card by the back door."]],["UCP profile","A2A agent card"]],
+ ["S4","Discover &middot; SEARCH &middot; catalog + feeds",[["sam","You searched their shelves directly?"],["pip","Their catalog speaks my language."]],["MCP","ACP product feeds"]],
+ ["S5","Discover &middot; ASK &middot; agent to agent",[["sam","Robots talking to robots now?"],["pip","Saves us both a lot of clicking."]],["A2A","UCP"]],
+ ["S6","Discover &middot; recap map",[["nar","Find the store. Search the shelves. Ask the store's agent. That's discovery."]],[]],
+ ["S7","The gap &middot; found is not trusted",[["pip","Found one cheaper. DealDen, $59!"],["sam","Their profile. Written by them."],["pip","I can find anyone. I don't know who you trust."],["sam","So who decides where you can buy?"]],[]],
+ ["S8","Again, with KYI &middot; deny / allow",[["pip","Let's run that again. With KYI."],["nar","Signed mandate &rarr; DealDen DENY, RunHaus ALLOW, each with a receipt"],["pip","Sure. Buying there is your call."]],[]],
+ ["S9","End card",[["nar","Agentic Commerce, Explained."],["nar","Next: how a store knows your agent is legit."]],[]],
 ];
 const spk={sam:"Sam",pip:"Pip",nar:""};
 document.getElementById('g').innerHTML=S.map(([id,beat,lines,cards])=>`
