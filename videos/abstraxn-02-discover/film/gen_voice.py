@@ -91,6 +91,16 @@ def audio16k(fn):
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
+def hfnoise(a):
+    """Max high-freq energy ratio over voiced 0.2s windows — flags Chatterbox buzz/garble artifacts."""
+    w=int(0.2*SR); worst=0.0
+    for i in range(0,max(1,len(a)-w),w//2):
+        s=a[i:i+w]
+        if np.sqrt(np.mean(s**2))>0.03:
+            f=np.abs(np.fft.rfft(s)); fr=np.fft.rfftfreq(len(s),1/SR)
+            worst=max(worst, float(f[fr>6500].sum()/(f.sum()+1e-9)))
+    return worst
+
 def generate(redo, asr):
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
@@ -100,7 +110,7 @@ def generate(redo, asr):
         cache = CL/f"l{li:02d}.npy"
         if cache.exists() and li not in redo: continue
         text = spoken_of(row); target = nz(text); best = None
-        takes = TAKES if li not in redo else max(TAKES, 4)
+        takes = TAKES if li not in redo else max(TAKES, 6)
         for k in range(takes):
             torch.manual_seed(100 + li*10 + k)
             wav = tts.generate(text, language_id="en", audio_prompt_path=str(REFW[sp]), **GEN[sp])
@@ -108,11 +118,12 @@ def generate(redo, asr):
             fn = os.path.join(tempfile.gettempdir(), "ep2_take.wav"); sf.write(fn, a, tts.sr)
             segs,_ = asr.transcribe(audio16k(fn), language="en", beam_size=3)
             heard = " ".join(s.text for s in segs)
-            score = sim(target, nz(heard))
-            if best is None or score > best[0]: best = (score, a, heard)
-            if score > 0.93: break
+            noise = hfnoise(a)
+            score = sim(target, nz(heard)) - 0.7*max(0, noise-0.28)   # penalise noisy/garbled takes
+            if best is None or score > best[0]: best = (score, a, heard, noise)
+            if sim(target, nz(heard)) > 0.93 and noise < 0.30: break
         np.save(cache, best[1])
-        print(f"  l{li:02d} {sp:3} match {best[0]:.2f}  {text[:44]!r}  |  {best[2].strip()[:44]!r}", flush=True)
+        print(f"  l{li:02d} {sp:3} score {best[0]:.2f} noise {best[3]:.2f}  {text[:40]!r}  |  {best[2].strip()[:40]!r}", flush=True)
 
 def assemble():
     buf = [np.zeros(int(LEAD*SR), np.float32)]; cursor = LEAD
@@ -126,6 +137,11 @@ def assemble():
         a = np.load(CL/f"l{li:02d}.npy").astype(np.float32)
         thr = 0.012; idx = np.where(np.abs(a) > thr)[0]
         if len(idx): a = a[max(0,idx[0]-int(0.03*SR)):min(len(a),idx[-1]+int(0.10*SR))]
+        # noise gate: attenuate between-word pauses where Chatterbox leaves faint hiss/buzz
+        win=int(0.025*SR); env=np.sqrt(np.convolve(np.pad(a,(win,win),mode='edge')**2, np.ones(win)/win,'same'))[win:win+len(a)]
+        pk=np.percentile(env,95)+1e-6; g=np.clip((env/pk-0.07)/0.10,0,1)
+        k=max(1,int(0.02*SR)); g=np.convolve(np.pad(g,(k,k),mode='edge'), np.ones(2*k)/(2*k),'same')[k:k+len(a)]
+        a = a*(0.06+0.94*g)
         a = a / max(1e-6, np.sqrt(np.mean(a**2))) * 0.09
         fi, fo = int(0.01*SR), int(0.03*SR)
         a[:fi] *= np.linspace(0,1,fi); a[-fo:] *= np.linspace(1,0,fo)
@@ -140,7 +156,7 @@ def assemble():
     for k in range(len(order)-1): scenes[order[k]]["out"] = scenes[order[k+1]]["in"]
     scenes[order[-1]]["out"] = END
     raw = HERE/"work"/"voice_raw.wav"; sf.write(raw, y, SR)
-    subprocess.run([FF,"-y","-v","error","-i",str(raw),"-af","loudnorm=I=-16:TP=-1.5:LRA=11",
+    subprocess.run([FF,"-y","-v","error","-i",str(raw),"-af","lowpass=7600,loudnorm=I=-16:TP=-1.5:LRA=11",
                     "-ar",str(OUT_SR),"-ac","1",str(HERE/"work"/"voice.wav")], check=True)
     json.dump({"END":END,"fps":30,"W":1920,"H":1080,
                "scenes":[scenes[s] for s in order],"lines":lrec},

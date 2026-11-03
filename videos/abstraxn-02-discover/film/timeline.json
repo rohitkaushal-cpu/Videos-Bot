@@ -1,5 +1,5 @@
 {
- "END": 146.917,
+ "END": 147.052,
  "fps": 30,
  "W": 1920,
  "H": 1080,
@@ -7,52 +7,52 @@
   {
    "id": "S0",
    "in": 0.45,
-   "out": 9.071
+   "out": 10.436
   },
   {
    "id": "S1",
-   "in": 9.071,
-   "out": 11.941
+   "in": 10.436,
+   "out": 13.306
   },
   {
    "id": "S2",
-   "in": 11.941,
-   "out": 23.403
+   "in": 13.306,
+   "out": 24.768
   },
   {
    "id": "S3",
-   "in": 23.403,
-   "out": 51.116
+   "in": 24.768,
+   "out": 52.068
   },
   {
    "id": "S4",
-   "in": 51.116,
-   "out": 70.324
+   "in": 52.068,
+   "out": 72.253
   },
   {
    "id": "S5",
-   "in": 70.324,
-   "out": 90.02
+   "in": 72.253,
+   "out": 91.949
   },
   {
    "id": "S6",
-   "in": 90.02,
-   "out": 96.237
+   "in": 91.949,
+   "out": 98.166
   },
   {
    "id": "S7",
-   "in": 96.237,
-   "out": 117.393
+   "in": 98.166,
+   "out": 117.081
   },
   {
    "id": "S8",
-   "in": 117.393,
-   "out": 140.482
+   "in": 117.081,
+   "out": 140.618
   },
   {
    "id": "S9",
-   "in": 140.482,
-   "out": 146.917
+   "in": 140.618,
+   "out": 147.052
   }
  ],
  "lines": [
@@ -60,295 +60,295 @@
    "scene": "S0",
    "speaker": "SAM",
    "in": 0.45,
-   "out": 6.621,
+   "out": 7.987,
    "spoken": "Pip, rain jacket for Saturday. Size M. Under ninety dollars.",
    "cap": "Pip, rain jacket for Saturday. Size M. Under $90."
   },
   {
    "scene": "S0",
    "speaker": "PIP",
-   "in": 6.871,
-   "out": 8.471,
+   "in": 8.236,
+   "out": 9.836,
    "spoken": "On it!",
    "cap": "On it!"
   },
   {
    "scene": "S1",
    "speaker": "NAR",
-   "in": 9.071,
-   "out": 11.341,
+   "in": 10.436,
+   "out": 12.706,
    "spoken": "How does an A I agent find what to buy?",
    "cap": "How does an AI agent find what to buy?"
   },
   {
    "scene": "S2",
    "speaker": "NAR",
-   "in": 11.941,
-   "out": 15.221,
+   "in": 13.306,
+   "out": 16.586,
    "spoken": "Last time, we followed one purchase through six layers.",
    "cap": "Last time, we followed one purchase through six layers."
   },
   {
    "scene": "S2",
    "speaker": "NAR",
-   "in": 15.421,
-   "out": 18.131,
+   "in": 16.786,
+   "out": 19.496,
    "spoken": "Today, we zoom into the first one. Discover.",
    "cap": "Today, we zoom into the first one. Discover."
   },
   {
    "scene": "S2",
    "speaker": "SAM",
-   "in": 18.631,
-   "out": 20.243,
+   "in": 19.996,
+   "out": 21.608,
    "spoken": "Back already?",
    "cap": "Back already?"
   },
   {
    "scene": "S2",
    "speaker": "PIP",
-   "in": 20.493,
-   "out": 22.853,
+   "in": 21.858,
+   "out": 24.218,
    "spoken": "The internet wasn't built for me.",
    "cap": "The internet wasn't built for me."
   },
   {
    "scene": "S3",
    "speaker": "SAM",
-   "in": 23.403,
-   "out": 25.963,
+   "in": 24.768,
+   "out": 27.328,
    "spoken": "So how do you read a store?",
    "cap": "So how do you read a store?"
   },
   {
    "scene": "S3",
    "speaker": "PIP",
-   "in": 26.213,
-   "out": 29.893,
+   "in": 27.578,
+   "out": 31.134,
    "spoken": "Good stores leave a card by the back door.",
    "cap": "Good stores leave a card by the back door."
   },
   {
    "scene": "S3",
    "speaker": "NAR",
-   "in": 30.293,
-   "out": 35.51,
+   "in": 31.534,
+   "out": 36.751,
    "spoken": "Instead of reading pages built for people, the agent checks a fixed address on the store's website.",
    "cap": "Instead of reading pages built for people, the agent checks a fixed address on the store's website."
   },
   {
    "scene": "S3",
    "speaker": "NAR",
-   "in": 35.76,
-   "out": 43.12,
+   "in": 37.001,
+   "out": 44.736,
    "spoken": "A U C P profile lists what the store supports, like checkout, discounts and order tracking, and where to send each request.",
    "cap": "A UCP profile lists what the store supports, like checkout, discounts and order tracking, and where to send each request."
   },
   {
    "scene": "S3",
    "speaker": "NAR",
-   "in": 43.37,
-   "out": 50.566,
+   "in": 44.986,
+   "out": 51.518,
    "spoken": "An A to A agent card introduces the store's own agent: its name, its skills, and how to reach it.",
    "cap": "An A2A agent card introduces the store's own agent: its name, its skills, and how to reach it."
   },
   {
    "scene": "S4",
    "speaker": "SAM",
-   "in": 51.116,
-   "out": 53.438,
+   "in": 52.068,
+   "out": 54.39,
    "spoken": "You searched their shelves directly?",
    "cap": "You searched their shelves directly?"
   },
   {
    "scene": "S4",
    "speaker": "PIP",
-   "in": 53.688,
-   "out": 55.905,
+   "in": 54.64,
+   "out": 57.834,
    "spoken": "Their catalog speaks my language.",
    "cap": "Their catalog speaks my language."
   },
   {
    "scene": "S4",
    "speaker": "NAR",
-   "in": 56.305,
-   "out": 61.902,
+   "in": 58.234,
+   "out": 63.831,
    "spoken": "Some stores let the agent search their catalog directly, as M C P tools.",
    "cap": "Some stores let the agent search their catalog directly, as MCP tools."
   },
   {
    "scene": "S4",
    "speaker": "NAR",
-   "in": 62.152,
-   "out": 66.583,
+   "in": 64.081,
+   "out": 68.512,
    "spoken": "Others send their whole catalog to the AI app ahead of time, as a product feed.",
    "cap": "Others send their whole catalog to the AI app ahead of time, as a product feed."
   },
   {
    "scene": "S4",
    "speaker": "NAR",
-   "in": 66.833,
-   "out": 69.774,
+   "in": 68.762,
+   "out": 71.703,
    "spoken": "That's how a shopping assistant can already know what's in stock.",
    "cap": "That's how a shopping assistant can already know what's in stock."
   },
   {
    "scene": "S5",
    "speaker": "SAM",
-   "in": 70.324,
-   "out": 72.004,
+   "in": 72.253,
+   "out": 73.933,
    "spoken": "Robots talking to robots now?",
    "cap": "Robots talking to robots now?"
   },
   {
    "scene": "S5",
    "speaker": "PIP",
-   "in": 72.254,
-   "out": 74.774,
+   "in": 74.183,
+   "out": 76.703,
    "spoken": "Saves us both a lot of clicking.",
    "cap": "Saves us both a lot of clicking."
   },
   {
    "scene": "S5",
    "speaker": "NAR",
-   "in": 75.174,
-   "out": 81.488,
+   "in": 77.103,
+   "out": 83.417,
    "spoken": "With A to A, Pip doesn't scrape a page. It asks Sole Shack's own agent, and gets a structured answer.",
    "cap": "With A2A, Pip doesn't scrape a page. It asks Sole Shack's own agent, and gets a structured answer."
   },
   {
    "scene": "S5",
    "speaker": "NAR",
-   "in": 81.738,
-   "out": 89.47,
+   "in": 83.667,
+   "out": 91.399,
    "spoken": "And because U C P runs over plain A P eyes, A to A or M C P, one store can serve many different agents.",
    "cap": "And because UCP runs over plain APIs, A2A or MCP, one store can serve many different agents."
   },
   {
    "scene": "S6",
    "speaker": "NAR",
-   "in": 90.02,
-   "out": 94.321,
+   "in": 91.949,
+   "out": 96.249,
    "spoken": "Find the store. Search the shelves. Ask the store's agent.",
    "cap": "Find the store. Search the shelves. Ask the store's agent."
   },
   {
    "scene": "S6",
    "speaker": "NAR",
-   "in": 94.621,
-   "out": 95.687,
+   "in": 96.549,
+   "out": 97.616,
    "spoken": "That's discovery.",
    "cap": "That's discovery."
   },
   {
    "scene": "S7",
    "speaker": "PIP",
-   "in": 96.237,
-   "out": 101.355,
+   "in": 98.166,
+   "out": 101.524,
    "spoken": "Found one cheaper. Deal Den, fifty-nine dollars!",
    "cap": "Found one cheaper. DealDen, fifty-nine dollars!"
   },
   {
    "scene": "S7",
    "speaker": "SAM",
-   "in": 101.655,
-   "out": 103.969,
+   "in": 101.824,
+   "out": 104.137,
    "spoken": "Deal Den? Never heard of them.",
    "cap": "DealDen? Never heard of them."
   },
   {
    "scene": "S7",
    "speaker": "PIP",
-   "in": 104.219,
-   "out": 106.819,
+   "in": 104.387,
+   "out": 106.507,
    "spoken": "Their profile looks great.",
    "cap": "Their profile looks great."
   },
   {
    "scene": "S7",
    "speaker": "SAM",
-   "in": 107.069,
-   "out": 109.173,
+   "in": 106.757,
+   "out": 108.861,
    "spoken": "Their profile. Written by them.",
    "cap": "Their profile. Written by them."
   },
   {
    "scene": "S7",
    "speaker": "PIP",
-   "in": 109.473,
-   "out": 112.353,
+   "in": 109.161,
+   "out": 112.041,
    "spoken": "I can find anyone. I don't know who you trust.",
    "cap": "I can find anyone. I don't know who you trust."
   },
   {
    "scene": "S7",
    "speaker": "SAM",
-   "in": 112.653,
-   "out": 115.293,
+   "in": 112.341,
+   "out": 114.981,
    "spoken": "So who decides where you can buy?",
    "cap": "So who decides where you can buy?"
   },
   {
    "scene": "S8",
    "speaker": "PIP",
-   "in": 117.393,
-   "out": 119.793,
+   "in": 117.081,
+   "out": 119.481,
    "spoken": "Let's run that again. With Kay Why Eye.",
    "cap": "Let's run that again. With KYI."
   },
   {
    "scene": "S8",
    "speaker": "NAR",
-   "in": 120.193,
-   "out": 125.122,
+   "in": 119.881,
+   "out": 124.81,
    "spoken": "Kay Why Eye. Sam's signed mandate, checked before every agent payment.",
    "cap": "KYI. Sam's signed mandate, checked before every agent payment."
   },
   {
    "scene": "S8",
    "speaker": "NAR",
-   "in": 125.472,
-   "out": 129.987,
+   "in": 125.16,
+   "out": 129.675,
    "spoken": "Store not on Sam's list? Denied. With a signed receipt.",
    "cap": "Store not on Sam's list? Denied. With a signed receipt."
   },
   {
    "scene": "S8",
    "speaker": "NAR",
-   "in": 130.337,
-   "out": 134.71,
+   "in": 130.025,
+   "out": 134.398,
    "spoken": "On the list, inside the limit? Allowed. Same receipt.",
    "cap": "On the list, inside the limit? Allowed. Same receipt."
   },
   {
    "scene": "S8",
    "speaker": "SAM",
-   "in": 135.16,
-   "out": 137.112,
+   "in": 134.848,
+   "out": 137.248,
    "spoken": "You can still show me Deal Den, right?",
    "cap": "You can still show me DealDen, right?"
   },
   {
    "scene": "S8",
    "speaker": "PIP",
-   "in": 137.362,
-   "out": 139.882,
+   "in": 137.498,
+   "out": 140.018,
    "spoken": "Sure. Buying there is your call.",
    "cap": "Sure. Buying there is your call."
   },
   {
    "scene": "S9",
    "speaker": "NAR",
-   "in": 140.482,
-   "out": 142.424,
+   "in": 140.618,
+   "out": 142.559,
    "spoken": "Agentic Commerce, Explained.",
    "cap": "Agentic Commerce, Explained."
   },
   {
    "scene": "S9",
    "speaker": "NAR",
-   "in": 142.824,
-   "out": 145.717,
+   "in": 142.959,
+   "out": 145.852,
    "spoken": "Next time: how a store knows your agent is legit.",
    "cap": "Next time: how a store knows your agent is legit."
   }

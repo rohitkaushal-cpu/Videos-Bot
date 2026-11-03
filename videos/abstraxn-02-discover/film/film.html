@@ -156,17 +156,19 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
 (()=>{const c=scene('S3');
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · FIND</div>`),0.1,0.3,12));
  // messy human website (left), dims out when cards come
- const site=add(c,E(artSvg(Rr(120,250,520,620,12,'#fff')+L(120,320,640,320,2.6)+Dw(150,285,7,INK)+Dw(176,285,7,INK)+Dw(202,285,7,INK),'toback')));
- const pops=[['Accept cookies?',150,360,''],['10% OFF! Sign up',360,430,'g'],['Chat with us!',200,560,''],['◼ carousel ▶',380,620,''],['Newsletter ✕',170,700,'']];
- pops.forEach(([t,x,y,g],k)=>{const e=lbl(x,y,t,g=='g'?{bg:GREEN,fg:'#fff',size:20,cls:'toback'}:{size:20,cls:'toback'});R(e,0.5+k*0.22,0.22,10,0,0.9);add(c,e);});
- // Pip: spirals at the clutter, then happy at the door
- const pA=add(c,E(artSvg(pip(380,470,0.92,'spiral'),'')));pA.dataset.showuntil='2.6';
- add(c,E(artSvg(Rr(190,560,150,300,8)+Rr(214,600,100,250,6,'#F3EFE7')+Dw(300,730,6,INK),'toback')));
- const pB=add(c,E(artSvg(pip(300,730,0.98,'happy'),'')));pB.dataset.showfrom='2.6';
- add(c,cue(R(lbl(214,862,'/.well-known/',{size:19}),0,0.3,10),1,-0.1));
- add(c,E(artSvg(sam(760,960,1.35,'neutral','none'),'toback')));
- add(c,cue(bub(760,230,'So how do you\nread a store?','bc'),0));
- add(c,cue(bub(300,360,'Good stores leave a card\nby the back door.','bc'),1));
+ const site=add(c,E(artSvg(Rr(100,200,620,710,14,'#fff')+L(100,278,720,278,2.6)+Dw(132,239,8,INK)+Dw(162,239,8,INK)+Dw(192,239,8,INK),'toback')));
+ const pops=[['Accept cookies?',128,330,''],['10% OFF! Sign up',400,410,'g'],['Chat with us!',150,540,''],['◼ carousel ▶',410,600,''],['Newsletter ✕',150,720,''],['Subscribe now!',430,780,'g']];
+ pops.forEach(([t,x,y,g],k)=>{const e=lbl(x,y,t,g=='g'?{bg:GREEN,fg:'#fff',size:22,cls:'toback'}:{size:22,cls:'toback'});R(e,0.5+k*0.2,0.22,10,0,0.9);add(c,e);});
+ // Pip: spirals at the clutter, then happy at the back door
+ const pA=add(c,E(artSvg(pip(400,500,1.0,'spiral'),'')));pA.dataset.showuntil='3.2';
+ add(c,E(artSvg(Rr(560,620,160,290,8)+Rr(586,660,108,250,6,'#F3EFE7')+Dw(676,790,6,INK),'toback')));
+ const pB=add(c,E(artSvg(pip(650,750,1.0,'happy'),'')));pB.dataset.showfrom='3.2';
+ // index card slides out of the door into Pip's hand during the "instead..." narration
+ const ic=add(c,cue(R(E(artSvg(Rr(520,790,150,96,8,'#fff')+L(536,818,654,818,2)+L(536,844,610,844,2))),0,0.5,0,160,1),2,0.1));
+ add(c,cue(R(lbl(586,920,'/.well-known/',{size:19}),0,0.3,10),1,-0.1));
+ add(c,E(artSvg(sam(800,980,1.22,'neutral','none'),'toback')));
+ add(c,cue(bub(800,250,'So how do you\nread a store?','bc'),0));
+ add(c,cue(bub(400,360,'Good stores leave a card\nby the back door.','bc'),1));
  add(c,cue(card(880,210,980,'UCP profile','Universal Commerce Protocol · Google, Shopify, Etsy, Target…','A file at /.well-known/ucp: what the store supports, and where to send each request.','ALSO IN: CHECKOUT'),3,-0.1));
  add(c,cue(card(880,500,980,'A2A agent card','Created by Google · now at the Agentic AI Foundation','A file at /.well-known/agent-card.json: the store agent’s name, skills and address.'),4,-0.1));
 })();
@@ -224,16 +226,16 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
 })();
 // S7 — the twist: whiteboard, frozen, silence
 (()=>{const c=scene('S7');
- add(c,E(artSvg(sam(470,970,1.38,'frown','none'))));
- add(c,E(artSvg('<g class="pipg">'+pip(1360,640,1.14,'neutral')+'</g>','pipS7')));
+ add(c,E(artSvg(sam(450,1000,1.62,'frown','none'))));
+ add(c,E(artSvg('<g class="pipg">'+pip(1410,730,1.42,'neutral')+'</g>','pipS7')));
  // Pip holds a whiteboard
- const wb=add(c,E(`<div class="wb" style="left:1150px;top:470px;width:430px;height:170px;padding:18px 24px"><div style="font-size:36px">RunHaus · $84</div><div style="font-size:36px">DealDen · $59 <span style="color:${GREEN}">★</span></div></div>`));R(wb,0,0.4,-20,0,1,1);cue(wb,0,-0.1);
- add(c,cue(bub(1360,250,'Found one cheaper.\nDealDen, $59!','bc'),0));
- add(c,cue(bub(470,250,'DealDen?\nNever heard of them.','bc'),1));
- add(c,cue(bub(1360,250,'Their profile\nlooks great.','bc'),2));
- add(c,cue(bub(470,250,'Their profile.\nWritten by them.','bc'),3));
- add(c,cue(bub(1340,230,'I can find anyone.\nI don’t know who\nyou trust.','bc'),4));
- add(c,cue(bub(470,250,'So who decides\nwhere you can buy?','bc'),5));
+ const wb=add(c,E(`<div class="wb" style="left:1120px;top:470px;width:560px;height:220px;padding:24px 32px"><div style="font-size:46px">RunHaus · $84</div><div style="font-size:46px;margin-top:10px">DealDen · $59 <span style="color:${GREEN}">★</span></div></div>`));R(wb,0,0.4,-20,0,1,1);cue(wb,0,-0.1);
+ add(c,cue(bub(1410,250,'Found one cheaper.\nDealDen, $59!','bc'),0));
+ add(c,cue(bub(450,250,'DealDen?\nNever heard of them.','bc'),1));
+ add(c,cue(bub(1410,250,'Their profile\nlooks great.','bc'),2));
+ add(c,cue(bub(450,250,'Their profile.\nWritten by them.','bc'),3));
+ add(c,cue(bub(1390,220,'I can find anyone.\nI don’t know who\nyou trust.','bc'),4));
+ add(c,cue(bub(450,250,'So who decides\nwhere you can buy?','bc'),5));
 })();
 // S8 — AGAIN, WITH KYI
 (()=>{const c=scene('S8');

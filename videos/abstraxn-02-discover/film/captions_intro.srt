@@ -1,0 +1,148 @@
+1
+00:00:02,450 --> 00:00:09,987
+Pip, rain jacket for Saturday. Size M. Under $90.
+
+2
+00:00:10,236 --> 00:00:11,836
+On it!
+
+3
+00:00:12,436 --> 00:00:14,706
+How does an AI agent find what to buy?
+
+4
+00:00:15,306 --> 00:00:18,586
+Last time, we followed one purchase through six layers.
+
+5
+00:00:18,786 --> 00:00:21,496
+Today, we zoom into the first one. Discover.
+
+6
+00:00:21,996 --> 00:00:23,608
+Back already?
+
+7
+00:00:23,858 --> 00:00:26,218
+The internet wasn't built for me.
+
+8
+00:00:26,768 --> 00:00:29,328
+So how do you read a store?
+
+9
+00:00:29,578 --> 00:00:33,134
+Good stores leave a card by the back door.
+
+10
+00:00:33,534 --> 00:00:38,751
+Instead of reading pages built for people, the agent checks a fixed address on the store's website.
+
+11
+00:00:39,001 --> 00:00:46,736
+A UCP profile lists what the store supports, like checkout, discounts and order tracking, and where to send each request.
+
+12
+00:00:46,986 --> 00:00:53,518
+An A2A agent card introduces the store's own agent: its name, its skills, and how to reach it.
+
+13
+00:00:54,068 --> 00:00:56,390
+You searched their shelves directly?
+
+14
+00:00:56,640 --> 00:00:59,834
+Their catalog speaks my language.
+
+15
+00:01:00,234 --> 00:01:05,831
+Some stores let the agent search their catalog directly, as MCP tools.
+
+16
+00:01:06,081 --> 00:01:10,512
+Others send their whole catalog to the AI app ahead of time, as a product feed.
+
+17
+00:01:10,762 --> 00:01:13,703
+That's how a shopping assistant can already know what's in stock.
+
+18
+00:01:14,253 --> 00:01:15,933
+Robots talking to robots now?
+
+19
+00:01:16,183 --> 00:01:18,703
+Saves us both a lot of clicking.
+
+20
+00:01:19,103 --> 00:01:25,417
+With A2A, Pip doesn't scrape a page. It asks Sole Shack's own agent, and gets a structured answer.
+
+21
+00:01:25,667 --> 00:01:33,399
+And because UCP runs over plain APIs, A2A or MCP, one store can serve many different agents.
+
+22
+00:01:33,949 --> 00:01:38,249
+Find the store. Search the shelves. Ask the store's agent.
+
+23
+00:01:38,549 --> 00:01:39,616
+That's discovery.
+
+24
+00:01:40,166 --> 00:01:43,524
+Found one cheaper. DealDen, fifty-nine dollars!
+
+25
+00:01:43,824 --> 00:01:46,137
+DealDen? Never heard of them.
+
+26
+00:01:46,387 --> 00:01:48,507
+Their profile looks great.
+
+27
+00:01:48,757 --> 00:01:50,861
+Their profile. Written by them.
+
+28
+00:01:51,161 --> 00:01:54,041
+I can find anyone. I don't know who you trust.
+
+29
+00:01:54,341 --> 00:01:56,981
+So who decides where you can buy?
+
+30
+00:01:59,081 --> 00:02:01,481
+Let's run that again. With KYI.
+
+31
+00:02:01,881 --> 00:02:06,810
+KYI. Sam's signed mandate, checked before every agent payment.
+
+32
+00:02:07,160 --> 00:02:11,675
+Store not on Sam's list? Denied. With a signed receipt.
+
+33
+00:02:12,025 --> 00:02:16,398
+On the list, inside the limit? Allowed. Same receipt.
+
+34
+00:02:16,848 --> 00:02:19,248
+You can still show me DealDen, right?
+
+35
+00:02:19,498 --> 00:02:22,018
+Sure. Buying there is your call.
+
+36
+00:02:22,618 --> 00:02:24,559
+Agentic Commerce, Explained.
+
+37
+00:02:24,959 --> 00:02:27,852
+Next time: how a store knows your agent is legit.
+
