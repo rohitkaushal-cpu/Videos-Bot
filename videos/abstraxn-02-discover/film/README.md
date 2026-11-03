@@ -1,21 +1,22 @@
-# EP2 "How Agents Find What to Buy" — animated film (draft)
+# EP2 "Discover" — Video 1 (team-guided, EP1 style)
 
-Code-driven 2D explainer in the EP1 Abstraxn style (Pip + Sam, xkcd line art on cream, green for meaning). Landscape 1920x1080 @ 30fps. Built in our HTML + Playwright frame-render pipeline (not the camera pipeline), matchable to the other team's Remotion later.
+The team-base cut: Pip + Sam, hand-drawn cream paper, green only for meaning, exactly EP1's look.
+Rebuilt after Rohit's feedback on the first draft (voices, music, animation, composition, "talking to a robot not reading news").
 
-## Pipeline
-1. `gen_voice.py` — two-voice VO via **edge-tts** (Sam = en-US-Eric, Pip = en-US-Andrew +10Hz for a lighter synthetic feel, Narrator = en-US-Guy). Writes `work/voice.wav` (48k, loudnorm -16), `timeline.json` (scene + line times drive the whole film), `captions.srt`. Clips cached in `work/cl/`.
-2. `film.html` — one time-driven 1920x1080 stage. `init(timeline)` then `render(t)` draws the frame at time t: picks the active scene, fades it in, runs data-driven reveals (`.r` = t0/dur/dy/dx/scale), Pip bob (`.bob`), and signature motions (`.zip` S0 exit, `.draw` S1 underline, stack build S2, `.vandrive` S4, `.slam` S8 stamps, `.kyidrop`/`.flash` S8, `.glitchwrap` S7 freeze).
-3. `render_full.py` — 6 parallel Playwright workers screenshot each frame to JPEG -> x264 segs -> `renders/video.mp4`.
-4. `comp.py` — mux video + voice, master to **-14 LUFS** -> `renders/final.mp4`.
-5. `stills.py <times>` — quick contact sheet for review.
+## Pipeline (run in order, from this folder)
+1. `../../../.venv-voice/Scripts/python.exe -I gen_voice.py` — VO. **Voices are cloned from EP1 itself**: `voice-ref/{sam,pip,nar}-ref.wav` were cut from `E:\Downloads\ep1-16x9.mp4` and Chatterbox clones them for the new lines. Conversation-first script (Sam and Pip talk; the narrator only states one-line card facts). Writes `work/voice.wav`, `timeline.json`, `captions.srt`.
+2. `python -I render_full.py` — renders `film.html` frame-by-frame (6 Playwright workers) to `renders/video.mp4`.
+3. `python -I comp.py` — mixes VO + sidechain-ducked music bed + SFX (synced to the timeline: scene-cut whooshes, card-drop pops, mandate chime, deny/allow tones) + a rain bed under the opening, muxes to `renders/final.mp4`, masters to -14 LUFS.
+4. `python -I qa_lines.py` — checks specs, loudness and that every scripted line is actually spoken.
 
-## Rules honoured (Rohit, 2026-11-02)
-- Never cover a face: bubbles sit clear of Sam's and Pip's heads.
-- Clean UI: no bubble over the rail, cards/props read properly.
-- Quality upgrades vs EP1: human Sam / lightly-synthetic Pip, cold-open hook, >=32px card body, SRT captions. Story unchanged.
+Then run the `video-unit-tester` agent before Rohit sees it (repo rule).
 
-## Open / to finalise with Rohit
-- **Voice**: these are edge-tts draft voices. Swap for the picked final voices (or the EP1 Remotion toolchain) before publish.
-- **Runtime ~2:17** (tighter than EP1's 3:31). Can pace out to ~3:00 by slowing VO rate + longer holds if wanted.
-- **Music**: shipped dry (like EP1). A subtle bed that dips at the S7 silence beat is a planned add.
-- Re-verify the script's "confirm at primary" protocol facts before publish.
+## film.html (the stage)
+Time-driven: `init(timeline)` resolves every element's reveal time from the real VO line times (`data-cue`), so cards/bubbles land exactly when the voice names them; `render(t)` draws each frame. Everything animates in `render(t)` (no CSS animation — it would desync the frame capture): type-on bubbles, card drops (easeOutBack), grey-out focus on the standing character behind cards, animated rain, Pip bob + antenna pulse, catalog scan line, stamp slams, scene slide-transitions, gentle camera drift. One speech bubble shows at a time (auto-hide at the next line); cards accumulate like EP1.
+
+## Scenes
+S0 home/rain cold open · S1 title + question · S2 DISCOVER intro · S3 FIND (UCP profile, A2A card) · S4 SEARCH (MCP, product feeds) · S5 ASK (agent-to-agent + kiosk) · S6 recap map · S7 found vs trusted (the gap) · S8 AGAIN WITH KYI (mandate, deny/allow receipts) · S9 dark end card.
+
+## Open / to verify
+- Voice timbre vs EP1 is a clone, not the original engine — Rohit to approve the sound.
+- `references/ep1/ANALYSIS.md` lists time-sensitive protocol facts; re-verify before publish.

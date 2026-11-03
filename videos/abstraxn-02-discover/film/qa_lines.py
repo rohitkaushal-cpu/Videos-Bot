@@ -46,7 +46,7 @@ for l in TL["lines"]:
         print(f"  MISS @{l['in']:6.2f} {l['speaker']}: {miss}  | {l['spoken'][:46]}")
     else:
         print(f"  ok   @{l['in']:6.2f} {l['speaker']}: {l['spoken'][:50]}")
-for term in ["discover","catalog","mandate","receipt","allowed","denied"]:
+for term in ["discovery","catalog","mandate","allowed","denied"]:
     if term not in spoken and term.rstrip("d") not in spoken: fails.append(f"key term '{term}' not heard")
 print("\n=== RESULT ===")
 print("FAIL:" if fails else "ALL LINE/QA CHECKS PASS")
