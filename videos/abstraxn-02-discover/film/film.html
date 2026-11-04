@@ -169,7 +169,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
 /* ---------------- scenes ---------------- */
 // S0 — cold open, rain, Pip zips off
 (()=>{const c=scene('S0');
- add(c,E(artSvg(couch(250,820,440)+sam(790,1012,1.12,'neutral','phone')
+ add(c,E(artSvg(samSit(470,890,1.15,'phone')+couch(250,820,440)
    +Rr(1470,120,360,430,10,'#F7FBFF')+L(1650,120,1650,550,2.6)+L(1470,335,1830,335,2.6)+Rr(1458,540,384,16,4,'#ECE9E2')
    +L(170,1012,1870,1012,3,'#CFC9BE'))));
  let rain='<defs><clipPath id="win"><rect x="1470" y="120" width="360" height="430"/></clipPath></defs><g clip-path="url(#win)">';
@@ -177,7 +177,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  rain+='</g>';
  add(c,E(artSvg(rain)));
  const pw=add(c,E(`<div class="zipwrap" style="position:absolute;inset:0">${artSvg(pip(1120,560,1.18,'neutral'))}</div>`));pw.classList.add('zip');
- add(c,cue(bub(790,587,'Pip, rain jacket for Saturday.\nSize M. Under $90.'),0));
+ add(c,cue(bub(435,491,'Pip, rain jacket for Saturday.\nSize M. Under $90.'),0));
  const onit=cue(bub(1120,495,'On it!'),1); onit.dataset.hideend='0.85'; add(c,onit);
 })();
 // S1 — title
@@ -393,7 +393,7 @@ window.render=function(t){
  curEl.querySelectorAll('.bubble').forEach(e=>{if(!e.dataset.type)return;const d=e.dataset.type.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));e.querySelector('.txt').textContent=(e.dataset.full||'').slice(0,n);
    if(e.dataset.hide){const h=+e.dataset.hide;if(lt>h){const o=Math.max(0,1-(lt-h)/0.25);e.style.opacity=o;const ln=+e.dataset.lean||0.5;e.style.transform=`translate(${(-ln*100).toFixed(1)}%, calc(-100% + ${(-14*(1-o)).toFixed(1)}px)) scale(${(0.9+0.1*o).toFixed(3)})`;}}});
  curEl.querySelectorAll('[data-typeslip]').forEach(e=>{const d=e.dataset.typeslip.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));const tx=e.querySelector('.txt');if(tx)tx.textContent=(e.dataset.full||'').slice(0,n);});
- curEl.querySelectorAll('.toback').forEach(e=>{if(e.dataset.hideat&&lt>+e.dataset.hideat)return;const q=Math.max(0,Math.min(1,(lt-0.42*dur)/(0.45*dur||1)));e.style.opacity=(1-0.5*q).toFixed(3);const isSvg=e.tagName.toLowerCase()==='svg';e.style.filter=(isSvg?'url(#rough) ':'')+`grayscale(${q.toFixed(2)})`;});
+ curEl.querySelectorAll('.toback').forEach(e=>{const isSvg=e.tagName.toLowerCase()==='svg';e.style.filter=(isSvg?'url(#rough)':'');});
  curEl.querySelectorAll('.bulb').forEach((e,k)=>{const r0=+e.dataset.r0||10;const amp=pipTalk?(pipMouthOn?0.26:0.0):0;e.setAttribute('r',(r0*(1+amp)).toFixed(2));});
  curEl.querySelectorAll('.pipfroze').forEach(e=>{e.setAttribute('transform',`translate(${((Math.random()-0.5)*9).toFixed(1)} 0)`);});
  curEl.querySelectorAll('svg.art').forEach((sv,k)=>{if(sv.querySelector('.bulb')&&!sv.querySelector('.rdrop')&&!sv.classList.contains('r')&&!sv.closest('.zip')){sv.style.transform=`translateY(${(Math.sin(t*2.1+k)*5).toFixed(2)}px)`;}});
