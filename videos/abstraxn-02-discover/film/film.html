@@ -184,7 +184,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
 (()=>{const c=scene('S1');
  add(c,R(E(`<div class="title" style="top:300px;font-size:96px">How does an agent<br>find what to buy?</div>`),0.1,0.55,24));
  add(c,E(`<svg class="art"><path class="draw" data-draw="0.7 0.6" d="M760 560 Q 960 548 1160 562" fill="none" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/></svg>`));
- add(c,R(E(`<div class="series" style="top:620px;font-size:26px">AGENTIC COMMERCE, EXPLAINED  ·  EP 2</div>`),1.0,0.5,14));
+ add(c,R(E(`<div class="series" style="top:620px;font-size:26px">AGENTIC COMMERCE, EXPLAINED</div>`),1.0,0.5,14));
 })();
 // S2 — recap + zoom into DISCOVER, rail forms, Pip zips back
 (()=>{const c=scene('S2');
@@ -226,13 +226,12 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
 // S4 — SEARCH: MCP socket printout + product-feed van + cards + caption
 (()=>{const c=scene('S4');
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · SEARCH</div>`),0.1,0.3,12));
- const s4sam=add(c,E(artSvg(sam(700,960,1.3,'smile','none'),'toback')));s4sam.dataset.hidecue='3';
- const s4pip=add(c,E(artSvg(pip(470,620,0.98,'happy'),'')));s4pip.dataset.hidecue='3';
- // MCP socket + printout slip
+ const s4sam=add(c,E(artSvg(sam(820,960,1.3,'smile','none'),'toback')));s4sam.dataset.hidecue='3';
+ const s4pip=add(c,E(artSvg(pip(520,620,0.98,'happy'),'')));s4pip.dataset.hidecue='3';
  // MCP = a plain wall socket an agent plugs into (two prong slots + ground hole), NOT a face
  const sock=add(c,E(artSvg(Rr(150,470,120,150,16,'#fff')+Rr(182,504,12,42,5,INK,INK,0)+Rr(226,504,12,42,5,INK,INK,0)+Dw(210,578,8,INK),'')));sock.dataset.hidecue='3';
  const mcplbl=add(c,R(lbl(150,434,'MCP',{size:20,plain:true}),0.4,0.3,10));mcplbl.dataset.hidecue='3';
- const slip=add(c,E(`<div class="lbl plain" style="left:130px;top:636px;font-size:15px;line-height:1.55;white-space:pre"><span class="sizer" style="visibility:hidden">search: rain jacket · M · <$90\n→ Storm Shell · $84 · in stock</span><span class="txt" style="position:absolute;left:14px;top:8px"></span></div>`));
+ const slip=add(c,E(`<div class="lbl plain" style="left:120px;top:650px;font-size:15px;line-height:1.55;white-space:pre"><span class="sizer" style="visibility:hidden">search: rain jacket · M · <$90\n→ Storm Shell · $84 · in stock</span><span class="txt" style="position:absolute;left:14px;top:8px"></span></div>`));
  slip.dataset.full='search: rain jacket · M · <$90\n→ Storm Shell · $84 · in stock';slip.dataset.typeslip='0 34';cue(slip,1,0.1);R(slip,0,0.2,6);slip.dataset.hidecue='3';
  // product-feed WIDE SHOT (cut wide): 3 labelled shopfronts -> PRODUCT FEED van -> AI APP receiving a catalog crate
  [['RunHaus',150],['Sole Shack',370],['DealDen',590]].forEach(([nm,x],k)=>{
@@ -244,8 +243,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  const crate=add(c,cue(R(E(artSvg(Rr(1096,788,118,78,6,'#EDEAE2',INK,3)+L(1096,812,1214,812,2)+L(1155,788,1155,866,2))),0,0.4,0,150,1),3,0.6));
  add(c,cue(R(lbl(1098,880,'catalog · daily',{size:16,plain:true}),0,0.3,6),3,0.66));
  const van=add(c,E(artSvg(Rr(0,760,210,88,12,'#fff')+Cc(48,858,22,'#fff')+Cc(160,858,22,'#fff')+Rr(16,778,152,44,4,'#EDEAE2')+`<text x="22" y="808" font-family="Mono" font-weight="700" font-size="18" fill="${INK}">PRODUCT FEED</text>`,'vandrive')));van.dataset.van='0 3.2 300 980';cue(van,3,0.2);
- add(c,cue(bub(700,468,'You searched\ntheir shelves directly?'),0));
- add(c,cue(bub(470,565,'Their catalog\nspeaks my language.'),1));
+ add(c,cue(bub(820,468,'You searched\ntheir shelves directly?'),0));
+ add(c,cue(bub(520,565,'Their catalog\nspeaks my language.'),1));
  add(c,cue(card(880,190,980,'MCP','Created by Anthropic · now at the Agentic AI Foundation','Stores expose catalog search as tools an agent can call.'),2,-0.1));
  add(c,cue(card(880,420,980,'ACP product feeds','Agentic Commerce Protocol · Stripe, OpenAI and Meta','Stores send their catalog to the AI app ahead of time.','ALSO IN: CHECKOUT'),3,-0.1));
  add(c,cue(R(E(`<div class="cap" style="left:560px;top:930px;width:800px">Stores answer agents directly, or send their catalog ahead.</div>`),0,0.5,22),4,0.2));
