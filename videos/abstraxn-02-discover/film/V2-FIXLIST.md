@@ -1,5 +1,8 @@
 # EP2 Discover — v2 fix list (from team review, 4 Nov 2026)
 
+> **SHIP (verification critic, pass 2):** all PDF items + Rohit's screenshot defects + the critic's 3 blockers FIXED, no covered faces, no overlaps/clipped text, -19 LUFS. Bubble engine rebuilt to EP1's anchor-above-and-grow-up rule. Open: 4:5 cut, animated boil.
+
+
 Status: ☐ to do · ◐ in progress · ☑ done. Reference = EP1 source project + Visual Identity guide.
 **v2 built, QA PASS, delivered `E:\Downloads\Abstraxn EP2 - Discover (v2 rebuilt).mp4` (2:29, -18.9 LUFS).**
 

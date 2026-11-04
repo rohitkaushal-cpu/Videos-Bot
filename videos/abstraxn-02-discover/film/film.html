@@ -95,13 +95,13 @@ function sam(cx,fy,s,m,arm){m=m||'neutral';arm=arm||'none';
  else closed=L(X(-11),Y(my),X(11),Y(my),W(3));
  p+=`<g class="smc">${closed}</g><ellipse class="smo" cx="${X(0)}" cy="${Y(my)}" rx="${W(9)}" ry="${W(7)}" fill="${INK}" style="display:none"/>`;
  return p;}
-// Sam seated (EP1 sit pose), anchored so the head centre lands at (cx,hy).
-function samSit(cx,hy,s,arm){arm=arm||'none';
- const gx=cx+30*s,gy=hy+302*s,X=l=>gx+l*s,Y=l=>gy+l*s,W=w=>Math.max(1,w*s);
+// Sam seated (EP1 sit pose): feet rest at (cx, groundY); hips ~118u above ground.
+function samSit(cx,groundY,s,arm){arm=arm||'none';
+ const X=l=>cx+l*s,Y=l=>groundY+l*s,W=w=>Math.max(1,w*s);
  const hipX=-6,hipY=-118,neckX=-22,neckY=-262,headX=-30,headY=-302,shx=(neckX+hipX*0.15)/1.15,shy=neckY+22;
- let p=SH(gx+6*s,gy,46*s);
- p+=Pt(`M${X(hipX)} ${Y(hipY)} L${X(52)} ${Y(-112)} L${X(58)} ${Y(-2)}`,'none',INK,W(6));
- p+=Pt(`M${X(hipX)} ${Y(hipY)} L${X(40)} ${Y(-116)} L${X(42)} ${Y(-2)}`,'none',INK,W(6));
+ let p=SH(cx+30*s,groundY,46*s);
+ p+=Pt(`M${X(hipX)} ${Y(hipY)} L${X(58)} ${Y(-108)} L${X(70)} ${Y(-2)}`,'none',INK,W(6));
+ p+=Pt(`M${X(hipX)} ${Y(hipY)} L${X(44)} ${Y(-112)} L${X(54)} ${Y(-2)}`,'none',INK,W(6));
  p+=Pt(`M${X(hipX)} ${Y(hipY)} Q ${X((hipX+neckX)/2+2)} ${Y((hipY+neckY)/2)} ${X(neckX)} ${Y(neckY)}`,'none',INK,W(6));
  p+=Pt(`M${X(shx)} ${Y(shy)} L${X(-26)} ${Y(-200)} L${X(6)} ${Y(-196)}`,'none',INK,W(6));
  p+=Pt(`M${X(shx)} ${Y(shy)} L${X(18)} ${Y(-214)} L${X(30)} ${Y(-232)}`,'none',INK,W(6));
@@ -133,7 +133,8 @@ function pip(cx,hy,s,m){m=m||'neutral';
  } else if(m=='frozen'){
    p+=`<g class="pipfroze">`+L(X(-34),Y(-2),X(-12),Y(-2),W(5),PAPER)+L(X(12),Y(-2),X(34),Y(-2),W(5),PAPER)+`</g>`;
  } else if(m=='spiral'){
-   p+=`<path d="M${X(-30)} ${Y(-4)} a ${W(5)} ${W(5)} 0 1 1 ${-W(5)} ${W(5)} a ${W(10)} ${W(10)} 0 1 0 ${W(10)} ${-W(10)}" fill="none" stroke="${PAPER}" stroke-width="${W(2.8)}"/><path d="M${X(30)} ${Y(-4)} a ${W(5)} ${W(5)} 0 1 1 ${-W(5)} ${W(5)} a ${W(10)} ${W(10)} 0 1 0 ${W(10)} ${-W(10)}" fill="none" stroke="${PAPER}" stroke-width="${W(2.8)}"/>`;
+   const sw=ex=>{let d='';for(let k=0;k<=26;k++){const a=k*0.5,r=W(0.72)*a,px=(X(ex)+r*Math.cos(a)).toFixed(1),py=(Y(-4)+r*Math.sin(a)).toFixed(1);d+=(k?'L':'M')+px+' '+py+' ';}return `<path d="${d}" fill="none" stroke="${PAPER}" stroke-width="${W(2.2)}" stroke-linecap="round" stroke-linejoin="round"/>`;};
+   p+=sw(-27)+sw(27);
  } else {
    p+=Dw(X(-23),Y(-2),W(7),PAPER)+Dw(X(23),Y(-2),W(7),PAPER);
  }
@@ -149,27 +150,26 @@ function scene(id,dark){const s=E(`<div class="scene ${dark?'dark':''}" id="sc-$
 function add(cam,el){cam.appendChild(el);return el;}
 function R(el,t0,dur,dy,dx,sc,eo){el.classList.add('r');el.dataset.r=[t0,dur,dy==null?26:dy,dx||0,sc||1,eo||0].join(' ');return el;}
 function cue(el,ci,lead){el.dataset.cue=ci;if(lead!=null)el.dataset.lead=lead;return el;}
-function bub(cx,topY,text,side){side=side||'bc';
+// EP1 rule: anchor is a point just ABOVE the speaker's head. The bubble sits above it
+// and grows UP; the tail points DOWN to the anchor. It can never cover the face.
+// lean = horizontal bias (0.5 centred, >0.5 shifts the bubble left of the anchor).
+function bub(ax,ay,text,lean){lean=(lean==null?0.5:lean);
  const b=E(`<div class="bubble"><div class="tail"></div><span class="sizer"></span><span class="txt"></span></div>`);
- b.querySelector('.sizer').textContent=text; b.dataset.full=text; b.dataset.type='0 32'; b.style.top=topY+'px';
- const centered=(side=='bc'||side=='tc');
- if(centered){b.style.left=cx+'px';b.dataset.center='1';}
- else if(side=='r'||side=='br'||side=='tr'){b.style.right=(1920-cx)+'px';}
- else {b.style.left=cx+'px';}
- const pos={bc:'left:50%;bottom:-13px;margin-left:-12px;transform:rotate(45deg)',
-            tc:'left:50%;top:-13px;margin-left:-12px;transform:rotate(225deg)',
-            bl:'left:40px;bottom:-13px;transform:rotate(45deg)',br:'right:40px;bottom:-13px;transform:rotate(45deg)',
-            tl:'left:40px;top:-13px;transform:rotate(225deg)',tr:'right:40px;top:-13px;transform:rotate(225deg)',
-            l:'left:-13px;top:44px;transform:rotate(135deg)',r:'right:-13px;top:44px;transform:rotate(-45deg)'}[side];
- b.querySelector('.tail').setAttribute('style',pos);
- R(b,0,0.18,10,0,0.97);return b;}
+ b.querySelector('.sizer').textContent=text; b.dataset.full=text; b.dataset.type='0 32';
+ b.style.left=ax+'px'; b.style.top=(ay-14)+'px'; b.dataset.lean=lean; b.style.transformOrigin=(lean*100).toFixed(1)+'% 100%';
+ b.querySelector('.tail').setAttribute('style',`left:${(lean*100).toFixed(1)}%;bottom:-12px;margin-left:-12px;transform:rotate(45deg)`);
+ R(b,0,0.2,0,0,0.6,1);return b;}
+// head-top anchor helpers (feed these to bub): standing Sam, seated Sam, Pip
+function samTop(cx,fy,s){return {x:cx,y:fy-374*s-6};}
+function samSitTop(cx,groundY,s){return {x:cx-30*s,y:groundY-342*s-6};}
+function pipTop(cx,hy,s){return {x:cx,y:hy-50*s-6};}
 function card(x,y,w,nm,sub,body,tag){const c=E(`<div class="card" style="left:${x}px;top:${y}px;width:${w}px">${tag?`<div class="tag">${tag}</div>`:''}<div class="nm">${nm}</div><div class="sub">${sub}</div><div class="body">${body}</div></div>`);R(c,0,0.42,-38,0,1,1);return c;}
 function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} ${o.cls||''}" style="left:${x}px;top:${y}px;${o.size?`font-size:${o.size}px;`:''}${o.w?`width:${o.w}px;`:''}${o.bg?`background:${o.bg};color:${o.fg||'#fff'};border-color:${o.bg};`:''}">${txt}</div>`);}
 
 /* ---------------- scenes ---------------- */
 // S0 — cold open, rain, Pip zips off
 (()=>{const c=scene('S0');
- add(c,E(artSvg(samSit(470,585,1.5,'phone')+couch(250,820,440)
+ add(c,E(artSvg(samSit(470,980,1.28,'phone')+couch(250,820,440)
    +Rr(1470,120,360,430,10,'#F7FBFF')+L(1650,120,1650,550,2.6)+L(1470,335,1830,335,2.6)+Rr(1458,540,384,16,4,'#ECE9E2')
    +L(170,1012,1870,1012,3,'#CFC9BE'))));
  let rain='<defs><clipPath id="win"><rect x="1470" y="120" width="360" height="430"/></clipPath></defs><g clip-path="url(#win)">';
@@ -177,8 +177,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  rain+='</g>';
  add(c,E(artSvg(rain)));
  const pw=add(c,E(`<div class="zipwrap" style="position:absolute;inset:0">${artSvg(pip(1120,560,1.18,'neutral'))}</div>`));pw.classList.add('zip');
- add(c,cue(bub(490,330,'Pip, rain jacket for Saturday.\nSize M. Under $90.','bc'),0));
- const onit=cue(bub(1120,380,'On it!','bc'),1); onit.dataset.hideend='0.85'; add(c,onit);
+ add(c,cue(bub(432,536,'Pip, rain jacket for Saturday.\nSize M. Under $90.'),0));
+ const onit=cue(bub(1120,495,'On it!'),1); onit.dataset.hideend='0.85'; add(c,onit);
 })();
 // S1 — title
 (()=>{const c=scene('S1');
@@ -195,10 +195,10 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  const rail=add(c,E(`<div class="rail" style="left:90px;top:150px"></div>`));
  items.forEach(([t,s],k)=>{const b=E(`<div class="b ${s}">${t}</div>`);R(b,0,0.3,0,-20,1);cue(b,2,-0.3+k*0.04);rail.appendChild(b);});
  const pill=add(c,R(E(`<div class="pill" style="left:80px;top:60px">1 / DISCOVER</div>`),0,0.3,10));cue(pill,2,-0.2);
- add(c,E(artSvg(sam(560,940,1.3,'surprise','none'))));
+ add(c,E(artSvg(sam(560,940,1.3,'smile','none'))));
  const pw=add(c,E(`<div class="zipin" style="position:absolute;inset:0">${artSvg(pip(1120,560,1.2,'worried'))}</div>`));R(pw,0,0.4,0,160,1);cue(pw,3,-0.5);
- add(c,cue(bub(560,430,'Back already?','bc'),2));
- add(c,cue(bub(1120,250,'The internet\nwasn’t built for me.','bc'),3));
+ add(c,cue(bub(560,448,'Back already?'),2));
+ add(c,cue(bub(1120,494,'The internet\nwasn’t built for me.'),3));
 })();
 // S3 — FIND: cluttered site -> spiral -> back door -> cards
 (()=>{const c=scene('S3');
@@ -208,7 +208,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  siteA.appendChild(E(artSvg(Rr(540,210,600,700,14,'#fff')+L(540,288,1140,288,2.6)+Dw(572,249,8,INK)+Dw(602,249,8,INK)+Dw(632,249,8,INK))));
  const pops=[['Accept cookies?',576,322,''],['10% OFF! Sign up',876,392,'g'],['Chat with us!',596,520,''],['◼ carousel ▶',864,560,''],['Newsletter ✕',596,706,''],['Subscribe now!',884,768,'g']];
  pops.forEach(([t,x,y,g],k)=>{const e=lbl(x,y,t,g=='g'?{bg:'#8A8A8A',fg:'#fff',size:22}:{size:22});R(e,0.4+k*0.18,0.22,10,0,0.9);siteA.appendChild(e);});
- const pA=add(c,E(artSvg(pip(860,560,1.0,'spiral'),'')));pA.dataset.showuntil='3.3';
+ const pA=add(c,E(artSvg(pip(410,600,1.0,'spiral'),'')));pA.dataset.showuntil='3.3';
  // --- Beat B: cut to the back of the building. Ghost of the clutter at ~35%, the back door, Pip beside it ---
  const ghost=add(c,E(artSvg(Rr(540,210,600,700,14,'#fff')+L(540,288,1140,288,2.6)+Dw(572,249,8,INK)+Dw(602,249,8,INK)+Dw(632,249,8,INK),'')));ghost.dataset.showfrom='3.3';ghost.style.opacity='0.35';ghost.style.filter='grayscale(1) blur(2px)';
  const door=add(c,E(artSvg(Rr(300,330,320,560,0,'#EFEDE6','#D9D5CC',2.4)+Rr(360,404,168,486,10,'#fff',INK,3.4)+Rr(384,430,120,460,6,'#F3EFE7',INK,2)+Dw(506,666,7,INK),'')));door.dataset.showfrom='3.3';
@@ -218,34 +218,34 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  const sc=E(`<div style="position:absolute;left:760px;top:392px;width:560px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:22px 28px;font-family:'Mono'"><div style="font-weight:800;font-size:28px;color:var(--ink)">RunHaus · store profile</div><div style="font-size:22px;color:#2c2924;line-height:1.55;margin-top:12px;white-space:pre">sells:    running shoes, jackets, gear\ncheckout · discounts · orders\nsearch catalog:  /mcp\nstore agent:     agent-card.json</div></div>`);
  const scw=add(c,R(sc,3.5,0.5,0,-150,1,1));scw.dataset.showfrom='3.3';scw.dataset.hidecue='3';
  add(c,E(artSvg(sam(240,985,1.12,'neutral','none'),'toback')));
- add(c,cue(bub(240,440,'So how do you\nread a store?','bc'),0));
- add(c,cue(bub(726,250,'Good stores leave a card\nby the back door.','bc'),1));
+ add(c,cue(bub(240,560,'So how do you\nread a store?'),0));
+ add(c,cue(bub(700,604,'Good stores leave a card\nby the back door.',0.9),1));
  add(c,cue(card(900,236,680,'UCP profile','Universal Commerce Protocol','A file at /.well-known/ucp: what the store supports, and where to send each request.','ALSO IN: CHECKOUT'),3,-0.1));
  add(c,cue(card(900,540,680,'A2A agent card','Agentic AI Foundation','A file at /.well-known/agent-card.json: the store agent’s name, skills and address.'),4,-0.1));
 })();
 // S4 — SEARCH: MCP socket printout + product-feed van + cards + caption
 (()=>{const c=scene('S4');
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · SEARCH</div>`),0.1,0.3,12));
- const s4sam=add(c,E(artSvg(sam(700,960,1.3,'surprise','none'),'toback')));s4sam.dataset.hidecue='3';
- const s4pip=add(c,E(artSvg(pip(300,620,0.98,'happy'),'')));s4pip.dataset.hidecue='3';
+ const s4sam=add(c,E(artSvg(sam(700,960,1.3,'smile','none'),'toback')));s4sam.dataset.hidecue='3';
+ const s4pip=add(c,E(artSvg(pip(470,620,0.98,'happy'),'')));s4pip.dataset.hidecue='3';
  // MCP socket + printout slip
  // MCP = a plain wall socket an agent plugs into (two prong slots + ground hole), NOT a face
  const sock=add(c,E(artSvg(Rr(150,470,120,150,16,'#fff')+Rr(182,504,12,42,5,INK,INK,0)+Rr(226,504,12,42,5,INK,INK,0)+Dw(210,578,8,INK),'')));sock.dataset.hidecue='3';
  const mcplbl=add(c,R(lbl(158,436,'MCP',{size:18}),0.4,0.3,10));mcplbl.dataset.hidecue='3';
- const slip=add(c,E(`<div class="lbl plain" style="left:300px;top:480px;font-size:18px;white-space:pre"><span class="sizer" style="visibility:hidden">search_catalog: rain jacket · M · <$90\nStorm Shell · M · $84 · in stock</span><span class="txt" style="position:absolute;left:14px;top:8px"></span></div>`));
- slip.dataset.full='search_catalog: rain jacket · M · <$90\nStorm Shell · M · $84 · in stock';slip.dataset.typeslip='0 30';cue(slip,1,0.1);R(slip,0,0.2,6);slip.dataset.hidecue='3';
+ const slip=add(c,E(`<div class="lbl plain" style="left:130px;top:612px;font-size:16px;line-height:1.5;white-space:pre"><span class="sizer" style="visibility:hidden">search_catalog\nrain jacket · M · <$90\n→ Storm Shell · M · $84\n  in stock</span><span class="txt" style="position:absolute;left:14px;top:8px"></span></div>`));
+ slip.dataset.full='search_catalog\nrain jacket · M · <$90\n→ Storm Shell · M · $84\n  in stock';slip.dataset.typeslip='0 34';cue(slip,1,0.1);R(slip,0,0.2,6);slip.dataset.hidecue='3';
  // product-feed WIDE SHOT (cut wide): 3 labelled shopfronts -> PRODUCT FEED van -> AI APP receiving a catalog crate
  [['RunHaus',150],['Sole Shack',370],['DealDen',590]].forEach(([nm,x],k)=>{
    add(c,cue(R(E(artSvg(Rr(x,712,190,154,10,'#fff')+Rr(x,712,190,30,0,'#E6E6E1'))),0,0.4,0),3,k*0.07));
-   add(c,cue(R(lbl(x+16,718,nm,{size:18,plain:true}),0,0.3,6),3,0.05+k*0.07));
+   add(c,cue(R(E(`<div class="lbl plain" style="left:${x}px;top:782px;width:190px;text-align:center;font-size:19px">${nm}</div>`),0,0.3,6),3,0.05+k*0.07));
  });
  add(c,cue(R(E(artSvg(Rr(1200,646,224,220,12,'#fff')+Rr(1232,688,160,58,6,'#EDF1F5',INK,2))),0,0.4,0),3,0.1));
  add(c,cue(R(lbl(1250,700,'AI APP',{size:24,plain:true}),0,0.3,8),3,0.14));
  const crate=add(c,cue(R(E(artSvg(Rr(1096,788,118,78,6,'#EDEAE2',INK,3)+L(1096,812,1214,812,2)+L(1155,788,1155,866,2))),0,0.4,0,150,1),3,0.6));
  add(c,cue(R(lbl(1098,880,'catalog · daily',{size:16,plain:true}),0,0.3,6),3,0.66));
  const van=add(c,E(artSvg(Rr(0,760,210,88,12,'#fff')+Cc(48,858,22,'#fff')+Cc(160,858,22,'#fff')+Rr(16,778,152,44,4,'#EDEAE2')+`<text x="22" y="808" font-family="Mono" font-weight="700" font-size="18" fill="${INK}">PRODUCT FEED</text>`,'vandrive')));van.dataset.van='0 3.2 300 980';cue(van,3,0.2);
- add(c,cue(bub(700,250,'You searched\ntheir shelves directly?','bc'),0));
- add(c,cue(bub(300,300,'Their catalog\nspeaks my language.','bc'),1));
+ add(c,cue(bub(700,468,'You searched\ntheir shelves directly?'),0));
+ add(c,cue(bub(470,565,'Their catalog\nspeaks my language.'),1));
  add(c,cue(card(880,190,980,'MCP','Created by Anthropic · now at the Agentic AI Foundation','Stores expose catalog search as tools an agent can call.'),2,-0.1));
  add(c,cue(card(880,420,980,'ACP product feeds','Agentic Commerce Protocol · Stripe, OpenAI and Meta','Stores send their catalog to the AI app ahead of time.','ALSO IN: CHECKOUT'),3,-0.1));
  add(c,cue(R(E(`<div class="cap" style="left:560px;top:930px;width:800px">Stores answer agents directly, or send their catalog ahead.</div>`),0,0.5,22),4,0.2));
@@ -261,8 +261,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  const msg=add(c,E(`<div class="lbl plain" style="left:702px;top:474px;font-size:20px;width:220px;white-space:pre-line"><span class="sizer" style="visibility:hidden">Shoes only.\nTry RunHaus\nfor jackets.</span><span class="txt" style="position:absolute;left:0;top:0"></span></div>`));
  msg.dataset.full='Shoes only.\nTry RunHaus\nfor jackets.';msg.dataset.typeslip='0 26';cue(msg,1,0.0);R(msg,0,0.2,6);
  add(c,cue(R(lbl(560,610,'RunHaus · agent-card.json',{size:17}),0,0.3,8),2,0.2));
- add(c,cue(bub(200,440,'Robots talking\nto robots now?','bc'),0));
- add(c,cue(bub(340,300,'Saves us both\na lot of clicking.','bc'),1));
+ add(c,cue(bub(160,563,'Robots talking\nto robots now?'),0));
+ add(c,cue(bub(340,595,'Saves us both\na lot of clicking.'),1));
  add(c,cue(card(1040,250,820,'A2A','Created by Google · now at the Agentic AI Foundation','One agent asks another a question, and gets a structured answer back.'),2,-0.1));
  add(c,cue(card(1040,520,820,'UCP','Google and retailers','Runs over plain APIs, A2A or MCP, so one store can serve many agents.','ALSO IN: CHECKOUT'),3,-0.1));
 })();
@@ -283,18 +283,18 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
 })();
 // S7 — the twist: whiteboard, frozen, silence
 (()=>{const c=scene('S7');
- add(c,E(artSvg(sam(450,1000,1.58,'frown','none'))));
+ add(c,E(artSvg(sam(450,1000,1.58,'neutral','none'))));
  // Pip is neutral, then freezes (flat eyes + glitch) when Sam says "written by them"
  const p7n=add(c,E(artSvg(pip(1410,790,1.32,'neutral'),'')));p7n.dataset.hidecue='3';
  const p7f=add(c,cue(R(E(artSvg(pip(1410,790,1.32,'frozen'),'')),0,0.3,0),3,0));
- // Pip holds a whiteboard UP, clear of its face
- const wb=add(c,E(`<div class="wb" style="left:1130px;top:410px;width:540px;height:184px;padding:20px 30px"><div style="font-size:44px">RunHaus · $84</div><div style="font-size:44px;margin-top:6px">DealDen · $59 <span style="color:${GREEN}">★</span></div></div>`));R(wb,0,0.4,-20,0,1,1);cue(wb,0,-0.1);
- add(c,cue(bub(1410,250,'Found one cheaper.\nDealDen, $59!','bc'),0));
- add(c,cue(bub(450,250,'DealDen?\nNever heard of them.','bc'),1));
- add(c,cue(bub(1410,250,'Their profile\nlooks great.','bc'),2));
- add(c,cue(bub(450,250,'Their profile.\nWritten by them.','bc'),3));
- add(c,cue(bub(1390,220,'I can find anyone.\nI don’t know who\nyou trust.','bc'),4));
- add(c,cue(bub(450,250,'So who decides\nwhere you can buy?','bc'),5));
+ // price board floats upper-centre (between Sam and Pip), clear of both characters' bubbles
+ const wb=add(c,E(`<div class="wb" style="left:730px;top:300px;width:460px;height:168px;padding:18px 28px"><div style="font-size:40px">RunHaus · $84</div><div style="font-size:40px;margin-top:6px">DealDen · $59 <span style="color:${GREEN}">★</span></div></div>`));R(wb,0,0.4,-20,0,1,1);cue(wb,0,0.4);
+ add(c,cue(bub(1410,718,'Found one cheaper.\nDealDen, $59!'),0,0.25));
+ add(c,cue(bub(450,403,'DealDen?\nNever heard of them.'),1));
+ add(c,cue(bub(1410,718,'Their profile\nlooks great.'),2));
+ add(c,cue(bub(450,403,'Their profile.\nWritten by them.'),3));
+ add(c,cue(bub(1410,718,'I can find anyone.\nI don’t know who\nyou trust.'),4));
+ add(c,cue(bub(450,403,'So who decides\nwhere you can buy?'),5));
 })();
 // S8 — AGAIN, WITH KYI (EP1 staging: mandate top-centre, Pip + cart in the middle, decision lanes right)
 (()=>{const c=scene('S8');
@@ -304,11 +304,11 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  const m=E(`<div class="card" style="left:560px;top:62px;width:780px"><div style="font-family:Hand;font-size:36px;color:${INK}">Stores: RunHaus, Sole Shack</div><div style="font-family:Hand;font-size:36px;color:${INK}">Max $120 per order</div><div style="font-family:Mono;font-weight:700;font-size:21px;color:#1F9D69;margin-top:10px">● SIGNED MANDATE · v2</div></div>`);
  add(c,cue(R(m,0,0.45,-30,0,1,1),0,0.2));
  // Pip + a shopping cart, in the middle
- add(c,E(artSvg(pip(320,520,1.0,'happy'))));
- add(c,E(artSvg(L(448,556,476,556,3.4)+L(476,556,496,626,3.4)+Pt('M476 568 L606 568 L590 624 L500 624 Z','#fff',INK,3.4)+Dw(512,642,9,INK)+Dw(580,642,9,INK))));
- // KYI green cube mark drops onto Pip's antenna like a badge (bulb at ~330,424), label beside it
- const kb=add(c,E(cubeMark(330,376,46,GREEN)));kb.classList.add('kyidrop');kb.dataset.kyidrop='0.8';
- const kl=add(c,R(lbl(110,650,'KYI · Know Your Intent, by Abstraxn',{size:22,plain:true}),1.3,0.3,8));kl.dataset.hidecue='4';
+ add(c,E(artSvg(pip(540,520,1.0,'happy'))));
+ add(c,E(artSvg(L(664,552,696,552,3.6)+L(696,552,710,570,3.6)+Pt('M710 570 L826 570 L812 622 L724 622 Z','#fff',INK,3.6)+Dw(738,640,9,INK)+Dw(798,640,9,INK))));
+ // KYI green cube mark drops onto Pip's antenna like a badge (bulb at ~550,424), label beside it
+ const kb=add(c,E(cubeMark(550,376,46,GREEN)));kb.classList.add('kyidrop');kb.dataset.kyidrop='0.8';
+ const kl=add(c,R(lbl(300,706,'KYI · Know Your Intent, by Abstraxn',{size:22,plain:true}),1.3,0.3,8));kl.dataset.hidecue='4';
  // check lines: the rule reaches from the mandate down to each decision, just before the stamp
  add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.3" d="M940 230 C 980 300, 950 350, 912 388" fill="none" stroke="${GREEN}" stroke-width="4" stroke-linecap="round" stroke-dasharray="360"/></svg>`),2,-0.05));
  add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.3" d="M980 230 C 1050 440, 980 600, 912 672" fill="none" stroke="${GREEN}" stroke-width="4" stroke-linecap="round" stroke-dasharray="640"/></svg>`),3,-0.05));
@@ -324,8 +324,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  const s8cap=add(c,cue(R(E(`<div class="cap" style="left:470px;top:898px;width:760px">Agents can find any store.<br>Your mandate decides where they buy.</div>`),0,0.5,20),3,0.6));s8cap.dataset.hidecue='4';
  // Sam enters for the final exchange
  const s8sam=add(c,cue(R(E(artSvg(sam(1660,1004,1.06,'smile','none'))),0,0.4,0),4,-0.2));
- add(c,cue(bub(1660,560,'You can still\nshow me DealDen?','bc'),4));
- add(c,cue(bub(320,232,'Sure. Buying there\nis your call.','bc'),5));
+ add(c,cue(bub(1660,602,'You can still\nshow me DealDen?'),4));
+ add(c,cue(bub(540,464,'Sure. Buying there\nis your call.'),5));
 })();
 // S9 — end card (EP1: white cube mark only, no wordmark; Figtree title; waving Sam + Pip doodles)
 (()=>{const c=scene('S9',true);
@@ -364,7 +364,7 @@ window.init=function(tl){TL=tl;
 window.render=function(t){
  if(!TL)return;
  let i=0;for(let k=0;k<TL.scenes.length;k++){if(t>=TL.scenes[k].in)i=k;}
- const cur=TL.scenes[i],lt=t-cur.in,dur=cur.out-cur.in,TR=0.42;
+ const cur=TL.scenes[i],lt=t-cur.in,dur=cur.out-cur.in,TR=0.3;
  TL.scenes.forEach((s,k)=>{SC[s.id].el.style.display=(k==i||(k==i-1&&lt<TR))?'block':'none';});
  if(i>0&&lt<TR){const p=ease(lt/TR),pe=SC[TL.scenes[i-1].id].el;pe.style.opacity=1-p;pe.style.transform=`translateX(${-110*p}px)`;}
  const curEl=SC[cur.id].el,cam=SC[cur.id].cam;
@@ -381,12 +381,13 @@ window.render=function(t){
  curEl.querySelectorAll('.r').forEach(e=>{const p=e.dataset.r.split(' ').map(Number);const raw=(lt-p[0])/p[1];const pr=ease(raw);
    e.style.opacity=pr;const mp=p[5]==1?easeBack(Math.min(1,Math.max(0,raw))):pr;
    const dx=(p[3]*(1-mp)).toFixed(2),dy=(p[2]*(1-mp)).toFixed(2);
-   let tf=e.dataset.center?`translate(calc(-50% + ${dx}px), ${dy}px)`:`translate(${dx}px,${dy}px)`;
+   const bb=e.classList.contains('bubble');const lx=bb?(-(+e.dataset.lean)*100).toFixed(1):(e.dataset.center?-50:0),ly=bb?-100:0;
+   let tf=`translate(calc(${lx}% + ${dx}px), calc(${ly}% + ${dy}px))`;
    if(p[4]!=1)tf+=` scale(${(p[4]+(1-p[4])*mp).toFixed(3)})`;e.style.transform=tf;});
  // clear a caption/label before the next beat takes focus (one focus at a time)
  curEl.querySelectorAll('[data-hideat]').forEach(e=>{const h=+e.dataset.hideat;if(lt>h)e.style.opacity=Math.max(0,1-(lt-h)/0.3).toFixed(3);});
  curEl.querySelectorAll('.bubble').forEach(e=>{if(!e.dataset.type)return;const d=e.dataset.type.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));e.querySelector('.txt').textContent=(e.dataset.full||'').slice(0,n);
-   if(e.dataset.hide){const h=+e.dataset.hide;if(lt>h){const o=Math.max(0,1-(lt-h)/0.25);e.style.opacity=o;e.style.transform=e.dataset.center?`translate(calc(-50% + 0px), ${(-18*(1-o)).toFixed(1)}px)`:`translateY(${(-18*(1-o)).toFixed(1)}px)`;}}});
+   if(e.dataset.hide){const h=+e.dataset.hide;if(lt>h){const o=Math.max(0,1-(lt-h)/0.25);e.style.opacity=o;const ln=+e.dataset.lean||0.5;e.style.transform=`translate(${(-ln*100).toFixed(1)}%, calc(-100% + ${(-14*(1-o)).toFixed(1)}px)) scale(${(0.9+0.1*o).toFixed(3)})`;}}});
  curEl.querySelectorAll('[data-typeslip]').forEach(e=>{const d=e.dataset.typeslip.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));const tx=e.querySelector('.txt');if(tx)tx.textContent=(e.dataset.full||'').slice(0,n);});
  curEl.querySelectorAll('.toback').forEach(e=>{if(e.dataset.hideat&&lt>+e.dataset.hideat)return;const q=Math.max(0,Math.min(1,(lt-0.42*dur)/(0.45*dur||1)));e.style.opacity=(1-0.5*q).toFixed(3);const isSvg=e.tagName.toLowerCase()==='svg';e.style.filter=(isSvg?'url(#rough) ':'')+`grayscale(${q.toFixed(2)}) blur(${(3.4*q).toFixed(2)}px)`;});
  curEl.querySelectorAll('.bulb').forEach((e,k)=>{const r0=+e.dataset.r0||10;const amp=pipTalk?0.15:0;e.setAttribute('r',(r0*(1+amp*(0.5+0.5*Math.sin(t*21+k)))).toFixed(2));});
