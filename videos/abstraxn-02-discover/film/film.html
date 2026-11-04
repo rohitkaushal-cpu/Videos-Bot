@@ -3,7 +3,7 @@
 @font-face{font-family:'Hand';src:url('fonts/PatrickHand-Regular.ttf');}
 @font-face{font-family:'Mono';src:url('fonts/JetBrainsMono-Variable.ttf');font-weight:100 900;}
 @font-face{font-family:'Sans';src:url('fonts/Figtree-Variable.ttf');font-weight:100 900;}
-:root{--cream:#F4F2EC;--ink:#23201B;--soft:#8A847A;--grey:#AEA89E;--green:#36C98A;--greendk:#1F9D69;--gw:#E3F6EC;--card:#EDEAE3;--red:#DE5648;--dark:#141311;}
+:root{--cream:#FAFAF7;--ink:#171717;--soft:#8A8A8A;--grey:#8A8A8A;--green:#3ECF8E;--greendk:#1F9D69;--gw:#E7F7EF;--card:#EFEFED;--red:#E5484D;--dark:#171717;--light:#E6E6E1;}
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{background:#000;}
 #stage{width:1920px;height:1080px;position:relative;background:var(--cream);overflow:hidden;font-family:'Sans';}
@@ -32,7 +32,7 @@ svg.art{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;wi
 .stack{position:absolute;display:flex;flex-direction:column;gap:14px;width:520px;}
 .stack .b{font-family:'Mono';font-weight:800;font-size:30px;letter-spacing:.05em;color:var(--soft);border:3px solid #CFC9BE;border-radius:14px;padding:16px 24px;background:var(--cream);text-align:center;}
 .stack .b.on{color:var(--ink);border-color:var(--green);background:var(--gw);box-shadow:0 0 0 3px var(--green) inset;}
-.receipt{position:absolute;font-family:'Mono';font-size:21px;line-height:1.5;color:#2c2924;background:#fff;border:2.6px solid var(--ink);border-radius:12px;padding:15px 19px;white-space:pre;}
+.receipt{position:absolute;font-family:'Mono';font-size:23px;line-height:1.5;color:#2c2924;background:#fff;border:2.6px solid var(--ink);border-radius:12px;padding:16px 20px;white-space:pre;}
 .stamp{position:absolute;font-family:'Mono';font-weight:800;font-size:42px;letter-spacing:.08em;padding:8px 22px;border:4px solid;border-radius:10px;background:var(--cream);}
 .stamp.deny{color:var(--red);border-color:var(--red);}
 .stamp.allow{color:var(--greendk);border-color:var(--green);}
@@ -55,41 +55,89 @@ svg.art{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;wi
 <feDisplacementMap in="SourceGraphic" in2="n" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
 </filter></defs></svg>
 <script>
-const INK='#23201B',CREAM='#F4F2EC',GREEN='#36C98A';
+const INK='#171717',CREAM='#FAFAF7',PAPER='#FAFAF7',GREEN='#3ECF8E',RED='#E5484D',GREY='#8A8A8A',LIGHT='#E6E6E1';
+// Abstraxn cube mark (EP1 cubeMarkPath.ts) — the film's only logo, never the wordmark.
+const CUBE_VB='0 0 536 519';
+const CUBE='M109.07,501.75C106.64,492.81 103.75,482.23 102.66,478.24C101.57,474.25 100.86,470.81 101.09,470.60C101.66,470.05 138.41,465.15 138.86,465.56C139.54,466.18 151.06,508.28 150.65,508.68C150.18,509.15 115.97,517.96 114.50,517.98C113.95,517.99 111.50,510.69 109.07,501.75Z M189.38,492.25C182.11,467.24 180.31,460.41 180.87,459.84C181.57,459.11 218.00,453.67 218.54,454.21C219.65,455.32 228.00,488.38 227.32,488.99C226.52,489.70 194.04,498.00 192.05,498.00C191.50,498.00 190.30,495.41 189.38,492.25Z M263.46,477.75C262.46,475.11 255.21,449.49 255.41,449.28C255.94,448.70 293.05,443.72 293.50,444.17C293.78,444.45 295.57,450.25 297.47,457.05C299.96,465.93 300.61,469.62 299.79,470.13C298.55,470.89 266.75,479.00 264.99,479.00C264.41,479.00 263.72,478.44 263.46,477.75Z M335.44,454.25C334.55,451.09 333.20,446.34 332.45,443.70C331.39,440.01 331.36,438.82 332.29,438.55C332.96,438.35 340.70,437.22 349.50,436.04C358.30,434.85 366.45,433.69 367.61,433.46C369.50,433.08 369.97,433.93 372.02,441.56C373.37,446.60 373.94,450.44 373.40,450.94C372.42,451.88 341.25,460.00 338.66,460.00C337.56,460.00 336.54,458.18 335.44,454.25Z M409.71,441.29C408.95,439.99 405.86,428.80 406.19,428.57C406.81,428.14 444.22,422.89 444.50,423.19C445.41,424.17 446.84,431.55 446.23,432.13C445.83,432.50 438.30,434.68 429.50,436.96C420.70,439.23 412.75,441.32 411.83,441.59C410.92,441.86 409.96,441.73 409.71,441.29Z M90.07,432.38C89.48,430.25 85.21,415.00 80.57,398.51C75.94,382.01 72.29,368.38 72.45,368.21C73.00,367.67 112.48,372.16 113.15,372.84C113.82,373.51 130.00,431.22 130.00,432.93C130.00,434.50 127.17,434.86 108.82,435.57L91.15,436.26L90.07,432.38Z M169.22,421.75C165.25,408.62 157.00,378.69 157.00,377.42C157.00,376.45 196.32,378.97 197.32,380.00C197.59,380.27 200.17,389.05 203.06,399.50C210.88,427.76 211.02,428.31 210.49,428.84C210.12,429.21 180.61,431.69 173.41,431.96C172.81,431.98 170.92,427.39 169.22,421.75Z M249.37,426.79C248.07,424.69 237.32,385.46 237.89,384.92C238.86,383.99 276.81,387.39 277.85,388.50C279.04,389.77 288.44,423.89 287.78,424.55C287.51,424.82 280.81,425.48 272.90,426.02C264.98,426.55 256.58,427.16 254.23,427.37C251.89,427.58 249.70,427.32 249.37,426.79Z M322.23,408.71C319.90,400.71 318.00,393.78 318.00,393.30C318.00,392.50 348.41,394.30 355.72,395.54C358.52,396.01 359.09,396.64 360.04,400.29C360.64,402.61 362.01,407.47 363.07,411.11C364.13,414.74 365.00,418.39 365.00,419.22C365.00,420.86 360.96,421.37 338.48,422.60L326.46,423.26L322.23,408.71Z M482.51,421.02C482.13,419.82 482.02,418.65 482.26,418.40C482.51,418.16 490.31,416.67 499.60,415.10C518.34,411.92 516.80,411.31 495.51,413.49C487.81,414.27 481.21,414.60 480.83,414.21C480.45,413.82 479.82,412.19 479.42,410.60L478.71,407.69L485.10,408.33C490.81,408.89 521.19,409.35 525.00,408.93C525.83,408.83 515.48,407.57 502.02,406.12L477.54,403.49L476.59,400.76C476.06,399.26 475.90,397.76 476.24,397.43C476.58,397.09 489.07,399.43 504.02,402.61C520.10,406.05 530.43,408.68 529.34,409.07L527.50,409.73L529.50,410.14C530.60,410.36 521.60,413.13 509.50,416.30C497.40,419.46 486.53,422.30 485.35,422.62C483.74,423.04 483.02,422.64 482.51,421.02Z M401.16,411.13C398.38,400.98 398.39,399.83 401.25,400.44C402.49,400.71 410.02,401.40 418.00,401.98C425.98,402.56 434.09,403.28 436.03,403.57L439.57,404.10L441.14,410.14C442.25,414.37 442.38,416.28 441.61,416.52C440.61,416.83 408.37,419.00 404.78,419.00C403.80,419.00 402.60,416.39 401.16,411.13Z M532.74,406.88C531.78,406.34 530.60,406.13 530.13,406.42C529.46,406.83 474.35,388.68 473.40,387.73C472.55,386.88 471.96,382.00 472.71,382.00C473.21,382.00 486.15,387.41 501.46,394.02C516.77,400.63 529.47,405.87 529.67,405.66C529.88,405.45 517.55,398.30 502.28,389.78C487.00,381.25 472.25,373.02 469.50,371.48C424.86,346.51 404.50,335.11 395.00,329.78C388.68,326.24 381.48,322.20 379.00,320.83C376.52,319.45 366.62,313.90 357.00,308.50C337.65,297.65 309.02,281.63 281.50,266.27C222.74,233.48 149.14,192.38 134.50,184.19C125.15,178.95 106.25,168.38 92.50,160.69C78.75,153.00 60.53,142.81 52.00,138.03C34.30,128.12 32.34,127.03 14.25,116.98C6.96,112.93 1.00,109.35 1.00,109.01C1.00,108.68 15.29,104.72 32.75,100.21C50.21,95.71 137.85,73.10 227.50,49.97C317.15,26.85 397.43,6.14 405.90,3.95C414.37,1.76 421.46,0.13 421.65,0.32C422.08,0.75 423.01,4.04 447.64,92.50C467.10,162.38 473.74,186.20 506.53,304.00C516.10,338.38 526.43,375.46 529.49,386.41C532.56,397.36 534.93,406.67 534.78,407.10C534.63,407.53 533.71,407.43 532.74,406.88Z M413.12,391.64L394.73,388.50L392.24,379.71C390.87,374.87 389.97,370.70 390.24,370.43C390.51,370.16 400.25,372.74 411.88,376.15L433.03,382.37L434.52,387.36C436.50,394.05 436.40,395.02 433.75,394.89C432.51,394.83 423.23,393.37 413.12,391.64Z M329.90,376.76L312.30,373.75L308.07,358.79C305.75,350.55 304.04,343.63 304.27,343.40C304.96,342.71 346.44,355.16 347.14,356.27C347.50,356.82 349.00,361.77 350.47,367.26C351.95,372.74 353.39,377.86 353.68,378.62C354.44,380.60 350.52,380.29 329.90,376.76Z M406.69,363.05C395.25,358.74 385.74,355.06 385.56,354.86C384.85,354.08 379.90,336.77 380.27,336.39C380.49,336.17 390.79,340.92 403.16,346.94L425.64,357.90L427.32,363.93C429.24,370.83 429.27,371.02 428.25,370.94C427.84,370.90 418.14,367.35 406.69,363.05Z M250.69,362.41C239.79,360.69 230.53,358.88 230.10,358.39C228.91,357.02 217.66,317.01 218.29,316.38C218.47,316.20 228.23,318.85 239.98,322.28L261.34,328.50L266.19,346.00C268.85,355.62 270.91,363.96 270.76,364.52C270.60,365.17 263.19,364.39 250.69,362.41Z M180.21,349.42C176.21,348.74 167.56,347.39 160.99,346.42C154.43,345.45 148.61,344.38 148.06,344.04C146.92,343.33 131.47,290.19 132.20,289.47C132.45,289.21 138.48,290.73 145.58,292.84C152.69,294.95 162.20,297.73 166.73,299.02L174.96,301.36L175.92,304.43C179.44,315.72 188.07,348.34 187.81,349.39C187.56,350.41 186.09,350.42 180.21,349.42Z M81.53,332.80C70.54,330.68 61.27,328.63 60.91,328.23C60.15,327.36 41.93,261.73 42.34,261.32C42.69,260.98 85.06,274.73 85.74,275.41C86.81,276.48 102.81,335.54 102.18,336.07C101.80,336.39 92.51,334.91 81.53,332.80Z M326.50,332.06C319.35,329.41 309.90,325.92 305.50,324.30L297.50,321.36L293.19,306.57C290.82,298.44 289.09,291.58 289.35,291.32C289.80,290.86 293.53,292.55 322.10,306.16L334.70,312.16L337.85,323.42C341.16,335.23 341.48,337.04 340.25,336.94C339.84,336.90 333.65,334.71 326.50,332.06Z M228.08,285.06L206.66,277.24L200.77,256.52C197.52,245.12 195.07,235.59 195.32,235.35C195.57,235.10 202.46,238.09 210.63,242.00C218.81,245.91 228.94,250.72 233.14,252.69L240.79,256.27L243.40,265.88C244.83,271.17 247.10,279.44 248.43,284.25C249.77,289.06 250.56,292.97 250.18,292.94C249.81,292.90 239.86,289.35 228.08,285.06Z M143.10,261.87C131.34,257.56 121.63,253.92 121.53,253.77C120.46,252.14 106.47,200.42 107.04,200.20C108.03,199.81 150.15,219.78 151.60,221.33C152.88,222.69 165.37,267.45 164.85,268.80C164.66,269.29 154.87,266.18 143.10,261.87Z M52.52,227.97C37.87,222.08 30.29,218.52 29.80,217.31C28.52,214.15 11.84,152.82 12.18,152.51C12.65,152.07 56.28,174.90 57.67,176.31C58.80,177.47 75.45,235.89 74.82,236.50C74.64,236.67 64.61,232.83 52.52,227.97Z';
+function cubeMark(cx,topY,h,col){const w=h*536/519;return `<svg viewBox="${CUBE_VB}" width="${w}" height="${h}" style="position:absolute;left:${(cx-w/2).toFixed(1)}px;top:${topY}px;overflow:visible"><path fill="${col}" fill-rule="evenodd" d="${CUBE}"/></svg>`;}
 function L(a,b,c,d,w,col){return `<path d="M${a} ${b}L${c} ${d}" fill="none" stroke="${col||INK}" stroke-width="${w||3.4}" stroke-linecap="round"/>`;}
 function Cc(x,y,r,f,w,col){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${f||'none'}" stroke="${col||INK}" stroke-width="${w||3.4}"/>`;}
 function Dw(x,y,r,f){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;}
 function Rr(x,y,w,h,rx,f,st,sw){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx||0}" fill="${f||'none'}" stroke="${st||INK}" stroke-width="${sw||3.4}"/>`;}
 function Pt(d,f,st,w){return `<path d="${d}" fill="${f||'none'}" stroke="${st||'none'}" stroke-width="${w||3.4}" stroke-linecap="round" stroke-linejoin="round"/>`;}
 function SH(x,y,r){return `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*0.16}" fill="rgba(0,0,0,0.08)"/>`;}
-function sam(cx,fy,s,m,arm){let p=SH(cx,fy+4,46*s)+Cc(cx,fy-214*s,35*s,CREAM,3.4)+Dw(cx-12*s,fy-222*s,3.6*s,INK)+Dw(cx+12*s,fy-222*s,3.6*s,INK);
- if(m=='surprise')p+=Cc(cx,fy-200*s,8*s,'none',2.6);
- else if(m=='frown')p+=Pt(`M${cx-14*s} ${fy-194*s} Q ${cx} ${fy-204*s} ${cx+14*s} ${fy-194*s}`,'none',INK,2.8);
- else if(m=='smile')p+=Pt(`M${cx-14*s} ${fy-202*s} Q ${cx} ${fy-192*s} ${cx+14*s} ${fy-202*s}`,'none',INK,2.8);
- else p+=L(cx-11*s,fy-199*s,cx+11*s,fy-199*s,2.8);
- p+=L(cx,fy-180*s,cx,fy-80*s,3.6);
- if(arm=='up')p+=L(cx,fy-152*s,cx-46*s,fy-182*s,3.6)+L(cx,fy-152*s,cx+48*s,fy-190*s,3.6);
- else if(arm=='phone')p+=L(cx,fy-152*s,cx-44*s,fy-110*s,3.6)+L(cx,fy-152*s,cx+40*s,fy-132*s,3.6)+Rr(cx+32*s,fy-150*s,20*s,30*s,3,'#fff',INK,2.6);
- else p+=L(cx,fy-152*s,cx-46*s,fy-110*s,3.6)+L(cx,fy-152*s,cx+46*s,fy-110*s,3.6);
- p+=L(cx,fy-80*s,cx-38*s,fy,3.6)+L(cx,fy-80*s,cx+38*s,fy,3.6);
+/* --- EP1-exact characters (ported from EP1 Sam.tsx / Pip.tsx). Local units, scaled by s. --- */
+// Sam: stick figure, feet at (cx,fy), ~380u tall. Talking = mouth ellipse toggled in render (.smo/.smc).
+function sam(cx,fy,s,m,arm){m=m||'neutral';arm=arm||'none';
+ const X=l=>cx+l*s,Y=l=>fy+l*s,W=w=>Math.max(1,w*s);
+ const hipY=-150,neckY=-292,headY=-334,shx=0,shy=neckY+22;
+ let p=SH(cx,fy,48*s);
+ p+=Pt(`M${X(0)} ${Y(hipY)} L${X(-22)} ${Y(-76)} L${X(-32)} ${Y(0)}`,'none',INK,W(6));
+ p+=Pt(`M${X(0)} ${Y(hipY)} L${X(22)} ${Y(-76)} L${X(32)} ${Y(0)}`,'none',INK,W(6));
+ p+=Pt(`M${X(0)} ${Y(hipY)} Q ${X(2)} ${Y((hipY+neckY)/2)} ${X(0)} ${Y(neckY)}`,'none',INK,W(6));
+ if(arm=='up'){
+   p+=Pt(`M${X(shx)} ${Y(shy)} L${X(-36)} ${Y(-214)} L${X(-50)} ${Y(-168)}`,'none',INK,W(6));
+   p+=Pt(`M${X(shx)} ${Y(shy)} L${X(48)} ${Y(-290)} L${X(62)} ${Y(-352)}`,'none',INK,W(6));
+ } else if(arm=='phone'){
+   p+=Pt(`M${X(shx)} ${Y(shy)} L${X(-36)} ${Y(-214)} L${X(-50)} ${Y(-168)}`,'none',INK,W(6));
+   p+=Pt(`M${X(shx)} ${Y(shy)} L${X(40)} ${Y(-214)} L${X(24)} ${Y(-244)}`,'none',INK,W(6));
+   p+=`<g transform="translate(${X(24)-W(12)} ${Y(-244)-W(30)}) rotate(-6)">`+Rr(0,0,W(26),W(42),W(5),PAPER,INK,W(4))+`</g>`;
+ } else {
+   p+=Pt(`M${X(shx)} ${Y(shy)} L${X(-36)} ${Y(-214)} L${X(-50)} ${Y(-168)}`,'none',INK,W(6));
+   p+=Pt(`M${X(shx)} ${Y(shy)} L${X(36)} ${Y(-214)} L${X(50)} ${Y(-168)}`,'none',INK,W(6));
+ }
+ p+=Cc(X(0),Y(headY),W(40),PAPER,W(6));
+ p+=Dw(X(-13),Y(headY-6),W(4.5),INK)+Dw(X(13),Y(headY-6),W(4.5),INK);
+ const my=headY+17;let closed;
+ if(m=='surprise')closed=Cc(X(0),Y(my),W(7),'none',W(4));
+ else if(m=='smile')closed=Pt(`M${X(-13)} ${Y(my-3)} Q ${X(0)} ${Y(my+6)} ${X(13)} ${Y(my-3)}`,'none',INK,W(4));
+ else if(m=='frown')closed=Pt(`M${X(-13)} ${Y(my+5)} Q ${X(0)} ${Y(my-4)} ${X(13)} ${Y(my+5)}`,'none',INK,W(4));
+ else closed=L(X(-11),Y(my),X(11),Y(my),W(3));
+ p+=`<g class="smc">${closed}</g><ellipse class="smo" cx="${X(0)}" cy="${Y(my)}" rx="${W(9)}" ry="${W(7)}" fill="${INK}" style="display:none"/>`;
  return p;}
-function samSit(cx,hy,s,arm){let p=Cc(cx,hy,35*s,CREAM,3.4)+Dw(cx-12*s,hy-8*s,3.6*s,INK)+Dw(cx+12*s,hy-8*s,3.6*s,INK)+L(cx-11*s,hy+15*s,cx+11*s,hy+15*s,2.8);
- p+=L(cx,hy+35*s,cx,hy+156*s,3.6);
- if(arm=='phone')p+=L(cx,hy+74*s,cx-46*s,hy+104*s,3.6)+L(cx,hy+74*s,cx+40*s,hy+96*s,3.6)+Rr(cx+32*s,hy+80*s,20*s,30*s,3,'#fff',INK,2.6);
- else p+=L(cx,hy+74*s,cx-46*s,hy+108*s,3.6)+L(cx,hy+74*s,cx+46*s,hy+108*s,3.6);
+// Sam seated (EP1 sit pose), anchored so the head centre lands at (cx,hy).
+function samSit(cx,hy,s,arm){arm=arm||'none';
+ const gx=cx+30*s,gy=hy+302*s,X=l=>gx+l*s,Y=l=>gy+l*s,W=w=>Math.max(1,w*s);
+ const hipX=-6,hipY=-118,neckX=-22,neckY=-262,headX=-30,headY=-302,shx=(neckX+hipX*0.15)/1.15,shy=neckY+22;
+ let p=SH(gx+6*s,gy,46*s);
+ p+=Pt(`M${X(hipX)} ${Y(hipY)} L${X(52)} ${Y(-112)} L${X(58)} ${Y(-2)}`,'none',INK,W(6));
+ p+=Pt(`M${X(hipX)} ${Y(hipY)} L${X(40)} ${Y(-116)} L${X(42)} ${Y(-2)}`,'none',INK,W(6));
+ p+=Pt(`M${X(hipX)} ${Y(hipY)} Q ${X((hipX+neckX)/2+2)} ${Y((hipY+neckY)/2)} ${X(neckX)} ${Y(neckY)}`,'none',INK,W(6));
+ p+=Pt(`M${X(shx)} ${Y(shy)} L${X(-26)} ${Y(-200)} L${X(6)} ${Y(-196)}`,'none',INK,W(6));
+ p+=Pt(`M${X(shx)} ${Y(shy)} L${X(18)} ${Y(-214)} L${X(30)} ${Y(-232)}`,'none',INK,W(6));
+ if(arm=='phone')p+=`<g transform="translate(${X(30)-W(12)} ${Y(-232)-W(30)}) rotate(-12)">`+Rr(0,0,W(26),W(42),W(5),PAPER,INK,W(4))+`</g>`;
+ p+=Cc(X(headX),Y(headY),W(40),PAPER,W(6));
+ p+=Dw(X(headX-13),Y(headY-6),W(4.5),INK)+Dw(X(headX+13),Y(headY-6),W(4.5),INK);
+ const my=headY+17;
+ p+=`<g class="smc">`+L(X(headX-11),Y(my),X(headX+11),Y(my),W(3))+`</g><ellipse class="smo" cx="${X(headX)}" cy="${Y(my)}" rx="${W(9)}" ry="${W(7)}" fill="${INK}" style="display:none"/>`;
  return p;}
-function pip(cx,hy,s,m){const bulb=m=='frozen'?'#9aa0a0':GREEN;let p=SH(cx,hy+120*s,72*s);
- p+=L(cx,hy-60*s,cx,hy-106*s,3,GREEN)+Pt(`M${cx-9*s} ${hy-130*s} L${cx+9*s} ${hy-130*s} L${cx+3*s} ${hy-152*s} Z`,GREEN,GREEN,1)+`<circle class="bulb" data-r0="${12*s}" cx="${cx}" cy="${hy-114*s}" r="${12*s}" fill="${bulb}"/>`;
- p+=Pt(`M${cx-48*s} ${hy+58*s} L${cx+48*s} ${hy+58*s} L${cx+38*s} ${hy+114*s} L${cx-38*s} ${hy+114*s} Z`,'#fff',INK,3.4)
-   +L(cx-48*s,hy+76*s,cx-82*s,hy+98*s,3.4)+L(cx+48*s,hy+76*s,cx+82*s,hy+98*s,3.4)+Cc(cx-86*s,hy+102*s,6*s,'#fff',3.4)+Cc(cx+86*s,hy+102*s,6*s,'#fff',3.4)
-   +Rr(cx-78*s,hy-62*s,156*s,124*s,36*s,'#1b1916',INK,3.4)+Rr(cx-64*s,hy-36*s,128*s,60*s,24*s,'#262320','#3a3631',1.6);
- if(m=='happy')p+=Pt(`M${cx-45*s} ${hy-4*s} Q ${cx-31*s} ${hy-18*s} ${cx-17*s} ${hy-4*s}`,'none','#fff',4.4)+Pt(`M${cx+17*s} ${hy-4*s} Q ${cx+31*s} ${hy-18*s} ${cx+45*s} ${hy-4*s}`,'none','#fff',4.4);
- else if(m=='frozen')p+=Pt(`M${cx-40*s} ${hy-12*s} L${cx-22*s} ${hy+6*s} M${cx-22*s} ${hy-12*s} L${cx-40*s} ${hy+6*s}`,'none','#fff',3.2)+Pt(`M${cx+22*s} ${hy-12*s} L${cx+40*s} ${hy+6*s} M${cx+40*s} ${hy-12*s} L${cx+22*s} ${hy+6*s}`,'none','#fff',3.2);
- else if(m=='spiral')p+=`<path d="M${cx-30*s} ${hy-4*s} a 5 5 0 1 1 -5 5 a 10 10 0 1 0 10 -10" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M${cx+30*s} ${hy-4*s} a 5 5 0 1 1 -5 5 a 10 10 0 1 0 10 -10" fill="none" stroke="#fff" stroke-width="2.6"/>`;
- else p+=Dw(cx-30*s,hy-4*s,9*s,'#fff')+Dw(cx+30*s,hy-4*s,9*s,'#fff');
- if(m=='happy')p+=Pt(`M${cx-16*s} ${hy+32*s} Q ${cx} ${hy+44*s} ${cx+16*s} ${hy+32*s}`,'none','#fff',3.6);
- else if(m=='worried'||m=='frozen')p+=Pt(`M${cx-15*s} ${hy+38*s} Q ${cx} ${hy+30*s} ${cx+15*s} ${hy+38*s}`,'none','#fff',3.2);
- else p+=L(cx-15*s,hy+34*s,cx+15*s,hy+34*s,3.4,'#fff');
+// Pip: paper head with a dark screen face, paper eyes, NO mouth, antenna + green bulb (pulses in render).
+function pip(cx,hy,s,m){m=m||'neutral';
+ const X=l=>cx+l*s,Y=l=>hy+l*s,W=w=>Math.max(1,w*s);
+ const bulb=(m=='frozen')?'#9aa0a0':GREEN;
+ let p=SH(cx,hy+170*s,62*s);
+ p+=Pt(`M${X(-32)} ${Y(78)} Q ${X(-62)} ${Y(100)} ${X(-78)} ${Y(112)}`,'none',INK,W(5));
+ p+=Pt(`M${X(32)} ${Y(78)} Q ${X(62)} ${Y(100)} ${X(78)} ${Y(112)}`,'none',INK,W(5));
+ p+=Rr(X(-36),Y(58),W(72),W(56),W(20),PAPER,INK,W(5));
+ p+=L(X(0),Y(50),X(0),Y(58),W(5));
+ p+=Pt(`M${X(0)} ${Y(-50)} L${X(4)} ${Y(-70)} L${X(10)} ${Y(-86)}`,'none',INK,W(4));
+ p+=`<circle class="bulb" data-r0="${W(11)}" cx="${X(10)}" cy="${Y(-96)}" r="${W(11)}" fill="${bulb}" stroke="${INK}" stroke-width="${W(3)}"/>`;
+ p+=Rr(X(-65),Y(-50),W(130),W(100),W(28),PAPER,INK,W(5));
+ p+=Pt(`M${X(-50)} ${Y(-34)} h${W(100)} a${W(14)} ${W(14)} 0 0 1 ${W(14)} ${W(14)} v${W(40)} a${W(14)} ${W(14)} 0 0 1 ${-W(14)} ${W(14)} h${-W(100)} a${W(14)} ${W(14)} 0 0 1 ${-W(14)} ${-W(14)} v${-W(40)} a${W(14)} ${W(14)} 0 0 1 ${W(14)} ${-W(14)} Z`,INK,'none',0);
+ if(m=='happy'||m=='proud'){
+   p+=Pt(`M${X(-34)} ${Y(4)} L${X(-23)} ${Y(-8)} L${X(-12)} ${Y(4)}`,'none',PAPER,W(5))+Pt(`M${X(12)} ${Y(4)} L${X(23)} ${Y(-8)} L${X(34)} ${Y(4)}`,'none',PAPER,W(5));
+   if(m=='proud')p+=L(X(-40),Y(18),X(-28),Y(14),W(3),PAPER)+L(X(28),Y(14),X(40),Y(18),W(3),PAPER);
+ } else if(m=='worried'){
+   p+=L(X(-34),Y(-8),X(-12),Y(0),W(5),PAPER)+L(X(12),Y(0),X(34),Y(-8),W(5),PAPER);
+   p+=Pt(`M${X(82)} ${Y(-18)} L${X(89)} ${Y(-4)} L${X(82)} ${Y(2)} L${X(75)} ${Y(-4)} Z`,PAPER,INK,W(2));
+ } else if(m=='frozen'){
+   p+=L(X(-34),Y(-2),X(-12),Y(-2),W(5),PAPER)+L(X(12),Y(-2),X(34),Y(-2),W(5),PAPER);
+ } else if(m=='spiral'){
+   p+=`<path d="M${X(-30)} ${Y(-4)} a ${W(5)} ${W(5)} 0 1 1 ${-W(5)} ${W(5)} a ${W(10)} ${W(10)} 0 1 0 ${W(10)} ${-W(10)}" fill="none" stroke="${PAPER}" stroke-width="${W(2.8)}"/><path d="M${X(30)} ${Y(-4)} a ${W(5)} ${W(5)} 0 1 1 ${-W(5)} ${W(5)} a ${W(10)} ${W(10)} 0 1 0 ${W(10)} ${-W(10)}" fill="none" stroke="${PAPER}" stroke-width="${W(2.8)}"/>`;
+ } else {
+   p+=Dw(X(-23),Y(-2),W(7),PAPER)+Dw(X(23),Y(-2),W(7),PAPER);
+ }
+ p+=Cc(X(-78),Y(112),W(7),PAPER,W(4))+Cc(X(78),Y(112),W(7),PAPER,W(4));
  return p;}
 function couch(x,y,w){return Rr(x-4,y-64,w+8,70,24,'#fff')+Rr(x-16,y,w+32,80,22,'#fff')+Rr(x-16,y-40,48,120,18,'#fff')+Rr(x+w-32,y-40,48,120,18,'#fff')+L(x+22,y+80,x+22,y+104,5)+L(x+w-22,y+80,x+w-22,y+104,5);}
 function artSvg(inner,cls){return `<svg class="art ${cls||''}" viewBox="0 0 1920 1080">${inner}</svg>`;}
@@ -155,22 +203,25 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
 // S3 — FIND: cluttered site -> spiral -> back door -> cards
 (()=>{const c=scene('S3');
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · FIND</div>`),0.1,0.3,12));
- // messy human website (left), dims out when cards come
- const site=add(c,E(artSvg(Rr(100,200,620,710,14,'#fff')+L(100,278,720,278,2.6)+Dw(132,239,8,INK)+Dw(162,239,8,INK)+Dw(192,239,8,INK),'toback')));
- const pops=[['Accept cookies?',128,330,''],['10% OFF! Sign up',400,410,'g'],['Chat with us!',150,540,''],['◼ carousel ▶',410,600,''],['Newsletter ✕',150,720,''],['Subscribe now!',430,780,'g']];
- pops.forEach(([t,x,y,g],k)=>{const e=lbl(x,y,t,g=='g'?{bg:GREEN,fg:'#fff',size:22,cls:'toback'}:{size:22,cls:'toback'});R(e,0.5+k*0.2,0.22,10,0,0.9);add(c,e);});
- // Pip: spirals at the clutter, then happy at the back door
- const pA=add(c,E(artSvg(pip(400,500,1.0,'spiral'),'')));pA.dataset.showuntil='3.2';
- add(c,E(artSvg(Rr(560,620,160,290,8)+Rr(586,660,108,250,6,'#F3EFE7')+Dw(676,790,6,INK),'toback')));
- const pB=add(c,E(artSvg(pip(650,750,1.0,'happy'),'')));pB.dataset.showfrom='3.2';
- // index card slides out of the door into Pip's hand during the "instead..." narration
- const ic=add(c,cue(R(E(artSvg(Rr(520,790,150,96,8,'#fff')+L(536,818,654,818,2)+L(536,844,610,844,2))),0,0.5,0,160,1),2,0.1));
- add(c,cue(R(lbl(586,920,'/.well-known/',{size:19}),0,0.3,10),1,-0.1));
- add(c,E(artSvg(sam(800,980,1.22,'neutral','none'),'toback')));
- add(c,cue(bub(800,250,'So how do you\nread a store?','bc'),0));
- add(c,cue(bub(400,360,'Good stores leave a card\nby the back door.','bc'),1));
- add(c,cue(card(880,210,980,'UCP profile','Universal Commerce Protocol · Google, Shopify, Etsy, Target…','A file at /.well-known/ucp: what the store supports, and where to send each request.','ALSO IN: CHECKOUT'),3,-0.1));
- add(c,cue(card(880,500,980,'A2A agent card','Created by Google · now at the Agentic AI Foundation','A file at /.well-known/agent-card.json: the store agent’s name, skills and address.'),4,-0.1));
+ // --- Beat A: a cluttered human website, Pip spinning at it (hidden on the cut) ---
+ const siteA=E(`<div class="s3beatA" style="position:absolute;inset:0"></div>`);add(c,siteA);siteA.dataset.showuntil='3.3';
+ siteA.appendChild(E(artSvg(Rr(540,210,600,700,14,'#fff')+L(540,288,1140,288,2.6)+Dw(572,249,8,INK)+Dw(602,249,8,INK)+Dw(632,249,8,INK))));
+ const pops=[['Accept cookies?',576,322,''],['10% OFF! Sign up',876,392,'g'],['Chat with us!',596,520,''],['◼ carousel ▶',864,560,''],['Newsletter ✕',596,706,''],['Subscribe now!',884,768,'g']];
+ pops.forEach(([t,x,y,g],k)=>{const e=lbl(x,y,t,g=='g'?{bg:GREEN,fg:'#fff',size:22}:{size:22});R(e,0.4+k*0.18,0.22,10,0,0.9);siteA.appendChild(e);});
+ const pA=add(c,E(artSvg(pip(860,560,1.0,'spiral'),'')));pA.dataset.showuntil='3.3';
+ // --- Beat B: cut to the back of the building. Ghost of the clutter at ~35%, the back door, Pip beside it ---
+ const ghost=add(c,E(artSvg(Rr(540,210,600,700,14,'#fff')+L(540,288,1140,288,2.6)+Dw(572,249,8,INK)+Dw(602,249,8,INK)+Dw(632,249,8,INK),'')));ghost.dataset.showfrom='3.3';ghost.style.opacity='0.35';ghost.style.filter='grayscale(1) blur(2px)';
+ const door=add(c,E(artSvg(Rr(300,330,320,560,0,'#EFEDE6','#D9D5CC',2.4)+Rr(360,404,168,486,10,'#fff',INK,3.4)+Rr(384,430,120,460,6,'#F3EFE7',INK,2)+Dw(506,666,7,INK),'')));door.dataset.showfrom='3.3';
+ const dl=add(c,R(lbl(362,906,'/.well-known/',{size:19,plain:true}),3.4,0.3,8));dl.dataset.showfrom='3.3';
+ const pB=add(c,E(artSvg(pip(726,660,1.0,'happy'),'')));pB.dataset.showfrom='3.3';
+ // the card Pip pulls from the back door: a readable structured list (slides out)
+ const sc=E(`<div style="position:absolute;left:800px;top:250px;width:470px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:22px 28px;font-family:'Mono'"><div style="font-weight:800;font-size:28px;color:var(--ink)">RunHaus · store profile</div><div style="font-size:23px;color:#2c2924;line-height:1.55;margin-top:12px;white-space:pre">sells:     jackets, gear\nsupports:  checkout · discounts · orders\nsearch:    /mcp\ncard:      agent-card.json</div></div>`);
+ const scw=add(c,R(sc,3.5,0.5,0,-150,1,1));scw.dataset.showfrom='3.3';
+ add(c,E(artSvg(sam(240,985,1.12,'neutral','none'),'toback')));
+ add(c,cue(bub(240,440,'So how do you\nread a store?','bc'),0));
+ add(c,cue(bub(726,250,'Good stores leave a card\nby the back door.','bc'),1));
+ add(c,cue(card(1300,250,560,'UCP profile','Universal Commerce Protocol','A file at /.well-known/ucp: what the store supports, and where to send each request.','ALSO IN: CHECKOUT'),3,-0.1));
+ add(c,cue(card(1300,560,560,'A2A agent card','Agentic AI Foundation','A file at /.well-known/agent-card.json: the store agent’s name, skills and address.'),4,-0.1));
 })();
 // S4 — SEARCH: MCP socket printout + product-feed van + cards + caption
 (()=>{const c=scene('S4');
@@ -178,7 +229,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  add(c,E(artSvg(sam(700,960,1.3,'surprise','none'),'toback')));
  add(c,E(artSvg(pip(300,620,0.98,'happy'),'')));
  // MCP socket + printout slip
- add(c,E(artSvg(Rr(150,470,120,150,10,'#fff')+Dw(190,520,7,INK)+Dw(230,520,7,INK)+L(210,560,210,620,3),'toback')));
+ // MCP = a plain wall socket an agent plugs into (two prong slots + ground hole), NOT a face
+ add(c,E(artSvg(Rr(150,470,120,150,16,'#fff')+Rr(182,504,12,42,5,INK,INK,0)+Rr(226,504,12,42,5,INK,INK,0)+Dw(210,578,8,INK),'toback')));
  add(c,R(lbl(158,436,'MCP',{size:18}),0.4,0.3,10));
  const slip=add(c,E(`<div class="lbl plain" style="left:300px;top:480px;font-size:18px;white-space:pre"><span class="sizer" style="visibility:hidden">search_catalog: rain jacket · M · <$90\nStorm Shell · M · $84 · in stock</span><span class="txt" style="position:absolute;left:14px;top:8px"></span></div>`));
  slip.dataset.full='search_catalog: rain jacket · M · <$90\nStorm Shell · M · $84 · in stock';slip.dataset.typeslip='0 30';cue(slip,1,0.1);R(slip,0,0.2,6);
@@ -243,28 +295,34 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  add(c,E(artSvg(sam(1560,980,1.06,'smile','none'))));
  add(c,R(E(`<div class="lbl plain" style="left:80px;top:54px;font-size:26px">◀◀ AGAIN, WITH KYI</div>`),0.1,0.3,0));
  const fl=add(c,E(`<div class="flash"></div>`));fl.dataset.flash='0.1';
- add(c,R(lbl(150,470,'KYI · Know Your Intent, by Abstraxn',{size:18,plain:true}),1.0,0.3,8));
+ // KYI green cube mark drops onto Pip's antenna like a badge, label beside it
+ const kb=add(c,E(cubeMark(259,186,44,GREEN)));kb.classList.add('kyidrop');kb.dataset.kyidrop='0.8';
+ const kl=add(c,R(lbl(322,176,'KYI · Know Your Intent, by Abstraxn',{size:22,plain:true}),1.3,0.3,8));kl.dataset.hidecue='4';
  const m=E(`<div class="card" style="left:560px;top:110px;width:760px"><div style="font-family:Hand;font-size:36px;color:${INK}">Stores: RunHaus, Sole Shack</div><div style="font-family:Hand;font-size:36px;color:${INK}">Max $120 per order</div><div style="font-family:Mono;font-weight:700;font-size:21px;color:#1F9D69;margin-top:10px">● SIGNED MANDATE · v2</div></div>`);
  add(c,cue(R(m,0,0.45,-30,0,1,1),0,0.2));
+ // KYI check lines: the rule reaches from the mandate to each cart just before its stamp
+ add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.3" d="M700 240 C 520 360, 360 392, 270 452" fill="none" stroke="${GREEN}" stroke-width="4" stroke-linecap="round" stroke-dasharray="560"/></svg>`),2,-0.05));
+ add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.3" d="M940 244 C 900 344, 862 404, 834 452" fill="none" stroke="${GREEN}" stroke-width="4" stroke-linecap="round" stroke-dasharray="560"/></svg>`),3,-0.05));
  add(c,cue(R(lbl(150,440,'Cart · DealDen · $59',{size:22}),0,0.3,12),2));
  const d=add(c,E(`<div class="stamp deny slam" style="left:180px;top:520px">DENY</div>`));d.dataset.slam='0';cue(d,2,0.25);
- add(c,cue(R(E(`<div class="receipt" style="left:150px;top:620px">decision: deny\nrule:     vendor\nversion:  2\nreceipt:  0x5e2a…c41b</div>`),0,0.35,18),2,0.4));
+ add(c,cue(R(E(`<div class="receipt" style="left:150px;top:620px">decision: deny\nrule:     vendor\npassed:   per_order\nversion:  2\nreceipt:  0x5e2a…c41b</div>`),0,0.35,18),2,0.4));
  add(c,cue(R(lbl(760,440,'Cart · RunHaus · $84',{size:22}),0,0.3,12),3));
  const al=add(c,E(`<div class="stamp allow slam" style="left:790px;top:520px">ALLOW</div>`));al.dataset.slam='0';cue(al,3,0.25);
  add(c,cue(R(E(`<div class="receipt" style="left:760px;top:620px">decision: allow\npassed:   vendor, per_order\nversion:  2\nreceipt:  0x8d07…3fe6</div>`),0,0.35,18),3,0.4));
- add(c,cue(R(E(`<div class="cap" style="left:1180px;top:430px;width:640px">Agents can find any store.<br>Your mandate decides where they buy.</div>`),0,0.5,20),3,0.6));
+ const s8cap=add(c,cue(R(E(`<div class="cap" style="left:1180px;top:430px;width:640px">Agents can find any store.<br>Your mandate decides where they buy.</div>`),0,0.5,20),3,0.6));s8cap.dataset.hidecue='4';
  add(c,cue(bub(1560,560,'You can still\nshow me DealDen?','bc'),4));
  add(c,cue(bub(250,150,'Sure. Buying there\nis your call.','bc'),5));
 })();
-// S9 — end card
+// S9 — end card (EP1: white cube mark only, no wordmark; Figtree title; waving Sam + Pip doodles)
 (()=>{const c=scene('S9',true);
- let fig=sam(1720,1010,0.3,'smile','none')+pip(1830,955,0.26,'happy');
- fig=fig.split(INK).join('#fff').split(CREAM).join('#141311').split('#1b1916').join('none').split('#262320').join('none').split('#3a3631').join('#fff').split('rgba(0,0,0,0.08)').join('rgba(255,255,255,0.06)');
- add(c,R(E(artSvg(fig)),1.6,0.5,0));
- add(c,R(E(`<img src="assets/abstraxn-logo-dark.svg" style="position:absolute;left:735px;top:175px;width:450px">`),0.3,0.6,-22,0,0.85));
- add(c,cue(R(E(`<div class="ec-title" style="top:330px;font-size:58px">Agentic Commerce, Explained.</div>`),0,0.5,16),0));
- add(c,cue(R(E(`<div class="ec-sub" style="top:430px;font-size:28px">Next: how a store knows your agent is legit.</div>`),0,0.5,12),1));
- add(c,R(E(`<div class="ec-url" style="top:496px;font-size:26px">abstraxn.com</div>`),2.1,0.5,12));
+ add(c,R(E(cubeMark(960,150,150,'#fff')),0.2,0.55,-14,0,0.55,1));
+ add(c,cue(R(E(`<div class="ec-title" style="top:362px;font-size:62px">Agentic Commerce, Explained.</div>`),0,0.5,16),0));
+ add(c,cue(R(E(`<div class="ec-sub" style="top:464px;font-size:30px">Next: how a store knows your agent is legit.</div>`),0,0.5,12),1));
+ add(c,R(E(`<div class="ec-url" style="top:534px;font-size:28px">abstraxn.com</div>`),2.1,0.5,12));
+ // waving Sam + Pip doodles (white line art on the dark card)
+ let fig=sam(1560,1006,0.46,'smile','up')+pip(1758,872,0.46,'happy');
+ fig=fig.split(INK).join('#fff').split(PAPER).join('#171717').split('rgba(0,0,0,0.08)').join('rgba(255,255,255,0.05)');
+ add(c,R(E(artSvg(fig)),1.7,0.5,0));
 })();
 
 /* ---------------- playback ---------------- */
@@ -282,9 +340,11 @@ window.init=function(tl){TL=tl;
      e.dataset.hide=hide.toFixed(2);}
    if(e.dataset.typeslip){const q=e.dataset.typeslip.split(' ');q[0]=Math.max(0,ct).toFixed(2);e.dataset.typeslip=q.join(' ');}
    if(e.dataset.slam!=null)e.dataset.slam=Math.max(0,ct).toFixed(2);
+   if(e.dataset.draw){const dw=e.dataset.draw.split(' ');dw[0]=Math.max(0,ct).toFixed(2);e.dataset.draw=dw.join(' ');}
    if(e.dataset.van!=null){const v=e.dataset.van.split(' ');v[0]=Math.max(0,ct).toFixed(2);e.dataset.van=v.join(' ');}
   });
   el.querySelectorAll('[data-szcue]').forEach(e=>{const [a,b]=e.dataset.szcue.split(' ').map(Number);const za=cues[a]!=null?cues[a]:3.5,zb=cues[b]!=null?cues[b]:5.8;e.dataset.sz=`${za.toFixed(2)} ${(zb-0.3).toFixed(2)}`;});
+  el.querySelectorAll('[data-hidecue]').forEach(e=>{const hc=+e.dataset.hidecue;e.dataset.hideat=(cues[hc]!=null?cues[hc]:dur).toFixed(2);});
   });
  return TL.END;};
 window.render=function(t){
@@ -294,6 +354,12 @@ window.render=function(t){
  TL.scenes.forEach((s,k)=>{SC[s.id].el.style.display=(k==i||(k==i-1&&lt<TR))?'block':'none';});
  if(i>0&&lt<TR){const p=ease(lt/TR),pe=SC[TL.scenes[i-1].id].el;pe.style.opacity=1-p;pe.style.transform=`translateX(${-110*p}px)`;}
  const curEl=SC[cur.id].el,cam=SC[cur.id].cam;
+ // active speaker in this scene (drives Sam's mouth + Pip's bulb pulse)
+ let talk='';for(let q=0;q<TL.lines.length;q++){const l=TL.lines[q];if(l.scene===cur.id&&t>=l.in&&t<l.out){talk=l.speaker;}}
+ const samOpen=(talk==='SAM')&&(Math.floor(t*30/4)%2===0);
+ curEl.querySelectorAll('.smo').forEach(e=>e.style.display=samOpen?'block':'none');
+ curEl.querySelectorAll('.smc').forEach(e=>e.style.display=samOpen?'none':'block');
+ const pipTalk=(talk==='PIP');
  const inp=ease(Math.min(1,lt/TR));
  curEl.style.opacity=inp;curEl.style.transform=`translateX(${110*(1-inp)}px)`;
  const dp=ease(Math.min(1,lt/Math.max(0.1,dur)));
@@ -303,11 +369,13 @@ window.render=function(t){
    const dx=(p[3]*(1-mp)).toFixed(2),dy=(p[2]*(1-mp)).toFixed(2);
    let tf=e.dataset.center?`translate(calc(-50% + ${dx}px), ${dy}px)`:`translate(${dx}px,${dy}px)`;
    if(p[4]!=1)tf+=` scale(${(p[4]+(1-p[4])*mp).toFixed(3)})`;e.style.transform=tf;});
+ // clear a caption/label before the next beat takes focus (one focus at a time)
+ curEl.querySelectorAll('[data-hideat]').forEach(e=>{const h=+e.dataset.hideat;if(lt>h)e.style.opacity=Math.max(0,1-(lt-h)/0.3).toFixed(3);});
  curEl.querySelectorAll('.bubble').forEach(e=>{if(!e.dataset.type)return;const d=e.dataset.type.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));e.querySelector('.txt').textContent=(e.dataset.full||'').slice(0,n);
    if(e.dataset.hide){const h=+e.dataset.hide;if(lt>h){const o=Math.max(0,1-(lt-h)/0.25);e.style.opacity=o;e.style.transform=e.dataset.center?`translate(calc(-50% + 0px), ${(-18*(1-o)).toFixed(1)}px)`:`translateY(${(-18*(1-o)).toFixed(1)}px)`;}}});
  curEl.querySelectorAll('[data-typeslip]').forEach(e=>{const d=e.dataset.typeslip.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));const tx=e.querySelector('.txt');if(tx)tx.textContent=(e.dataset.full||'').slice(0,n);});
  curEl.querySelectorAll('.toback').forEach(e=>{const q=Math.max(0,Math.min(1,(lt-0.42*dur)/(0.45*dur||1)));e.style.opacity=(1-0.5*q).toFixed(3);const isSvg=e.tagName.toLowerCase()==='svg';e.style.filter=(isSvg?'url(#rough) ':'')+`grayscale(${q.toFixed(2)}) blur(${(3.4*q).toFixed(2)}px)`;});
- curEl.querySelectorAll('.bulb').forEach((e,k)=>{const r0=+e.dataset.r0||10;e.setAttribute('r',(r0*(1+0.14*Math.sin(t*5+k))).toFixed(2));});
+ curEl.querySelectorAll('.bulb').forEach((e,k)=>{const r0=+e.dataset.r0||10;const amp=pipTalk?0.15:0;e.setAttribute('r',(r0*(1+amp*(0.5+0.5*Math.sin(t*21+k)))).toFixed(2));});
  curEl.querySelectorAll('svg.art').forEach((sv,k)=>{if(sv.querySelector('.bulb')&&!sv.querySelector('.rdrop')&&!sv.classList.contains('r')&&!sv.closest('.zip')){sv.style.transform=`translateY(${(Math.sin(t*2.1+k)*5).toFixed(2)}px)`;}});
  curEl.querySelectorAll('.rdrop').forEach(e=>{const s=+e.dataset.s,seed=+e.dataset.seed,span=+e.dataset.span;const y=((t*s+seed)%span);e.setAttribute('transform',`translate(0 ${y.toFixed(1)})`);});
  curEl.querySelectorAll('.draw').forEach(e=>{const d=e.dataset.draw.split(' ').map(Number);const p=ease((lt-d[0])/d[1]);e.style.strokeDasharray=e.getAttribute('stroke-dasharray')||900;e.style.strokeDashoffset=900*(1-p);});

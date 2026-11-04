@@ -1,6 +1,7 @@
-"""Mix VO + ducked music bed + synced SFX + rain, mux onto renders/video.mp4 -> renders/final.mp4 (-14 LUFS).
+"""Mix VO + EP1's real music bed + EP1's exact SFX (spec mapping), mux onto renders/video.mp4
+-> renders/final.mp4, mastered to -19 LUFS. Assets from the EP1 source project (public/audio, public/sfx).
     python -I comp.py
-SFX are timed off timeline.json so they land on the card drops, stamps and scene cuts."""
+"""
 import json, subprocess
 from pathlib import Path
 import imageio_ffmpeg
@@ -9,36 +10,48 @@ HERE = Path(__file__).parent
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 TL = json.load(open(HERE/"timeline.json"))
 END = TL["END"]
-SFX = HERE/"audio"/"sfx"
+SFX = HERE/"audio"/"ep1"
+BED = HERE/"audio"/"ep1"/"music.mp3"
 WORK = HERE/"work"; WORK.mkdir(exist_ok=True)
+def run(args): subprocess.run([FF,"-y","-v","error"]+args, check=True)
 
-def run(args):
-    subprocess.run([FF,"-y","-v","error"]+args, check=True)
+sc = {s["id"]:s for s in TL["scenes"]}
 
-# EP1's actual music bed, separated from the reference with demucs (same background music),
-# run as a continuous bed ducked under the voice; mastered to EP1's loudness (~-19 LUFS).
-BED = HERE/"work"/"sep"/"htdemucs"/"ep1"/"no_vocals.wav"
-sc_in = {s["id"]:s["in"] for s in TL["scenes"]}
-
-# ---- 1. EP1 music bed: loop to length, duck under the voice, fade out at the end ----
+# ---- 1. EP1's real music bed: loop to length, duck under voice, fade out ----
 run(["-stream_loop","-1","-i",str(BED),"-i",str(WORK/"voice.wav"),
      "-filter_complex",
-     f"[0:a]atrim=0:{END},aformat=channel_layouts=stereo,highpass=90,loudnorm=I=-24:TP=-5:LRA=13,"
-     f"afade=t=in:st=0:d=0.8,afade=t=out:st={END-1.6:.2f}:d=1.6[m];"
-     f"[1:a]aformat=channel_layouts=stereo[sc];"
-     f"[m][sc]sidechaincompress=threshold=0.05:ratio=5:attack=12:release=320[md]",
+     f"[0:a]atrim=0:{END},aformat=channel_layouts=stereo,loudnorm=I=-25:TP=-4:LRA=13,"
+     f"afade=t=in:st=0:d=0.8,afade=t=out:st={END-1.8:.2f}:d=1.8[m];"
+     f"[1:a]aformat=channel_layouts=stereo[v];"
+     f"[m][v]sidechaincompress=threshold=0.05:ratio=5:attack=10:release=320[md]",
      "-map","[md]","-t",str(END),str(WORK/"musd.wav")])
 
-# ---- 2. subtle synced SFX (no whooshes) ----
-ev = []  # (t, file, gain)
+# ---- 2. SFX events (EP1's exact sounds, timed to the spec beats) ----
+ev = []
+def add_ev(t,f,g): ev.append((max(0,t),f,g))
+if "S0" in sc: add_ev(sc["S0"]["out"]-0.6, "zip.wav", 0.32)              # Pip zips off
+if "S3" in sc:
+    b=sc["S3"]["in"]
+    for k in range(6): add_ev(b+0.6+k*0.22, "pop.wav", 0.18)            # clutter pop-ups
+    add_ev(b+2.7, "buzzer.wav", 0.2)                                    # Pip eyes spiral
+if "S6" in sc:
+    b=sc["S6"]["in"]
+    for k in range(5): add_ev(b+0.6+k*0.3, "tick.wav", 0.16)           # chips drop
+if "S8" in sc: add_ev(sc["S8"]["in"]+0.1, "rewind.wav", 0.28)          # VHS rewind
 for l in TL["lines"]:
-    sp, sc, txt = l.get("speaker",""), l["scene"], l["spoken"].lower()
-    if sp=="NAR" and sc in ("S3","S4","S5"):
-        ev.append((max(0,l["in"]-0.06), "pop.mp3", 0.13))            # card drop
-    if sc=="S8" and "signed mandate" in txt:
-        ev.append((l["in"], "chime.mp3", 0.20))
-    if "denied" in txt:  ev.append((l["in"]+0.22, "deny_tone.mp3", 0.26))
-    if "allowed" in txt: ev.append((l["in"]+0.22, "confirm.mp3", 0.24))
+    t, sp, s, cap = l["in"], l.get("speaker",""), l["scene"], l["cap"].lower()
+    if sp=="NAR" and s in ("S3","S4","S5") and any(k in cap for k in
+        ["ucp profile","a2a agent card","mcp tools","product feed","with a2a","ucp runs"]):
+        add_ev(t-0.05, "card.wav", 0.3)                                # card drop
+    if s=="S4" and "catalog speaks" in cap:
+        for k in range(2): add_ev(t+1.0+k*0.5, "tick.wav", 0.16)       # printout lines
+    if s=="S4" and "product feed" in cap:
+        add_ev(t+1.0,"whoosh.wav",0.2); add_ev(t+1.5,"clunk.wav",0.26) # feed van
+    if s=="S8" and "signed mandate" in cap: add_ev(t+0.2,"stamp.wav",0.36)
+    if "denied" in cap: add_ev(t+0.25,"stamp-heavy.wav",0.42)
+    if "allowed" in cap: add_ev(t+0.25,"stamp.wav",0.36)
+    if s=="S7" and "written by them" in cap: add_ev(t+0.1,"glitch.wav",0.28)
+
 ins, filt, labels = [], [], []
 for i,(t,f,g) in enumerate(ev):
     ins += ["-i", str(SFX/f)]; d=int(round(t*1000))
@@ -55,4 +68,4 @@ run(["-i",str(HERE/"renders"/"video.mp4"),"-i",str(WORK/"voice.wav"),"-i",str(WO
      "[mix]loudnorm=I=-19:TP=-1.5:LRA=11[out]",
      "-map","0:v:0","-map","[out]","-c:v","copy","-ar","48000","-c:a","aac","-b:a","256k","-shortest",
      str(HERE/"renders"/"final.mp4")])
-print("wrote renders/final.mp4  (END %.2fs, %d sfx events, EP1 bed)" % (END, len(ev)))
+print("wrote renders/final.mp4  (END %.2fs, %d EP1 sfx events, EP1 music)" % (END, len(ev)))

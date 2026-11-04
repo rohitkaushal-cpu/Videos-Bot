@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 HERE=Path(__file__).parent
 FF=imageio_ffmpeg.get_ffmpeg_exe()
 W=HERE/"work"; FPS=30; DUR=2.0; N=int(DUR*FPS)
-BED=HERE/"work"/"sep"/"htdemucs"/"ep1"/"no_vocals.wav"
+BED=HERE/"audio"/"ep1"/"music.mp3"   # EP1's real music bed
 
 # 1. render intro frames -> work/intro_v.mp4
 def render():

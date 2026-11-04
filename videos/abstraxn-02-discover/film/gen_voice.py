@@ -102,6 +102,7 @@ def hfnoise(a):
     return worst
 
 def generate(redo, asr):
+    import gc
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     for li, row in enumerate(LINES):
@@ -113,8 +114,10 @@ def generate(redo, asr):
         takes = TAKES if li not in redo else max(TAKES, 6)
         for k in range(takes):
             torch.manual_seed(100 + li*10 + k)
-            wav = tts.generate(text, language_id="en", audio_prompt_path=str(REFW[sp]), **GEN[sp])
+            with torch.inference_mode():                              # no autograd graph = no per-line memory creep
+                wav = tts.generate(text, language_id="en", audio_prompt_path=str(REFW[sp]), **GEN[sp])
             a = wav.squeeze(0).cpu().numpy().astype(np.float32)
+            del wav
             fn = os.path.join(tempfile.gettempdir(), "ep2_take.wav"); sf.write(fn, a, tts.sr)
             segs,_ = asr.transcribe(audio16k(fn), language="en", beam_size=3)
             heard = " ".join(s.text for s in segs)
@@ -123,6 +126,7 @@ def generate(redo, asr):
             if best is None or score > best[0]: best = (score, a, heard, noise)
             if sim(target, nz(heard)) > 0.93 and noise < 0.30: break
         np.save(cache, best[1])
+        gc.collect()                                                 # release take tensors before the next line
         print(f"  l{li:02d} {sp:3} score {best[0]:.2f} noise {best[3]:.2f}  {text[:40]!r}  |  {best[2].strip()[:40]!r}", flush=True)
 
 def assemble():
