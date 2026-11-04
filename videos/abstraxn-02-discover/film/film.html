@@ -169,7 +169,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
 /* ---------------- scenes ---------------- */
 // S0 — cold open, rain, Pip zips off
 (()=>{const c=scene('S0');
- add(c,E(artSvg(samSit(470,890,1.15,'phone')+couch(250,820,440)
+ add(c,E(artSvg(couch(250,820,440)+sam(790,1012,1.12,'neutral','phone')
    +Rr(1470,120,360,430,10,'#F7FBFF')+L(1650,120,1650,550,2.6)+L(1470,335,1830,335,2.6)+Rr(1458,540,384,16,4,'#ECE9E2')
    +L(170,1012,1870,1012,3,'#CFC9BE'))));
  let rain='<defs><clipPath id="win"><rect x="1470" y="120" width="360" height="430"/></clipPath></defs><g clip-path="url(#win)">';
@@ -177,7 +177,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  rain+='</g>';
  add(c,E(artSvg(rain)));
  const pw=add(c,E(`<div class="zipwrap" style="position:absolute;inset:0">${artSvg(pip(1120,560,1.18,'neutral'))}</div>`));pw.classList.add('zip');
- add(c,cue(bub(435,491,'Pip, rain jacket for Saturday.\nSize M. Under $90.'),0));
+ add(c,cue(bub(790,587,'Pip, rain jacket for Saturday.\nSize M. Under $90.'),0));
  const onit=cue(bub(1120,495,'On it!'),1); onit.dataset.hideend='0.85'; add(c,onit);
 })();
 // S1 — title
@@ -210,7 +210,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  pops.forEach(([t,x,y,g],k)=>{const e=lbl(x,y,t,g=='g'?{bg:'#8A8A8A',fg:'#fff',size:22}:{size:22});R(e,0.4+k*0.18,0.22,10,0,0.9);siteA.appendChild(e);});
  const pA=add(c,E(artSvg(pip(410,600,1.0,'spiral'),'')));pA.dataset.showuntil='3.3';
  // --- Beat B: cut to the back of the building. Ghost of the clutter at ~35%, the back door, Pip beside it ---
- const ghost=add(c,E(artSvg(Rr(540,210,600,700,14,'#fff')+L(540,288,1140,288,2.6)+Dw(572,249,8,INK)+Dw(602,249,8,INK)+Dw(632,249,8,INK),'')));ghost.dataset.showfrom='3.3';ghost.style.opacity='0.35';ghost.style.filter='grayscale(1) blur(2px)';
+ const ghost=add(c,E(artSvg(Rr(540,210,600,700,14,'#fff')+L(540,288,1140,288,2.6)+Dw(572,249,8,INK)+Dw(602,249,8,INK)+Dw(632,249,8,INK),'')));ghost.dataset.showfrom='3.3';ghost.style.opacity='0.35';ghost.style.filter='grayscale(1)';
  const door=add(c,E(artSvg(Rr(300,330,320,560,0,'#EFEDE6','#D9D5CC',2.4)+Rr(360,404,168,486,10,'#fff',INK,3.4)+Rr(384,430,120,460,6,'#F3EFE7',INK,2)+Dw(506,666,7,INK),'')));door.dataset.showfrom='3.3';
  const dl=add(c,R(lbl(362,906,'/.well-known/',{size:19,plain:true}),3.4,0.3,8));dl.dataset.showfrom='3.3';
  const pB=add(c,E(artSvg(pip(700,660,1.0,'happy'),'')));pB.dataset.showfrom='3.3';
@@ -285,7 +285,8 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  add(c,E(artSvg(sam(450,1000,1.58,'neutral','none'))));
  // Pip is neutral, then freezes (flat eyes + glitch) when Sam says "written by them"
  const p7n=add(c,E(artSvg(pip(1410,790,1.32,'neutral'),'')));p7n.dataset.hidecue='3';
- const p7f=add(c,cue(R(E(artSvg(pip(1410,790,1.32,'frozen'),'')),0,0.3,0),3,0));
+ const p7f=add(c,cue(R(E(artSvg(pip(1410,790,1.32,'frozen'),'')),0,0.2,0),3,0));p7f.dataset.hidecue='3 0.55';
+ const p7w=add(c,cue(R(E(artSvg(pip(1410,790,1.32,'worried'),'')),0,0.25,0),3,0.5));
  // price board floats upper-centre (between Sam and Pip), clear of both characters' bubbles
  const wb=add(c,E(`<div class="wb" style="left:730px;top:300px;width:460px;height:168px;padding:18px 28px"><div style="font-size:40px">RunHaus · $84</div><div style="font-size:40px;margin-top:6px">DealDen · $59 <span style="color:${GREEN}">★</span></div></div>`));R(wb,0,0.4,-20,0,1,1);cue(wb,0,0.4);
  add(c,cue(bub(1410,718,'Found one cheaper.\nDealDen, $59!'),0,0.25));
@@ -357,7 +358,7 @@ window.init=function(tl){TL=tl;
    if(e.dataset.van!=null){const v=e.dataset.van.split(' ');v[0]=Math.max(0,ct).toFixed(2);e.dataset.van=v.join(' ');}
   });
   el.querySelectorAll('[data-szcue]').forEach(e=>{const [a,b]=e.dataset.szcue.split(' ').map(Number);const za=cues[a]!=null?cues[a]:3.5,zb=cues[b]!=null?cues[b]:5.8;e.dataset.sz=`${za.toFixed(2)} ${(zb-0.3).toFixed(2)}`;});
-  el.querySelectorAll('[data-hidecue]').forEach(e=>{const hc=+e.dataset.hidecue;e.dataset.hideat=(cues[hc]!=null?cues[hc]:dur).toFixed(2);});
+  el.querySelectorAll('[data-hidecue]').forEach(e=>{const pr=e.dataset.hidecue.split(' ').map(Number);const hc=pr[0],off=pr[1]||0;e.dataset.hideat=((cues[hc]!=null?cues[hc]:dur)+off).toFixed(2);});
   });
  return TL.END;};
 window.render=function(t){
@@ -368,8 +369,12 @@ window.render=function(t){
  if(i>0&&lt<TR){const p=ease(lt/TR),pe=SC[TL.scenes[i-1].id].el;pe.style.opacity=1-p;pe.style.transform=`translateX(${-110*p}px)`;}
  const curEl=SC[cur.id].el,cam=SC[cur.id].cam;
  // active speaker in this scene (drives Sam's mouth + Pip's bulb pulse)
- let talk='';for(let q=0;q<TL.lines.length;q++){const l=TL.lines[q];const spend=l.in+(l.sdur!=null?l.sdur:(l.out-l.in));if(l.scene===cur.id&&t>=l.in&&t<spend){talk=l.speaker;}}
- const samOpen=(talk==='SAM')&&(Math.floor(t*30/4)%2===0);
+ let talk='',mouthOn=false,pipMouthOn=false;
+ for(let q=0;q<TL.lines.length;q++){const l=TL.lines[q];const spend=l.in+(l.sdur!=null?l.sdur:(l.out-l.in));
+   if(l.scene===cur.id&&t>=l.in&&t<spend){talk=l.speaker;
+     const fi=Math.floor((t-l.in)*30),m=l.mouth||'';const on=(m&&fi<m.length)?(m.charAt(fi)==='1'):((Math.floor(t*30/4)%2)===0);
+     if(l.speaker==='SAM')mouthOn=on;else if(l.speaker==='PIP')pipMouthOn=on;}}
+ const samOpen=(talk==='SAM')&&mouthOn;
  curEl.querySelectorAll('.smo').forEach(e=>e.style.display=samOpen?'block':'none');
  curEl.querySelectorAll('.smc').forEach(e=>e.style.display=samOpen?'none':'block');
  const pipTalk=(talk==='PIP');
@@ -388,8 +393,8 @@ window.render=function(t){
  curEl.querySelectorAll('.bubble').forEach(e=>{if(!e.dataset.type)return;const d=e.dataset.type.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));e.querySelector('.txt').textContent=(e.dataset.full||'').slice(0,n);
    if(e.dataset.hide){const h=+e.dataset.hide;if(lt>h){const o=Math.max(0,1-(lt-h)/0.25);e.style.opacity=o;const ln=+e.dataset.lean||0.5;e.style.transform=`translate(${(-ln*100).toFixed(1)}%, calc(-100% + ${(-14*(1-o)).toFixed(1)}px)) scale(${(0.9+0.1*o).toFixed(3)})`;}}});
  curEl.querySelectorAll('[data-typeslip]').forEach(e=>{const d=e.dataset.typeslip.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));const tx=e.querySelector('.txt');if(tx)tx.textContent=(e.dataset.full||'').slice(0,n);});
- curEl.querySelectorAll('.toback').forEach(e=>{if(e.dataset.hideat&&lt>+e.dataset.hideat)return;const q=Math.max(0,Math.min(1,(lt-0.42*dur)/(0.45*dur||1)));e.style.opacity=(1-0.5*q).toFixed(3);const isSvg=e.tagName.toLowerCase()==='svg';e.style.filter=(isSvg?'url(#rough) ':'')+`grayscale(${q.toFixed(2)}) blur(${(3.4*q).toFixed(2)}px)`;});
- curEl.querySelectorAll('.bulb').forEach((e,k)=>{const r0=+e.dataset.r0||10;const amp=pipTalk?0.15:0;e.setAttribute('r',(r0*(1+amp*(0.5+0.5*Math.sin(t*21+k)))).toFixed(2));});
+ curEl.querySelectorAll('.toback').forEach(e=>{if(e.dataset.hideat&&lt>+e.dataset.hideat)return;const q=Math.max(0,Math.min(1,(lt-0.42*dur)/(0.45*dur||1)));e.style.opacity=(1-0.5*q).toFixed(3);const isSvg=e.tagName.toLowerCase()==='svg';e.style.filter=(isSvg?'url(#rough) ':'')+`grayscale(${q.toFixed(2)})`;});
+ curEl.querySelectorAll('.bulb').forEach((e,k)=>{const r0=+e.dataset.r0||10;const amp=pipTalk?(pipMouthOn?0.26:0.0):0;e.setAttribute('r',(r0*(1+amp)).toFixed(2));});
  curEl.querySelectorAll('.pipfroze').forEach(e=>{e.setAttribute('transform',`translate(${((Math.random()-0.5)*9).toFixed(1)} 0)`);});
  curEl.querySelectorAll('svg.art').forEach((sv,k)=>{if(sv.querySelector('.bulb')&&!sv.querySelector('.rdrop')&&!sv.classList.contains('r')&&!sv.closest('.zip')){sv.style.transform=`translateY(${(Math.sin(t*2.1+k)*5).toFixed(2)}px)`;}});
  curEl.querySelectorAll('.rdrop').forEach(e=>{const s=+e.dataset.s,seed=+e.dataset.seed,span=+e.dataset.span;const y=((t*s+seed)%span);e.setAttribute('transform',`translate(0 ${y.toFixed(1)})`);});

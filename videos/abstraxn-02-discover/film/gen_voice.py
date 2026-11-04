@@ -153,8 +153,12 @@ def assemble():
         wn=max(1,int(0.03*SR)); wenv=np.sqrt(np.convolve(a**2,np.ones(wn)/wn,'same'))
         wpk=np.percentile(wenv,95)+1e-6; wl=np.where(wenv>0.18*wpk)[0]
         sdur=round((wl[-1]/SR) if len(wl) else len(a)/SR, 3)
+        # per-frame mouth track (30fps) from a tighter envelope: open on syllables, closed in gaps -> real lip-sync
+        mn=max(1,int(0.014*SR)); menv=np.sqrt(np.convolve(a**2,np.ones(mn)/mn,'same'))
+        mpk=np.percentile(menv,96)+1e-6; FPS=30; nfr=max(1,int(round(sdur*FPS)))
+        mth=''.join('1' if menv[min(int(fi/FPS*SR),len(menv)-1)] > 0.22*mpk else '0' for fi in range(nfr))
         st = cursor; buf.append(a); cursor += len(a)/SR
-        lrec.append({"scene":sc,"speaker":sp,"in":round(st,3),"out":round(cursor,3),"sdur":sdur,
+        lrec.append({"scene":sc,"speaker":sp,"in":round(st,3),"out":round(cursor,3),"sdur":sdur,"mouth":mth,
                      "spoken":spoken_of(row),"cap":caption_of(row)})
         buf.append(np.zeros(int(gap*SR), np.float32)); cursor += gap
         scenes[sc]["out"] = round(cursor,3)
