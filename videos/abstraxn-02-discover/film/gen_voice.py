@@ -149,8 +149,12 @@ def assemble():
         a = a / max(1e-6, np.sqrt(np.mean(a**2))) * 0.09
         fi, fo = int(0.01*SR), int(0.03*SR)
         a[:fi] *= np.linspace(0,1,fi); a[-fo:] *= np.linspace(1,0,fo)
+        # actual speech end within the clip (mouth/bulb stop here, not at the padded slot end)
+        wn=max(1,int(0.03*SR)); wenv=np.sqrt(np.convolve(a**2,np.ones(wn)/wn,'same'))
+        wpk=np.percentile(wenv,95)+1e-6; wl=np.where(wenv>0.18*wpk)[0]
+        sdur=round((wl[-1]/SR) if len(wl) else len(a)/SR, 3)
         st = cursor; buf.append(a); cursor += len(a)/SR
-        lrec.append({"scene":sc,"speaker":sp,"in":round(st,3),"out":round(cursor,3),
+        lrec.append({"scene":sc,"speaker":sp,"in":round(st,3),"out":round(cursor,3),"sdur":sdur,
                      "spoken":spoken_of(row),"cap":caption_of(row)})
         buf.append(np.zeros(int(gap*SR), np.float32)); cursor += gap
         scenes[sc]["out"] = round(cursor,3)

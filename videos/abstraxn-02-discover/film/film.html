@@ -12,7 +12,7 @@ html,body{background:#000;}
 .cam{position:absolute;inset:0;will-change:transform;transform-origin:50% 46%;}
 svg.art{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;will-change:transform;filter:url(#rough);}
 .r{opacity:0;will-change:transform,opacity;}
-.pill{position:absolute;font-family:'Mono';font-weight:800;font-size:25px;letter-spacing:.06em;color:var(--ink);border:2.4px solid var(--ink);border-radius:30px;padding:8px 18px;background:var(--cream);}
+.pill{position:absolute;font-family:'Mono';font-weight:800;font-size:26px;letter-spacing:.18em;color:var(--ink);}
 .bubble{position:absolute;font-family:'Hand';font-size:42px;line-height:1.12;color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:18px 28px;background:var(--cream);width:max-content;max-width:620px;}
 .bubble .sizer{white-space:pre-line;display:block;visibility:hidden;}
 .bubble .txt{white-space:pre-line;display:block;position:absolute;left:28px;top:18px;right:28px;}
@@ -169,7 +169,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
 /* ---------------- scenes ---------------- */
 // S0 — cold open, rain, Pip zips off
 (()=>{const c=scene('S0');
- add(c,E(artSvg(samSit(470,980,1.28,'phone')+couch(250,820,440)
+ add(c,E(artSvg(samSit(470,890,1.15,'phone')+couch(250,820,440)
    +Rr(1470,120,360,430,10,'#F7FBFF')+L(1650,120,1650,550,2.6)+L(1470,335,1830,335,2.6)+Rr(1458,540,384,16,4,'#ECE9E2')
    +L(170,1012,1870,1012,3,'#CFC9BE'))));
  let rain='<defs><clipPath id="win"><rect x="1470" y="120" width="360" height="430"/></clipPath></defs><g clip-path="url(#win)">';
@@ -177,7 +177,7 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  rain+='</g>';
  add(c,E(artSvg(rain)));
  const pw=add(c,E(`<div class="zipwrap" style="position:absolute;inset:0">${artSvg(pip(1120,560,1.18,'neutral'))}</div>`));pw.classList.add('zip');
- add(c,cue(bub(432,536,'Pip, rain jacket for Saturday.\nSize M. Under $90.'),0));
+ add(c,cue(bub(435,491,'Pip, rain jacket for Saturday.\nSize M. Under $90.'),0));
  const onit=cue(bub(1120,495,'On it!'),1); onit.dataset.hideend='0.85'; add(c,onit);
 })();
 // S1 — title
@@ -231,9 +231,9 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  // MCP socket + printout slip
  // MCP = a plain wall socket an agent plugs into (two prong slots + ground hole), NOT a face
  const sock=add(c,E(artSvg(Rr(150,470,120,150,16,'#fff')+Rr(182,504,12,42,5,INK,INK,0)+Rr(226,504,12,42,5,INK,INK,0)+Dw(210,578,8,INK),'')));sock.dataset.hidecue='3';
- const mcplbl=add(c,R(lbl(158,436,'MCP',{size:18}),0.4,0.3,10));mcplbl.dataset.hidecue='3';
- const slip=add(c,E(`<div class="lbl plain" style="left:130px;top:612px;font-size:16px;line-height:1.5;white-space:pre"><span class="sizer" style="visibility:hidden">search_catalog\nrain jacket · M · <$90\n→ Storm Shell · M · $84\n  in stock</span><span class="txt" style="position:absolute;left:14px;top:8px"></span></div>`));
- slip.dataset.full='search_catalog\nrain jacket · M · <$90\n→ Storm Shell · M · $84\n  in stock';slip.dataset.typeslip='0 34';cue(slip,1,0.1);R(slip,0,0.2,6);slip.dataset.hidecue='3';
+ const mcplbl=add(c,R(lbl(150,434,'MCP',{size:20,plain:true}),0.4,0.3,10));mcplbl.dataset.hidecue='3';
+ const slip=add(c,E(`<div class="lbl plain" style="left:130px;top:636px;font-size:15px;line-height:1.55;white-space:pre"><span class="sizer" style="visibility:hidden">search: rain jacket · M · <$90\n→ Storm Shell · $84 · in stock</span><span class="txt" style="position:absolute;left:14px;top:8px"></span></div>`));
+ slip.dataset.full='search: rain jacket · M · <$90\n→ Storm Shell · $84 · in stock';slip.dataset.typeslip='0 34';cue(slip,1,0.1);R(slip,0,0.2,6);slip.dataset.hidecue='3';
  // product-feed WIDE SHOT (cut wide): 3 labelled shopfronts -> PRODUCT FEED van -> AI APP receiving a catalog crate
  [['RunHaus',150],['Sole Shack',370],['DealDen',590]].forEach(([nm,x],k)=>{
    add(c,cue(R(E(artSvg(Rr(x,712,190,154,10,'#fff')+Rr(x,712,190,30,0,'#E6E6E1'))),0,0.4,0),3,k*0.07));
@@ -369,7 +369,7 @@ window.render=function(t){
  if(i>0&&lt<TR){const p=ease(lt/TR),pe=SC[TL.scenes[i-1].id].el;pe.style.opacity=1-p;pe.style.transform=`translateX(${-110*p}px)`;}
  const curEl=SC[cur.id].el,cam=SC[cur.id].cam;
  // active speaker in this scene (drives Sam's mouth + Pip's bulb pulse)
- let talk='';for(let q=0;q<TL.lines.length;q++){const l=TL.lines[q];if(l.scene===cur.id&&t>=l.in&&t<l.out){talk=l.speaker;}}
+ let talk='';for(let q=0;q<TL.lines.length;q++){const l=TL.lines[q];const spend=l.in+(l.sdur!=null?l.sdur:(l.out-l.in));if(l.scene===cur.id&&t>=l.in&&t<spend){talk=l.speaker;}}
  const samOpen=(talk==='SAM')&&(Math.floor(t*30/4)%2===0);
  curEl.querySelectorAll('.smo').forEach(e=>e.style.display=samOpen?'block':'none');
  curEl.querySelectorAll('.smc').forEach(e=>e.style.display=samOpen?'none':'block');
@@ -404,9 +404,9 @@ window.render=function(t){
  // S2 Pip zip in (reuse cue via .r? handle: zipin element slides from right)
  curEl.querySelectorAll('.zipin').forEach(e=>{if(!e.dataset.cue)return;});
  // stack zoom (S2): push then shrink to rail
- curEl.querySelectorAll('.stackzoom').forEach(e=>{const d=e.dataset.sz.split(' ').map(Number);let s=1,o=1,tx=0;
-   if(lt<d[0]){s=1;} else if(lt<d[1]){const p=(lt-d[0])/(d[1]-d[0]);s=1+0.08*p;} else {const p=ease(Math.min(1,(lt-d[1])/0.7));s=1.08-0.5*p;o=1-p;tx=-260*p;}
-   e.style.opacity=o;e.style.transform=`translate(${tx}px,0) scale(${s.toFixed(3)})`;});
+ curEl.querySelectorAll('.stackzoom').forEach(e=>{const d=e.dataset.sz.split(' ').map(Number);let s=1,o=1,ty=0;e.style.transformOrigin='50% 7%';
+   if(lt<d[0]){s=1;} else if(lt<d[1]){const p=ease((lt-d[0])/(d[1]-d[0]));s=1+1.4*p;ty=-40*p;} else {const p=ease(Math.min(1,(lt-d[1])/0.55));s=2.4+0.6*p;o=1-p;ty=-40;}
+   e.style.opacity=o;e.style.transform=`translateY(${ty}px) scale(${s.toFixed(3)})`;});
  // van drive (S4)
  curEl.querySelectorAll('.vandrive').forEach(e=>{const d=e.dataset.van.split(' ').map(Number);const raw=(lt-d[0])/d[1];if(raw<0){e.style.opacity=0;return;}const p=ease(Math.min(1,raw));e.style.opacity=1;e.setAttribute('transform',`translate(${(d[2]+(d[3]-d[2])*p).toFixed(0)} 0)`);});
  // S3 pip swap (spiral -> happy)
