@@ -21,6 +21,12 @@ Status: ☐ to do · ◐ in progress · ☑ done. Reference = EP1 source project
 - ☑ **13. Recap transition** — six-layer stack finishes shrinking to the rail ~0.3s before "Back already?".
 - ☑ **14. End card** — EP1 version: white cube mark only (no wordmark), Figtree title, "Next:" line, abstraxn.com green, waving Sam + Pip doodles.
 
+## Before sending v2 (PDF checklist)
+- ☑ Compared Pip + Sam stills side by side with Episode 1 — characters match (work/_ep1compare.jpg).
+- ☑ v2 re-checked against the PDF verbatim: fixed gaps the first pass missed — item 11 (promo buttons were still green → grey), item 6 (unlabelled shops → labelled RunHaus/Sole Shack/DealDen + PRODUCT FEED van + AI APP + "catalog · daily" crate + chars cleared), item 1 (added frozen glitch + used it in S7), item 7 (added click sound), item 8 (Pip was in the top-left corner → restaged Pip + cart in the middle), item 4 (card text now matches suggested content), item 14 (sizes → 64/32/30).
+- ☐ 16:9 + 4:5 QA checklist — 16:9 done; 4:5 not built.
+- ☐ Watch 4:5 on a phone — 4:5 not built.
+
 ## Plus (my additions using the EP1 source)
 - ☑ **Palette** → EP1 exact (#FAFAF7 / #171717 / #3ECF8E / #E5484D).
 - ☑ **Audio** → EP1's real music.mp3 + EP1's exact SFX at the spec beats (comp.py).

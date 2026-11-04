@@ -131,7 +131,7 @@ function pip(cx,hy,s,m){m=m||'neutral';
    p+=L(X(-34),Y(-8),X(-12),Y(0),W(5),PAPER)+L(X(12),Y(0),X(34),Y(-8),W(5),PAPER);
    p+=Pt(`M${X(82)} ${Y(-18)} L${X(89)} ${Y(-4)} L${X(82)} ${Y(2)} L${X(75)} ${Y(-4)} Z`,PAPER,INK,W(2));
  } else if(m=='frozen'){
-   p+=L(X(-34),Y(-2),X(-12),Y(-2),W(5),PAPER)+L(X(12),Y(-2),X(34),Y(-2),W(5),PAPER);
+   p+=`<g class="pipfroze">`+L(X(-34),Y(-2),X(-12),Y(-2),W(5),PAPER)+L(X(12),Y(-2),X(34),Y(-2),W(5),PAPER)+`</g>`;
  } else if(m=='spiral'){
    p+=`<path d="M${X(-30)} ${Y(-4)} a ${W(5)} ${W(5)} 0 1 1 ${-W(5)} ${W(5)} a ${W(10)} ${W(10)} 0 1 0 ${W(10)} ${-W(10)}" fill="none" stroke="${PAPER}" stroke-width="${W(2.8)}"/><path d="M${X(30)} ${Y(-4)} a ${W(5)} ${W(5)} 0 1 1 ${-W(5)} ${W(5)} a ${W(10)} ${W(10)} 0 1 0 ${W(10)} ${-W(10)}" fill="none" stroke="${PAPER}" stroke-width="${W(2.8)}"/>`;
  } else {
@@ -207,38 +207,43 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  const siteA=E(`<div class="s3beatA" style="position:absolute;inset:0"></div>`);add(c,siteA);siteA.dataset.showuntil='3.3';
  siteA.appendChild(E(artSvg(Rr(540,210,600,700,14,'#fff')+L(540,288,1140,288,2.6)+Dw(572,249,8,INK)+Dw(602,249,8,INK)+Dw(632,249,8,INK))));
  const pops=[['Accept cookies?',576,322,''],['10% OFF! Sign up',876,392,'g'],['Chat with us!',596,520,''],['◼ carousel ▶',864,560,''],['Newsletter ✕',596,706,''],['Subscribe now!',884,768,'g']];
- pops.forEach(([t,x,y,g],k)=>{const e=lbl(x,y,t,g=='g'?{bg:GREEN,fg:'#fff',size:22}:{size:22});R(e,0.4+k*0.18,0.22,10,0,0.9);siteA.appendChild(e);});
+ pops.forEach(([t,x,y,g],k)=>{const e=lbl(x,y,t,g=='g'?{bg:'#8A8A8A',fg:'#fff',size:22}:{size:22});R(e,0.4+k*0.18,0.22,10,0,0.9);siteA.appendChild(e);});
  const pA=add(c,E(artSvg(pip(860,560,1.0,'spiral'),'')));pA.dataset.showuntil='3.3';
  // --- Beat B: cut to the back of the building. Ghost of the clutter at ~35%, the back door, Pip beside it ---
  const ghost=add(c,E(artSvg(Rr(540,210,600,700,14,'#fff')+L(540,288,1140,288,2.6)+Dw(572,249,8,INK)+Dw(602,249,8,INK)+Dw(632,249,8,INK),'')));ghost.dataset.showfrom='3.3';ghost.style.opacity='0.35';ghost.style.filter='grayscale(1) blur(2px)';
  const door=add(c,E(artSvg(Rr(300,330,320,560,0,'#EFEDE6','#D9D5CC',2.4)+Rr(360,404,168,486,10,'#fff',INK,3.4)+Rr(384,430,120,460,6,'#F3EFE7',INK,2)+Dw(506,666,7,INK),'')));door.dataset.showfrom='3.3';
  const dl=add(c,R(lbl(362,906,'/.well-known/',{size:19,plain:true}),3.4,0.3,8));dl.dataset.showfrom='3.3';
- const pB=add(c,E(artSvg(pip(726,660,1.0,'happy'),'')));pB.dataset.showfrom='3.3';
- // the card Pip pulls from the back door: a readable structured list (slides out)
- const sc=E(`<div style="position:absolute;left:800px;top:250px;width:470px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:22px 28px;font-family:'Mono'"><div style="font-weight:800;font-size:28px;color:var(--ink)">RunHaus · store profile</div><div style="font-size:23px;color:#2c2924;line-height:1.55;margin-top:12px;white-space:pre">sells:     jackets, gear\nsupports:  checkout · discounts · orders\nsearch:    /mcp\ncard:      agent-card.json</div></div>`);
- const scw=add(c,R(sc,3.5,0.5,0,-150,1,1));scw.dataset.showfrom='3.3';
+ const pB=add(c,E(artSvg(pip(700,660,1.0,'happy'),'')));pB.dataset.showfrom='3.3';
+ // the card Pip pulls from the back door: a readable structured list (slides out), fades when the protocol cards arrive
+ const sc=E(`<div style="position:absolute;left:760px;top:392px;width:560px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:22px 28px;font-family:'Mono'"><div style="font-weight:800;font-size:28px;color:var(--ink)">RunHaus · store profile</div><div style="font-size:22px;color:#2c2924;line-height:1.55;margin-top:12px;white-space:pre">sells:    running shoes, jackets, gear\ncheckout · discounts · orders\nsearch catalog:  /mcp\nstore agent:     agent-card.json</div></div>`);
+ const scw=add(c,R(sc,3.5,0.5,0,-150,1,1));scw.dataset.showfrom='3.3';scw.dataset.hidecue='3';
  add(c,E(artSvg(sam(240,985,1.12,'neutral','none'),'toback')));
  add(c,cue(bub(240,440,'So how do you\nread a store?','bc'),0));
  add(c,cue(bub(726,250,'Good stores leave a card\nby the back door.','bc'),1));
- add(c,cue(card(1300,250,560,'UCP profile','Universal Commerce Protocol','A file at /.well-known/ucp: what the store supports, and where to send each request.','ALSO IN: CHECKOUT'),3,-0.1));
- add(c,cue(card(1300,560,560,'A2A agent card','Agentic AI Foundation','A file at /.well-known/agent-card.json: the store agent’s name, skills and address.'),4,-0.1));
+ add(c,cue(card(900,236,680,'UCP profile','Universal Commerce Protocol','A file at /.well-known/ucp: what the store supports, and where to send each request.','ALSO IN: CHECKOUT'),3,-0.1));
+ add(c,cue(card(900,540,680,'A2A agent card','Agentic AI Foundation','A file at /.well-known/agent-card.json: the store agent’s name, skills and address.'),4,-0.1));
 })();
 // S4 — SEARCH: MCP socket printout + product-feed van + cards + caption
 (()=>{const c=scene('S4');
  add(c,R(E(`<div class="pill" style="left:80px;top:60px">DISCOVER · SEARCH</div>`),0.1,0.3,12));
- add(c,E(artSvg(sam(700,960,1.3,'surprise','none'),'toback')));
- add(c,E(artSvg(pip(300,620,0.98,'happy'),'')));
+ const s4sam=add(c,E(artSvg(sam(700,960,1.3,'surprise','none'),'toback')));s4sam.dataset.hidecue='3';
+ const s4pip=add(c,E(artSvg(pip(300,620,0.98,'happy'),'')));s4pip.dataset.hidecue='3';
  // MCP socket + printout slip
  // MCP = a plain wall socket an agent plugs into (two prong slots + ground hole), NOT a face
- add(c,E(artSvg(Rr(150,470,120,150,16,'#fff')+Rr(182,504,12,42,5,INK,INK,0)+Rr(226,504,12,42,5,INK,INK,0)+Dw(210,578,8,INK),'toback')));
- add(c,R(lbl(158,436,'MCP',{size:18}),0.4,0.3,10));
+ const sock=add(c,E(artSvg(Rr(150,470,120,150,16,'#fff')+Rr(182,504,12,42,5,INK,INK,0)+Rr(226,504,12,42,5,INK,INK,0)+Dw(210,578,8,INK),'')));sock.dataset.hidecue='3';
+ const mcplbl=add(c,R(lbl(158,436,'MCP',{size:18}),0.4,0.3,10));mcplbl.dataset.hidecue='3';
  const slip=add(c,E(`<div class="lbl plain" style="left:300px;top:480px;font-size:18px;white-space:pre"><span class="sizer" style="visibility:hidden">search_catalog: rain jacket · M · <$90\nStorm Shell · M · $84 · in stock</span><span class="txt" style="position:absolute;left:14px;top:8px"></span></div>`));
- slip.dataset.full='search_catalog: rain jacket · M · <$90\nStorm Shell · M · $84 · in stock';slip.dataset.typeslip='0 30';cue(slip,1,0.1);R(slip,0,0.2,6);
- // product-feed row: shops -> van -> AI app
- const feedrow=add(c,cue(R(E(artSvg(Rr(150,760,120,90,8,'#fff')+Rr(290,760,120,90,8,'#fff')+Rr(430,760,120,90,8,'#fff')+Rr(1180,740,170,130,10,'#fff'),'')),0,0.5,0),3,0.1));
- add(c,cue(R(lbl(1200,776,'AI APP',{size:18}),0,0.3,8),3,0.2));
- const van=add(c,E(artSvg(Rr(0,768,140,74,10,'#fff')+Cc(32,850,20,'#fff')+Cc(112,850,20,'#fff')+Rr(20,780,70,24,3,'#EDEAE2'),'vandrive')));van.dataset.van='0 3.0 560 1140';cue(van,3,0.2);
- add(c,cue(R(lbl(600,724,'PRODUCT FEED →',{plain:true,size:19}),0,0.3,8),3,0.3));
+ slip.dataset.full='search_catalog: rain jacket · M · <$90\nStorm Shell · M · $84 · in stock';slip.dataset.typeslip='0 30';cue(slip,1,0.1);R(slip,0,0.2,6);slip.dataset.hidecue='3';
+ // product-feed WIDE SHOT (cut wide): 3 labelled shopfronts -> PRODUCT FEED van -> AI APP receiving a catalog crate
+ [['RunHaus',150],['Sole Shack',370],['DealDen',590]].forEach(([nm,x],k)=>{
+   add(c,cue(R(E(artSvg(Rr(x,712,190,154,10,'#fff')+Rr(x,712,190,30,0,'#E6E6E1'))),0,0.4,0),3,k*0.07));
+   add(c,cue(R(lbl(x+16,718,nm,{size:18,plain:true}),0,0.3,6),3,0.05+k*0.07));
+ });
+ add(c,cue(R(E(artSvg(Rr(1200,646,224,220,12,'#fff')+Rr(1232,688,160,58,6,'#EDF1F5',INK,2))),0,0.4,0),3,0.1));
+ add(c,cue(R(lbl(1250,700,'AI APP',{size:24,plain:true}),0,0.3,8),3,0.14));
+ const crate=add(c,cue(R(E(artSvg(Rr(1096,788,118,78,6,'#EDEAE2',INK,3)+L(1096,812,1214,812,2)+L(1155,788,1155,866,2))),0,0.4,0,150,1),3,0.6));
+ add(c,cue(R(lbl(1098,880,'catalog · daily',{size:16,plain:true}),0,0.3,6),3,0.66));
+ const van=add(c,E(artSvg(Rr(0,760,210,88,12,'#fff')+Cc(48,858,22,'#fff')+Cc(160,858,22,'#fff')+Rr(16,778,152,44,4,'#EDEAE2')+`<text x="22" y="808" font-family="Mono" font-weight="700" font-size="18" fill="${INK}">PRODUCT FEED</text>`,'vandrive')));van.dataset.van='0 3.2 300 980';cue(van,3,0.2);
  add(c,cue(bub(700,250,'You searched\ntheir shelves directly?','bc'),0));
  add(c,cue(bub(300,300,'Their catalog\nspeaks my language.','bc'),1));
  add(c,cue(card(880,190,980,'MCP','Created by Anthropic · now at the Agentic AI Foundation','Stores expose catalog search as tools an agent can call.'),2,-0.1));
@@ -279,7 +284,9 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
 // S7 — the twist: whiteboard, frozen, silence
 (()=>{const c=scene('S7');
  add(c,E(artSvg(sam(450,1000,1.58,'frown','none'))));
- add(c,E(artSvg('<g class="pipg">'+pip(1410,790,1.32,'neutral')+'</g>','pipS7')));
+ // Pip is neutral, then freezes (flat eyes + glitch) when Sam says "written by them"
+ const p7n=add(c,E(artSvg(pip(1410,790,1.32,'neutral'),'')));p7n.dataset.hidecue='3';
+ const p7f=add(c,cue(R(E(artSvg(pip(1410,790,1.32,'frozen'),'')),0,0.3,0),3,0));
  // Pip holds a whiteboard UP, clear of its face
  const wb=add(c,E(`<div class="wb" style="left:1130px;top:410px;width:540px;height:184px;padding:20px 30px"><div style="font-size:44px">RunHaus · $84</div><div style="font-size:44px;margin-top:6px">DealDen · $59 <span style="color:${GREEN}">★</span></div></div>`));R(wb,0,0.4,-20,0,1,1);cue(wb,0,-0.1);
  add(c,cue(bub(1410,250,'Found one cheaper.\nDealDen, $59!','bc'),0));
@@ -289,36 +296,43 @@ function lbl(x,y,txt,o){o=o||{};return E(`<div class="lbl ${o.plain?'plain':''} 
  add(c,cue(bub(1390,220,'I can find anyone.\nI don’t know who\nyou trust.','bc'),4));
  add(c,cue(bub(450,250,'So who decides\nwhere you can buy?','bc'),5));
 })();
-// S8 — AGAIN, WITH KYI
+// S8 — AGAIN, WITH KYI (EP1 staging: mandate top-centre, Pip + cart in the middle, decision lanes right)
 (()=>{const c=scene('S8');
- add(c,E(artSvg(pip(250,330,0.92,'happy'))));
- add(c,E(artSvg(sam(1560,980,1.06,'smile','none'))));
  add(c,R(E(`<div class="lbl plain" style="left:80px;top:54px;font-size:26px">◀◀ AGAIN, WITH KYI</div>`),0.1,0.3,0));
  const fl=add(c,E(`<div class="flash"></div>`));fl.dataset.flash='0.1';
- // KYI green cube mark drops onto Pip's antenna like a badge, label beside it
- const kb=add(c,E(cubeMark(259,186,44,GREEN)));kb.classList.add('kyidrop');kb.dataset.kyidrop='0.8';
- const kl=add(c,R(lbl(322,176,'KYI · Know Your Intent, by Abstraxn',{size:22,plain:true}),1.3,0.3,8));kl.dataset.hidecue='4';
- const m=E(`<div class="card" style="left:560px;top:110px;width:760px"><div style="font-family:Hand;font-size:36px;color:${INK}">Stores: RunHaus, Sole Shack</div><div style="font-family:Hand;font-size:36px;color:${INK}">Max $120 per order</div><div style="font-family:Mono;font-weight:700;font-size:21px;color:#1F9D69;margin-top:10px">● SIGNED MANDATE · v2</div></div>`);
+ // signed mandate card, top-centre
+ const m=E(`<div class="card" style="left:560px;top:62px;width:780px"><div style="font-family:Hand;font-size:36px;color:${INK}">Stores: RunHaus, Sole Shack</div><div style="font-family:Hand;font-size:36px;color:${INK}">Max $120 per order</div><div style="font-family:Mono;font-weight:700;font-size:21px;color:#1F9D69;margin-top:10px">● SIGNED MANDATE · v2</div></div>`);
  add(c,cue(R(m,0,0.45,-30,0,1,1),0,0.2));
- // KYI check lines: the rule reaches from the mandate to each cart just before its stamp
- add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.3" d="M700 240 C 520 360, 360 392, 270 452" fill="none" stroke="${GREEN}" stroke-width="4" stroke-linecap="round" stroke-dasharray="560"/></svg>`),2,-0.05));
- add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.3" d="M940 244 C 900 344, 862 404, 834 452" fill="none" stroke="${GREEN}" stroke-width="4" stroke-linecap="round" stroke-dasharray="560"/></svg>`),3,-0.05));
- add(c,cue(R(lbl(150,440,'Cart · DealDen · $59',{size:22}),0,0.3,12),2));
- const d=add(c,E(`<div class="stamp deny slam" style="left:180px;top:520px">DENY</div>`));d.dataset.slam='0';cue(d,2,0.25);
- add(c,cue(R(E(`<div class="receipt" style="left:150px;top:620px">decision: deny\nrule:     vendor\npassed:   per_order\nversion:  2\nreceipt:  0x5e2a…c41b</div>`),0,0.35,18),2,0.4));
- add(c,cue(R(lbl(760,440,'Cart · RunHaus · $84',{size:22}),0,0.3,12),3));
- const al=add(c,E(`<div class="stamp allow slam" style="left:790px;top:520px">ALLOW</div>`));al.dataset.slam='0';cue(al,3,0.25);
- add(c,cue(R(E(`<div class="receipt" style="left:760px;top:620px">decision: allow\npassed:   vendor, per_order\nversion:  2\nreceipt:  0x8d07…3fe6</div>`),0,0.35,18),3,0.4));
- const s8cap=add(c,cue(R(E(`<div class="cap" style="left:1180px;top:430px;width:640px">Agents can find any store.<br>Your mandate decides where they buy.</div>`),0,0.5,20),3,0.6));s8cap.dataset.hidecue='4';
- add(c,cue(bub(1560,560,'You can still\nshow me DealDen?','bc'),4));
- add(c,cue(bub(250,150,'Sure. Buying there\nis your call.','bc'),5));
+ // Pip + a shopping cart, in the middle
+ add(c,E(artSvg(pip(320,520,1.0,'happy'))));
+ add(c,E(artSvg(L(448,556,476,556,3.4)+L(476,556,496,626,3.4)+Pt('M476 568 L606 568 L590 624 L500 624 Z','#fff',INK,3.4)+Dw(512,642,9,INK)+Dw(580,642,9,INK))));
+ // KYI green cube mark drops onto Pip's antenna like a badge (bulb at ~330,424), label beside it
+ const kb=add(c,E(cubeMark(330,376,46,GREEN)));kb.classList.add('kyidrop');kb.dataset.kyidrop='0.8';
+ const kl=add(c,R(lbl(110,650,'KYI · Know Your Intent, by Abstraxn',{size:22,plain:true}),1.3,0.3,8));kl.dataset.hidecue='4';
+ // check lines: the rule reaches from the mandate down to each decision, just before the stamp
+ add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.3" d="M940 230 C 980 300, 950 350, 912 388" fill="none" stroke="${GREEN}" stroke-width="4" stroke-linecap="round" stroke-dasharray="360"/></svg>`),2,-0.05));
+ add(c,cue(E(`<svg class="art"><path class="draw" data-draw="0 0.3" d="M980 230 C 1050 440, 980 600, 912 672" fill="none" stroke="${GREEN}" stroke-width="4" stroke-linecap="round" stroke-dasharray="640"/></svg>`),3,-0.05));
+ // DENY lane (DealDen)
+ add(c,cue(R(lbl(900,320,'Cart · DealDen · $59',{size:22}),0,0.3,12),2));
+ add(c,cue(R(E(`<div class="receipt" style="left:900px;top:378px">decision: deny\nrule:     vendor\npassed:   per_order\nversion:  2\nreceipt:  0x5e2a…c41b</div>`),0,0.35,18),2,0.4));
+ const d=add(c,E(`<div class="stamp deny slam" style="left:1150px;top:388px">DENY</div>`));d.dataset.slam='0';cue(d,2,0.3);
+ // ALLOW lane (RunHaus)
+ add(c,cue(R(lbl(900,624,'Cart · RunHaus · $84',{size:22}),0,0.3,12),3));
+ add(c,cue(R(E(`<div class="receipt" style="left:900px;top:682px">decision: allow\npassed:   vendor, per_order\nversion:  2\nreceipt:  0x8d07…3fe6</div>`),0,0.35,18),3,0.4));
+ const al=add(c,E(`<div class="stamp allow slam" style="left:1140px;top:692px">ALLOW</div>`));al.dataset.slam='0';cue(al,3,0.3);
+ // summary caption, clears before the final exchange (one focus at a time)
+ const s8cap=add(c,cue(R(E(`<div class="cap" style="left:470px;top:898px;width:760px">Agents can find any store.<br>Your mandate decides where they buy.</div>`),0,0.5,20),3,0.6));s8cap.dataset.hidecue='4';
+ // Sam enters for the final exchange
+ const s8sam=add(c,cue(R(E(artSvg(sam(1660,1004,1.06,'smile','none'))),0,0.4,0),4,-0.2));
+ add(c,cue(bub(1660,560,'You can still\nshow me DealDen?','bc'),4));
+ add(c,cue(bub(320,232,'Sure. Buying there\nis your call.','bc'),5));
 })();
 // S9 — end card (EP1: white cube mark only, no wordmark; Figtree title; waving Sam + Pip doodles)
 (()=>{const c=scene('S9',true);
  add(c,R(E(cubeMark(960,150,150,'#fff')),0.2,0.55,-14,0,0.55,1));
- add(c,cue(R(E(`<div class="ec-title" style="top:362px;font-size:62px">Agentic Commerce, Explained.</div>`),0,0.5,16),0));
- add(c,cue(R(E(`<div class="ec-sub" style="top:464px;font-size:30px">Next: how a store knows your agent is legit.</div>`),0,0.5,12),1));
- add(c,R(E(`<div class="ec-url" style="top:534px;font-size:28px">abstraxn.com</div>`),2.1,0.5,12));
+ add(c,cue(R(E(`<div class="ec-title" style="top:360px;font-size:64px">Agentic Commerce, Explained.</div>`),0,0.5,16),0));
+ add(c,cue(R(E(`<div class="ec-sub" style="top:466px;font-size:32px">Next: how a store knows your agent is legit.</div>`),0,0.5,12),1));
+ add(c,R(E(`<div class="ec-url" style="top:538px;font-size:30px">abstraxn.com</div>`),2.1,0.5,12));
  // waving Sam + Pip doodles (white line art on the dark card)
  let fig=sam(1560,1006,0.46,'smile','up')+pip(1758,872,0.46,'happy');
  fig=fig.split(INK).join('#fff').split(PAPER).join('#171717').split('rgba(0,0,0,0.08)').join('rgba(255,255,255,0.05)');
@@ -374,8 +388,9 @@ window.render=function(t){
  curEl.querySelectorAll('.bubble').forEach(e=>{if(!e.dataset.type)return;const d=e.dataset.type.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));e.querySelector('.txt').textContent=(e.dataset.full||'').slice(0,n);
    if(e.dataset.hide){const h=+e.dataset.hide;if(lt>h){const o=Math.max(0,1-(lt-h)/0.25);e.style.opacity=o;e.style.transform=e.dataset.center?`translate(calc(-50% + 0px), ${(-18*(1-o)).toFixed(1)}px)`:`translateY(${(-18*(1-o)).toFixed(1)}px)`;}}});
  curEl.querySelectorAll('[data-typeslip]').forEach(e=>{const d=e.dataset.typeslip.split(' ').map(Number);const n=Math.max(0,Math.floor((lt-d[0])*d[1]));const tx=e.querySelector('.txt');if(tx)tx.textContent=(e.dataset.full||'').slice(0,n);});
- curEl.querySelectorAll('.toback').forEach(e=>{const q=Math.max(0,Math.min(1,(lt-0.42*dur)/(0.45*dur||1)));e.style.opacity=(1-0.5*q).toFixed(3);const isSvg=e.tagName.toLowerCase()==='svg';e.style.filter=(isSvg?'url(#rough) ':'')+`grayscale(${q.toFixed(2)}) blur(${(3.4*q).toFixed(2)}px)`;});
+ curEl.querySelectorAll('.toback').forEach(e=>{if(e.dataset.hideat&&lt>+e.dataset.hideat)return;const q=Math.max(0,Math.min(1,(lt-0.42*dur)/(0.45*dur||1)));e.style.opacity=(1-0.5*q).toFixed(3);const isSvg=e.tagName.toLowerCase()==='svg';e.style.filter=(isSvg?'url(#rough) ':'')+`grayscale(${q.toFixed(2)}) blur(${(3.4*q).toFixed(2)}px)`;});
  curEl.querySelectorAll('.bulb').forEach((e,k)=>{const r0=+e.dataset.r0||10;const amp=pipTalk?0.15:0;e.setAttribute('r',(r0*(1+amp*(0.5+0.5*Math.sin(t*21+k)))).toFixed(2));});
+ curEl.querySelectorAll('.pipfroze').forEach(e=>{e.setAttribute('transform',`translate(${((Math.random()-0.5)*9).toFixed(1)} 0)`);});
  curEl.querySelectorAll('svg.art').forEach((sv,k)=>{if(sv.querySelector('.bulb')&&!sv.querySelector('.rdrop')&&!sv.classList.contains('r')&&!sv.closest('.zip')){sv.style.transform=`translateY(${(Math.sin(t*2.1+k)*5).toFixed(2)}px)`;}});
  curEl.querySelectorAll('.rdrop').forEach(e=>{const s=+e.dataset.s,seed=+e.dataset.seed,span=+e.dataset.span;const y=((t*s+seed)%span);e.setAttribute('transform',`translate(0 ${y.toFixed(1)})`);});
  curEl.querySelectorAll('.draw').forEach(e=>{const d=e.dataset.draw.split(' ').map(Number);const p=ease((lt-d[0])/d[1]);e.style.strokeDasharray=e.getAttribute('stroke-dasharray')||900;e.style.strokeDashoffset=900*(1-p);});

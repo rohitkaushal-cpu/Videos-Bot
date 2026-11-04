@@ -37,7 +37,9 @@ if "S3" in sc:
 if "S6" in sc:
     b=sc["S6"]["in"]
     for k in range(5): add_ev(b+0.6+k*0.3, "tick.wav", 0.16)           # chips drop
-if "S8" in sc: add_ev(sc["S8"]["in"]+0.1, "rewind.wav", 0.28)          # VHS rewind
+if "S8" in sc:
+    add_ev(sc["S8"]["in"]+0.1, "rewind.wav", 0.28)                     # VHS rewind
+    add_ev(sc["S8"]["in"]+1.35, "click.wav", 0.42)                     # KYI cube badge clicks onto Pip's antenna
 for l in TL["lines"]:
     t, sp, s, cap = l["in"], l.get("speaker",""), l["scene"], l["cap"].lower()
     if sp=="NAR" and s in ("S3","S4","S5") and any(k in cap for k in
