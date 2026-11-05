@@ -18,6 +18,9 @@ EP3 by copying the EP2 `film/` folder and re-scripting the stage, not from scrat
 
 - EP2 stage + pipeline: [`../abstraxn-02-discover/film/`](../abstraxn-02-discover/film/)
 - EP2 pipeline doc (run order, what each script does): [`../abstraxn-02-discover/film/README.md`](../abstraxn-02-discover/film/README.md)
+  — it includes `preview.py` (watch/scrub the film live at localhost, no render) and `proof.py`
+  (fast or single-scene render). Iterate in those, full-render once at the end. Copying the EP2
+  `film/` folder brings both tools along.
 - EP1 reference (the design truth EP2 was rebuilt against): [`../../references/ep1/`](../../references/ep1/)
   — `ANALYSIS.md`, `transcript.json`, contact sheets. The full EP1 mp4 and the EP1 Remotion source
   are **not** in the repo (they live on Rohit's local drive); ask him if you need them. The three

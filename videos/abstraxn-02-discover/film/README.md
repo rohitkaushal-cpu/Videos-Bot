@@ -11,6 +11,23 @@ Rebuilt after Rohit's feedback on the first draft (voices, music, animation, com
 
 Then run the `video-unit-tester` agent before Rohit sees it (repo rule).
 
+## Preview and fast iteration (do this BEFORE a full render)
+A full render is ~4500 frames at 1080p — minutes of wait, and nothing to look at until it finishes.
+Two tools make most of that unnecessary:
+
+- **Live preview, zero render:** `python -I -X utf8 preview.py` then open the printed
+  `http://localhost:8089/_preview.html`. It loads the real stage and drives `init()/render()` live:
+  scrub the timeline, press space to play, arrows to step a frame, click a scene (S0..S9) to jump.
+  Watch and approve the whole film here with no render time and no screenshots. `_preview.html` never
+  ships and the render scripts never load it.
+- **Fast / scoped proof render:** `python -I -X utf8 proof.py` (whole film, 960w / 15fps / ultrafast),
+  or `proof.py S4` (one scene only), or `proof.py 60 90` (a time range). Writes `renders/proof.mp4` in
+  a fraction of the time. Use it to check real motion/timing on just the part you changed; use
+  `render_full.py` only for the final.
+
+Rule of thumb: iterate in `preview.py`, proof the changed scene with `proof.py`, render the whole film
+with `render_full.py` once at the end, then `comp.py` + the `video-unit-tester` agent.
+
 ## film.html (the stage)
 Time-driven: `init(timeline)` resolves every element's reveal time from the real VO line times (`data-cue`), so cards/bubbles land exactly when the voice names them; `render(t)` draws each frame. Everything animates in `render(t)` (no CSS animation — it would desync the frame capture): type-on bubbles, card drops (easeOutBack), grey-out focus on the standing character behind cards, animated rain, Pip bob + antenna pulse, catalog scan line, stamp slams, scene slide-transitions, gentle camera drift. One speech bubble shows at a time (auto-hide at the next line); cards accumulate like EP1.
 

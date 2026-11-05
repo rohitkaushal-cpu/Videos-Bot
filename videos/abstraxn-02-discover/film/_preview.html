@@ -1,0 +1,107 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Film preview (live, no render)</title>
+<!--
+  Live editor-preview for film.html. Loads the SAME stage in an iframe and drives
+  window.init(timeline)/window.render(t) in real time, so you can scrub, play and
+  jump scenes WITHOUT rendering a single frame. This file never ships and is not
+  touched by render_full.py / proof.py (they load film.html directly).
+  Run:  python -I -X utf8 preview.py   then open the printed localhost URL.
+-->
+<style>
+  :root{color-scheme:dark}
+  html,body{margin:0;height:100%;background:#0d0d0f;color:#e8e8e3;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+  #wrap{display:flex;flex-direction:column;height:100vh}
+  #stagebox{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#17171a}
+  #frameScale{position:relative;transform-origin:top left}
+  iframe{border:0;display:block;background:#FAFAF7}
+  #hud{padding:10px 14px;background:#121214;border-top:1px solid #2a2a2e;display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  button{background:#23232a;color:#e8e8e3;border:1px solid #33333c;border-radius:7px;padding:5px 11px;cursor:pointer;font:inherit}
+  button:hover{background:#2e2e37}
+  button.on{background:#3ECF8E;color:#0d0d0f;border-color:#3ECF8E}
+  #scrub{flex:1;min-width:240px;accent-color:#3ECF8E}
+  .tag{background:#23232a;border:1px solid #33333c;border-radius:6px;padding:3px 8px}
+  .scene{padding:4px 9px}
+  #readout{color:#9a9aa2}
+  #cap{color:#e8e8e3;font-size:14px;min-height:18px}
+  b{color:#3ECF8E}
+</style>
+<div id="wrap">
+  <div id="stagebox"><div id="frameScale"><iframe id="stage" src="film.html"></iframe></div></div>
+  <div id="hud">
+    <div class="row">
+      <button id="play">▶ Play</button>
+      <span class="tag" id="time">0.00 / 0.00s</span>
+      <span class="tag" id="scenetag">--</span>
+      <input id="scrub" type="range" min="0" max="100" value="0" step="0.01">
+      <button id="speed">1×</button>
+    </div>
+    <div class="row" id="scenes"></div>
+    <div class="row"><span id="readout">loading stage...</span></div>
+    <div class="row"><span id="cap"></span></div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const frame=$("#stage"), scaleEl=$("#frameScale");
+let TL=null, t=0, playing=false, last=0, speed=1, win=null;
+
+function fit(){
+  if(!TL) return;
+  const box=$("#stagebox").getBoundingClientRect();
+  const s=Math.min(box.width/TL.W,(box.height-4)/TL.H);
+  frame.width=TL.W; frame.height=TL.H;
+  scaleEl.style.transform=`scale(${s})`;
+  scaleEl.style.width=(TL.W*s)+"px"; scaleEl.style.height=(TL.H*s)+"px";
+}
+window.addEventListener("resize",fit);
+
+function sceneAt(tt){ let c=null; for(const s of TL.scenes){ if(tt>=s.in) c=s; } return c; }
+function lineAt(tt){ for(const l of TL.lines){ const end=l.in+(l.sdur!=null?l.sdur:(l.out-l.in)); if(tt>=l.in&&tt<end) return l; } return null; }
+
+function draw(){
+  if(!win||!win.render) return;
+  win.render(t);
+  $("#scrub").value=t;
+  $("#time").textContent=t.toFixed(2)+" / "+TL.END.toFixed(2)+"s";
+  const sc=sceneAt(t); $("#scenetag").textContent=sc?sc.id:"--";
+  const ln=lineAt(t);
+  $("#readout").textContent=ln?(ln.speaker+":"):"(no line)";
+  $("#cap").textContent=ln?(ln.spoken||ln.cap||""):"";
+}
+function loop(ts){
+  if(!playing){ last=ts; return; }
+  const dt=(ts-last)/1000*speed; last=ts; t+=dt;
+  if(t>=TL.END){ t=TL.END; playing=false; $("#play").textContent="▶ Play"; $("#play").classList.remove("on"); }
+  draw(); if(playing) requestAnimationFrame(loop);
+}
+function setPlay(p){ playing=p; const b=$("#play"); b.textContent=p?"❚❚ Pause":"▶ Play"; b.classList.toggle("on",p);
+  if(p){ if(t>=TL.END) t=0; last=performance.now(); requestAnimationFrame(loop);} }
+
+async function boot(){
+  TL=await (await fetch("timeline.json")).json();
+  $("#scrub").max=TL.END;
+  // wait for the stage to be ready, then init it with the real timeline
+  await new Promise(r=>{ const i=setInterval(()=>{ try{ if(frame.contentWindow&&frame.contentWindow.__ready===true){clearInterval(i);r();} }catch(e){} },60); });
+  win=frame.contentWindow;
+  try{ await win.document.fonts.ready; }catch(e){}
+  await new Promise(r=>setTimeout(r,400));
+  win.init(TL);
+  fit(); draw();
+  // scene jump buttons
+  const box=$("#scenes");
+  TL.scenes.forEach(s=>{ const b=document.createElement("button"); b.className="scene"; b.textContent=s.id;
+    b.onclick=()=>{ t=s.in+0.01; setPlay(false); draw(); }; box.appendChild(b); });
+  $("#readout").textContent="ready — scrub, play (space), arrows step a frame";
+}
+$("#play").onclick=()=>setPlay(!playing);
+$("#scrub").oninput=e=>{ setPlay(false); t=parseFloat(e.target.value); draw(); };
+$("#speed").onclick=()=>{ speed=({1:0.5,0.5:0.25,0.25:1})[speed]; $("#speed").textContent=speed+"×"; };
+addEventListener("keydown",e=>{
+  if(e.code==="Space"){e.preventDefault();setPlay(!playing);}
+  else if(e.code==="ArrowRight"){e.preventDefault();setPlay(false);t=Math.min(TL.END,t+(e.shiftKey?1:1/TL.fps));draw();}
+  else if(e.code==="ArrowLeft"){e.preventDefault();setPlay(false);t=Math.max(0,t-(e.shiftKey?1:1/TL.fps));draw();}
+});
+boot();
+</script>
