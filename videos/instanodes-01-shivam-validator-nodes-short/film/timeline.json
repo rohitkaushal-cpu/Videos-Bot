@@ -1,7 +1,7 @@
 {
  "INTRO": 0.0,
- "CUT_END": 53.733,
- "END": 55.233,
+ "CUT_END": 54.967,
+ "END": 56.467,
  "OUTRO_LEN": 1.5,
  "SPLIT_T": 0.42,
  "x402_at": 50.113,
@@ -9,51 +9,51 @@
   {
    "in": 0.04,
    "out": 1.667,
-   "html": "Run a validator<br>yourself.",
+   "html": "Run a validator<br>yourself,",
    "sm": false,
-   "txt": "Run a validator yourself."
+   "txt": "Run a validator yourself,"
   },
   {
    "in": 1.707,
    "out": 5.7,
-   "html": "One mistake,<br>and you lose <v>your stake.</v>",
-   "sm": false,
-   "txt": "One mistake, and you lose your stake."
+   "html": "and one mistake can cost you<br><v>part of the money you staked.</v>",
+   "sm": true,
+   "txt": "and one mistake can cost you part of the money you staked."
   },
   {
    "in": 5.74,
    "out": 8.967,
-   "html": "It must stay<br>online <v>every hour.</v>",
+   "html": "It must stay online<br><v>every hour of the day,</v>",
    "sm": true,
-   "txt": "It must stay online every hour."
+   "txt": "It must stay online every hour of the day,"
   },
   {
    "in": 9.007,
    "out": 11.3,
-   "html": "Never sign a<br>block <v>twice.</v>",
+   "html": "and it must never<br>sign a <v>block twice.</v>",
    "sm": false,
-   "txt": "Never sign a block twice."
+   "txt": "and it must never sign a block twice."
   },
   {
    "in": 11.34,
    "out": 14.8,
-   "html": "Most never signed<br>up for <v>that job.</v>",
+   "html": "Most people who stake<br><v>never signed up for that job.</v>",
    "sm": true,
-   "txt": "Most never signed up for that job."
+   "txt": "Most people who stake never signed up for that job."
   },
   {
    "in": 14.84,
    "out": 16.933,
-   "html": "InstaNodes<br><v>One-Click Nodes.</v>",
+   "html": "InstaNodes<br><v>One-Click Nodes</v>",
    "sm": false,
-   "txt": "InstaNodes One-Click Nodes."
+   "txt": "InstaNodes One-Click Nodes"
   },
   {
    "in": 16.973,
    "out": 18.833,
-   "html": "Takes the job<br><v>off your hands.</v>",
+   "html": "takes the job<br><v>off your hands.</v>",
    "sm": false,
-   "txt": "Takes the job off your hands."
+   "txt": "takes the job off your hands."
   },
   {
    "in": 25.507,
@@ -65,9 +65,9 @@
   {
    "in": 27.307,
    "out": 29.267,
-   "html": "We never hold<br>your <v>keys</v>",
+   "html": "We never take control<br>of your <v>keys</v>",
    "sm": true,
-   "txt": "We never hold your keys"
+   "txt": "We never take control of your keys"
   },
   {
    "in": 29.307,
@@ -79,37 +79,37 @@
   {
    "in": 30.307,
    "out": 35.9,
-   "html": "Every trade-off,<br><v>out in the open.</v>",
+   "html": "We show every data and trade-off<br><v>transparently, on the dashboard.</v>",
    "sm": true,
-   "txt": "Every trade-off, out in the open."
+   "txt": "We show every data and trade-off transparently, on the dashboard."
   },
   {
    "in": 35.94,
    "out": 40.5,
-   "html": "We're building<br><v>agentic commerce.</v>",
+   "html": "We're also building <v>agentic commerce</v><br>for AI agents, with our <v>agentic RPC.</v>",
    "sm": true,
-   "txt": "We're building agentic commerce."
+   "txt": "We're also building agentic commerce for AI agents, with our agentic RPC."
   },
   {
    "in": 51.373,
-   "out": 53.733,
-   "html": "Learn more at<br><v>instanodes.io</v>",
-   "sm": false,
-   "txt": "Learn more at instanodes.io"
+   "out": 54.967,
+   "html": "Learn more about it on the<br><v>InstaNodes official website.</v>",
+   "sm": true,
+   "txt": "Learn more about it on the InstaNodes official website."
   },
   {
    "in": 19.133,
    "out": 25.467,
    "html": "",
    "sm": false,
-   "txt": "Pick a chain, checkout. Three clicks, and a validator node is running for you."
+   "txt": "Pick a chain, choose your setup, and hit checkout. Three clicks, and a validator node is running for you."
   },
   {
    "in": 40.8,
    "out": 51.333,
    "html": "",
    "sm": false,
-   "txt": "Agents pay each other in crypto, with the x402 payment standard."
+   "txt": "As AI agents start doing real work, they need to pay each other. With agentic RPC, they can pay each other in crypto, using a payment standard called x402."
   }
  ],
  "splits": [
@@ -122,7 +122,7 @@
    "in": 40.5,
    "out": 51.333,
    "kind": "flow",
-   "cap": "Agents that<br><v>pay</v> each other."
+   "cap": "They pay each other in crypto,<br>with the <v>x402 standard.</v>"
   }
  ],
  "faces": [
@@ -308,7 +308,7 @@
   },
   {
    "in": 51.333,
-   "out": 53.733,
+   "out": 54.967,
    "box": [
     510,
     610,

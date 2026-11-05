@@ -9,7 +9,16 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   → `timeline.py` (`film/timeline.json`) → `film/build.py` (inlines fonts/SVG/timeline → `film/index.html`)
   → `render.py all` (Playwright → transparent overlay PNGs) → `comp.py`/`final.py` (composite + master → `renders/final.mp4`) → `qa.py`.
 
-## v4 (current — 10/10 pass + Antier co-brand)
+## v5 (current) — cuts play normal
+- Per review: the alternating punch-in zoom (comp.py `PUNCH`) read as a "transition" at each cut
+  (first noticed right after "Run a validator yourself"). Set `PUNCH = 0`; cuts are now plain and
+  framing matches across them. The deliberate tighter beats still come from the edl `"M"` framing.
+- Rebuilt video only; the v4 master audio (voice + music bed + loudness) was muxed back unchanged, so
+  nothing but the zoom-jump changed. Note: the committed `film/timeline.json` had gone stale (END
+  55.233 vs the real 56.47 after the "official website" edl fix) and is regenerated here.
+- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v5).mp4` (+ `.srt`).
+
+## v4 — 10/10 pass + Antier co-brand
 - More motion: caption cold-open punch + keyword underline-sweep; camera breathing zoom; product count-up (0→32 ETH),
   live-dot pulse, cursor press, "Node is live" success glow; agentic packet light-trail, node/x402 glow, typed-wipe log.
 - **x402 is spoken** — the earlier cut truncated the word at 17.0s; take extended to 18.3s so "…a payment standard called x402"

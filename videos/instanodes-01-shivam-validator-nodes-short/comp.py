@@ -54,7 +54,9 @@ def shot_at(t):
 
 
 _FACES = TL["faces"]
-PUNCH = 0.11   # alternate wider/tighter framing per shot so adjacent cuts never match (kills jump cuts)
+PUNCH = 0.0    # 2026-11-05: disabled per review. The alternating zoom read as a "transition" at each cut
+               # (first felt right after "Run a validator yourself"). Cuts now play normal; the deliberate
+               # tighter beats still come from the edl "M" framing, not this mechanical alternation.
 
 
 def shot_zoom(sh):
