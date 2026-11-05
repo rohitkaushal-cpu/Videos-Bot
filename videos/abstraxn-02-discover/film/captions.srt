@@ -1,148 +1,148 @@
 1
-00:00:00,450 --> 00:00:07,987
+00:00:00,450 --> 00:00:07,012
 Pip, rain jacket for Saturday. Size M. Under $90.
 
 2
-00:00:08,236 --> 00:00:09,836
+00:00:07,262 --> 00:00:09,342
 On it!
 
 3
-00:00:10,436 --> 00:00:12,706
+00:00:09,942 --> 00:00:12,295
 How does an AI agent find what to buy?
 
 4
-00:00:13,306 --> 00:00:16,586
+00:00:12,895 --> 00:00:16,052
 Last time, we followed one purchase through six layers.
 
 5
-00:00:16,786 --> 00:00:19,496
+00:00:16,252 --> 00:00:19,952
 Today, we zoom into the first one. Discover.
 
 6
-00:00:19,996 --> 00:00:21,608
+00:00:20,452 --> 00:00:21,189
 Back already?
 
 7
-00:00:21,858 --> 00:00:24,218
+00:00:21,439 --> 00:00:23,159
 The internet wasn't built for me.
 
 8
-00:00:24,768 --> 00:00:27,328
+00:00:23,709 --> 00:00:26,109
 So how do you read a store?
 
 9
-00:00:27,578 --> 00:00:31,134
+00:00:26,359 --> 00:00:29,799
 Good stores leave a card by the back door.
 
 10
-00:00:31,534 --> 00:00:36,751
+00:00:30,199 --> 00:00:35,604
 Instead of reading pages built for people, the agent checks a fixed address on the store's website.
 
 11
-00:00:37,001 --> 00:00:44,736
+00:00:35,854 --> 00:00:43,351
 A UCP profile lists what the store supports, like checkout, discounts and order tracking, and where to send each request.
 
 12
-00:00:44,986 --> 00:00:51,518
+00:00:43,601 --> 00:00:50,482
 An A2A agent card introduces the store's own agent: its name, its skills, and how to reach it.
 
 13
-00:00:52,068 --> 00:00:54,390
+00:00:51,032 --> 00:00:52,434
 You searched their shelves directly?
 
 14
-00:00:54,640 --> 00:00:57,834
+00:00:52,684 --> 00:00:55,418
 Their catalog speaks my language.
 
 15
-00:00:58,234 --> 00:01:03,831
+00:00:55,818 --> 00:01:00,614
 Some stores let the agent search their catalog directly, as MCP tools.
 
 16
-00:01:04,081 --> 00:01:08,512
+00:01:00,864 --> 00:01:05,511
 Others send their whole catalog to the AI app ahead of time, as a product feed.
 
 17
-00:01:08,762 --> 00:01:11,703
+00:01:05,761 --> 00:01:09,441
 That's how a shopping assistant can already know what's in stock.
 
 18
-00:01:12,253 --> 00:01:13,933
+00:01:09,991 --> 00:01:11,671
 Robots talking to robots now?
 
 19
-00:01:14,183 --> 00:01:16,703
+00:01:11,921 --> 00:01:16,321
 Saves us both a lot of clicking.
 
 20
-00:01:17,103 --> 00:01:23,417
+00:01:16,721 --> 00:01:22,862
 With A2A, Pip doesn't scrape a page. It asks Sole Shack's own agent, and gets a structured answer.
 
 21
-00:01:23,667 --> 00:01:31,399
+00:01:23,112 --> 00:01:31,706
 And because UCP runs over plain APIs, A2A or MCP, one store can serve many different agents.
 
 22
-00:01:31,949 --> 00:01:36,249
+00:01:32,256 --> 00:01:36,281
 Find the store. Search the shelves. Ask the store's agent.
 
 23
-00:01:36,549 --> 00:01:37,616
+00:01:36,581 --> 00:01:37,605
 That's discovery.
 
 24
-00:01:38,166 --> 00:01:41,524
+00:01:38,155 --> 00:01:42,201
 Found one cheaper. DealDen, fifty-nine dollars!
 
 25
-00:01:41,824 --> 00:01:44,137
+00:01:42,501 --> 00:01:44,703
 DealDen? Never heard of them.
 
 26
-00:01:44,387 --> 00:01:46,507
+00:01:44,953 --> 00:01:46,781
 Their profile looks great.
 
 27
-00:01:46,757 --> 00:01:48,861
+00:01:47,031 --> 00:01:49,593
 Their profile. Written by them.
 
 28
-00:01:49,161 --> 00:01:52,041
+00:01:49,893 --> 00:01:53,369
 I can find anyone. I don't know who you trust.
 
 29
-00:01:52,341 --> 00:01:54,981
+00:01:53,669 --> 00:01:55,215
 So who decides where you can buy?
 
 30
-00:01:57,081 --> 00:01:59,481
+00:01:57,315 --> 00:01:59,711
 Let's run that again. With KYI.
 
 31
-00:01:59,881 --> 00:02:04,810
+00:02:00,111 --> 00:02:05,329
 KYI. Sam's signed mandate, checked before every agent payment.
 
 32
-00:02:05,160 --> 00:02:09,675
+00:02:05,679 --> 00:02:09,968
 Store not on Sam's list? Denied. With a signed receipt.
 
 33
-00:02:10,025 --> 00:02:14,398
+00:02:10,317 --> 00:02:14,975
 On the list, inside the limit? Allowed. Same receipt.
 
 34
-00:02:14,848 --> 00:02:17,248
+00:02:15,425 --> 00:02:17,450
 You can still show me DealDen, right?
 
 35
-00:02:17,498 --> 00:02:20,018
+00:02:17,700 --> 00:02:20,620
 Sure. Buying there is your call.
 
 36
-00:02:20,618 --> 00:02:22,559
+00:02:21,220 --> 00:02:23,249
 Agentic Commerce, Explained.
 
 37
-00:02:22,959 --> 00:02:25,852
+00:02:23,649 --> 00:02:27,269
 Next time: how a store knows your agent is legit.
 
