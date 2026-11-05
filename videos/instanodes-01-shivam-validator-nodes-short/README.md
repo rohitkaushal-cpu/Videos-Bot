@@ -9,7 +9,17 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   → `timeline.py` (`film/timeline.json`) → `film/build.py` (inlines fonts/SVG/timeline → `film/index.html`)
   → `render.py all` (Playwright → transparent overlay PNGs) → `comp.py`/`final.py` (composite + master → `renders/final.mp4`) → `qa.py`.
 
-## v6 (current) — simple, locked frame
+## v7 (current) — restore the clipped word "dashboard"
+- Review: the VO said "dash", not "dashboard". Take 13 (clip 1069) ended at source 11.50s, which cut
+  the soft "board" syllable (11.54-11.58s). Extended that take's `out` to 11.70s in `edl.json`; the
+  word is now complete (verified: clean-voice transcript reads "dashboard." at 35.32-35.92s).
+- This shifts the timeline ~0.2s (END 56.47 -> 56.67), so voice + picture were rebuilt. The original
+  music bed was not saved, so it was recovered exactly from the v4 file with Demucs (`htdemucs`
+  two-stem -> `no_vocals`) and fitted to the new length; committed as `music/bed.wav` so future edits
+  do not need this recovery again. Keeps v6's locked static frame and v5's plain cuts.
+- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v7).mp4` (+ `.srt`).
+
+## v6 — simple, locked frame
 - Per review: erase the zoom, keep it simple. Removed the per-shot push-in (`PUSH`) and the breathing
   wobble in `comp.py` `geometry()`; `z = shot_zoom(sh)` only, so each shot holds a static frame.
 - Builds on v5, which removed the alternating punch-in zoom (`PUNCH = 0`) that read as a "transition"

@@ -23,7 +23,7 @@
   {"clip": "1069", "in": 2.26,  "out": 4.25,  "fr": "W", "beat": "trust"},
   {"clip": "1069", "in": 4.36,  "out": 5.35,  "fr": "M", "beat": "trust"},
   {"clip": "1069", "in": 5.84,  "out": 9.85,  "fr": "W", "beat": "transparency"},
-  {"clip": "1069", "in": 9.86,  "out": 11.50, "fr": "W", "beat": "transparency"},
+  {"clip": "1069", "in": 9.86,  "out": 11.70, "fr": "W", "beat": "transparency"},
   {"clip": "1075", "in": 0.76,  "out": 5.35,  "fr": "W", "beat": "agentic"},
   {"clip": "1075", "in": 5.66,  "out": 9.90,  "fr": "W", "beat": "agentic_ui"},
   {"clip": "1075", "in": 11.36, "out": 15.15, "fr": "W", "beat": "agentic_ui"},
