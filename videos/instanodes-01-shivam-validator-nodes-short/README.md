@@ -9,14 +9,17 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   → `timeline.py` (`film/timeline.json`) → `film/build.py` (inlines fonts/SVG/timeline → `film/index.html`)
   → `render.py all` (Playwright → transparent overlay PNGs) → `comp.py`/`final.py` (composite + master → `renders/final.mp4`) → `qa.py`.
 
-## v5 (current) — cuts play normal
-- Per review: the alternating punch-in zoom (comp.py `PUNCH`) read as a "transition" at each cut
-  (first noticed right after "Run a validator yourself"). Set `PUNCH = 0`; cuts are now plain and
-  framing matches across them. The deliberate tighter beats still come from the edl `"M"` framing.
-- Rebuilt video only; the v4 master audio (voice + music bed + loudness) was muxed back unchanged, so
-  nothing but the zoom-jump changed. Note: the committed `film/timeline.json` had gone stale (END
-  55.233 vs the real 56.47 after the "official website" edl fix) and is regenerated here.
-- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v5).mp4` (+ `.srt`).
+## v6 (current) — simple, locked frame
+- Per review: erase the zoom, keep it simple. Removed the per-shot push-in (`PUSH`) and the breathing
+  wobble in `comp.py` `geometry()`; `z = shot_zoom(sh)` only, so each shot holds a static frame.
+- Builds on v5, which removed the alternating punch-in zoom (`PUNCH = 0`) that read as a "transition"
+  at each cut (first noticed right after "Run a validator yourself"). Cuts are plain; the deliberate
+  tighter beats still come from the edl `"M"` framing (static, not zoom).
+- Video rebuilt once (v5); v6 is a composite-only change. The v4 master audio (voice + music bed +
+  loudness) is muxed back unchanged throughout, so only the picture motion changed. The committed
+  `film/timeline.json` had gone stale (END 55.233 vs the real 56.47 after the "official website" edl
+  fix) and was regenerated in v5.
+- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v6).mp4` (+ `.srt`).
 
 ## v4 — 10/10 pass + Antier co-brand
 - More motion: caption cold-open punch + keyword underline-sweep; camera breathing zoom; product count-up (0→32 ETH),

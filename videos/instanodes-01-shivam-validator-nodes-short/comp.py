@@ -74,8 +74,8 @@ def geometry(t):
     dw, dh = round(W + (w0 - W) * k), round(H + (h0 - H) * k)
     sh = shot_at(t); b = sh["box"]
     fcx, fcy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-    # per-shot framing (alternates wide/tight so no two adjacent shots match) + slow push + gentle breathing
-    z = shot_zoom(sh) + PUSH * clamp((t - sh["in"]) / max(.5, sh["out"] - sh["in"])) + 0.006 * (1 - np.cos(2 * np.pi * t / 6.0)) / 2
+    # 2026-11-05: locked static frame per shot (no push-in, no breathing) per review -- keep it simple.
+    z = shot_zoom(sh)
     ch = H / z; cw = ch * dw / dh
     if cw > W:
         cw = W; ch = cw * dh / dw
