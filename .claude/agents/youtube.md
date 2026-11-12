@@ -140,6 +140,12 @@ Load the one that fits before you build; don't reinvent it.
 - **algorithmic-art**, **design-brief**, **deep-research** — motion/vector, brief parsing, research.
 - **anti-ai**, **humanizer**, **remove-ai-marks**, **antier-ai-phrase-kill-list**,
   **linkedin-ai-slop-guard** — copy and visual hygiene: strip AI tells and em dashes.
+- **antier-institutional-voice** — Antier's writing voice (the McKinsey / BCG / J.P. Morgan register);
+  use it at draft time so scripts, captions and on-screen copy land at the institutional level for the
+  channel's buyers. The Antier palette, logo and motif themselves live in `products/antier.md`.
+- **antier-design-qa** — Antier's design-rule audit (logo integrity, capitalization, spacing, section
+  variation, the "sign of Claude"); run it on **thumbnails and end-card graphics**. It is page-oriented,
+  so the moving video frames still go through video-qa / video-unit-tester.
 - **skill-creator** — author a new skill when a repeatable method is worth saving.
 
 ## QA gates under you (`.claude/agents/` + `scripts/`) — never skip before handover
