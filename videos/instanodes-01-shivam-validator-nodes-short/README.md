@@ -9,7 +9,23 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   → `timeline.py` (`film/timeline.json`) → `film/build.py` (inlines fonts/SVG/timeline → `film/index.html`)
   → `render.py all` (Playwright → transparent overlay PNGs) → `comp.py`/`final.py` (composite + master → `renders/final.mp4`) → `qa.py`.
 
-## v8 (current) — keyword-only violet captions + fixed line breaks (Shivam feedback)
+## v9 (current) — light whiteboard blur variation (Shivam feedback)
+- Sibling of v8: identical captions/audio, but the whiteboard behind Shivam is lightly blurred so the
+  handwriting/digits aren't readable. "Less" blur per feedback: covers the text, reads as a natural
+  defocus, not a heavy frost. v8 (no blur) stays the alternate deliverable.
+- Implemented in the REAL compositor so the layer order is correct: `comp.py` `board_blur()` softens the
+  whiteboard on the CAMERA layer (per-shot ROI, feathered) minus a rembg person matte, BEFORE the overlay
+  is composited -> logo / url / captions stay sharp on top; Shivam stays sharp (matte at his true edge,
+  no erode/bite, no halo). Gated by env `WB_BLUR` (default 1; `WB_BLUR=0` reproduces v8).
+- Board ROIs keyed by clip: standing clips 1057/1058/1060 -> board on his left; seated clips
+  1062/1067/1069 -> board fills the upper background. Clip 1075 (wood-slat wall) has no board -> no blur.
+  Light strength `BOARD_SIGMA=16`.
+- Overlay frames reused from v8 (captions unchanged); only the composite changed. Duration 56.67s.
+- Verified from `renders/final.mp4`: board text covered on every board shot, no blur on the agentic
+  wood-wall shots, logo/url/captions sharp, Shivam never blurred; `qa.py` ALL AUTOMATED CHECKS PASS.
+- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v9).mp4` (+ `.srt`).
+
+## v8 — keyword-only violet captions + fixed line breaks (Shivam feedback)
 - Feedback: (1) only specific words in purple, not the whole second line; (2) fix awkward caption
   line wraps. Whiteboard blur was explored (preview) but Rohit decided to leave it OUT of v8.
 - Captions reauthored in `timeline.py` `CAPS`: `<v>` now wraps only Shivam's listed keywords

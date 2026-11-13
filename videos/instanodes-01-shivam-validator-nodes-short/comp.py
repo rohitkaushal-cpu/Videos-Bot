@@ -3,6 +3,7 @@
     python -I -X utf8 comp.py stills 2.0 20.0 ...         -> renders/stills/c#####.jpg + sheet (overlays from render.py stills)
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -120,6 +121,8 @@ def cam_base(t, cam):
             m = rmask(dw, dh, r)
             reg = out[dy:dy + dh, dx:dx + dw].astype(np.float32)
             out[dy:dy + dh, dx:dx + dw] = (win * m + reg * (1 - m)).astype(np.uint8)
+    if BLUR_BOARD:
+        out = board_blur(out, t)                     # soften the whiteboard BEFORE the overlay goes on top
     return out
 
 
@@ -171,6 +174,42 @@ def _mask(bgr):
     from rembg import remove
     m = np.asarray(remove(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB), session=_seg_session(), only_mask=True))
     return (m.astype(np.float32) / 255)[..., None]
+
+
+# --- Whiteboard blur (v9 variation) -------------------------------------------------
+# Soften ONLY the whiteboard so the handwriting/digits aren't readable; Shivam stays sharp
+# (person matte) and the overlay (logo/url/captions) lands on top of this -> stays sharp.
+# Light blur: enough to cover the text, reads as a defocused board, not a heavy frost.
+# Gated by env var so the no-blur v8 stays reproducible: WB_BLUR=0 disables it.
+BLUR_BOARD = os.environ.get("WB_BLUR", "1") == "1"
+BOARD_SIGMA = 16                                    # blur strength (light); raise to hide text more
+_BOARD_LEFT  = (0.00, 0.33, 0.315, 0.86)            # standing shots: board on his left
+_BOARD_UPPER = (0.00, 0.00, 1.000, 0.50)            # seated shots: board fills the upper background
+CLIP_BOARD = {"1057": _BOARD_LEFT, "1058": _BOARD_LEFT, "1060": _BOARD_LEFT,
+              "1062": _BOARD_UPPER, "1067": _BOARD_UPPER, "1069": _BOARD_UPPER}
+# (clip 1075 = wood-slat wall, no board -> absent -> no blur)
+
+
+def clip_at(t):
+    ct = t - INTRO
+    for p in PLAN:
+        if p["cut_start"] <= ct < p["cut_end"]:
+            return p["clip"]
+    return None
+
+
+def board_blur(out, t):
+    roi = CLIP_BOARD.get(clip_at(t))
+    if roi is None:
+        return out
+    x0, y0, x1, y1 = roi
+    rm = np.zeros((H, W), np.float32)
+    rm[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)] = 1.0
+    rm = cv2.GaussianBlur(rm, (0, 0), 11)                       # feather ROI edge (seamless merge)
+    pm = cv2.GaussianBlur(_mask(out)[..., 0], (0, 0), 2)       # person matte at his TRUE edge (no bite)
+    w = (rm * (1.0 - pm))[..., None]
+    bl = cv2.GaussianBlur(out, (0, 0), BOARD_SIGMA).astype(np.float32)
+    return (out.astype(np.float32) * (1 - w) + bl * w).clip(0, 255).astype(np.uint8)
 
 
 def _flow(a, b):
