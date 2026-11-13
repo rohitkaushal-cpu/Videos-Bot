@@ -9,7 +9,23 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   → `timeline.py` (`film/timeline.json`) → `film/build.py` (inlines fonts/SVG/timeline → `film/index.html`)
   → `render.py all` (Playwright → transparent overlay PNGs) → `comp.py`/`final.py` (composite + master → `renders/final.mp4`) → `qa.py`.
 
-## v7 (current) — restore the clipped word "dashboard"
+## v8 (current) — keyword-only violet captions + fixed line breaks (Shivam feedback)
+- Feedback: (1) only specific words in purple, not the whole second line; (2) fix awkward caption
+  line wraps. Whiteboard blur was explored (preview) but Rohit decided to leave it OUT of v8.
+- Captions reauthored in `timeline.py` `CAPS`: `<v>` now wraps only Shivam's listed keywords
+  (validator, money, InstaNodes, One-Click Nodes, keys, your tokens, agentic commerce, AI agents,
+  agentic RPC, x402) and every line rebroken to fit the 956px caption column so nothing auto-wraps.
+  Lines with no listed keyword (e.g. "every hour of the day", "on the dashboard") are all white.
+- Engine: removed the per-keyword scale-pop/underline-sweep in `film/index.src.html` (it keyed off the
+  first `<v>` only and would shift mid-line words); keywords are now clean violet text. Per-line
+  stagger motion kept.
+- Picture = v6 static frame; audio (voice + music bed + loudness) reused unchanged from v7, so only the
+  caption overlay changed. Rebuilt overlay (`render.py all`) -> `final.py` -> `comp.py`. Duration 56.67s.
+- Verified every caption from `renders/final.mp4`: keywords correct, no stray highlights, no line wrap,
+  text verbatim to the voice; `qa.py` ALL AUTOMATED CHECKS PASS.
+- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v8).mp4` (+ `.srt`).
+
+## v7 — restore the clipped word "dashboard"
 - Review: the VO said "dash", not "dashboard". Take 13 (clip 1069) ended at source 11.50s, which cut
   the soft "board" syllable (11.54-11.58s). Extended that take's `out` to 11.70s in `edl.json`; the
   word is now complete (verified: clean-voice transcript reads "dashboard." at 35.32-35.92s).

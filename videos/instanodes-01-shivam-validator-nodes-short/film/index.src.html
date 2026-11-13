@@ -197,9 +197,7 @@ window.render=function(t){
     for(let i=0;i<lines.length;i++){const ein=eout(clamp((rc-i*0.09)/0.5)), a=ein*aout;
       lines[i].style.opacity=a.toFixed(3);
       lines[i].style.transform=`translateY(${((1-ein)*52).toFixed(1)}px) scale(${(1+punch*(1-ein)).toFixed(3)})`;}
-    const v=cap.querySelector("v");
-    if(v){const kp=clamp((rc-0.24)/0.5); v.style.transform=`scale(${(0.5+0.5*backout(kp)).toFixed(3)})`;
-      v.style.setProperty("--uw",eout(clamp((rc-0.5)/0.4)).toFixed(3));}
+    // keywords are plain violet text (per-keyword pop/underline removed so mid-line words don't shift)
     show(scrim,clamp(aout));
   } else { cap.style.opacity=0; curCapKey=null; if(!sp)show(scrim,0); }
 
