@@ -1,0 +1,181 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A1F44;--navy:#0A2E63;--blue:#0C9EDA;--grn:#1f8a4c;--sub:#3f5570;--line:#DCE8F2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333}
+.scene{width:1920px;height:1080px;position:relative;overflow:hidden;color:var(--ink);
+  font-family:'Inter',system-ui,Arial,sans-serif;margin:0 auto 26px;
+  background:linear-gradient(180deg,#f4fafd 0%,#eef6fc 60%,#f4fafd 100%)}
+.scene.white{background:#ffffff}
+.scene.dark{background:#0a2550}
+.brand{position:absolute;top:50px;left:80px;z-index:20}
+.brand img{height:62px;display:block}
+.h{font-family:'Space Grotesk';font-weight:700;letter-spacing:-.025em;line-height:1.04;color:var(--ink)}
+.title{font-family:'Space Grotesk';font-weight:700;font-size:62px;letter-spacing:-.025em;line-height:1.04}
+.sub{font-size:34px;color:var(--sub);font-weight:600}
+.kf,.gk{display:block;border-radius:4px;border:1px solid #c7d3e2}
+.flagframe{background:#fff;border-radius:10px;padding:8px;box-shadow:0 4px 14px rgba(10,31,68,.1);display:inline-flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(14,40,80,.07);padding:38px 44px}
+.pill{display:inline-flex;align-items:center;background:#fff;border-radius:999px;padding:16px 38px;
+  font-family:'Space Grotesk';font-weight:700;font-size:34px;color:var(--ink);box-shadow:0 10px 26px rgba(14,40,80,.12)}
+.lbl{font-family:'Space Grotesk';font-weight:700;font-size:34px;color:var(--ink)}
+.coin{filter:drop-shadow(0 4px 9px rgba(10,31,68,.22))}
+.node{width:150px;height:150px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(10,31,68,.14);margin:0 auto}
+svg{display:block}
+</style></head><body>
+
+<!-- 1 HERO -->
+<section class="scene" id="s1" data-sav="full">
+<svg class="sav" style="z-index:4" width="1920" height="1080"><defs><linearGradient id="ag1" x1="0" x2="1"><stop offset="0" stop-color="#0C9EDA"/><stop offset="1" stop-color="#0A1F44"/></linearGradient></defs>
+<path d="M 470 372 Q 960 150 1452 372" fill="none" stroke="url(#ag1)" stroke-width="4" stroke-dasharray="3 14" stroke-linecap="round"/></svg>
+<div style="position:absolute;left:395px;top:296px;z-index:6;text-align:center"><div class="node"><img class="kf" src="assets/kenya_flag.png" style="height:60px"></div><div class="lbl" style="margin-top:18px">Kenya</div></div>
+<img src="coin.png" class="coin" style="position:absolute;left:898px;top:66px;width:126px;z-index:6">
+<div style="position:absolute;left:1377px;top:296px;z-index:6;text-align:center"><div class="node"><img class="gk" src="assets/nigeria_flag.png" style="height:60px"></div><div class="lbl" style="margin-top:18px">Nigeria</div></div>
+</section>
+
+<!-- 2 ISSUED ABROAD -->
+<section class="scene white" id="s2" data-sav="none">
+<svg style="position:absolute;inset:0;z-index:4" width="1920" height="1080"><defs><linearGradient id="ag2" x1="0" x2="1"><stop offset="0" stop-color="#9fc6e9"/><stop offset="1" stop-color="#0C9EDA"/></linearGradient></defs>
+<path d="M 960 468 C 820 590 660 636 476 636" fill="none" stroke="url(#ag2)" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>
+<path d="M 960 468 C 1100 590 1260 636 1444 636" fill="none" stroke="url(#ag2)" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/></svg>
+<div style="position:absolute;left:0;right:0;top:300px;text-align:center;z-index:6">
+<img src="coin.png" class="coin" style="width:150px;display:block;margin:0 auto">
+<div class="lbl" style="margin-top:18px;font-size:40px;display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 30px">Issued abroad</div></div>
+<div style="position:absolute;left:304px;top:556px;z-index:6;text-align:center"><div class="flagframe" style="width:176px;height:138px"><img class="kf" src="assets/kenya_flag.png" style="height:84px"></div><div class="lbl" style="margin-top:16px">Kenya</div></div>
+<div style="position:absolute;right:304px;top:556px;z-index:6;text-align:center"><div class="flagframe" style="width:176px;height:138px"><img class="gk" src="assets/nigeria_flag.png" style="height:84px"></div><div class="lbl" style="margin-top:16px">Nigeria</div></div>
+</section>
+
+<!-- 3 PEOPLE IN NIGERIA (team dome) -->
+<section class="scene white" id="s3" data-sav="none">
+<div style="position:absolute;left:0;right:0;top:132px;text-align:center;z-index:6"><div class="title">People in Nigeria</div></div>
+<img src="assets/dome_strip.png" style="position:absolute;left:0;bottom:0;width:1920px;z-index:5">
+</section>
+
+<!-- 4 EXCHANGE IN KENYA -->
+<section class="scene" id="s4" data-sav="full">
+<div class="card" style="position:absolute;left:250px;top:356px;width:640px;z-index:6">
+<div class="h" style="font-size:44px;display:flex;align-items:center;gap:18px"><span class="flagframe" style="padding:7px"><img class="kf" src="assets/kenya_flag.png" style="height:40px"></span>Exchange in Kenya</div>
+<div style="margin-top:26px;font-size:34px;color:#2c3e56;font-weight:600;line-height:1.7">CBK approval<br>Licensed issuer</div></div>
+<svg style="position:absolute;left:910px;top:452px;z-index:5" width="440" height="40"><line x1="0" y1="20" x2="406" y2="20" stroke="#0C9EDA" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/><polygon points="406,11 428,20 406,29" fill="#0C9EDA"/></svg>
+<img src="coin.png" class="coin" style="position:absolute;left:1372px;top:378px;width:168px;z-index:6">
+</section>
+
+<!-- 5 INTERMEDIARY + CBK -->
+<section class="scene white" id="s5" data-sav="none">
+<div class="card" style="position:absolute;left:420px;top:452px;z-index:6;display:flex;align-items:center;gap:18px"><span class="flagframe" style="padding:7px"><img class="kf" src="assets/kenya_flag.png" style="height:40px"></span><span class="lbl" style="font-size:40px">Intermediary</span></div>
+<svg style="position:absolute;left:930px;top:512px;z-index:5" width="320" height="40"><line x1="0" y1="20" x2="286" y2="20" stroke="#0C9EDA" stroke-width="3"/><polygon points="286,11 308,20 286,29" fill="#0C9EDA"/></svg>
+<div style="position:absolute;left:1290px;top:432px;z-index:6"><div style="width:200px;height:200px;border-radius:50%;background:#0A1F44;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Space Grotesk';font-weight:700;font-size:56px">CBK</div></div>
+</section>
+
+<!-- 6 TWO REDEMPTION CLOCKS -->
+<section class="scene white" id="s6" data-sav="none">
+<div style="position:absolute;left:0;right:0;top:160px;display:flex;justify-content:center;z-index:6"><svg width="1200" height="620" viewBox="0 0 1200 620">
+<circle cx="430" cy="310" r="290" fill="#35a8e3"/>
+<circle cx="430" cy="310" r="264" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="4 134" opacity=".85"/>
+<line x1="430" y1="310" x2="430" y2="150" stroke="#fff" stroke-width="13" stroke-linecap="round"/><line x1="430" y1="310" x2="312" y2="364" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="430" cy="310" r="15" fill="#fff"/>
+<circle cx="770" cy="310" r="290" fill="#345d9e"/>
+<circle cx="770" cy="310" r="264" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="4 134" opacity=".9"/>
+<line x1="770" y1="310" x2="770" y2="150" stroke="#fff" stroke-width="13" stroke-linecap="round"/><line x1="770" y1="310" x2="888" y2="256" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="770" cy="310" r="15" fill="#fff"/></svg></div>
+<img src="coin.png" style="position:absolute;left:900px;top:398px;width:120px;z-index:7;filter:drop-shadow(0 4px 11px rgba(10,31,68,.3))">
+<div style="position:absolute;left:0;right:0;top:838px;text-align:center;z-index:6"><div class="h" style="font-size:60px">Two redemption <span style="color:#0A2E63">clocks</span></div></div>
+</section>
+
+<!-- 7 RESERVES (donut) -->
+<section class="scene white" id="s7" data-sav="none">
+<div style="position:absolute;left:0;right:0;top:252px;display:flex;justify-content:center;z-index:6"><svg width="560" height="560" viewBox="0 0 470 470">
+<circle cx="235" cy="235" r="188" fill="none" stroke="#0A2E63" stroke-width="58" stroke-dasharray="787 394" stroke-dashoffset="-1083" transform="rotate(-90 235 235)"/>
+<circle cx="235" cy="235" r="188" fill="none" stroke="#0C9EDA" stroke-width="58" stroke-dasharray="394 787" stroke-dashoffset="-689" transform="rotate(-90 235 235)"/>
+<circle cx="235" cy="235" r="120" fill="#fff"/></svg></div>
+<div style="position:absolute;left:0;right:0;top:470px;text-align:center;z-index:7"><span class="flagframe" style="padding:7px"><img class="kf" src="assets/kenya_flag.png" style="height:72px"></span></div>
+<div style="position:absolute;left:60px;width:600px;top:506px;z-index:6;text-align:right"><span class="lbl" style="font-size:34px;color:#0C9EDA">Trust accounts at Kenyan banks</span></div>
+<div style="position:absolute;right:60px;width:600px;top:506px;z-index:6;text-align:left"><span class="lbl" style="font-size:34px;color:#0A2E63">Invested in Kenya</span></div>
+</section>
+
+<!-- 8 APPROVED CORRIDORS -->
+<section class="scene white" id="s8" data-sav="none">
+<div style="position:absolute;left:0;right:0;top:150px;text-align:center;z-index:6"><div class="title">Approved corridors</div></div>
+<div style="position:absolute;left:0;right:0;top:392px;display:flex;align-items:center;justify-content:center;gap:70px;z-index:6">
+<div style="text-align:center"><div class="flagframe" style="width:286px;height:190px"><img class="kf" src="assets/kenya_flag.png" style="height:150px"></div><div class="lbl" style="font-size:32px;margin-top:20px;color:#0A2E63">Kenya</div></div>
+<div style="width:104px;height:104px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:52px;color:var(--sub)">?</div>
+<div style="text-align:center"><div class="flagframe" style="width:286px;height:190px"><img class="gk" src="assets/nigeria_flag.png" style="height:150px"></div><div class="lbl" style="font-size:32px;margin-top:20px;color:#0A2E63">Nigeria</div></div></div>
+<svg style="position:absolute;left:0;top:0;z-index:5" width="1920" height="1080"><line x1="676" y1="487" x2="892" y2="487" stroke="#bcd0e6" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><line x1="1028" y1="487" x2="1244" y2="487" stroke="#bcd0e6" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+<div style="position:absolute;left:0;right:0;top:812px;text-align:center;z-index:6"><div class="sub" style="font-size:36px">Kenya's status is unstated</div></div>
+</section>
+
+<!-- 9 TIMELINE -->
+<section class="scene" id="s9" data-sav="full">
+<div style="position:absolute;left:0;right:0;top:150px;text-align:center;z-index:6"><div class="title">Counting from that date</div><div class="sub" style="margin-top:14px;color:#0A2E63">Licence applications</div></div>
+<svg style="position:absolute;inset:0;z-index:5" width="1920" height="1080"><line x1="360" y1="430" x2="1560" y2="430" stroke="#6ea4d6" stroke-width="4" stroke-dasharray="4 16" stroke-linecap="round"/>
+<circle cx="360" cy="430" r="15" fill="#0C9EDA"/><circle cx="1560" cy="430" r="20" fill="#fff" stroke="#0C9EDA" stroke-width="4"/></svg>
+<img src="coin.png" class="coin" style="position:absolute;left:300px;top:382px;width:96px;z-index:7">
+</section>
+
+<!-- 10 OWN ISSUER OWN RESERVES (dial) -->
+<section class="scene" id="s10" data-sav="full">
+<svg style="position:absolute;inset:0;z-index:5" width="1920" height="1080"><line x1="556" y1="550" x2="712" y2="550" stroke="#0C9EDA" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/><line x1="1208" y1="550" x2="1364" y2="550" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/></svg>
+<div style="position:absolute;left:710px;top:300px;z-index:6"><svg width="500" height="500" viewBox="0 0 500 500">
+<circle cx="250" cy="250" r="236" fill="#eef5fb"/>
+<circle cx="250" cy="250" r="190" fill="none" stroke="#0C9EDA" stroke-width="12" stroke-dasharray="597 1194" stroke-dashoffset="597" transform="rotate(-90 250 250)"/>
+<circle cx="250" cy="250" r="190" fill="none" stroke="#1f8a4c" stroke-width="12" stroke-dasharray="597 1194" transform="rotate(-90 250 250)"/>
+<circle cx="188" cy="76" r="20" fill="#0C9EDA"/><circle cx="312" cy="76" r="20" fill="#1f8a4c"/><circle cx="188" cy="424" r="20" fill="#0C9EDA"/><circle cx="312" cy="424" r="20" fill="#1f8a4c"/></svg></div>
+<img src="coin.png" class="coin" style="position:absolute;left:902px;top:494px;width:116px;z-index:7">
+<div class="flagframe" style="position:absolute;left:452px;top:508px;z-index:6;width:142px;height:104px"><img class="kf" src="assets/kenya_flag.png" style="height:58px"></div>
+<div class="flagframe" style="position:absolute;left:1326px;top:508px;z-index:6;width:142px;height:104px"><img class="gk" src="assets/nigeria_flag.png" style="height:58px"></div>
+<div style="position:absolute;left:0;right:0;top:884px;text-align:center;z-index:6"><span class="pill">Own issuer, own reserves</span></div>
+</section>
+
+<!-- 11 STRICTER TEXT (cells) -->
+<section class="scene" id="s11" data-sav="band">
+<div style="position:absolute;left:84px;top:150px;z-index:6"><div class="title">Stricter text sets the clock</div></div>
+<div style="position:absolute;left:84px;top:384px;z-index:6;display:flex;flex-direction:column;gap:34px">
+<div style="display:flex;align-items:center;gap:28px">
+<span class="flagframe" style="width:112px;height:86px"><img class="kf" src="assets/kenya_flag.png" style="height:60px"></span>
+<div style="width:300px;height:100px;border-radius:18px;background:#0C9EDA;display:flex;align-items:center;justify-content:center"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+<div style="width:300px;height:100px;border-radius:18px;background:#fff;border:2px solid #9fd4f1"></div><div style="width:300px;height:100px;border-radius:18px;background:#eef4fa;border:2px solid #dce8f2"></div><div style="width:300px;height:100px;border-radius:18px;background:#eef4fa;border:2px solid #dce8f2"></div><div style="width:300px;height:100px;border-radius:18px;background:#eef4fa;border:2px solid #dce8f2"></div></div>
+<div style="display:flex;align-items:center;gap:28px">
+<span class="flagframe" style="width:112px;height:86px"><img class="gk" src="assets/nigeria_flag.png" style="height:60px"></span>
+<div style="width:300px;height:100px;border-radius:18px;background:#0C9EDA;border:3px solid #0A1F44;display:flex;align-items:center;justify-content:center"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+<div style="width:300px;height:100px;border-radius:18px;background:#eef4fa;border:2px solid #dce8f2"></div><div style="width:300px;height:100px;border-radius:18px;background:#eef4fa;border:2px solid #dce8f2"></div><div style="width:300px;height:100px;border-radius:18px;background:#eef4fa;border:2px solid #dce8f2"></div><div style="width:300px;height:100px;border-radius:18px;background:#eef4fa;border:2px solid #dce8f2"></div></div></div>
+<div style="position:absolute;left:84px;top:688px;z-index:6"><div class="sub" style="font-size:40px;color:#0A2E63">Local time, each market</div></div>
+</section>
+
+<!-- 12 TWO QUESTIONS -->
+<section class="scene" id="s12" data-sav="full">
+<div style="position:absolute;left:80px;right:80px;top:276px;display:grid;grid-template-columns:1fr 1fr;gap:48px;z-index:6">
+<div class="card" style="padding:34px 40px 30px;position:relative;height:360px">
+<div style="text-align:center"><span class="flagframe" style="width:150px;height:96px"><img class="gk" src="assets/nigeria_flag.png" style="height:64px"></span></div>
+<svg viewBox="0 0 780 150" width="100%" height="140" preserveAspectRatio="none" style="margin-top:6px"><path d="M8 0 L390 146 L772 0" fill="none" stroke="#5f90c6" stroke-width="3"/></svg>
+<div style="position:absolute;top:220px;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:#fff;border:2px dashed #c6d8ec;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:36px;color:#7e97b5">?</div>
+<div style="position:absolute;bottom:34px;left:30px;right:30px;text-align:center"><span class="h" style="font-size:33px">To the CBN:&nbsp;</span><span style="font-size:32px;color:#2c3e56">Kenya corridor?</span></div></div>
+<div class="card" style="padding:34px 40px 30px;position:relative;height:360px">
+<div style="text-align:center"><span class="flagframe" style="width:150px;height:96px"><img class="kf" src="assets/kenya_flag.png" style="height:64px"></span></div>
+<svg viewBox="0 0 780 150" width="100%" height="140" preserveAspectRatio="none" style="margin-top:6px"><path d="M8 0 L390 146 L772 0" fill="none" stroke="#5f90c6" stroke-width="3"/></svg>
+<div style="position:absolute;top:220px;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:#fff;border:2px dashed #c6d8ec;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:36px;color:#7e97b5">?</div>
+<div style="position:absolute;bottom:34px;left:30px;right:30px;text-align:center"><span class="h" style="font-size:33px">To the CBK:&nbsp;</span><span style="font-size:32px;color:#2c3e56">buying with shillings?</span></div></div></div>
+<div style="position:absolute;left:0;right:0;top:958px;text-align:center;z-index:6"><span class="pill">Then reserves and listings</span></div>
+</section>
+
+<!-- 13 CTA -->
+<section class="scene dark" id="s13" data-sav="none">
+<div style="position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;z-index:4;text-align:center">
+<img src="antier-full.svg" style="height:132px;filter:brightness(0) invert(1)">
+<div class="h" style="font-size:46px;color:#ffffff;max-width:1200px;line-height:1.25">Build compliant stablecoin rails with Antier</div>
+<div style="font-size:32px;font-weight:600;color:#4db6e8;font-family:'Space Grotesk';letter-spacing:.01em">antier.com</div>
+</div>
+</section>
+
+<script>
+function savanna(mode){
+  if(mode==='full') return `<div class="sav" style="position:absolute;inset:0;z-index:1;background:url('plate/savanna_blue.png') center/cover"></div>`;
+  if(mode==='band') return `<div class="sav" style="position:absolute;left:0;right:0;bottom:0;height:300px;z-index:1;background:url('plate/savanna_blue.png') center bottom/cover;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 150px)"></div>`;
+  return '';
+}
+document.querySelectorAll('.scene').forEach(sc=>{
+  const h=savanna(sc.dataset.sav); if(h) sc.insertAdjacentHTML('afterbegin', h);
+  if(!sc.classList.contains('dark')){ const b=document.createElement('div'); b.className='brand'; b.innerHTML='<img src="antier-full.svg">'; sc.appendChild(b); }
+});
+window.READY=true;
+</script>
+</body></html>

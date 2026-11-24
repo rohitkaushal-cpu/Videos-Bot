@@ -1,0 +1,35 @@
+[   0.0-   5.4] Follow one dollar stable coin from Kenya to Nigeria and it meets two sets of checkpoints.
+[   7.0-  13.3] On one reading, Nigeria checks it first at the issuer, while Kenya, for a coin issued abroad,
+[  13.3-  17.3] checks it at the exchange, the intermediary, and the foreign exchange desk.
+[  20.0-  24.1] Nigeria's rules come from the Central Bank of Nigeria, the CBN.
+[  25.0-  31.1] A dollar coin reaches people in Nigeria only as a Class 2 coin from a licensed issuer
+[  31.1-  35.7] incorporated in Nigeria. Kenya's virtual asset service
+[  35.7-  41.1] providers regulations put the Central Bank of Kenya, the CBK, at each checkpoint.
+[  41.9-  47.0] An exchange in Kenya can list a stable coin only with CBK approval,
+[  47.0-  53.5] and only from a duly licensed issuer. So why does one dollar coin need two legal routes?
+[  53.5-  62.2] Take one payment. Shillings leave Kenya as a dollar stable coin and arrive in Nigeria as Naira.
+[  63.2-  69.5] In Kenya, the sender's intermediary follows any CBK direction on a coin issued abroad,
+[  69.5-  72.9] and a foreign currency leg needs a conversion authorization.
+[  74.3-  77.9] In Nigeria, the payment counts as foreign exchange,
+[  77.9-  81.7] and it can run only in a corridor the CBN approves or permits.
+[  82.4-  88.3] Two redemption clocks, one dollar coin. Kenya asks for par full face value,
+[  88.3-  94.2] within two working days. Nigeria asks for par by the end of the next business day,
+[  94.2-  98.5] or up to five business days in a stress event, with CBN permission.
+[  99.8- 106.3] On reserves, Kenya's final regulations want at least 30% in trust accounts at Kenyan banks,
+[ 106.3- 109.8] the rest invested in Kenya, in the coin's own currency.
+[ 110.3- 116.1] Nigeria wants reserves and the reference currency, and leaves the share held in Nigeria unfixed.
+[ 116.8- 124.3] Two points are still to be settled. The CBN text refers to approved corridors
+[ 124.3- 130.4] without listing them, so Kenya's status is unstated. And Kenya's text leaves open
+[ 130.4- 135.1] whether buying a dollar coin with Shillings counts as foreign currency conversion.
+[ 136.6- 140.0] Kenya's rules took effect on the 22nd of July,
+[ 140.8- 148.1] and Nigeria's on the 5th of November, 2026. Counting from that date, license applications
+[ 148.1- 152.9] from existing Nigerian operators are due by the 4th of May, 2027.
+[ 154.7- 158.8] A reading of the texts suggests one coin product on two legal routes.
+[ 159.7- 164.2] Each route keeps its own issuer and reserves on shared token logic,
+[ 164.2- 166.8] so a change in one market leaves the other running.
+[ 167.7- 173.4] Shared duties follow the stricter text. Payout comes by the end of the next weekday,
+[ 173.4- 177.7] in each market's own time, whatever either holiday calendar says,
+[ 177.7- 180.4] and on that reading it meets both redemption clocks.
+[ 181.5- 186.1] Two written answers come first, from the CBN on the Kenya corridor
+[ 186.1- 191.1] and the CBK on buying the coin with Shillings, before committing reserves or listings.
+[ 191.1- 197.7] The full article with both sources is on Vikram R. Singh's LinkedIn page.
