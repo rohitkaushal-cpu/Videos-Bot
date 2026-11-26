@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Transparent 1920x1080 Antier overlay, driven by window.render(t). t=0 at footage start (after intro). */
+:root{--ink:#0A1628;--cyan:#0C9EDA;--cyan-br:#3CC3F2;--paper:#eef5fb;--line:rgba(140,175,210,.5)}
+*{margin:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
+#stage{position:absolute;inset:0;font-family:'Space Grotesk',system-ui,sans-serif}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,29,.12) 0%,rgba(6,16,29,0) 32%,rgba(6,16,29,.74) 100%);will-change:opacity}
+#win{position:absolute;inset:58px;border:3.4px solid rgba(60,195,242,.38);border-radius:20px;will-change:opacity}
+.tk{position:absolute;width:44px;height:44px;border:6px solid var(--cyan-br)}
+.tk.tl{top:42px;left:42px;border-right:none;border-bottom:none}
+.tk.tr{top:42px;right:42px;border-left:none;border-bottom:none}
+.tk.bl{bottom:42px;left:42px;border-right:none;border-top:none}
+.tk.br{bottom:42px;right:42px;border-left:none;border-top:none}
+#logo{position:absolute;top:70px;left:70px;background:var(--paper);border-radius:14px;padding:16px 22px;display:flex;align-items:center;box-shadow:0 8px 34px rgba(0,0,0,.45);will-change:opacity}
+#logo img{height:46px;display:block}
+#motif{position:absolute;bottom:66px;right:66px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;will-change:opacity}
+#motif i{width:20px;height:20px;border:3px solid var(--cyan-br)}
+#motif i.f{background:var(--cyan);border-color:var(--cyan)}
+.sc{position:absolute;left:92px;bottom:96px;right:230px;will-change:opacity}
+.hl{font-weight:600;color:#fff;font-size:98px;line-height:1.0;letter-spacing:-.01em;text-shadow:0 4px 26px rgba(0,0,0,.55)}
+.hl .l{display:block;will-change:transform,opacity}
+.cy{color:var(--cyan-br)}
+.row{display:flex;align-items:center;gap:26px;margin-top:34px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:16px;background:rgba(10,22,40,.74);border:2.4px solid var(--line);border-radius:14px;padding:13px 22px;font-size:36px;color:#fff;font-weight:500;font-family:Inter,system-ui,sans-serif;will-change:transform,opacity}
+.chip img{height:36px;border-radius:4px;display:block}
+.arrow{color:var(--cyan-br);font-size:46px;font-weight:700}
+.dat{background:rgba(12,158,218,.16);border:2.4px solid rgba(60,195,242,.55);border-radius:14px;padding:13px 22px;font-size:36px;color:#dff3fd;font-weight:600;font-family:Inter,system-ui,sans-serif;will-change:transform,opacity}
+#x2{position:absolute;right:150px;bottom:110px;font-weight:600;font-size:150px;color:var(--cyan-br);will-change:opacity,transform}
+/* smooth diagonal wipe panel */
+#wbar{position:absolute;top:-8%;left:0;width:150%;height:116%;transform:translateX(-180%) skewX(-10deg);
+  background:linear-gradient(90deg,rgba(10,22,40,0) 0%,rgba(10,22,40,.9) 8%,#0A1628 20%,#0A1628 100%);will-change:transform;pointer-events:none}
+#wbar .edge{position:absolute;right:0;top:0;bottom:0;width:7px;background:var(--cyan-br);box-shadow:0 0 44px 6px rgba(60,195,242,.7)}
+#wbar .gb{position:absolute;right:26px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#wbar .gb i{width:26px;height:26px;background:var(--cyan)}
+#wbar .gb i.o{background:transparent;border:3px solid var(--cyan-br)}
+</style></head>
+<body>
+<div id="stage">
+  <div class="scrim" id="scrim"></div>
+  <div id="win"></div>
+  <div class="tk tl"></div><div class="tk tr"></div><div class="tk bl"></div><div class="tk br"></div>
+  <div id="logo"><img src="assets/antier-full.svg" alt=""></div>
+  <div id="motif"><i class="f"></i><i></i><i></i><i class="f"></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i></div>
+
+  <div class="sc" id="s1"><div class="hl"><span class="l">Follow one dollar</span><span class="l"><span class="cy">stablecoin</span></span></div>
+    <div class="row" id="s1r"><span class="chip"><img src="assets/kenya_flag.png">Kenya</span><span class="arrow">&#8594;</span><span class="chip"><img src="assets/nigeria_flag.png">Nigeria</span></div></div>
+
+  <div class="sc" id="s2"><div class="hl"><span class="l">Two sets of</span><span class="l"><span class="cy">checkpoints</span></span></div></div>
+  <div id="x2">&times;2</div>
+
+  <div class="sc" id="s3"><div class="hl"><span class="l">Nigeria checks first &#8212;</span><span class="l"><span class="cy">at the issuer</span></span></div>
+    <div class="row" id="s3r"><span class="chip"><img src="assets/nigeria_flag.png">Nigeria &middot; CBN</span></div></div>
+
+  <div class="sc" id="s4"><div class="hl"><span class="l">Kenya checks <span class="cy">three points</span></span></div>
+    <div class="row"><span class="chip" id="s4f"><img src="assets/kenya_flag.png">Kenya &middot; CBK</span><span class="dat" id="d1">Exchange</span><span class="dat" id="d2">Intermediary</span><span class="dat" id="d3">FX desk</span></div></div>
+
+  <div id="wbar"><div class="edge"></div><div class="gb"><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i class="o"></i></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const S=(el,p,v)=>{el.style[p]=v};
+function lines(el,t,tin,tout){
+  const vis=t>=tin-1e-3&&t<tout; el.style.opacity=vis?1:0; if(!vis)return 0;
+  const ls=el.querySelectorAll('.l'), rc=t-tin, out=1-eo(clamp((t-(tout-0.3))/0.3));
+  ls.forEach((l,i)=>{const e=eo(clamp((rc-i*0.08)/0.42)); l.style.opacity=(e*out).toFixed(3);
+    l.style.transform=`translateY(${((1-e)*46).toFixed(1)}px)`;});
+  return out;
+}
+function fadeIn(el,t,tin,dur=0.4){const a=eo(clamp((t-tin)/dur));el.style.opacity=a.toFixed(3);
+  el.style.transform=`translateY(${((1-a)*20).toFixed(1)}px)`;}
+function chipPop(el,t,tin){const a=eo(clamp((t-tin)/0.32));el.style.opacity=a.toFixed(3);
+  el.style.transform=`translateY(${((1-a)*16).toFixed(1)}px) scale(${(0.9+0.1*a).toFixed(3)})`;}
+function wipeAt(t){
+  const WT=[3.3,6.5,10.0], dur=0.56; let pos=-180, on=false;
+  for(const tc of WT){ const p=(t-(tc-dur/2))/dur; if(p>=0&&p<=1){ pos=-180+360*eio(p); on=true; break; } }
+  S($('wbar'),'transform',`translateX(${pos.toFixed(1)}%) skewX(-10deg)`);
+}
+window.render=function(t){
+  const g=eo(clamp(t/0.3));
+  S($('scrim'),'opacity',g); S($('win'),'opacity',g); S($('logo'),'opacity',g); S($('motif'),'opacity',(0.5*g).toFixed(3));
+  lines($('s1'),t,0.3,3.15); fadeIn($('s1r'),t,1.8);
+  lines($('s2'),t,3.75,6.35); const x=(t>=3.75&&t<6.35)?eo(clamp((t-4.2)/0.4)):0;
+  S($('x2'),'opacity',x.toFixed(3)); S($('x2'),'transform',`scale(${(0.7+0.3*x).toFixed(3)})`);
+  lines($('s3'),t,6.95,9.85); fadeIn($('s3r'),t,7.6);
+  lines($('s4'),t,10.4,17.45);
+  chipPop($('s4f'),t,10.75); chipPop($('d1'),t,13.3); chipPop($('d2'),t,14.5); chipPop($('d3'),t,15.6);
+  wipeAt(t);
+};
+window.render(0);
+</script>
+</body></html>
