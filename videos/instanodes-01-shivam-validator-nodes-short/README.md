@@ -15,8 +15,11 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   single empty-html SRT carrier, so the words stay in the `.srt` but nothing is drawn over the sheet.
 - Kept from v12: plan fix (6 months, no "3 months"). Kept from v11: lighter base + bold purple emphasis.
 - NOTE: this conflicts with Ayush's earlier "add it above the animation" request; Rohit's instruction won.
-- Picture blur-off. Duration 56.67s.
-- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v13 no-blur).mp4` (+ `.srt`).
+- Duration 56.67s. Delivered in BOTH picture treatments (same captions/audio, composite-only diff):
+  - `E:\Downloads\InstaNodes - Shivam Pandya - Short (v13 no-blur).mp4` (+ `.srt`) — `WB_BLUR=0`.
+  - `E:\Downloads\InstaNodes - Shivam Pandya - Short (v13 blur).mp4` (+ `.srt`) — `WB_BLUR=1 BOARD_SIGMA=16`
+    (light board blur + rembg person matte; board softens, Shivam/logo/captions stay sharp).
+- Verified blur frames (30s/33s): whiteboard handwriting unreadable, subject sharp, captions sharp.
 
 ## v12 — subtitle above the checkout sheet + plan fix (Ayush feedback)
 - Feedback: (1) 00:19-00:25 subtitle was missing (hidden behind the docked UI sheet) — add it ABOVE the
