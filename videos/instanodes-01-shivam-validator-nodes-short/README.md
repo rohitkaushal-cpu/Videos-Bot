@@ -9,7 +9,17 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   → `timeline.py` (`film/timeline.json`) → `film/build.py` (inlines fonts/SVG/timeline → `film/index.html`)
   → `render.py all` (Playwright → transparent overlay PNGs) → `comp.py`/`final.py` (composite + master → `renders/final.mp4`) → `qa.py`.
 
-## v10 (current) — phrase-level purple captions, blur off (Rohit feedback)
+## v11 (current) — bold weight on the purple words (Rohit feedback)
+- Feedback: in the marked script the emphasis is bold AND purple, but in v10 every caption line was
+  the same heavy weight (800), so the purple words didn't read as bold — no weight contrast.
+- Fix in `film/index.src.html`: base caption `#cap l` dropped 800 -> 600 (semibold regular), and
+  `#cap v` pinned to `font-weight:800` (was `font:inherit`). So non-emphasized text is lighter and the
+  purple emphasis reads bold against it, matching the message. Inter is a variable font (100-900) so
+  both weights render true. Legibility verified on bright frames (white office, whiteboard).
+- Picture still blur-off (v8 base). Overlay re-rendered, `WB_BLUR=0 final.py`. Duration 56.67s.
+- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v11).mp4` (+ `.srt`).
+
+## v10 — phrase-level purple captions, blur off (Rohit feedback)
 - Feedback: "the text marked in bold → purple" (screenshot marked whole phrases, not single keywords),
   and "skip the blur part". So this reverses v8's keyword-only decision: `<v>` now wraps the full bolded
   phrases in `timeline.py` `CAPS` (cost you part of the money you staked / every hour of the day /
