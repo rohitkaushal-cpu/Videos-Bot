@@ -9,7 +9,21 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   → `timeline.py` (`film/timeline.json`) → `film/build.py` (inlines fonts/SVG/timeline → `film/index.html`)
   → `render.py all` (Playwright → transparent overlay PNGs) → `comp.py`/`final.py` (composite + master → `renders/final.mp4`) → `qa.py`.
 
-## v11 (current) — bold weight on the purple words (Rohit feedback)
+## v12 (current) — subtitle above the checkout sheet + plan fix (Ayush feedback)
+- Feedback: (1) 00:19-00:25 subtitle was missing (hidden behind the docked UI sheet) — add it ABOVE the
+  animation; (2) the checkout animation showed a "3 months" plan that doesn't exist — plans are only
+  1 month, 6 months, annual.
+- Subtitle: added two timed captions over the UI split, flagged `hi` so they render above the sheet
+  (`#cap.hi{top:980px}`, 66px). Render gate changed from `(!sp&&onCam)` to `onCam` so a flagged caption
+  can show during a split; `hi` class raises it. Text verbatim to audio; "validator node is running for
+  you" in bold purple. Same two-beat split carried into the SRT.
+- Plan: `index.src.html` seg `3 months` -> `6 months` (id seg3 kept; cursor still clicks the middle).
+- Picture blur-off (v8 base). Duration 56.67s.
+- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v12 no-blur).mp4` (+ `.srt`).
+- NOTE: the agentic flow split (00:41-00:51, "pay each other... x402") is the same case — still no
+  on-screen subtitle over that animation. Can add it the same way if wanted.
+
+## v11 — bold weight on the purple words (Rohit feedback)
 - Feedback: in the marked script the emphasis is bold AND purple, but in v10 every caption line was
   the same heavy weight (800), so the purple words didn't read as bold — no weight contrast.
 - Fix in `film/index.src.html`: base caption `#cap l` dropped 800 -> 600 (semibold regular), and

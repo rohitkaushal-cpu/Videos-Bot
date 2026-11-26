@@ -57,8 +57,14 @@ splits = [
   "cap": "They <v>pay each other</v><br>in crypto, with the<br><v>x402</v> standard."},
 ]
 # srt carries Shivam's full verbatim words across the split sections
-captions.append({"in": round(pl[7]["cut_start"] + 0.3, 3), "out": round(pl[8]["cut_end"], 3),
-                 "html": "", "sm": False, "txt": "Pick a chain, choose your setup, and hit checkout. Three clicks, and a validator node is running for you."})
+# UI split: subtitle shown ABOVE the docked sheet (hi), split into two timed beats
+_uin, _uout = pl[7]["cut_start"], pl[8]["cut_end"]; _umid = _uin + (_uout - _uin) * 0.5
+captions.append({"in": round(_uin + 0.3, 3), "out": round(_umid, 3), "hi": True, "sm": True,
+                 "html": "Pick a chain, choose your<br>setup, and hit checkout.",
+                 "txt": "Pick a chain, choose your setup, and hit checkout."})
+captions.append({"in": round(_umid, 3), "out": round(_uout, 3), "hi": True, "sm": True,
+                 "html": "Three clicks, and a<br><v>validator node is</v><br><v>running for you.</v>",
+                 "txt": "Three clicks, and a validator node is running for you."})
 captions.append({"in": round(pl[15]["cut_start"] + 0.3, 3), "out": round(pl[17]["cut_end"], 3),
                  "html": "", "sm": False, "txt": "As AI agents start doing real work, they need to pay each other. With agentic RPC, they can pay each other in crypto, using a payment standard called x402."})
 

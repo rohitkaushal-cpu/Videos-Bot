@@ -99,10 +99,19 @@
   },
   {
    "in": 19.133,
+   "out": 22.15,
+   "hi": true,
+   "sm": true,
+   "html": "Pick a chain, choose your<br>setup, and hit checkout.",
+   "txt": "Pick a chain, choose your setup, and hit checkout."
+  },
+  {
+   "in": 22.15,
    "out": 25.467,
-   "html": "",
-   "sm": false,
-   "txt": "Pick a chain, choose your setup, and hit checkout. Three clicks, and a validator node is running for you."
+   "hi": true,
+   "sm": true,
+   "html": "Three clicks, and a<br><v>validator node is</v><br><v>running for you.</v>",
+   "txt": "Three clicks, and a validator node is running for you."
   },
   {
    "in": 41.0,

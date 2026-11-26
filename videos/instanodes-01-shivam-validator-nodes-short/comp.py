@@ -182,7 +182,7 @@ def _mask(bgr):
 # Light blur: enough to cover the text, reads as a defocused board, not a heavy frost.
 # Gated by env var so the no-blur v8 stays reproducible: WB_BLUR=0 disables it.
 BLUR_BOARD = os.environ.get("WB_BLUR", "1") == "1"
-BOARD_SIGMA = 16                                    # blur strength (light); raise to hide text more
+BOARD_SIGMA = int(os.environ.get("BOARD_SIGMA", "16"))  # blur strength (light=16); raise to hide text more
 _BOARD_LEFT  = (0.00, 0.33, 0.315, 0.86)            # standing shots: board on his left
 _BOARD_UPPER = (0.00, 0.00, 1.000, 0.50)            # seated shots: board fills the upper background
 CLIP_BOARD = {"1057": _BOARD_LEFT, "1058": _BOARD_LEFT, "1060": _BOARD_LEFT,

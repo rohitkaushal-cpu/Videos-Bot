@@ -26,6 +26,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
 #cap{position:absolute;left:62px;right:62px;bottom:150px;z-index:30}
 #cap l{display:block;font:600 104px/1.0 'Inter';letter-spacing:-.025em;color:#fff;will-change:opacity,transform}
 #cap.sm l{font-size:90px}
+#cap.hi{bottom:auto;top:980px}#cap.hi l{font-size:66px;line-height:1.08}
 #cap v{color:var(--violet);font:inherit;font-weight:800;display:inline-block;position:relative;transform-origin:left center;will-change:transform}
 #cap v::after{content:"";position:absolute;left:-6px;right:-6px;bottom:4px;height:16px;background:rgba(140,46,255,.22);border-radius:7px;z-index:-1;transform:scaleX(var(--uw,0));transform-origin:left center;will-change:transform}
 
@@ -110,7 +111,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
         <div class="net" id="netDot"><div class="ic" style="background:#E6007A"><svg viewBox="0 0 1326 1410" width="24" height="26" aria-label="Polkadot"><g fill="#fff"><ellipse cx="663" cy="147" rx="254" ry="147"/><ellipse cx="663" cy="1263" rx="254" ry="147"/><ellipse cx="180" cy="426" rx="254" ry="147" transform="rotate(-60 180 426)"/><ellipse cx="1146" cy="983" rx="254" ry="147" transform="rotate(-60 1146 983)"/><ellipse cx="180" cy="983" rx="254" ry="147" transform="rotate(60 180 983)"/><ellipse cx="1146" cy="426" rx="254" ry="147" transform="rotate(60 1146 426)"/></g></svg></div><div><div class="nm">Polkadot</div><div class="mn">10K DOT</div></div></div>
       </div></div>
     <div class="row" id="r2"><div class="lbl">Subscription</div>
-      <div class="seg"><div id="seg1">1 month</div><div id="seg3">3 months</div><div id="seg12">12 months</div></div></div>
+      <div class="seg"><div id="seg1">1 month</div><div id="seg3">6 months</div><div id="seg12">12 months</div></div></div>
     <div class="row co" id="coBtn"><span id="colabel">Checkout</span></div>
     <div id="ripple"></div>
     <div id="cursor"><svg viewBox="0 0 24 24" fill="#fff" stroke="#111" stroke-width="1.5"><path d="M4 2l16 9-7 2-3 7z"/></svg></div>
@@ -251,10 +252,19 @@ const TL = {
   },
   {
    "in": 19.133,
+   "out": 22.15,
+   "hi": true,
+   "sm": true,
+   "html": "Pick a chain, choose your<br>setup, and hit checkout.",
+   "txt": "Pick a chain, choose your setup, and hit checkout."
+  },
+  {
+   "in": 22.15,
    "out": 25.467,
-   "html": "",
-   "sm": false,
-   "txt": "Pick a chain, choose your setup, and hit checkout. Three clicks, and a validator node is running for you."
+   "hi": true,
+   "sm": true,
+   "html": "Three clicks, and a<br><v>validator node is</v><br><v>running for you.</v>",
+   "txt": "Three clicks, and a validator node is running for you."
   },
   {
    "in": 41.0,
@@ -509,10 +519,10 @@ window.render=function(t){
   show($("bug"),onCam?1:0); show($("url"),onCam?1:0);
 
   // FULL-FRAME CAPTION (kinetic, per-line stagger + keyword pop)
-  const c=(!sp&&onCam)?activeCap(t):null;
+  const c=onCam?activeCap(t):null;   // captions may show during a split when flagged hi (above the sheet)
   if(c){
     const key=c.in+"|"+c.out;
-    if(key!==curCapKey){ cap.innerHTML=c.html.split("<br>").map(s=>`<l>${s}</l>`).join(""); cap.className=c.sm?"sm":""; curCapKey=key; }
+    if(key!==curCapKey){ cap.innerHTML=c.html.split("<br>").map(s=>`<l>${s}</l>`).join(""); cap.className=(c.sm?"sm":"")+(c.hi?" hi":""); curCapKey=key; }
     cap.style.opacity="1";   // container visible; per-line opacity drives the in/out animation
     const rc=t-c.in, aout=1-eout(clamp((t-(c.out-0.3))/0.3));
     const hook=c.in<0.3, punch=hook?0.16:0.07;   // the opening line lands with a harder punch
