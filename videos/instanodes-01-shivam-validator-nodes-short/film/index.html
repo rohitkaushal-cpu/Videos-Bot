@@ -252,19 +252,10 @@ const TL = {
   },
   {
    "in": 19.133,
-   "out": 22.15,
-   "hi": true,
-   "sm": true,
-   "html": "Pick a chain, choose your<br>setup, and hit checkout.",
-   "txt": "Pick a chain, choose your setup, and hit checkout."
-  },
-  {
-   "in": 22.15,
    "out": 25.467,
-   "hi": true,
-   "sm": true,
-   "html": "Three clicks, and a<br><v>validator node is</v><br><v>running for you.</v>",
-   "txt": "Three clicks, and a validator node is running for you."
+   "html": "",
+   "sm": false,
+   "txt": "Pick a chain, choose your setup, and hit checkout. Three clicks, and a validator node is running for you."
   },
   {
    "in": 41.0,
@@ -519,7 +510,7 @@ window.render=function(t){
   show($("bug"),onCam?1:0); show($("url"),onCam?1:0);
 
   // FULL-FRAME CAPTION (kinetic, per-line stagger + keyword pop)
-  const c=onCam?activeCap(t):null;   // captions may show during a split when flagged hi (above the sheet)
+  const c=(!sp&&onCam)?activeCap(t):null;   // no captions during a split (animation stands alone)
   if(c){
     const key=c.in+"|"+c.out;
     if(key!==curCapKey){ cap.innerHTML=c.html.split("<br>").map(s=>`<l>${s}</l>`).join(""); cap.className=(c.sm?"sm":"")+(c.hi?" hi":""); curCapKey=key; }

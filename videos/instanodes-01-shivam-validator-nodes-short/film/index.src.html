@@ -187,7 +187,7 @@ window.render=function(t){
   show($("bug"),onCam?1:0); show($("url"),onCam?1:0);
 
   // FULL-FRAME CAPTION (kinetic, per-line stagger + keyword pop)
-  const c=onCam?activeCap(t):null;   // captions may show during a split when flagged hi (above the sheet)
+  const c=(!sp&&onCam)?activeCap(t):null;   // no captions during a split (animation stands alone)
   if(c){
     const key=c.in+"|"+c.out;
     if(key!==curCapKey){ cap.innerHTML=c.html.split("<br>").map(s=>`<l>${s}</l>`).join(""); cap.className=(c.sm?"sm":"")+(c.hi?" hi":""); curCapKey=key; }

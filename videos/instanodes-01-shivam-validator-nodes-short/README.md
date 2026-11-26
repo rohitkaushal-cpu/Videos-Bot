@@ -9,7 +9,16 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   → `timeline.py` (`film/timeline.json`) → `film/build.py` (inlines fonts/SVG/timeline → `film/index.html`)
   → `render.py all` (Playwright → transparent overlay PNGs) → `comp.py`/`final.py` (composite + master → `renders/final.mp4`) → `qa.py`.
 
-## v12 (current) — subtitle above the checkout sheet + plan fix (Ayush feedback)
+## v13 (current) — remove the subtitle during the animation (Rohit feedback)
+- Reverses v12's on-screen subtitle over the UI split: Rohit asked to remove the subtitle while the
+  checkout animation plays. Render gate back to `(!sp&&onCam)`; the two `hi` captions replaced by the
+  single empty-html SRT carrier, so the words stay in the `.srt` but nothing is drawn over the sheet.
+- Kept from v12: plan fix (6 months, no "3 months"). Kept from v11: lighter base + bold purple emphasis.
+- NOTE: this conflicts with Ayush's earlier "add it above the animation" request; Rohit's instruction won.
+- Picture blur-off. Duration 56.67s.
+- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v13 no-blur).mp4` (+ `.srt`).
+
+## v12 — subtitle above the checkout sheet + plan fix (Ayush feedback)
 - Feedback: (1) 00:19-00:25 subtitle was missing (hidden behind the docked UI sheet) — add it ABOVE the
   animation; (2) the checkout animation showed a "3 months" plan that doesn't exist — plans are only
   1 month, 6 months, annual.
