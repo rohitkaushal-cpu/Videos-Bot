@@ -23,19 +23,19 @@ END = round(CUT_END + OUTRO_LEN, 3)
 # caption per take index (html; <v> = violet keyword; sm = smaller size). None = no full-frame caption (split carries it).
 # verbatim to Shivam's spoken words (transcribed medium.en), chunked to each take window
 CAPS = {
- 0: ("Run a <v>validator</v><br>yourself,", False),
- 1: ("and one mistake can<br>cost you part of the<br><v>money</v> you staked.", True),
- 2: ("It must stay online<br>every hour of<br>the day,", True),
- 3: ("and it must never<br>sign a block twice.", True),
- 4: ("Most people who<br>stake never signed<br>up for that job.", True),
- 5: ("<v>InstaNodes</v><br><v>One-Click Nodes</v>", False),
+ 0: ("Run a validator<br>yourself,", False),
+ 1: ("and one mistake can<br><v>cost you part of the</v><br><v>money you staked.</v>", True),
+ 2: ("It must stay online<br><v>every hour of</v><br><v>the day,</v>", True),
+ 3: ("and it must never<br><v>sign a block twice.</v>", True),
+ 4: ("Most people who<br>stake <v>never signed</v><br><v>up for that job.</v>", True),
+ 5: ("InstaNodes<br><v>One-Click Nodes</v>", False),
  6: ("takes the job<br>off your hands.", False),
- 9: ("Your <v>keys</v> stay<br>with you.", False),
- 10: ("We never take<br>control of your <v>keys</v>", True),
- 11: ("or <v>your tokens.</v>", False),
- 12: ("We show every data<br>and trade-off<br>transparently,<br>on the dashboard.", True),
- 14: ("We're also building<br><v>agentic commerce</v><br>for <v>AI agents</v>, with<br>our <v>agentic RPC.</v>", True),
- 18: ("Learn more about it<br>on the <v>InstaNodes</v><br>official website.", True),
+ 9: ("Your keys stay<br>with you.", False),
+ 10: ("<v>We never take</v><br><v>control of your keys</v>", True),
+ 11: ("<v>or your tokens.</v>", False),
+ 12: ("We show every <v>data</v><br><v>and trade-off</v><br>transparently,<br>on the <v>dashboard.</v>", True),
+ 14: ("We're also building<br><v>agentic commerce</v><br>for AI agents, with<br>our <v>agentic RPC.</v>", True),
+ 18: ("Learn more about it<br>on the <v>InstaNodes</v><br><v>official website.</v>", True),
 }
 
 # captions 12 spans takes 12-13 (transparency)
@@ -54,7 +54,7 @@ for i, p in enumerate(pl):
 splits = [
  {"in": round(pl[7]["cut_start"], 3), "out": round(pl[8]["cut_end"], 3), "kind": "ui"},
  {"in": round(pl[15]["cut_start"], 3), "out": round(pl[17]["cut_end"], 3), "kind": "flow",
-  "cap": "They pay each other<br>in crypto, with the<br><v>x402</v> standard."},
+  "cap": "They <v>pay each other</v><br>in crypto, with the<br><v>x402</v> standard."},
 ]
 # srt carries Shivam's full verbatim words across the split sections
 captions.append({"in": round(pl[7]["cut_start"] + 0.3, 3), "out": round(pl[8]["cut_end"], 3),

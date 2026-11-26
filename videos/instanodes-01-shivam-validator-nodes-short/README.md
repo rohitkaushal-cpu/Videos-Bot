@@ -9,7 +9,20 @@ Sibling of the landscape film in `../instanodes-01-shivam-validator-nodes/`.
   → `timeline.py` (`film/timeline.json`) → `film/build.py` (inlines fonts/SVG/timeline → `film/index.html`)
   → `render.py all` (Playwright → transparent overlay PNGs) → `comp.py`/`final.py` (composite + master → `renders/final.mp4`) → `qa.py`.
 
-## v9 (current) — light whiteboard blur variation (Shivam feedback)
+## v10 (current) — phrase-level purple captions, blur off (Rohit feedback)
+- Feedback: "the text marked in bold → purple" (screenshot marked whole phrases, not single keywords),
+  and "skip the blur part". So this reverses v8's keyword-only decision: `<v>` now wraps the full bolded
+  phrases in `timeline.py` `CAPS` (cost you part of the money you staked / every hour of the day /
+  sign a block twice / never signed up for that job / One-Click Nodes / We never take control of your keys /
+  or your tokens / data + and trade-off + dashboard / agentic commerce + agentic RPC / pay each other + x402 /
+  InstaNodes official website). Wording kept verbatim to Shivam's audio — only the emphasis colour changed.
+  "AI agents" and the opening "validator" are no longer purple (not bolded in the feedback).
+- Note: "validator node is running for you" has no caption (checkout UI scene), so it stays as-is.
+- Picture = v8 base (no whiteboard blur, `WB_BLUR=0`); whiteboard reads sharp again. Audio reused.
+  Rebuilt overlay (`render.py all`) → `WB_BLUR=0 final.py`. Duration 56.67s. `qa.py` ALL CHECKS PASS.
+- Deliverable: `E:\Downloads\InstaNodes - Shivam Pandya - Short (v10).mp4` (+ `.srt`).
+
+## v9 — light whiteboard blur variation (Shivam feedback)
 - Sibling of v8: identical captions/audio, but the whiteboard behind Shivam is lightly blurred so the
   handwriting/digits aren't readable. "Less" blur per feedback: covers the text, reads as a natural
   defocus, not a heavy frost. v8 (no blur) stays the alternate deliverable.
