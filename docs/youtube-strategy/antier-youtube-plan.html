@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Antier YouTube: What Went Wrong and the Plan Forward</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root { --ink:#0A1628; --navy:#022446; --blue:#0C9EDA; --muted:#5A6678; --line:#D5DCE6; --soft:#F3F6FA; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, Arial, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { font-family: "Space Grotesk", Arial, sans-serif; color: var(--navy); margin: 0; }
+  h1 { font-size: 27pt; line-height: 1.12; letter-spacing: -0.01em; }
+  h2 { font-size: 16pt; margin: 0 0 10pt; padding-bottom: 6pt; border-bottom: 1.5px solid var(--navy); }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; }
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .muted { color: var(--muted); }
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .top { border-top: 4px solid var(--blue); padding-top: 22mm; }
+  .cover .sub { font-size: 12.5pt; color: var(--muted); margin-top: 10pt; max-width: 135mm; }
+  .cover .meta { font-size: 9.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8pt; }
+  .summary { margin-top: 16mm; }
+  .summary p { font-size: 11pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.4pt; }
+  th { text-align: left; font-weight: 600; color: var(--navy); border-bottom: 1.5px solid var(--navy); padding: 5pt 6pt 5pt 0; vertical-align: bottom; }
+  td { border-bottom: 1px solid var(--line); padding: 5pt 6pt 5pt 0; vertical-align: top; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .big { font-family: "Space Grotesk", Arial, sans-serif; font-size: 22pt; color: var(--navy); line-height: 1; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 6pt 0 14pt; }
+  .stats div { padding: 9pt 8pt 9pt 0; }
+  .stats div + div { border-left: 1px solid var(--line); padding-left: 10pt; }
+  .stats span { display: block; font-size: 8.8pt; color: var(--muted); margin-top: 4pt; }
+  .note { border-left: 3px solid var(--blue); padding: 6pt 0 6pt 10pt; margin: 10pt 0; background: var(--soft); }
+  .series { border-top: 1px solid var(--line); padding: 9pt 0 4pt; }
+  .series h3 { margin-top: 0; }
+  .series .who { font-size: 9.2pt; color: var(--muted); margin-bottom: 4pt; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 6pt 0 12pt; }
+  .flow div { padding: 8pt 8pt 8pt 0; font-size: 9.3pt; }
+  .flow div + div { border-left: 1px solid var(--line); padding-left: 9pt; }
+  .flow b { display: block; font-family: "Space Grotesk", Arial, sans-serif; color: var(--navy); font-size: 10.5pt; margin-bottom: 2pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover + summary -->
+<section class="page cover">
+  <div class="top">
+    <h1>Antier on YouTube:<br>what went wrong, and the plan forward</h1>
+    <p class="sub">A review of the @antierofficial channel and a 90-day plan to run it with no one on camera and no product demos.</p>
+    <div class="summary">
+      <h3>In one page</h3>
+      <p>The channel has 467 subscribers after four years. The videos are not the problem; the topics are. Every video is about Antier, so nobody searches for them. The only two videos that worked had Vikram on screen.</p>
+      <p>The fix: turn the channel into the place banks and asset managers go to understand stablecoins, tokenization and AI agent payments. That means three series, one long video a week, and three Shorts a week. Each video is built from the articles the team already writes for Vikram and Shashi, so the topics are already approved and nothing extra needs to be invented.</p>
+      <p>Success is measured by consistency, search traffic, videos that keep getting views after 30 days, and leads. Not by view counts.</p>
+    </div>
+  </div>
+  <div class="meta">Prepared by Rohit Kaushal for Alok · Antier marketing · 30 November 2026<br>Data: public YouTube figures, antier.com, product websites and Vikram R Singh's public LinkedIn, as of 29–30 November 2026.</div>
+</section>
+
+<!-- 2. Where the channel stands -->
+<section class="page">
+  <h2>Where the channel stands today</h2>
+  <div class="stats">
+    <div><div class="big">467</div><span>subscribers</span></div>
+    <div><div class="big">26</div><span>uploads since July 2022</span></div>
+    <div><div class="big">50–206</div><span>views per product film, Oct–Nov 2026</span></div>
+    <div><div class="big">3</div><span>comments in four years</span></div>
+  </div>
+
+  <h3>What got views and what did not</h3>
+  <table>
+    <tr><th>Type of video</th><th>Example</th><th class="num">Views</th></tr>
+    <tr><td>CEO on screen</td><td>Why Web3 Adoption Is Challenging | Vikram R Singh (Mar 2024)</td><td class="num">108,063</td></tr>
+    <tr><td>CEO on TV</td><td>What It Takes to Build Technology That Works at Scale, NDTV Profit (Jan 2026)</td><td class="num">6,753</td></tr>
+    <tr><td>Company introduction</td><td>Antier | Know The Blockchain Development Company (Jul 2022)</td><td class="num">3,160</td></tr>
+    <tr><td>Event feature</td><td>NDTV LearnNXT Conclave 2026</td><td class="num">386</td></tr>
+    <tr><td>Product films, latest wave</td><td>Instanodes (206), Abstraxn (99, 72), Tokel (97, 94, 50)</td><td class="num">50–206</td></tr>
+    <tr><td>Short promos and brand films</td><td>Stablecoin Rails, Brand Film, Web3 game, Evolution of Money</td><td class="num">59–469</td></tr>
+  </table>
+  <p class="muted">The 108K video may have been promoted with paid ads; YouTube Studio's traffic sources will confirm this. Even without it, the pattern holds: a real Antier leader on screen is the only thing that has pulled views.</p>
+
+  <h3>Posting history</h3>
+  <p>The channel has gone silent three times: July 2023 to March 2024 (8 months), August to November 2025 (3 months) and August to October 2026 (2 months). Each restart began again from zero.</p>
+</section>
+
+<!-- 3. Mistakes and fixes -->
+<section class="page">
+  <h2>The mistakes, and how we fix each one</h2>
+  <table>
+    <tr><th style="width:26%">Mistake</th><th style="width:34%">What it caused</th><th>The fix</th></tr>
+    <tr><td><b>Every video is about Antier</b></td><td>Titles like "… | Tokel by Antier". Nobody searches a product name they have not heard of, so YouTube never shows these videos.</td><td>Each video answers a question a banker searches for. The product appears only in the last 10 seconds.</td></tr>
+    <tr><td><b>No series</b></td><td>One-off videos give no reason to subscribe or to watch the next one.</td><td>Three named series with playlists and a fixed weekly rhythm.</td></tr>
+    <tr><td><b>Posting in bursts</b></td><td>Three silent gaps of 2 to 8 months. YouTube stops recommending inactive channels.</td><td>One long video and three Shorts every week, planned eight weeks ahead.</td></tr>
+    <tr><td><b>YouTube made separately from everything else</b></td><td>Strong thinking already exists in Vikram's articles (Kenya and Nigeria, OCC, euro stablecoins) but never reaches YouTube.</td><td>Each week, the best article from Vikram or Shashi becomes that week's video.</td></tr>
+    <tr><td><b>Videos too short to explain anything</b></td><td>Product films of 2 to 3 minutes list features but do not teach.</td><td>Explainers of 4 to 6 minutes that show how something works and what breaks.</td></tr>
+    <tr><td><b>Leaders absent</b></td><td>The only proven format, Vikram on screen, stopped being used.</td><td>A Vikram or Shashi quote card from their article in every video, plus Shorts cut from the interview footage we already own.</td></tr>
+    <tr><td><b>No measure of success</b></td><td>Videos were judged on views, which a B2B channel with no faces will not win.</td><td>Four measures agreed in advance (see the last page).</td></tr>
+    <tr><td><b>Weak channel setup</b></td><td>No playlists by topic; product films lead the channel page.</td><td>Playlists per series, an updated banner and description, and the Vikram video as the channel trailer.</td></tr>
+  </table>
+</section>
+
+<!-- 4. Positioning + series -->
+<section class="page">
+  <h2>What the channel will be</h2>
+  <div class="note"><b>The channel banks and asset managers watch to understand stablecoins, tokenization and AI agent payments before they build.</b> Antier earns trust by explaining these well, and each product appears at the end of the video.</div>
+
+  <div class="series">
+    <h3>1. Stablecoin Rulebook, the lead series (2 of every 4 weeks)</h3>
+    <div class="who">Script owner: Gagan Singh, VP Stablecoin Rails · Products at the end: Flashtle, Texavio</div>
+    <p>One regulator or country per episode, and what changes for an issuer or a bank.</p>
+    <ul>
+      <li>Kenya and Nigeria: one dollar stablecoin, two legal routes. <b>The film is finished</b> and matches Vikram's article of 18 November.</li>
+      <li>GENIUS Act: what changes for issuers in 2027 (blog, 18 November)</li>
+      <li>The OCC's monthly reserve report (Vikram, 13 November)</li>
+      <li>Why the on-chain euro runs on rented machinery (Vikram, 13 October)</li>
+      <li>MiCA, UAE (VARA and CBUAE), Singapore (MAS), UK (FCA)</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <h3>2. Tokenized, one asset at a time (1 of every 4 weeks)</h3>
+    <div class="who">Script owner: Karan, VP Product and Delivery, Tokel · Compliance check: Gayan Sethi, General Counsel · Product at the end: Tokel</div>
+    <p>How one real asset becomes a token, and what breaks. Banks care more about failure than features; our "Lost Keys, Court Orders, Issuer Collapse" video was the right instinct.</p>
+    <ul>
+      <li>Treasuries, gold, tokenized deposits, private credit and funds, real estate, invoices, carbon credits</li>
+      <li>Market events when they matter, such as DTCC's tokenization service going live on 28 October</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <h3>3. When AI Agents Pay (1 of every 4 weeks)</h3>
+    <div class="who">Script owner: Ankit Bhatia, VP Abstraxn · Wider AI view: Nishant Mitra, CTO · Products at the end: Abstraxn, Texavio agent wallets</div>
+    <ul>
+      <li>Know Your Intent: how an AI agent proves it is allowed to pay</li>
+      <li>x402: how AI agents pay per request</li>
+      <li>Spending limits for agents, and the OCC's guidance on AI in banks ("human in the loop")</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <h3>Plus three Shorts a week</h3>
+    <p>Cut from each long video: one number, one rule or one failure per Short. Also cut Shorts from the Vikram interview footage we already have (the 108K video, NDTV, BW Summit), after checking NDTV's usage rights.</p>
+  </div>
+
+  <p class="muted">Blockchain infrastructure (Instanodes, Karan Chopra, VP) is not a series for now. It joins once the first three run reliably.</p>
+</section>
+
+<!-- 5. How the channel works -->
+<section class="page">
+  <h2>How the channel will work each week</h2>
+  <p>Kanishk and Mohit already write the articles for Vikram and Shashi. YouTube becomes the video version of the best article each week, not a separate content calendar.</p>
+
+  <div class="flow">
+    <div><b>Monday</b>Kanishk and Mohit share next week's article topics. Rohit picks one.</div>
+    <div><b>Same week</b>Rohit writes the script alongside the article. Both go to the leader for one approval.</div>
+    <div><b>Day 1</b>The article goes on LinkedIn.</div>
+    <div><b>Days 2–3</b>The video goes on YouTube. The article gets a "Watch the 5-minute version" link. Shorts follow across YouTube, LinkedIn and X.</div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Which article becomes a video</h3>
+      <p>It must pass all three questions:</p>
+      <ol>
+        <li>Would a banker search for this?</li>
+        <li>Can it be shown: money moving, a rule applying, something breaking?</li>
+        <li>Will it still be true in six months?</li>
+      </ol>
+      <p>Articles that fail stay on LinkedIn only.</p>
+
+      <h3>Two voices, two roles</h3>
+      <p><b>Vikram:</b> what is changing in regulation and the market.<br><b>Shashi:</b> what it takes to build and run it: timelines, delivery and what goes wrong.</p>
+    </div>
+    <div>
+      <h3>The shape of every video</h3>
+      <ol>
+        <li><b>0–5 seconds:</b> the problem or a number. No logo first.</li>
+        <li><b>The mechanism</b>, in our animated vector style.</li>
+        <li><b>What this means for a bank.</b></li>
+        <li><b>A quote card</b> from Vikram's or Shashi's article.</li>
+        <li><b>Last 10 seconds:</b> "Antier builds this", the product and a link.</li>
+      </ol>
+      <p>4 to 6 minutes, one consistent AI voice. Titles lead with the search phrase, for example "GENIUS Act Explained: What Changes for Stablecoin Issuers", with no product name in front.</p>
+    </div>
+  </div>
+
+  <h3>The script is a rewrite, not a copy</h3>
+  <p>A 1,200-word article becomes a 700 to 800-word spoken script: one main idea, opening with the problem, with visuals showing what the article can only describe.</p>
+</section>
+
+<!-- 6. Calendar, measures, asks -->
+<section class="page">
+  <h2>The first eight weeks</h2>
+  <table>
+    <tr><th>Week</th><th>Long video</th><th>Series</th></tr>
+    <tr><td>1</td><td>Kenya and Nigeria stablecoin rules (ready now)</td><td>Stablecoin Rulebook</td></tr>
+    <tr><td>2</td><td>Tokenized treasuries: how they work and what breaks</td><td>Tokenized</td></tr>
+    <tr><td>3</td><td>GENIUS Act for issuers</td><td>Stablecoin Rulebook</td></tr>
+    <tr><td>4</td><td>Know Your Intent: how an AI agent proves it may pay</td><td>When AI Agents Pay</td></tr>
+    <tr><td>5</td><td>The OCC monthly reserve report</td><td>Stablecoin Rulebook</td></tr>
+    <tr><td>6</td><td>Tokenized gold</td><td>Tokenized</td></tr>
+    <tr><td>7</td><td>MiCA in five minutes</td><td>Stablecoin Rulebook</td></tr>
+    <tr><td>8</td><td>x402: how AI agents pay per request</td><td>When AI Agents Pay</td></tr>
+  </table>
+  <p class="muted">Plus three Shorts every week. Topics can swap if a stronger article arrives that week.</p>
+
+  <h3>Before week 1: channel setup (one day)</h3>
+  <ul>
+    <li>Three playlists, one per series. Old product films move to a "Products" playlist.</li>
+    <li>New banner and description built around the three topics.</li>
+    <li>The Vikram video as the channel trailer until a better one exists.</li>
+    <li>Every description links the matching article or blog; every blog post embeds the video.</li>
+  </ul>
+
+  <h3>How we will judge it after 90 days</h3>
+  <table>
+    <tr><th style="width:32%">Measure</th><th>What good looks like</th></tr>
+    <tr><td>Consistency</td><td>12 long videos and 36 Shorts in 12 weeks, with no gaps.</td></tr>
+    <tr><td>Search share</td><td>The share of views coming from YouTube search rises month on month (YouTube Studio).</td></tr>
+    <tr><td>Long life</td><td>Explainers still get views 30 days after upload. Product films did not.</td></tr>
+    <tr><td>Leads</td><td>Tracked clicks from video descriptions to the Contact page.</td></tr>
+  </table>
+
+  <h3>What we need from leadership</h3>
+  <ul>
+    <li><b>48-hour script approval</b> from each series owner. Without it, the weekly rhythm breaks by week 3.</li>
+    <li><b>60 seconds of audio a month</b> from any one leader, if possible. A real expert voice builds more trust with banks than animation alone.</li>
+    <li><b>Agreement on the four measures above</b> before the first upload.</li>
+  </ul>
+
+  <h3>What we will not do</h3>
+  <p>Five series for five products; daily posting; AI-generated people; "Top 10 companies" lists. Banks read all of these as cheap.</p>
+</section>
+
+</body>
+</html>
