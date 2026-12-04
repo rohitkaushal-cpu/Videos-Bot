@@ -1,0 +1,208 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Liability — DG-01 proof</title>
+<style>
+  /* Antier light-theme institutional film, production-graded to the Render bar:
+     cinematic brand cold-open, designed light environment (gradient + grain + vignette +
+     particles + corner light-leak), card elevation/depth, slow push-in, Render motion craft.
+     Light key per the script; flat charts per Antier taste (no glass dashboards). */
+  :root{--ink:#0A1628;--navy:#001E3B;--cy:#0C9EDA;--cy2:#49c4f2;--card:#EDF6FB;--line:#E7ECF4;--sub:#5A6478;color-scheme:light}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#e8edf3;color:var(--ink);font-family:"Inter",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center}
+  .wrap{width:100%;max-width:1040px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+  .eyebrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-family:"Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:#7a8aa0}
+  .eyebrow b{color:var(--cy);font-weight:700}.eyebrow .d{width:5px;height:5px;border-radius:50%;background:var(--cy);opacity:.6}
+
+  .stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+    background:radial-gradient(130% 110% at 50% 30%,#ffffff 0%,#f1f6fb 55%,#e6edf6 100%);
+    container-type:inline-size;box-shadow:0 24px 60px -34px rgba(10,22,40,.5),0 0 0 1px var(--line);cursor:pointer}
+  .grid{position:absolute;inset:0;z-index:1;opacity:.5;pointer-events:none;
+    background-image:radial-gradient(rgba(12,158,218,.10) 1px,transparent 1.4px);background-size:3.2cqw 3.2cqw}
+  #spark{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+  .leak{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(40% 50% at 86% 10%,rgba(12,158,218,.12),rgba(12,158,218,0) 60%)}
+  .vign{position:absolute;inset:0;z-index:9;pointer-events:none;box-shadow:inset 0 0 16cqw 5cqw rgba(30,52,86,.08)}
+  .grain{position:absolute;inset:0;z-index:9;opacity:.05;mix-blend-mode:multiply;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:30cqw}
+
+  .logo{position:absolute;top:3.3cqw;left:4.4cqw;z-index:6;height:2.9cqw;opacity:0;transition:opacity .5s}.logo.show{opacity:1}.logo img{height:100%;display:block}
+  .dtitle{position:absolute;top:3.4cqw;left:0;right:0;text-align:center;z-index:5;font-family:"Space Grotesk";font-weight:600;font-size:2.9cqw;color:var(--ink);opacity:0;transition:opacity .5s}
+  .dtitle.show{opacity:1}
+
+  /* cold open */
+  .open{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;
+    background:radial-gradient(120% 100% at 50% 40%,#ffffff,#eef4fb 70%,#e4ecf6 100%);transition:opacity .7s ease}
+  .open.gone{opacity:0;pointer-events:none}
+  .open .olg{height:6.4cqw;opacity:0;transform:translateY(1.4cqw);transition:opacity .7s,transform .7s}
+  .open.in .olg{opacity:1;transform:none}
+  .open .orule{width:0;height:.34cqw;background:linear-gradient(90deg,var(--cy),var(--cy2));border-radius:2px;transition:width .7s ease .25s}
+  .open.in .orule{width:16cqw}
+  .open .otitle{font-family:"Space Grotesk";font-weight:700;font-size:4.4cqw;letter-spacing:-.02em;color:var(--ink);text-align:center;max-width:70cqw;opacity:0;transform:translateY(1.4cqw);transition:opacity .7s .35s,transform .7s .35s}
+  .open.in .otitle{opacity:1;transform:none}
+  .open .osub{font-family:"Space Mono",monospace;font-size:1.7cqw;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);opacity:0;transition:opacity .7s .5s}
+  .open.in .osub{opacity:1}
+
+  .diagram{position:absolute;inset:0;z-index:4;width:100%;height:100%;transform-origin:50% 46%}
+  .stage.playing .diagram{animation:push 37s linear both}
+  @keyframes push{from{transform:scale(1.0)}to{transform:scale(1.045)}}
+
+  .r{opacity:0;transition:opacity .5s ease, transform .5s cubic-bezier(.16,.85,.2,1)}
+  .r.up{transform:translateY(2.2cqw)}
+  .r.show{opacity:1;transform:none}
+  .chain{transition:transform .8s cubic-bezier(.16,.85,.2,1)}
+  .chain.down{transform:translate(0,290px)}
+  .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .6s ease}
+  .draw.show{stroke-dashoffset:0}
+  .pop{transform:scale(.62);transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.2,.9,.25,1.35),opacity .4s;opacity:0}
+  .pop.show{transform:scale(1);opacity:1}
+  .slam{transform:scale(1.2);transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.2,.9,.25,1.3),opacity .3s;opacity:0}
+  .slam.show{transform:scale(1);opacity:1}
+
+  .lower{position:absolute;left:4.4cqw;right:4.4cqw;bottom:7.2cqw;z-index:6;display:flex;flex-direction:column;gap:1.1cqw}
+  .lower .rule{width:6cqw;height:.38cqw;background:linear-gradient(90deg,var(--cy),var(--cy2));border-radius:2px;opacity:0;transition:opacity .4s}
+  .lower .rule.show{opacity:1}
+  .lower .txt{font-family:"Space Grotesk";font-weight:600;font-size:2.9cqw;line-height:1.14;color:var(--ink);opacity:0;transform:translateY(1.4cqw);transition:opacity .5s,transform .5s;max-width:74cqw}
+  .lower .txt .k{color:var(--cy)}
+  .lower .txt.show{opacity:1;transform:none}
+
+  .subtitle{position:absolute;left:0;right:0;bottom:2cqw;z-index:7;display:flex;justify-content:center;padding:0 6cqw}
+  .subtitle span{color:#44556e;font-size:1.65cqw;line-height:1.35;text-align:center;max-width:82cqw;transition:opacity .25s;font-weight:500}
+
+  .flash{position:absolute;inset:0;z-index:8;background:radial-gradient(70% 60% at 50% 44%,rgba(12,158,218,.34),rgba(12,158,218,0) 70%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+  .big2{position:absolute;inset:0;z-index:13;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,255,255,.08),rgba(225,234,245,.35));transition:opacity .35s}
+  .big2.hide{opacity:0;pointer-events:none}
+  .big2 .pb{width:84px;height:84px;border-radius:50%;background:var(--cy);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px -8px rgba(12,158,218,.6)}
+  .big2 .pb::after{content:"";margin-left:6px;border:15px solid transparent;border-left:26px solid #fff}
+  .bar{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:12px 14px;display:flex;align-items:center;gap:11px;background:linear-gradient(to top,rgba(255,255,255,.97),rgba(255,255,255,0));opacity:0;transition:opacity .3s}
+  .stage:hover .bar,.stage.paused .bar{opacity:1}
+  .ctl{width:28px;height:28px;border:none;background:none;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}.ctl svg{width:16px;height:16px;fill:currentColor}
+  .seek{flex:1;height:5px;border-radius:4px;background:rgba(10,22,40,.14);position:relative;cursor:pointer}
+  .seek .pf{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--cy),var(--cy2));width:0}
+  .tc{font-family:"Space Mono",monospace;font-size:11px;color:#5a6478;min-width:80px;text-align:right}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}.meta .t{font-weight:600;font-size:15px;font-family:"Space Grotesk"}.meta .s{font-size:12px;color:#7a8aa0;font-family:"Space Mono",monospace}
+  .note{font-size:11.5px;color:#7a8aa0;line-height:1.6}.note b{color:var(--cy)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+
+<div class="wrap">
+  <div class="eyebrow"><b>Antier</b><span class="d"></span>The Quantum Liability in Tokenization<span class="d"></span>DG-01 proof</div>
+  <div class="stage paused" id="stage">
+    <div class="grid"></div><canvas id="spark"></canvas><div class="leak"></div>
+
+    <div class="logo" id="logo"><img src="assets/antier-full.svg" alt="Antier"></div>
+    <div class="dtitle" id="dtitle">How Cryptographic Debt Compounds</div>
+
+    <svg class="diagram" viewBox="0 0 1920 1080" id="svg" font-family="Inter">
+      <defs>
+        <filter id="elev" x="-25%" y="-30%" width="150%" height="180%"><feDropShadow dx="0" dy="9" stdDeviation="13" flood-color="#0A1628" flood-opacity="0.13"/></filter>
+        <marker id="arr" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3 L0 6 Z" fill="#0C9EDA"/></marker>
+      </defs>
+      <g id="chain" class="chain down">
+        <g id="c1" class="r up"><rect x="150" y="150" width="420" height="120" rx="14" fill="#EDF6FB" stroke="#E7ECF4" filter="url(#elev)"/>
+          <text x="360" y="202" text-anchor="middle" font-size="26" font-weight="600" fill="#0A1628"><tspan x="360" dy="0">Classical Signatures</tspan><tspan x="360" dy="32">Issued On-Chain</tspan></text></g>
+        <path id="a1" class="draw" d="M576 210 H744" stroke="#0C9EDA" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+        <g id="c2" class="r up"><rect x="750" y="150" width="420" height="120" rx="14" fill="#EDF6FB" stroke="#E7ECF4" filter="url(#elev)"/>
+          <text x="960" y="196" text-anchor="middle" font-size="25" font-weight="600" fill="#0A1628"><tspan x="960" dy="0">Hardcoded Into Immutable</tspan><tspan x="960" dy="31">Smart Contracts</tspan></text></g>
+        <path id="a2" class="draw" d="M1176 210 H1344" stroke="#0C9EDA" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+        <g id="c3" class="r up"><rect x="1350" y="150" width="420" height="120" rx="14" fill="#EDF6FB" stroke="#E7ECF4" filter="url(#elev)"/>
+          <text x="1560" y="202" text-anchor="middle" font-size="26" font-weight="600" fill="#0A1628"><tspan x="1560" dy="0">Liability Scales With</tspan><tspan x="1560" dy="32">Total Value Locked</tspan></text></g>
+      </g>
+
+      <path id="dmstem" class="draw" d="M960 270 V320" stroke="#0C9EDA" stroke-width="3" fill="none"/>
+      <g id="diamond" class="pop"><polygon points="960,320 1150,415 960,510 770,415" fill="#fff" stroke="#0C9EDA" stroke-width="2.5" filter="url(#elev)"/>
+        <text x="960" y="424" text-anchor="middle" font-size="25" font-weight="600" fill="#0A1628">Migrated Before Q-Day?</text></g>
+
+      <path id="byes" class="draw" d="M852 462 L470 560" stroke="#0C9EDA" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+      <text id="tyes" class="r" x="628" y="520" font-size="21" font-weight="700" fill="#5A6478" letter-spacing="2">YES</text>
+      <path id="bno" class="draw" d="M1068 462 L1450 560" stroke="#0C9EDA" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+      <text id="tno" class="r" x="1272" y="520" font-size="21" font-weight="700" fill="#5A6478" letter-spacing="2">NO</text>
+
+      <g id="good" class="slam"><rect x="170" y="565" width="500" height="150" rx="14" fill="#fff" stroke="#0C9EDA" stroke-width="2.5" filter="url(#elev)"/>
+        <circle cx="420" cy="612" r="18" fill="none" stroke="#0C9EDA" stroke-width="3"/><path d="M412 612 l5 6 l11 -13" stroke="#0C9EDA" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="420" y="672" text-anchor="middle" font-size="26" font-weight="700" fill="#0A1628">Identity Layer Upgraded</text>
+        <text x="420" y="700" text-anchor="middle" font-size="18" fill="#5A6478">Asset Remains Secure</text></g>
+      <g id="bad" class="slam"><rect x="1250" y="565" width="500" height="150" rx="14" fill="#0A1628" filter="url(#elev)"/>
+        <circle cx="1500" cy="612" r="18" fill="none" stroke="#fff" stroke-width="3"/><path d="M1493 605 l14 14 M1507 605 l-14 14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <text x="1500" y="672" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">Legacy Keys Exposed</text>
+        <text x="1500" y="700" text-anchor="middle" font-size="18" fill="#9fb3cc">Asset Control Lost</text></g>
+    </svg>
+
+    <div class="lower"><div class="rule" id="lrule"></div><div class="txt" id="ltxt"></div></div>
+    <div class="subtitle"><span id="subtxt"></span></div>
+    <div class="flash" id="flash"></div>
+    <div class="vign"></div><div class="grain"></div>
+
+    <div class="open in" id="open">
+      <img class="olg" src="assets/antier-full.svg" alt="Antier">
+      <div class="orule"></div>
+      <div class="otitle">The Quantum Liability<br>in Tokenization</div>
+      <div class="osub">Managing Cryptographic Debt</div>
+    </div>
+
+    <div class="big2" id="big"><div class="pb"></div></div>
+    <div class="bar" id="bar"><button class="ctl" id="play"></button>
+      <div class="seek" id="seek"><div class="pf" id="pf"></div></div><div class="tc" id="tc">0:00 / 0:37</div></div>
+  </div>
+  <div class="meta"><div class="t">The Quantum Liability in Tokenization</div><div class="s" id="scLabel">Cold open</div></div>
+  <p class="note">Proof, production-graded to the Render bar: cinematic brand cold-open, designed light environment (grain, vignette, particles, light-leak), card depth, slow push-in, Render motion craft — in the light theme the script and Antier's flat-chart rule call for. Captions = voiceover <b>verbatim</b>; Ace Elliott Lambert VO + music added after the audio reset. DG-02 to DG-04 and the close follow on approval.</p>
+</div>
+
+<script>
+const OPEN=3.0, DUR=37;
+document.querySelectorAll('.draw').forEach(p=>{const L=p.getTotalLength();p.style.setProperty('--len',L);});
+const SUBS=[
+ [0.4,'Institutions evaluate tokenized infrastructure on settlement speed, compliance, and custody.'],
+ [4.3,'One structural question gets left out.'],
+ [6.6,'A token standard has to survive the move to post-quantum cryptography.'],
+ [10.6,'I treat this as cryptographic debt.'],
+ [13.0,'It costs nothing to take on, and it compounds inside asset infrastructure that runs without friction today.'],
+ [18.2,'The debt compounds because ledgers are immutable.'],
+ [21.0,'A contract executes exactly as written, which is the point, until the cryptography underneath it expires.'],
+ [25.0,'Issue a tokenized bond on standard EVM signatures and the liability scales with the value locked in the protocol.'],
+ [29.0,'Ordinary software debt shows up as slow performance. This debt is harder to contain.'],
+ [31.6,'Once the underlying signatures are exposed, the response is a migration under a deadline, re-keying holders and rotating custody without downtime.'],
+];
+const STEPS=[
+ [0.0,()=>{sh('logo');sh('dtitle');sh('c1');scLabel('Scene 1 · DG-01');}],
+ [1.6,()=>{sh('a1');sh('c2');}],
+ [3.0,()=>{sh('a2');sh('c3');}],
+ [13.0,()=>{lower('Cryptographic debt: <span class="k">zero cost today</span>, compounding liability');}],
+ [17.5,()=>{scLabel('Scene 2 · DG-01');document.getElementById('chain').classList.remove('down');}],
+ [18.3,()=>{flash();sh('dmstem');sh('diamond');}],
+ [19.9,()=>{sh('byes');sh('tyes');sh('good');}],
+ [22.0,()=>{sh('bno');sh('tno');sh('bad');}],
+ [29.0,()=>{lower('Not gradual. <span class="k">Re-key holders, rotate custody</span>, no downtime');}],
+];
+function sh(id){document.getElementById(id).classList.add('show');}
+function lower(html){const t=document.getElementById('ltxt');document.getElementById('lrule').classList.add('show');t.classList.remove('show');setTimeout(()=>{t.innerHTML=html;t.classList.add('show');},110);}
+function scLabel(s){document.getElementById('scLabel').textContent=s;}
+function flash(){const f=document.getElementById('flash');f.style.transition='none';f.style.opacity='.72';requestAnimationFrame(()=>{f.style.transition='opacity .6s ease';f.style.opacity='0';});}
+const subtxt=document.getElementById('subtxt'),openEl=document.getElementById('open');
+
+/* particles */
+const cv=document.getElementById('spark'),cx=cv.getContext('2d');let EW,EH,ps=[];
+function rs(){const r=Math.min(2,devicePixelRatio||1);EW=cv.clientWidth;EH=cv.clientHeight;cv.width=EW*r;cv.height=EH*r;cx.setTransform(r,0,0,r,0,0);}
+function seed(){ps=[];for(let i=0;i<26;i++)ps.push({x:Math.random()*EW,y:Math.random()*EH,r:.6+Math.random()*1.7,s:.05+Math.random()*.22,a:.06+Math.random()*.22,ph:Math.random()*7});}
+let et=0;function spark(){cx.clearRect(0,0,EW,EH);et+=.016;for(const p of ps){const y=(p.y-et*p.s*20)%(EH+30);const yy=y<-15?y+EH+30:y;const x=p.x+Math.sin(et*.4+p.ph)*6;const g=cx.createRadialGradient(x,yy,0,x,yy,p.r*5);g.addColorStop(0,`rgba(12,158,218,${p.a})`);g.addColorStop(1,'rgba(12,158,218,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,yy,p.r*5,0,7);cx.fill();}requestAnimationFrame(spark);}
+
+let playing=false,t0=0,raf=0,doneSteps=new Set(),openGone=false;
+const stage=document.getElementById('stage'),big=document.getElementById('big'),playBtn=document.getElementById('play'),pf=document.getElementById('pf'),tc=document.getElementById('tc');
+const IP='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',IPA='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const fmt=t=>'0:'+String(Math.max(0,t|0)).padStart(2,'0');
+function tick(now){if(!playing)return;const t=(now-t0)/1000;
+  if(t>=OPEN-0.7&&!openGone){openGone=true;openEl.classList.add('gone');}
+  const dt=t-OPEN;
+  if(dt>=0){STEPS.forEach((s,i)=>{if(dt>=s[0]&&!doneSteps.has(i)){doneSteps.add(i);s[1]();}});
+    let cur='';SUBS.forEach(s=>{if(dt>=s[0])cur=s[1];});if(subtxt.textContent!==cur)subtxt.textContent=cur;}
+  pf.style.width=Math.min(100,t/DUR*100)+'%';tc.textContent=fmt(t)+' / 0:37';
+  if(t>=DUR){setPlay(false);return;}raf=requestAnimationFrame(tick);}
+function reset(){['logo','dtitle','c1','a1','c2','a2','c3','dmstem','diamond','byes','tyes','good','bno','tno','bad'].forEach(id=>document.getElementById(id).classList.remove('show'));document.getElementById('chain').classList.add('down');document.getElementById('ltxt').classList.remove('show');document.getElementById('lrule').classList.remove('show');subtxt.textContent='';openEl.classList.remove('gone');openEl.classList.add('in');openGone=false;scLabel('Cold open');}
+function setPlay(p){playing=p;playBtn.innerHTML=p?IPA:IP;big.classList.toggle('hide',p);stage.classList.toggle('paused',!p);stage.classList.toggle('playing',p);if(p)raf=requestAnimationFrame(tick);else cancelAnimationFrame(raf);}
+function play(){reset();doneSteps.clear();t0=performance.now();setPlay(true);}
+function toggle(){if(playing)setPlay(false);else play();}
+stage.addEventListener('click',e=>{if(e.target.closest('.bar'))return;toggle();});
+playBtn.addEventListener('click',e=>{e.stopPropagation();toggle();});
+addEventListener('resize',()=>{rs();seed();});
+playBtn.innerHTML=IP;rs();seed();spark();
+if((location.hash||'').includes('auto'))setTimeout(play,700);
+</script>

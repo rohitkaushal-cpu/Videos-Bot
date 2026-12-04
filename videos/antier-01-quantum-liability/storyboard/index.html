@@ -1,0 +1,51 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Liability — DG-01 storyboard</title>
+<style>
+  :root{--ink:#0A1628;--cy:#0C9EDA;--cy2:#49c4f2;--mut:#5A6478;--line:#E7ECF4;color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 70% at 80% -5%,#eaf4fc 0,transparent 55%),linear-gradient(#f4f7fb,#eef2f7);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:980px;margin:0 auto;padding:40px 20px 80px}
+  .kick{font-family:"Space Mono",monospace;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--cy);display:flex;align-items:center;gap:12px}
+  .kick::before{content:"";width:32px;height:1px;background:var(--cy)}
+  h1{font-family:"Space Grotesk";font-weight:700;font-size:clamp(26px,4.6vw,42px);letter-spacing:-.02em;margin:14px 0 10px}
+  h1 .k{color:var(--cy)}
+  .lead{color:#44556e;font-size:15.5px;max-width:72ch;margin:0}
+  .lead b{color:var(--ink);font-weight:600}
+  .meta{font-family:"Space Mono",monospace;font-size:12px;color:#7a8aa0;margin-top:10px}
+  h2{font-family:"Space Mono",monospace;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);margin:48px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .sc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px;box-shadow:0 18px 44px -34px rgba(10,22,40,.5)}
+  .sc .im{position:relative;aspect-ratio:16/9;background:#f1f6fb;border-bottom:1px solid var(--line)}
+  .sc .im img{width:100%;height:100%;object-fit:cover;display:block}
+  .sc .tc{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:7px;padding:3px 9px;font-family:"Space Mono",monospace;font-size:11px;color:var(--cy)}
+  .sc .bd{padding:16px 18px 18px}
+  .sc .t{font-family:"Space Grotesk";font-size:18px;font-weight:700;margin:0 0 9px}
+  .vo{font-size:14.5px;color:#3b4d64;font-style:italic;margin:0 0 10px;border-left:2px solid var(--cy);padding-left:12px}
+  .anim{font-size:13.5px;color:var(--mut);margin:0}
+  .anim b{color:var(--cy);font-weight:600;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .note{margin-top:42px;font-size:13px;color:#7a8aa0;border-top:1px solid var(--line);padding-top:18px;line-height:1.7}.note b{color:var(--cy)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<div class="wrap">
+  <div class="kick">Antier · Storyboard · DG-01 proof</div>
+  <h1>The Quantum Liability <span class="k">in Tokenization</span></h1>
+  <p class="lead">Images storyboard of the <b>DG-01 proof</b> (script scenes 1–2), production-graded to the Render bar in a light institutional theme. These are the key beats as stills; the playable cut animates them in sequence.</p>
+  <div class="meta">1920×1080 · light theme · animates DG-01 (of DG-01→DG-04) · voiceover: Ace Elliott Lambert (after audio reset)</div>
+
+  <h2>Scene-by-scene</h2>
+  <div id="scenes"></div>
+
+  <p class="note" id="foot"></p>
+</div>
+<script>
+const S=[
+ {img:'1.8',tc:'0:00 · Cold open',t:'Brand cold-open',vo:'',anim:'Antier logo rises on a soft light field; the cyan rule draws out; the title and "Managing Cryptographic Debt" eyebrow fade up. Dissolves into the diagram.'},
+ {img:'11',tc:'0:03 · Scene 1 · DG-01',t:'The chain (centered)',vo:'Institutions evaluate tokenized infrastructure on settlement speed, compliance, and custody. I treat this as cryptographic debt.',anim:'The three-card chain draws on left to right with its connectors, sitting centered so the frame never goes empty. Cards carry soft elevation; particles and a light-leak keep the field alive.'},
+ {img:'18',tc:'0:13 · Scene 1 · takeaway',t:'The liability stated',vo:'It costs nothing to take on, and it compounds inside asset infrastructure that runs without friction today.',anim:'The on-screen line resolves in the reserved caption band: "Cryptographic debt: zero cost today, compounding liability."'},
+ {img:'29',tc:'0:18 · Scene 2 · DG-01',t:'The decision + outcomes',vo:'The debt compounds because ledgers are immutable. Issue a tokenized bond on standard EVM signatures and the liability scales with the value locked.',anim:'The chain rises to the top; the "Migrated Before Q-Day?" diamond pops; YES/NO branches draw to the two outcomes, the navy "Legacy Keys Exposed" card slamming in against the cyan-checked "Identity Layer Upgraded." A cyan bloom marks the scene turn.'},
+ {img:'35',tc:'0:29 · Scene 2 · close',t:'Not gradual',vo:'Once the underlying signatures are exposed, the response is a migration under a deadline, re-keying holders and rotating custody without downtime.',anim:'Takeaway swaps to "Not gradual. Re-key holders, rotate custody, no downtime." Diagram holds full before the cut to DG-02.'},
+];
+const box=document.getElementById('scenes');
+S.forEach(s=>box.insertAdjacentHTML('beforeend',`<div class="sc"><div class="im"><div class="tc">${s.tc}</div><img loading="lazy" src="f/${s.img}.jpg" alt=""></div><div class="bd"><div class="t">${s.t}</div>${s.vo?`<p class="vo">“${s.vo}”</p>`:''}<p class="anim"><b>Animation</b>${s.anim}</p></div></div>`));
+document.getElementById('foot').innerHTML='<b>Still to come:</b> DG-02 (attack path, with the 2033 / 2029 count-ups), DG-03 (two tracks), DG-04 (three imperatives → outcome band), and the close (article title + author attribution). Then the full ~2-min MP4 with the Ace Elliott Lambert voiceover and music, once the audio limit resets or Magnific is upgraded. Logo throughout is the original antier-full.svg with tagline, on a light field.';
+</script>
