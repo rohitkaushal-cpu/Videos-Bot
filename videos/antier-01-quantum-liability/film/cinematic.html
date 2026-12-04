@@ -14,7 +14,7 @@
 
   .stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#05080f;
     container-type:inline-size;box-shadow:0 26px 70px -32px #000,0 0 0 1px rgba(90,120,150,.14);cursor:pointer}
-  .scene{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .62s ease}
+  .scene{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .42s ease}
   .scene.on{opacity:1}
   .ph{position:absolute;inset:0;z-index:1;overflow:hidden}
   .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.03)}
@@ -100,21 +100,39 @@
 
 <script>
 const SC=[
- {id:'Hero',dur:6.5,img:'assets/broll/1_quantum.png',layout:'ctr',kbd:9,
+ {id:'Hero',dur:4,img:'assets/broll/1_quantum.png',layout:'ctr',kbd:7,
   kick:'The Stablecoin Rulebook',head:'The Quantum <span class="k">Liability</span>',sub:'Managing cryptographic debt in tokenized infrastructure.',
-  vo:'Institutions evaluate tokenized infrastructure on settlement speed, compliance, and custody. One structural question gets left out.'},
- {id:'Cryptographic debt',dur:7,img:'assets/broll/3_crypto.png',layout:'bl',kbd:10,
+  vo:'Institutions evaluate tokenized infrastructure on settlement speed, compliance, and custody.'},
+ {id:'The blind spot',dur:3,img:'assets/broll/2_servers.png',layout:'bl',kbd:6,
+  head:'One question <span class="k">left out</span>',sub:'A token standard has to survive post-quantum cryptography.',
+  vo:'One structural question gets left out.'},
+ {id:'Cryptographic debt',dur:3.6,img:'assets/broll/3_crypto.png',layout:'bl',kbd:6,
   kick:'The idea',head:'Cryptographic <span class="k">debt</span>',sub:'Zero cost today, a compounding liability.',
-  vo:'A token standard has to survive the move to post-quantum cryptography. I treat this as cryptographic debt. It costs nothing to take on, and it compounds inside infrastructure that runs without friction today.'},
- {id:'How it compounds',dur:12,diag:'dg01',
-  vo:'The debt compounds because ledgers are immutable. A contract executes exactly as written, until the cryptography underneath it expires. Migrate before Q-Day and the asset stays secure; miss it, and the keys are exposed.'},
- {id:'The attack path',dur:8,img:'assets/broll/6_clock.png',layout:'cl',kbd:10,flash:1,
-  kick:'The timeline',head:'The attack <span class="k">path</span>',sub:'An exposed public key becomes a derived private key.',
+  vo:'I treat this as cryptographic debt. It costs nothing to take on, and it compounds today.'},
+ {id:'Immutable',dur:3.2,img:'assets/broll/5_network.png',layout:'bl',kbd:6,
+  head:'Immutable by <span class="k">design</span>',sub:'The contract runs until the cryptography expires.',
+  vo:'The debt compounds because ledgers are immutable.'},
+ {id:'How it compounds',dur:9,diag:'dg01',
+  vo:'Migrate before Q-Day and the asset stays secure; miss it, and the keys are exposed.'},
+ {id:'The timeline',dur:3,img:'assets/broll/6_clock.png',layout:'cl',kbd:6,
+  kick:'The timeline',head:'Physics to <span class="k">procurement</span>',sub:'',
+  vo:'The timeline has moved from physics into procurement.'},
+ {id:'Q-Day',dur:4,img:'assets/broll/1_quantum.png',layout:'cl',kbd:7,flash:1,
+  kick:'The attack path',head:'An exposed <span class="k">key</span>',sub:'Public key on-chain becomes a derived private key.',
   stat:{v:'2033',lab:'Q-Day baseline · Project Eleven'},
-  vo:'The timeline has moved from physics into procurement. Project Eleven puts the baseline for Q-Day at 2033. The first point of failure is operational, well before the consensus layer is at risk.'},
- {id:'Build early',dur:8,img:'assets/broll/7_skyline.png',layout:'bl',kbd:10,
-  kick:'The imperative',head:'Build resilience <span class="k">early</span>',sub:'Isolate identity, run hybrid cryptography, audit everything.',
-  vo:'Institutions that build post-quantum resilience in early convert a large future cost into an early advantage, and avoid a rushed migration under a supervisory deadline.'},
+  vo:'Project Eleven puts the baseline for Q-Day at 2033.'},
+ {id:'Two architectures',dur:3.6,img:'assets/broll/4_trading.png',layout:'bl',kbd:6,
+  kick:'Not one strategy',head:'Funds vs <span class="k">deposits</span>',sub:'Transfer-agent friction, or an issuer-forced upgrade.',
+  vo:'A unified quantum strategy across differing asset classes ignores operational realities.'},
+ {id:'Issuer upgrade',dur:3.2,img:'assets/broll/8_vault.png',layout:'bl',kbd:6,
+  head:'One issuer, <span class="k">one upgrade</span>',sub:'The bank forces the migration network-wide.',
+  vo:'The issuing bank maintains higher authority to force a coordinated network upgrade.'},
+ {id:'Three imperatives',dur:4,img:'assets/broll/2_servers.png',layout:'cl',kbd:7,
+  kick:'Resilient architecture',head:'Three <span class="k">imperatives</span>',sub:'Isolate identity. Hybrid cryptography. Audit everything.',
+  vo:'Three design choices keep the architecture resilient regardless of when Q-Day arrives.'},
+ {id:'Build early',dur:4.2,img:'assets/broll/7_skyline.png',layout:'bl',kbd:7,
+  kick:'The payoff',head:'Build resilience <span class="k">early</span>',sub:'Turn a large future cost into an early advantage.',
+  vo:'Institutions that build post-quantum resilience in early convert a large future cost into an early advantage.'},
 ];
 
 const deck=document.getElementById('deck');
