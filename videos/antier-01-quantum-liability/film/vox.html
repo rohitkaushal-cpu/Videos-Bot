@@ -161,6 +161,17 @@
   @keyframes slam{0%{transform:scale(1.28)}100%{transform:scale(1)}}
   @keyframes stampIn{0%{transform:translate(-50%,-50%) rotate(var(--srot,-9deg)) scale(2)}100%{transform:translate(-50%,-50%) rotate(var(--srot,-9deg)) scale(1)}}
   @keyframes pkb{from{transform:scale(1.0)}to{transform:scale(1.08)}}
+  /* continuous, varied camera moves (so no frame is ever static) */
+  @keyframes camA{0%{transform:scale(1.10) translate(1.6%,.4%)}100%{transform:scale(1.21) translate(-1.6%,-1.6%)}}
+  @keyframes camB{0%{transform:scale(1.19) translate(-1.6%,1%)}100%{transform:scale(1.10) translate(1.6%,-1%)}}
+  @keyframes camC{0%{transform:scale(1.12) translate(.2%,-1.6%)}100%{transform:scale(1.21) translate(-.4%,1.6%)}}
+  @keyframes camD{0%{transform:scale(1.21) translate(1.6%,1%)}100%{transform:scale(1.12) translate(-1.6%,-1%)}}
+  @keyframes camE{0%{transform:scale(1.12) rotate(-.5deg) translate(1%,.2%)}100%{transform:scale(1.2) rotate(.45deg) translate(-1%,-1.2%)}}
+  .scene.on.cam0 .pic img,.scene.on.cam0 .bgfull img,.scene.on.cam0 .dip2 .half img{animation:camA 9s linear both}
+  .scene.on.cam1 .pic img,.scene.on.cam1 .bgfull img,.scene.on.cam1 .dip2 .half img{animation:camB 9s linear both}
+  .scene.on.cam2 .pic img,.scene.on.cam2 .bgfull img,.scene.on.cam2 .dip2 .half img{animation:camC 10s linear both}
+  .scene.on.cam3 .pic img,.scene.on.cam3 .bgfull img,.scene.on.cam3 .dip2 .half img{animation:camD 9s linear both}
+  .scene.on.cam4 .pic img,.scene.on.cam4 .bgfull img,.scene.on.cam4 .dip2 .half img{animation:camE 10s linear both}
   .scene.on .pic.right{animation:inR .7s cubic-bezier(.16,.9,.2,1) both;animation-delay:.04s}
   .scene.on .pic.left{animation:inL .7s cubic-bezier(.16,.9,.2,1) both;animation-delay:.04s}
   .scene.on .pic img{animation:pkb var(--kbd,7s) ease-out both;animation-delay:.04s}
@@ -261,8 +272,8 @@ const SC=[
 
 /* build */
 const deck=document.getElementById('deck');
-SC.forEach(s=>{
- const el=document.createElement('div');el.className='scene'+(s.cream?' cream':'');
+SC.forEach((s,si)=>{
+ const el=document.createElement('div');el.className='scene'+(s.cream?' cream':'')+' cam'+(si%5);
  let h='';
  const textSide = s.side==='L'?'left':'right';
  const picSide  = s.side==='L'?'right':'left';
