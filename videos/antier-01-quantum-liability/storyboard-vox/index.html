@@ -37,13 +37,12 @@
 <script>
 const S=[
  {n:'00',tc:'0:00 · Intro',t:'Animated Antier logomark',vo:'',anim:'On a navy field with cyan embers: the two white grid squares pop in, then the cyan circle enters from outside and settles into the Antier mark. "Trust Empowering Intelligence" fades up.'},
- {n:'01',tc:'0:03 · Hero',t:'The Quantum Liability',vo:'Institutions evaluate tokenized infrastructure on speed, compliance, and custody. One structural question gets left out.',anim:'Quantum processor as a tilted archival print (cool documentary grade, burnt edges) slides in; headline and standfirst rise beside it.'},
+ {n:'01',tc:'0:03 · Hero',t:'The Quantum Liability',vo:'Institutions evaluate tokenized infrastructure on speed, compliance, and custody. One structural question gets left out.',anim:'Full-bleed quantum-processor shot with a slow push-in; the title and standfirst sit over a graded scrim on the left.'},
  {n:'02',tc:'0:07 · The idea',t:'Cryptographic debt',vo:'A token standard has to survive post-quantum cryptography. I treat this as cryptographic debt.',anim:'Glowing-key print; "$0 cost today" count-up lands with a slam; light-streak wipe on the cut.'},
- {n:'04',tc:'0:15 · The attack path',t:'Q-Day = 2033',vo:'The timeline has moved from physics into procurement. Project Eleven puts the baseline for Q-Day at 2033.',anim:'Q-Day clock print; the big "2033" slams in over "Q-DAY · PROJECT ELEVEN"; light-leak flash on the cut.'},
- {n:'05',tc:'0:19 · Networks move',t:'Ethereum = 2029',vo:'Ethereum has published a plan that could be completed by 2029.',anim:'Data-centre print; "2029 · ETHEREUM PLAN" count-up.'},
+ {n:'04',tc:'0:15 · The attack path',t:'Q-Day = 2033',vo:'The timeline has moved from physics into procurement. Project Eleven puts the baseline for Q-Day at 2033.',anim:'Full-bleed Q-Day clock; the big "2033" slams in centre over "Q-DAY · PROJECT ELEVEN"; light-leak flash on the cut.'},
  {n:'07',tc:'0:26 · Resilient architecture',t:'Three imperatives',vo:'Three design choices keep the architecture resilient, whenever Q-Day arrives.',anim:'Vault print with a "HYBRID" rubber-stamp slam; "Isolate identity. Run hybrid cryptography. Audit every integration point."'},
  {n:'09',tc:'0:34 · The honest read',t:'The end is a certainty',vo:'I view the end of today’s quantum-vulnerable public-key schemes as a certainty.',anim:'Dip-to-black cutback into the cream graph-paper index card (the Vox "note card"); the statement reads centred.'},
- {n:'11',tc:'0:38 · Built by Antier',t:'Antier end card',vo:'Antier builds the issuance, reserves and compliance behind it.',anim:'Logo + "Build quantum-resilient rails" + antier.com, on the dark ember field.'},
+ {n:'11',tc:'0:38 · Built by Antier',t:'Antier end card',vo:'Antier builds the issuance, reserves and compliance behind it.',anim:'The Antier end card: a glowing cyan box draws in around the white antier logo with WWW.ANTIER.COM, on deep navy.'},
 ];
 const box=document.getElementById('scenes');
 S.forEach(s=>box.insertAdjacentHTML('beforeend',`<div class="sc"><div class="im"><div class="tc">${s.tc}</div><img loading="lazy" src="f/${s.n}.jpg" alt=""></div><div class="bd"><div class="t">${s.t}</div>${s.vo?`<p class="vo">“${s.vo}”</p>`:''}<p class="anim"><b>Animation</b>${s.anim}</p></div></div>`));

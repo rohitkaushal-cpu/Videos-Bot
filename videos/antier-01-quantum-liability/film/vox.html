@@ -30,7 +30,7 @@
     background:linear-gradient(90deg,rgba(73,196,242,0),rgba(214,240,255,.9) 50%,rgba(73,196,242,.32) 64%,rgba(73,196,242,0))}
   .dip{position:absolute;inset:0;z-index:8;background:#02060c;opacity:0;pointer-events:none}
 
-  .logo{position:absolute;top:3cqw;left:3cqw;z-index:6;background:rgba(244,248,251,.96);border-radius:1.6cqw;padding:1.4cqw 1.9cqw;line-height:0;box-shadow:0 1cqw 3cqw rgba(0,0,0,.35)}.logo img{height:4.8cqw;display:block}
+  .logo{position:absolute;top:2.8cqw;left:3cqw;z-index:6;background:rgba(244,248,251,.96);border-radius:.9cqw;padding:.8cqw 1.1cqw;line-height:0;box-shadow:0 .8cqw 2.4cqw rgba(0,0,0,.35)}.logo img{height:2.9cqw;display:block}
 
   /* photo zone */
   .pic{position:absolute;top:50%;width:43cqw;z-index:2;transform:translateY(-50%)}
@@ -65,6 +65,26 @@
   .cta .lg{background:rgba(244,248,251,.96);border-radius:2cqw;padding:2.2cqw 3cqw;line-height:0}.cta .lg img{height:7cqw;display:block}
   .cta .ch{font-weight:700;font-size:4cqw;color:#fff}
   .cta .btn{font-weight:700;font-size:2.3cqw;color:#042033;background:var(--cy);border-radius:5cqw;padding:1.5cqw 3.2cqw}
+  /* full-bleed cinematic layout (for variety across scenes) */
+  .bgfull{position:absolute;inset:0;z-index:1;overflow:hidden}
+  .bgfull img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(1.08) brightness(.88)}
+  .scene.on .bgfull img{animation:pkb var(--kbd,8s) ease-out both}
+  .bgscrim{position:absolute;inset:0;z-index:2}
+  .bgscrim.left{background:linear-gradient(to right,rgba(3,8,16,.93) 6%,rgba(3,8,16,.42) 48%,rgba(3,8,16,.04) 80%)}
+  .bgscrim.right{background:linear-gradient(to left,rgba(3,8,16,.93) 6%,rgba(3,8,16,.42) 48%,rgba(3,8,16,.04) 80%)}
+  .bgscrim.center{background:linear-gradient(to top,rgba(3,8,16,.9) 4%,rgba(3,8,16,.5) 42%,rgba(3,8,16,.22) 78%)}
+  .bgtint{position:absolute;inset:0;z-index:2;background:radial-gradient(120% 90% at 60% 38%,rgba(12,158,218,.12),rgba(3,8,16,0) 58%);mix-blend-mode:screen}
+  /* Render-style end card: glowing cyan box + white antier + url */
+  .endcard{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 46%,#0a2646,#05182f 64%,#02101f)}
+  .ebox{position:relative;width:54cqw;height:31cqw;border:.22cqw solid var(--cy2);border-radius:1.2cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8cqw;
+    box-shadow:0 0 5cqw rgba(12,158,218,.45),inset 0 0 4cqw rgba(12,158,218,.12);transform:scale(.92);opacity:0}
+  .ebox .ewm{height:6.8cqw;filter:brightness(0) invert(1);opacity:0}
+  .ebox .eurl{font-family:"Space Grotesk";font-weight:600;font-size:2cqw;letter-spacing:.34em;color:#eaf2fb;opacity:0}
+  .scene.on .ebox{animation:eboxin .75s cubic-bezier(.2,.8,.25,1) both;transform-origin:center}
+  @keyframes eboxin{to{transform:scale(1);opacity:1}}
+  .scene.on .ebox .ewm{animation:fup .6s ease both .4s}
+  .scene.on .ebox .eurl{animation:fup .6s ease both .62s}
+  @keyframes fup{from{opacity:0;transform:translateY(1.6cqw)}to{opacity:1;transform:none}}
   /* quantum print grade (modern subject, cool documentary, keep some colour) */
   .print.q img{filter:saturate(.72) contrast(1.1) brightness(1.02)}
   /* animated Antier logomark cold-open (grid squares + circle entering) */
@@ -154,37 +174,37 @@
 /* side alternates: L = text left + photo right; R = photo left + text right */
 const SC=[
  {id:'Intro',dur:3.4,logo:1},
- {id:'Hero',dur:4,side:'L',img:'assets/broll/1_quantum.png',cap:'Quantum processor',rot:-3,
+ {id:'Hero',dur:4,side:'L',lay:'full',img:'assets/broll/1_quantum.png',cap:'Quantum processor',rot:-3,
   head:'The <span class="k">Quantum</span> Liability',stand:'A cost that compounds inside tokenized infrastructure.',
   vo:'Institutions evaluate tokenized infrastructure on speed, compliance, and custody. One structural question gets left out.'},
  {id:'Cryptographic debt',dur:3.8,side:'R',img:'assets/broll/3_crypto.png',cap:'Classical signatures',rot:3,
   num:{v:'$0',label:'COST TODAY'},head:'Cryptographic <span class="k">debt</span>',stand:'Zero cost today. It compounds as value locks in.',
   vo:'A token standard has to survive post-quantum cryptography. I treat this as cryptographic debt.'},
- {id:'Immutable',dur:3.6,side:'L',img:'assets/broll/5_network.png',cap:'Immutable ledger',rot:-4,
+ {id:'Immutable',dur:3.6,side:'R',lay:'full',img:'assets/broll/5_network.png',cap:'Immutable ledger',rot:-4,
   head:'Immutable by <span class="k">design</span>',stand:'The contract runs exactly as written, until the cryptography expires.',
   vo:'The debt compounds because ledgers are immutable.'},
- {id:'Q-Day',dur:4,side:'R',img:'assets/broll/6_clock.png',cap:'Q-Day baseline',rot:3,flash:1,
+ {id:'Q-Day',dur:4,side:'R',lay:'fullstat',img:'assets/broll/6_clock.png',cap:'Q-Day baseline',rot:3,flash:1,
   num:{v:'2033',label:'Q-DAY · PROJECT ELEVEN'},head:'The <span class="k">attack path</span>',stand:'Project Eleven puts the baseline for Q-Day at 2033.',
   vo:'The timeline has moved from physics into procurement.'},
  {id:'Networks move',dur:3.6,side:'L',img:'assets/broll/2_servers.png',cap:'Public networks',rot:-3,
   num:{v:'2029',label:'ETHEREUM PLAN'},head:'Networks are <span class="k">moving</span>',stand:'Ethereum has a plan to replace its quantum-vulnerable parts.',
   vo:'Ethereum has published a plan that could be completed by 2029.'},
- {id:'Two architectures',dur:3.8,side:'R',img:'assets/broll/4_trading.png',cap:'Funds vs deposits',rot:3,
+ {id:'Two architectures',dur:3.8,side:'R',lay:'full',img:'assets/broll/4_trading.png',cap:'Funds vs deposits',rot:3,
   head:'Two <span class="k">architectures</span>',stand:'Funds hit transfer-agent friction. Deposits get an issuer-forced upgrade.',
   vo:'A unified quantum strategy across asset classes ignores operational realities.'},
  {id:'Three imperatives',dur:3.8,side:'L',img:'assets/broll/8_vault.png',cap:'Resilient architecture',rot:-3,stamp:{t:'HYBRID',rot:-8},
   head:'Three <span class="k">imperatives</span>',stand:'Isolate identity. Run hybrid cryptography. Audit every integration point.',
   vo:'Three design choices keep the architecture resilient, whenever Q-Day arrives.'},
- {id:'Deadlines',dur:4,side:'R',img:'assets/broll/6_clock.png',cap:'NIST transition',rot:3,flash:1,
+ {id:'Deadlines',dur:4,side:'R',lay:'fullstat',img:'assets/broll/6_clock.png',cap:'NIST transition',rot:3,flash:1,
   num:{v:'2030',label:'DEPRECATE · DISALLOW 2035'},head:'A hard <span class="k">deadline</span>',stand:'Vulnerable schemes: deprecated after 2030, disallowed after 2035.',
   vo:'NIST deprecates today’s schemes after 2030 and disallows them after 2035.'},
  {id:'The catch',dur:3.8,cream:1,center:1,trans:'dip',
   head:'The end is <span class="k">a certainty</span>',stand:'The timing of Q-Day is debated. The end of today’s schemes is not.',
   vo:'I view the end of today’s quantum-vulnerable public-key schemes as a certainty.'},
- {id:'Build early',dur:3.8,side:'L',img:'assets/broll/7_skyline.png',cap:'First-mover advantage',rot:-3,
+ {id:'Build early',dur:3.8,side:'L',lay:'full',img:'assets/broll/7_skyline.png',cap:'First-mover advantage',rot:-3,
   head:'Build resilience <span class="k">early</span>',stand:'Turn a large future cost into an early advantage.',
   vo:'Build in early and convert a large future cost into an early advantage.'},
- {id:'Antier',dur:4.6,cta:1,vo:'Antier builds the issuance, reserves and compliance behind it.'},
+ {id:'Antier',dur:4.8,endcard:1,vo:'Antier builds the issuance, reserves and compliance behind it.'},
 ];
 
 /* build */
@@ -195,16 +215,20 @@ SC.forEach(s=>{
  const textSide = s.side==='L'?'left':'right';
  const picSide  = s.side==='L'?'right':'left';
  if(s.logo){el.innerHTML=`<div class="lintro"><svg class="mark" viewBox="0 0 400 400"><defs><clipPath id="mclip"><rect x="118" y="118" width="84" height="84" rx="5"/><rect x="198" y="198" width="84" height="84" rx="5"/></clipPath></defs><rect class="sqA" x="118" y="118" width="84" height="84" rx="5" fill="#fff"/><rect class="sqB" x="198" y="198" width="84" height="84" rx="5" fill="#fff"/><g clip-path="url(#mclip)"><circle class="cg" cx="200" cy="200" r="58" fill="#0C9EDA"/></g></svg><div class="tl">Trust Empowering Intelligence</div></div>`;deck.appendChild(el);return;}
+ if(s.endcard){el.innerHTML=`<div class="endcard"><div class="ebox"><img class="ewm" src="assets/antier-full.svg" alt="Antier"><div class="eurl">WWW.ANTIER.COM</div></div></div>`;deck.appendChild(el);return;}
  if(!s.cream && !s.cta) h+=`<div class="logo"><img src="assets/antier-full.svg" alt="Antier"></div>`;
- if(s.img){
+ const isFull = s.lay==='full'||s.lay==='fullstat';
+ if(s.img && !isFull){
    h+=`<div class="pic ${picSide}"><div class="print q tilt" style="--rot:${s.rot||-3}deg"><img src="${s.img}" alt=""><div class="pcap">${s.cap||''}</div></div>`;
    if(s.stamp)h+=`<div class="stamp" style="--srot:${s.stamp.rot}deg">${s.stamp.t}</div>`;
    h+=`</div>`;
+ } else if(s.img){
+   h+=`<div class="bgfull"><img src="${s.img}" alt=""></div><div class="bgscrim ${s.lay==='fullstat'?'center':textSide}"></div><div class="bgtint"></div>`;
  }
  if(s.cta){
    h+=`<div class="cta"><div class="lg"><img src="assets/antier-full.svg" alt="Antier"></div><div class="ch">Build quantum-resilient rails</div><div class="btn">antier.com</div></div>`;
  }else if(s.head){
-   const cls = s.center?'center':textSide;
+   const cls = (s.center||s.lay==='fullstat')?'center':textSide;
    let p=`<div class="panel ${cls}">`;
    if(s.num){const n=s.num;p+=`<div class="pnum${(n.v&&n.v.includes('<br>'))?' two':''}" ${n.count!=null?`data-count="${n.count}" data-pre="${n.pre||''}" data-suf="${n.suf||''}" data-dec="${n.dec||0}"`:''}><span class="nl">${n.label}</span>${n.v}</div>`;}
    p+=`<div class="phead">${s.head}</div><div class="pstand">${s.stand}</div>`;
