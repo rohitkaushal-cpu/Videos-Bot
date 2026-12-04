@@ -1,0 +1,273 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>The Quantum Liability</title>
+<style>
+  /* Dark archival-documentary (Vox reference), Antier cyan. Split layout: photo and text in
+     separate halves, alternating sides scene to scene. Space Grotesk + Space Mono. */
+  :root{--shell:#060d18;--ink:#0a0d12;--paper:#ece6d8;--cy:#0C9EDA;--cy2:#49c4f2;--amber:#f0a83c;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{background:var(--shell);color:#e9eef4;margin:0;font-family:"Space Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center}
+  .wrap{width:100%;max-width:1000px;padding:20px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+  .eyebrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-family:"Space Mono",monospace;letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:#7f93a8}
+  .eyebrow b{color:var(--cy2);font-weight:700}
+  .eyebrow .d{width:5px;height:5px;border-radius:50%;background:var(--cy);opacity:.7}
+
+  .stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#05070b;
+    container-type:inline-size;box-shadow:0 26px 70px -32px #000,0 0 0 1px rgba(90,120,150,.14);cursor:pointer}
+  #embers{position:absolute;inset:0;z-index:0;width:100%;height:100%}
+  .scene{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .5s ease}
+  .scene.on{opacity:1}
+  .scene.cream{background:var(--paper)}
+  .scene.cream::before{content:"";position:absolute;inset:0;opacity:.5;background-image:linear-gradient(#cdbfa6 1px,transparent 1px),linear-gradient(90deg,#cdbfa6 1px,transparent 1px);background-size:34px 34px}
+  .grain{position:absolute;inset:0;z-index:7;opacity:.08;mix-blend-mode:overlay;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:30cqw}
+  .vig{position:absolute;inset:0;z-index:6;pointer-events:none;box-shadow:inset 0 0 16cqw 4cqw rgba(2,4,8,.55)}
+  /* dark atlas dot-field (Vox map texture) */
+  .atlas{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
+    background-image:radial-gradient(rgba(73,196,242,.16) 1px,transparent 1.6px);background-size:2.2cqw 2.2cqw;
+    -webkit-mask-image:radial-gradient(135% 115% at 55% 42%,#000 50%,transparent 86%);mask-image:radial-gradient(135% 115% at 55% 42%,#000 50%,transparent 86%)}
+  /* light-streak warp wipe + dip-to-black cutback */
+  .streak{position:absolute;top:-30%;bottom:-30%;left:-55%;width:55%;z-index:8;pointer-events:none;mix-blend-mode:screen;opacity:0;transform:skewX(-12deg);
+    background:linear-gradient(90deg,rgba(73,196,242,0),rgba(214,240,255,.9) 50%,rgba(73,196,242,.32) 64%,rgba(73,196,242,0))}
+  .dip{position:absolute;inset:0;z-index:8;background:#02060c;opacity:0;pointer-events:none}
+
+  .logo{position:absolute;top:3cqw;left:3cqw;z-index:6;background:rgba(244,248,251,.96);border-radius:1.6cqw;padding:1.4cqw 1.9cqw;line-height:0;box-shadow:0 1cqw 3cqw rgba(0,0,0,.35)}.logo img{height:4.8cqw;display:block}
+
+  /* photo zone */
+  .pic{position:absolute;top:50%;width:43cqw;z-index:2;transform:translateY(-50%)}
+  .pic.right{right:4.5cqw}.pic.left{left:4.5cqw}
+  .print{position:relative;width:100%;aspect-ratio:4/3;background:#f2ede1;padding:1cqw 1cqw 3.2cqw;border-radius:.4cqw;box-shadow:0 2.4cqw 5cqw rgba(0,0,0,.6)}
+  .print::after{content:"";position:absolute;inset:0;border-radius:.4cqw;pointer-events:none;mix-blend-mode:multiply;
+    box-shadow:inset 0 0 1.6cqw .4cqw rgba(26,14,5,.75);background:radial-gradient(125% 125% at 50% 48%,transparent 60%,rgba(40,22,8,.55) 100%)}
+  .print.tilt{transform:rotate(var(--rot,-3deg))}
+  .print img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.14) brightness(1.2)}
+  .print .pcap{position:absolute;left:0;right:0;bottom:.7cqw;text-align:center;font-family:"Space Mono",monospace;font-size:1.2cqw;letter-spacing:.08em;color:#5a5346;text-transform:uppercase}
+  .pic .stamp{position:absolute;z-index:3;top:46%;left:50%;transform:translate(-50%,-50%) rotate(var(--srot,-9deg));
+    font-family:"Space Grotesk";font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#eaf8ff;
+    border:.55cqw solid var(--cy2);border-radius:1cqw;padding:1cqw 2.4cqw;font-size:4cqw;white-space:nowrap;
+    background:rgba(6,20,34,.52);text-shadow:0 .2cqw 1cqw rgba(0,0,0,.6);box-shadow:0 1cqw 3cqw rgba(0,0,0,.5)}
+
+  /* text zone */
+  .panel{position:absolute;top:50%;transform:translateY(-50%);width:42cqw;z-index:4;display:flex;flex-direction:column;gap:1.8cqw}
+  .panel.left{left:6cqw}.panel.right{right:6cqw}
+  .panel.center{left:0;right:0;width:auto;align-items:center;text-align:center;padding:0 10cqw}
+  .pnum{font-family:"Space Mono",monospace;font-weight:700;font-size:10cqw;line-height:.82;color:var(--cy2);text-shadow:0 0 5cqw rgba(12,158,218,.4);transform-origin:left center}
+  .panel.center .pnum{transform-origin:center}
+  .pnum.two{font-size:7cqw;line-height:.94}
+  .pnum .nl{display:block;font-family:"Space Mono",monospace;font-size:1.9cqw;letter-spacing:.2em;color:#8aa6c0;margin-bottom:1cqw;font-weight:400}
+  .phead{font-family:"Space Grotesk";font-weight:700;font-size:6cqw;line-height:1.04;letter-spacing:-.02em;color:#f3f8ff;margin:0}
+  .phead .k{color:var(--cy2)}
+  .pstand{font-size:2.5cqw;line-height:1.38;color:#c9d7e6;font-weight:460;margin:0}
+  .pmeta{font-family:"Space Mono",monospace;font-size:1.9cqw;letter-spacing:.12em;color:#8aa6c0;text-transform:uppercase}
+  .cream .phead{color:#241f17}.cream .pstand{color:#4a4336}.cream .pnum{color:var(--cy)}.cream .pnum .nl{color:#8a7f69}.cream .pmeta{color:#8a7f69}
+
+  /* CTA */
+  .cta{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqw;text-align:center}
+  .cta .lg{background:rgba(244,248,251,.96);border-radius:2cqw;padding:2.2cqw 3cqw;line-height:0}.cta .lg img{height:7cqw;display:block}
+  .cta .ch{font-weight:700;font-size:4cqw;color:#fff}
+  .cta .btn{font-weight:700;font-size:2.3cqw;color:#042033;background:var(--cy);border-radius:5cqw;padding:1.5cqw 3.2cqw}
+  /* quantum print grade (modern subject, cool documentary, keep some colour) */
+  .print.q img{filter:saturate(.72) contrast(1.1) brightness(1.02)}
+  /* animated Antier logomark cold-open (grid squares + circle entering) */
+  .lintro{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;
+    background:radial-gradient(130% 120% at 50% 44%,#0b2e57,#05213f 66%,#02142b)}
+  .mark{width:23cqw;height:23cqw;overflow:visible}
+  .mark .sqA{transform-box:fill-box;transform-origin:100% 100%;transform:scale(0);opacity:0}
+  .mark .sqB{transform-box:fill-box;transform-origin:0% 0%;transform:scale(0);opacity:0}
+  .mark .cg{transform-box:fill-box;transform-origin:center;opacity:0;transform:translate(78px,-78px) scale(.5)}
+  .scene.on .mark .sqA{animation:sqpop .5s cubic-bezier(.2,.8,.25,1.25) both .25s}
+  .scene.on .mark .sqB{animation:sqpop .5s cubic-bezier(.2,.8,.25,1.25) both .45s}
+  .scene.on .mark .cg{animation:circin .62s cubic-bezier(.2,.75,.3,1.06) both .78s}
+  @keyframes sqpop{to{transform:scale(1);opacity:1}}
+  @keyframes circin{to{transform:translate(0,0) scale(1);opacity:1}}
+  .lintro .tl{font-family:"Space Mono",monospace;font-size:1.6cqw;letter-spacing:.36em;text-transform:uppercase;color:#cfe3f5;opacity:0}
+  .scene.on .lintro .tl{animation:rise .6s ease both 1.6s}
+
+  /* transitions */
+  @keyframes inL{from{transform:translate(-10cqw,-50%)}to{transform:translate(0,-50%)}}
+  @keyframes inR{from{transform:translate(10cqw,-50%)}to{transform:translate(0,-50%)}}
+  @keyframes rise{from{transform:translateY(3.4cqw)}to{transform:none}}
+  @keyframes slam{0%{transform:scale(1.28)}100%{transform:scale(1)}}
+  @keyframes stampIn{0%{transform:translate(-50%,-50%) rotate(var(--srot,-9deg)) scale(2)}100%{transform:translate(-50%,-50%) rotate(var(--srot,-9deg)) scale(1)}}
+  @keyframes pkb{from{transform:scale(1.0)}to{transform:scale(1.08)}}
+  .scene.on .pic.right{animation:inR .7s cubic-bezier(.16,.9,.2,1) both;animation-delay:.04s}
+  .scene.on .pic.left{animation:inL .7s cubic-bezier(.16,.9,.2,1) both;animation-delay:.04s}
+  .scene.on .pic img{animation:pkb var(--kbd,7s) ease-out both;animation-delay:.04s}
+  .scene.on .panel.left{animation:inL .62s cubic-bezier(.16,.85,.2,1) both;animation-delay:.18s}
+  .scene.on .panel.right{animation:inR .62s cubic-bezier(.16,.85,.2,1) both;animation-delay:.18s}
+  .scene.on .panel.center>*{animation:rise .55s ease both}
+  .scene.on .panel.center .pnum{animation:slam .5s cubic-bezier(.2,.9,.25,1.3) both;animation-delay:.2s}
+  .scene.on .panel:not(.center) .pnum{animation:slam .48s cubic-bezier(.2,.9,.25,1.3) both;animation-delay:.34s}
+  .scene.on .stamp{animation:stampIn .42s cubic-bezier(.2,.8,.3,1.25) both;animation-delay:.42s}
+  .scene.on .cta>*{animation:rise .55s ease both}
+  .scene.on .cta .lg{animation-delay:.2s}.scene.on .cta .ch{animation-delay:.5s}.scene.on .cta .btn{animation-delay:.8s}
+  @media (prefers-reduced-motion:reduce){.scene *{animation-duration:.01s!important}}
+
+  .flash{position:absolute;inset:0;z-index:8;background:radial-gradient(60% 50% at 55% 40%,rgba(73,196,242,.5),rgba(73,196,242,0) 70%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+  .subtitle{position:absolute;left:0;right:0;bottom:3.2cqw;z-index:9;display:flex;justify-content:center;padding:0 6cqw;pointer-events:none}
+  .subtitle span{background:rgba(5,8,14,.72);color:#eef5fd;font-size:2.05cqw;line-height:1.4;padding:1cqw 1.7cqw;border-radius:1cqw;max-width:62cqw;text-align:center;transition:opacity .3s;font-weight:500}
+  .subtitle span:empty{display:none}
+
+  .big2{position:absolute;inset:0;z-index:11;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(4,8,14,.15),rgba(4,8,14,.4));transition:opacity .35s}
+  .big2.hide{opacity:0;pointer-events:none}
+  .big2 .pb{width:86px;height:86px;border-radius:50%;background:rgba(12,158,218,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 44px -6px rgba(12,158,218,.75)}
+  .big2 .pb::after{content:"";margin-left:6px;border:16px solid transparent;border-left:27px solid #fff}
+  .bar{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:14px 16px 12px;display:flex;align-items:center;gap:12px;background:linear-gradient(to top,rgba(3,6,11,.9),rgba(3,6,11,0));opacity:0;transition:opacity .3s}
+  .stage:hover .bar,.stage.paused .bar{opacity:1}
+  .ctl{width:30px;height:30px;flex:0 0 auto;border:none;background:none;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}.ctl svg{width:17px;height:17px;fill:currentColor}
+  .seek{flex:1;height:5px;border-radius:4px;background:rgba(190,215,235,.26);position:relative;cursor:pointer}
+  .seek .pf{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--cy),var(--cy2));width:0}
+  .seek .kb2{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);left:0;box-shadow:0 0 8px rgba(12,158,218,.9)}
+  .tc{font-family:"Space Mono",monospace;font-size:11px;color:#cfe0f0;font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}.meta .t{font-weight:600;font-size:15px}.meta .s{font-size:12px;color:#7f93a8;font-family:"Space Mono",monospace}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#7f93a8;border:1px solid rgba(90,120,150,.26);border-radius:20px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+  .chip.on{color:#041018;background:var(--cy);border-color:var(--cy)}
+  .note{font-size:11.5px;color:#7f93a8;line-height:1.6}.note b{color:var(--cy2)}
+  body.vrender{overflow:hidden;background:#000}
+  body.vrender .wrap{max-width:none;padding:0;gap:0}
+  body.vrender .eyebrow,body.vrender .meta,body.vrender .chips,body.vrender .note{display:none!important}
+  body.vrender .stage{border-radius:0;box-shadow:none;width:100vw;height:100vh;aspect-ratio:auto;cursor:default}
+  body.vrender .bar,body.vrender .big2{display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
+
+<div class="wrap">
+  <div class="eyebrow"><b>Antier</b><span class="d"></span>The Quantum Liability in Tokenization</div>
+  <div class="stage paused" id="stage">
+    <div class="atlas"></div><canvas id="embers"></canvas>
+    <div id="deck"></div>
+    <div class="grain"></div><div class="vig"></div>
+    <div class="streak" id="streak"></div><div class="dip" id="dip"></div>
+    <div class="flash" id="flash"></div>
+    <div class="subtitle" id="sub"><span id="subtxt"></span></div>
+    <div class="big2" id="big"><div class="pb"></div></div>
+    <div class="bar" id="bar"><button class="ctl" id="play" aria-label="Play"></button>
+      <div class="seek" id="seek"><div class="pf" id="pf"></div><div class="kb2" id="kb2"></div></div>
+      <div class="tc" id="tc">0:00 / 0:00</div></div>
+  </div>
+  <div class="meta"><div class="t">The Quantum Liability in Tokenization</div><div class="s" id="scLabel">Intro</div></div>
+  <div class="chips" id="chips"></div>
+  <p class="note">Split editorial layout: the archival photo and the text sit in separate halves, alternating sides scene to scene, with directional slide transitions. Captions are the voiceover on the real timing; dated facts stay <b>[VERIFY]</b>. Final render adds the music bed, SFX and your AI voiceover.</p>
+</div>
+
+<script>
+/* side alternates: L = text left + photo right; R = photo left + text right */
+const SC=[
+ {id:'Intro',dur:3.4,logo:1},
+ {id:'Hero',dur:4,side:'L',img:'assets/broll/1_quantum.png',cap:'Quantum processor',rot:-3,
+  head:'The <span class="k">Quantum</span> Liability',stand:'A cost that compounds inside tokenized infrastructure.',
+  vo:'Institutions evaluate tokenized infrastructure on speed, compliance, and custody. One structural question gets left out.'},
+ {id:'Cryptographic debt',dur:3.8,side:'R',img:'assets/broll/3_crypto.png',cap:'Classical signatures',rot:3,
+  num:{v:'$0',label:'COST TODAY'},head:'Cryptographic <span class="k">debt</span>',stand:'Zero cost today. It compounds as value locks in.',
+  vo:'A token standard has to survive post-quantum cryptography. I treat this as cryptographic debt.'},
+ {id:'Immutable',dur:3.6,side:'L',img:'assets/broll/5_network.png',cap:'Immutable ledger',rot:-4,
+  head:'Immutable by <span class="k">design</span>',stand:'The contract runs exactly as written, until the cryptography expires.',
+  vo:'The debt compounds because ledgers are immutable.'},
+ {id:'Q-Day',dur:4,side:'R',img:'assets/broll/6_clock.png',cap:'Q-Day baseline',rot:3,flash:1,
+  num:{v:'2033',label:'Q-DAY · PROJECT ELEVEN'},head:'The <span class="k">attack path</span>',stand:'Project Eleven puts the baseline for Q-Day at 2033.',
+  vo:'The timeline has moved from physics into procurement.'},
+ {id:'Networks move',dur:3.6,side:'L',img:'assets/broll/2_servers.png',cap:'Public networks',rot:-3,
+  num:{v:'2029',label:'ETHEREUM PLAN'},head:'Networks are <span class="k">moving</span>',stand:'Ethereum has a plan to replace its quantum-vulnerable parts.',
+  vo:'Ethereum has published a plan that could be completed by 2029.'},
+ {id:'Two architectures',dur:3.8,side:'R',img:'assets/broll/4_trading.png',cap:'Funds vs deposits',rot:3,
+  head:'Two <span class="k">architectures</span>',stand:'Funds hit transfer-agent friction. Deposits get an issuer-forced upgrade.',
+  vo:'A unified quantum strategy across asset classes ignores operational realities.'},
+ {id:'Three imperatives',dur:3.8,side:'L',img:'assets/broll/8_vault.png',cap:'Resilient architecture',rot:-3,stamp:{t:'HYBRID',rot:-8},
+  head:'Three <span class="k">imperatives</span>',stand:'Isolate identity. Run hybrid cryptography. Audit every integration point.',
+  vo:'Three design choices keep the architecture resilient, whenever Q-Day arrives.'},
+ {id:'Deadlines',dur:4,side:'R',img:'assets/broll/6_clock.png',cap:'NIST transition',rot:3,flash:1,
+  num:{v:'2030',label:'DEPRECATE · DISALLOW 2035'},head:'A hard <span class="k">deadline</span>',stand:'Vulnerable schemes: deprecated after 2030, disallowed after 2035.',
+  vo:'NIST deprecates today’s schemes after 2030 and disallows them after 2035.'},
+ {id:'The catch',dur:3.8,cream:1,center:1,trans:'dip',
+  head:'The end is <span class="k">a certainty</span>',stand:'The timing of Q-Day is debated. The end of today’s schemes is not.',
+  vo:'I view the end of today’s quantum-vulnerable public-key schemes as a certainty.'},
+ {id:'Build early',dur:3.8,side:'L',img:'assets/broll/7_skyline.png',cap:'First-mover advantage',rot:-3,
+  head:'Build resilience <span class="k">early</span>',stand:'Turn a large future cost into an early advantage.',
+  vo:'Build in early and convert a large future cost into an early advantage.'},
+ {id:'Antier',dur:4.6,cta:1,vo:'Antier builds the issuance, reserves and compliance behind it.'},
+];
+
+/* build */
+const deck=document.getElementById('deck');
+SC.forEach(s=>{
+ const el=document.createElement('div');el.className='scene'+(s.cream?' cream':'');
+ let h='';
+ const textSide = s.side==='L'?'left':'right';
+ const picSide  = s.side==='L'?'right':'left';
+ if(s.logo){el.innerHTML=`<div class="lintro"><svg class="mark" viewBox="0 0 400 400"><defs><clipPath id="mclip"><rect x="118" y="118" width="84" height="84" rx="5"/><rect x="198" y="198" width="84" height="84" rx="5"/></clipPath></defs><rect class="sqA" x="118" y="118" width="84" height="84" rx="5" fill="#fff"/><rect class="sqB" x="198" y="198" width="84" height="84" rx="5" fill="#fff"/><g clip-path="url(#mclip)"><circle class="cg" cx="200" cy="200" r="58" fill="#0C9EDA"/></g></svg><div class="tl">Trust Empowering Intelligence</div></div>`;deck.appendChild(el);return;}
+ if(!s.cream && !s.cta) h+=`<div class="logo"><img src="assets/antier-full.svg" alt="Antier"></div>`;
+ if(s.img){
+   h+=`<div class="pic ${picSide}"><div class="print q tilt" style="--rot:${s.rot||-3}deg"><img src="${s.img}" alt=""><div class="pcap">${s.cap||''}</div></div>`;
+   if(s.stamp)h+=`<div class="stamp" style="--srot:${s.stamp.rot}deg">${s.stamp.t}</div>`;
+   h+=`</div>`;
+ }
+ if(s.cta){
+   h+=`<div class="cta"><div class="lg"><img src="assets/antier-full.svg" alt="Antier"></div><div class="ch">Build quantum-resilient rails</div><div class="btn">antier.com</div></div>`;
+ }else if(s.head){
+   const cls = s.center?'center':textSide;
+   let p=`<div class="panel ${cls}">`;
+   if(s.num){const n=s.num;p+=`<div class="pnum${(n.v&&n.v.includes('<br>'))?' two':''}" ${n.count!=null?`data-count="${n.count}" data-pre="${n.pre||''}" data-suf="${n.suf||''}" data-dec="${n.dec||0}"`:''}><span class="nl">${n.label}</span>${n.v}</div>`;}
+   p+=`<div class="phead">${s.head}</div><div class="pstand">${s.stand}</div>`;
+   if(s.meta)p+=`<div class="pmeta">${s.meta}</div>`;
+   p+=`</div>`;h+=p;
+ }
+ el.innerHTML=h;deck.appendChild(el);
+});
+const scenes=[...deck.children];
+
+/* embers */
+const cv=document.getElementById('embers'),cx=cv.getContext('2d');let EW,EH,parts=[];
+function resize(){const r=Math.min(2,devicePixelRatio||1);EW=cv.clientWidth;EH=cv.clientHeight;cv.width=EW*r;cv.height=EH*r;cx.setTransform(r,0,0,r,0,0);}
+function seed(){parts=[];for(let i=0;i<72;i++)parts.push({x:Math.random()*EW,y:Math.random()*EH,r:.6+Math.random()*2.6,s:.1+Math.random()*.55,a:.12+Math.random()*.55,warm:false,ph:Math.random()*7});}
+let et=0;function embers(){cx.clearRect(0,0,EW,EH);cx.globalCompositeOperation='lighter';et+=.016;
+ for(const p of parts){const y=(p.y-et*p.s*26)%(EH+40);const yy=y<-20?y+EH+40:y;const x=p.x+Math.sin(et*.5+p.ph)*8;
+  const col=p.warm?'240,168,60':'73,196,242';const g=cx.createRadialGradient(x,yy,0,x,yy,p.r*5);
+  g.addColorStop(0,`rgba(${col},${p.a})`);g.addColorStop(1,`rgba(${col},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(x,yy,p.r*5,0,7);cx.fill();}
+ requestAnimationFrame(embers);}
+
+/* clock + transitions */
+const total=SC.reduce((a,s)=>a+s.dur,0);let playhead=0,playing=false,last=0,cur=-1;
+const stage=document.getElementById('stage'),big=document.getElementById('big'),playBtn=document.getElementById('play');
+const flash=document.getElementById('flash'),subtxt=document.getElementById('subtxt');
+const pf=document.getElementById('pf'),kb2=document.getElementById('kb2'),tc=document.getElementById('tc'),scLabel=document.getElementById('scLabel');
+const chips=document.getElementById('chips');
+SC.forEach((s,i)=>{const c=document.createElement('div');c.className='chip';c.textContent=s.id;
+  c.onclick=e=>{e.stopPropagation();let a=0;for(let k=0;k<i;k++)a+=SC[k].dur;playhead=a+.01;show(i,true);paintBar();};chips.appendChild(c);});
+const chipEls=[...chips.children];const fmt=t=>{const m=t/60|0,x=t%60|0;return m+':'+String(x).padStart(2,'0');};
+function countUp(el){const t=parseFloat(el.dataset.count),dec=+el.dataset.dec,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now(),D=1000;
+  const nl=el.querySelector('.nl');const tail=nl?el.childNodes[el.childNodes.length-1]:null;
+  function set(v){if(nl&&tail&&tail.nodeType===3){tail.nodeValue=pre+v+suf;}else{el.textContent=pre+v+suf;}}
+  function st(){const k=Math.max(0,Math.min(1,(performance.now()-t0)/D)),e=1-Math.pow(1-k,3),v=(t*e).toFixed(dec);set(v);if(k<1)requestAnimationFrame(st);}
+  st();}
+function doFlash(strong){flash.style.transition='none';flash.style.opacity=strong?'.8':'.34';requestAnimationFrame(()=>{flash.style.transition='opacity '+(strong?'.7':'.5')+'s ease';flash.style.opacity='0';});}
+function doStreak(){const s=document.getElementById('streak');s.style.transition='none';s.style.left='-55%';s.style.opacity='1';requestAnimationFrame(()=>{s.style.transition='left .5s cubic-bezier(.4,0,.2,1),opacity .5s ease';s.style.left='120%';s.style.opacity='0';});}
+function doDip(){const d=document.getElementById('dip');d.style.transition='none';d.style.opacity='.9';requestAnimationFrame(()=>{d.style.transition='opacity .55s ease';d.style.opacity='0';});}
+function show(i,instant){if(i===cur)return;const prev=cur;cur=i;
+  scenes.forEach((el,k)=>el.classList.toggle('on',k===i));
+  scLabel.textContent=SC[i].id;chipEls.forEach((c,k)=>c.classList.toggle('on',k===i));
+  subtxt.style.opacity=0;setTimeout(()=>{subtxt.textContent=SC[i].vo||'';subtxt.style.opacity=1;},170);
+  if(!instant&&prev!==-1){if(SC[i].trans==='dip')doDip();else doStreak();doFlash(SC[i].flash);}
+  const d=scenes[i].querySelector('.pnum[data-count]');if(d){const nl=d.querySelector('.nl');if(nl&&d.childNodes.length>1){d.childNodes[d.childNodes.length-1].nodeValue=(d.dataset.pre||'')+'0'+(d.dataset.suf||'');}setTimeout(()=>countUp(d),520);}}
+function sceneAt(t){let a=0;for(let i=0;i<SC.length;i++){if(t<a+SC[i].dur||i===SC.length-1)return i;a+=SC[i].dur;}}
+function paintBar(){pf.style.width=kb2.style.left=(playhead/total*100)+'%';tc.textContent=fmt(playhead)+' / '+fmt(total);}
+function loop(now){if(!playing)return;const dt=(now-last)/1000;last=now;playhead+=dt;
+  if(playhead>=total){playhead=total;setPlay(false);paintBar();return;}show(sceneAt(playhead));paintBar();requestAnimationFrame(loop);}
+const IP='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',IPA='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+function setPlay(p){playing=p;playBtn.innerHTML=p?IPA:IP;big.classList.toggle('hide',p);stage.classList.toggle('paused',!p);}
+function play(){if(playhead>=total){playhead=0;cur=-1;}setPlay(true);last=performance.now();show(sceneAt(playhead));requestAnimationFrame(loop);}
+function toggle(){playing?setPlay(false):play();}
+stage.addEventListener('click',e=>{if(e.target.closest('.bar'))return;toggle();});
+playBtn.addEventListener('click',e=>{e.stopPropagation();toggle();});
+const seek=document.getElementById('seek');
+function scrub(e){const r=seek.getBoundingClientRect();const x=Math.max(0,Math.min(1,((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width));playhead=x*total;show(sceneAt(playhead),true);paintBar();}
+seek.addEventListener('pointerdown',e=>{e.stopPropagation();const wp=playing;setPlay(false);scrub(e);
+  const mv=ev=>scrub(ev),up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);if(wp)play();};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle();}});
+addEventListener('resize',()=>{resize();seed();});
+resize();seed();embers();show(0,true);paintBar();setPlay(false);
+{const h=+(((location.hash||'').match(/\d+/)||[0])[0]);if(h){let a=0;for(let k=0;k<h;k++)a+=SC[k].dur;playhead=a+.01;show(h,true);paintBar();}
+ if((location.hash||'').includes('play'))big.classList.add('hide');
+ if((location.hash||'').includes('render')){document.body.classList.add('vrender');resize();seed();}
+ if((location.hash||'').includes('auto')){big.classList.add('hide');setTimeout(()=>play(),1400);}}
+</script>

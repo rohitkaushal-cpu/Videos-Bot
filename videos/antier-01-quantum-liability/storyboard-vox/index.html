@@ -1,0 +1,51 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Liability — Vox storyboard</title>
+<style>
+  :root{--shell:#060d18;--cy:#0C9EDA;--cy2:#49c4f2;--mut:#7f93a8;--line:rgba(90,120,150,.18);color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 70% at 80% -5%,#0e2banner,transparent),radial-gradient(120% 70% at 80% -5%,#0c233f 0,transparent 55%),#05080f;color:#e9eef4;font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:980px;margin:0 auto;padding:40px 20px 80px}
+  .kick{font-family:"Space Mono",monospace;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:var(--cy2);display:flex;align-items:center;gap:12px}
+  .kick::before{content:"";width:32px;height:1px;background:var(--cy2)}
+  h1{font-weight:700;font-size:clamp(26px,4.6vw,42px);letter-spacing:-.02em;margin:14px 0 10px}
+  h1 .k{color:var(--cy2)}
+  .lead{color:#aebfd2;font-size:15.5px;max-width:72ch;margin:0}.lead b{color:#eaf3ff}
+  .meta{font-family:"Space Mono",monospace;font-size:12px;color:var(--mut);margin-top:10px}
+  h2{font-family:"Space Mono",monospace;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cy2);margin:46px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .sc{background:#0a1626;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px;box-shadow:0 18px 44px -34px #000}
+  .sc .im{position:relative;aspect-ratio:16/9;background:#05070b;border-bottom:1px solid var(--line)}
+  .sc .im img{width:100%;height:100%;object-fit:cover;display:block}
+  .sc .tc{position:absolute;top:10px;left:10px;background:rgba(5,8,14,.82);border:1px solid var(--line);border-radius:7px;padding:3px 9px;font-family:"Space Mono",monospace;font-size:11px;color:var(--cy2)}
+  .sc .bd{padding:16px 18px 18px}
+  .sc .t{font-size:18px;font-weight:700;margin:0 0 9px}
+  .vo{font-size:14.5px;color:#cad9ea;font-style:italic;margin:0 0 10px;border-left:2px solid var(--cy);padding-left:12px}
+  .anim{font-size:13.5px;color:var(--mut);margin:0}
+  .anim b{color:var(--cy2);font-weight:600;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .note{margin-top:42px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:18px;line-height:1.7}.note b{color:var(--cy2)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<div class="wrap">
+  <div class="kick">Antier · Storyboard · Vox cut</div>
+  <h1>The Quantum Liability <span class="k">in Tokenization</span></h1>
+  <p class="lead">Images storyboard of the <b>Vox-documentary cut</b>: animated Antier logomark cold-open, archival prints, big count-ups, cream index card. These are the key beats as stills; the playable cut animates them.</p>
+  <div class="meta">1920×1080 · dark Vox style · animated logomark intro · voiceover + music after the audio reset</div>
+  <h2>Scene by scene</h2>
+  <div id="scenes"></div>
+  <p class="note" id="foot"></p>
+</div>
+<script>
+const S=[
+ {n:'00',tc:'0:00 · Intro',t:'Animated Antier logomark',vo:'',anim:'On a navy field with cyan embers: the two white grid squares pop in, then the cyan circle enters from outside and settles into the Antier mark. "Trust Empowering Intelligence" fades up.'},
+ {n:'01',tc:'0:03 · Hero',t:'The Quantum Liability',vo:'Institutions evaluate tokenized infrastructure on speed, compliance, and custody. One structural question gets left out.',anim:'Quantum processor as a tilted archival print (cool documentary grade, burnt edges) slides in; headline and standfirst rise beside it.'},
+ {n:'02',tc:'0:07 · The idea',t:'Cryptographic debt',vo:'A token standard has to survive post-quantum cryptography. I treat this as cryptographic debt.',anim:'Glowing-key print; "$0 cost today" count-up lands with a slam; light-streak wipe on the cut.'},
+ {n:'04',tc:'0:15 · The attack path',t:'Q-Day = 2033',vo:'The timeline has moved from physics into procurement. Project Eleven puts the baseline for Q-Day at 2033.',anim:'Q-Day clock print; the big "2033" slams in over "Q-DAY · PROJECT ELEVEN"; light-leak flash on the cut.'},
+ {n:'05',tc:'0:19 · Networks move',t:'Ethereum = 2029',vo:'Ethereum has published a plan that could be completed by 2029.',anim:'Data-centre print; "2029 · ETHEREUM PLAN" count-up.'},
+ {n:'07',tc:'0:26 · Resilient architecture',t:'Three imperatives',vo:'Three design choices keep the architecture resilient, whenever Q-Day arrives.',anim:'Vault print with a "HYBRID" rubber-stamp slam; "Isolate identity. Run hybrid cryptography. Audit every integration point."'},
+ {n:'09',tc:'0:34 · The honest read',t:'The end is a certainty',vo:'I view the end of today’s quantum-vulnerable public-key schemes as a certainty.',anim:'Dip-to-black cutback into the cream graph-paper index card (the Vox "note card"); the statement reads centred.'},
+ {n:'11',tc:'0:38 · Built by Antier',t:'Antier end card',vo:'Antier builds the issuance, reserves and compliance behind it.',anim:'Logo + "Build quantum-resilient rails" + antier.com, on the dark ember field.'},
+];
+const box=document.getElementById('scenes');
+S.forEach(s=>box.insertAdjacentHTML('beforeend',`<div class="sc"><div class="im"><div class="tc">${s.tc}</div><img loading="lazy" src="f/${s.n}.jpg" alt=""></div><div class="bd"><div class="t">${s.t}</div>${s.vo?`<p class="vo">“${s.vo}”</p>`:''}<p class="anim"><b>Animation</b>${s.anim}</p></div></div>`));
+document.getElementById('foot').innerHTML='Graphics: dark atlas dot-field, cyan embers, burnt-edge prints, light-streak + dip-to-black transitions. On-brand cyan only. <b>Next:</b> voiceover (Ace Elliott Lambert) + music + the deep boom / riser SFX after the audio reset, then the MP4. Author name needed for the end-card attribution.';
+</script>
