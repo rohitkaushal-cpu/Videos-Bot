@@ -15,6 +15,7 @@
   - no small-caps kickers
 
 ## Films
+- **Long-form benchmark:** `references/render-antier-corporate.md` — Antier's own 2:03 capabilities film ("Render.mp4"). Full scene breakdown, the production stack, the 12 motion devices and the **complete transition catalogue**. Rohit wants videos made to this bar. ⚠ It breaks the logo rule below (white wordmark) — do not copy that part.
 - **Formats:** use the `antier-enterprise-films` skill. It covers seven formats measured from SAP's channel, rebuilt in Antier's brand. Recommended first film: "What is X?" with an Antier expert, then voiceless kinetic agent films as Shorts.
 - None yet as a lead brand. Antier appears in the Tokel films as the co-brand: the intro lockup, the end card, and the "Lead, Delivery at Antier & Tokel" lower third.
 - Contact block used so far: 91-9599922746 | 91-9988446060, karan.bhai@antiersolutions.com.
@@ -22,3 +23,4 @@
 ## Watch-outs
 - Keep Antier and Tokel promotion off Rohit's personal LinkedIn content.
 - Claims such as client counts and years need a source.
+- **Eyesline relationship is unresolved. ⚠** The Render.mp4 VO calls Eyesline "our IoT arm" (an Antier subsidiary). A prior project note had Eyesline as Antier's *parent* (telematics, Mohali, GPS/GSM fleet IoT). These conflict — do not state either on screen until Rohit confirms which is correct.
