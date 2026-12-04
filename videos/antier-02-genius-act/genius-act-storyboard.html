@@ -1,0 +1,287 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>The GENIUS Act, Explained</title>
+<style>
+  /* Committed light editorial look: dimensional infographic (Kenya lineage, lifted),
+     Antier navy/cyan + amber data accent, Space Grotesk + Inter. */
+  :root{
+    --ink:#0A1F44; --navy:#0A2E63; --blue:#0C9EDA; --blue2:#35a8e3;
+    --grn:#1f8a4c; --amber:#e3922a; --red:#d64545; --sub:#44597a;
+    --line:#DCE8F2; --paper:#f4fafd; --shell:#0b1a2e; --card:#0f2238;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--shell);color:#eaf2fb;margin:0;font-family:Inter,system-ui,-apple-system,sans-serif}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:26px;display:flex;flex-direction:column;gap:22px}
+  header{display:flex;flex-direction:column;gap:8px}
+  .eyebrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+    font-family:"Space Grotesk";letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#8aa0b8}
+  .eyebrow b{color:var(--blue2);font-weight:600}
+  .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--blue);opacity:.7}
+  h1{font-family:"Space Grotesk";font-weight:700;font-size:clamp(26px,5vw,40px);margin:0;letter-spacing:-.02em}
+  .lead{color:#aebfd2;font-size:15px;line-height:1.6;max-width:68ch}
+  .lead b{color:var(--blue2);font-weight:600}
+  .runbar{display:flex;gap:18px;flex-wrap:wrap;font-family:"Space Grotesk";font-size:12px;color:#8aa0b8;
+    border-top:1px solid rgba(120,160,200,.16);border-bottom:1px solid rgba(120,160,200,.16);padding:12px 0}
+  .runbar b{color:#eaf2fb;font-weight:600}
+  .frame{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0;border-radius:16px;overflow:hidden;
+    background:var(--card);box-shadow:0 18px 50px -30px rgba(0,0,0,.8),0 0 0 1px rgba(120,160,200,.14)}
+  .shot{position:relative;aspect-ratio:16/9;background:#fff}
+  .shot svg{display:block;width:100%;height:100%}
+  .num{position:absolute;top:12px;right:12px;z-index:3;font-family:"Space Grotesk";font-weight:700;
+    font-size:13px;color:#fff;background:rgba(10,31,68,.82);border-radius:8px;padding:4px 10px;letter-spacing:.04em}
+  .side{padding:22px 22px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .scene-t{font-family:"Space Grotesk";font-weight:600;font-size:16px;color:#eaf2fb}
+  .vo{font-size:13.5px;line-height:1.55;color:#c7d6e6}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-family:"Space Grotesk";font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#8aa0b8;
+    border:1px solid rgba(120,160,200,.22);border-radius:16px;padding:3px 9px}
+  .tag.v{color:var(--amber);border-color:rgba(227,146,42,.45)}
+  footer{color:#8aa0b8;font-size:12px;line-height:1.7;border-top:1px solid rgba(120,160,200,.16);padding-top:16px}
+  footer b{color:var(--blue2);font-weight:600}
+  @media(max-width:720px){.frame{grid-template-columns:1fr}}
+  text{font-family:"Space Grotesk",system-ui,sans-serif}
+  .body{font-family:Inter,system-ui,sans-serif}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;440;500;600&display=swap">
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><b>Antier</b><span class="dot"></span>Stablecoin Rulebook<span class="dot"></span>Ep.2 · storyboard</div>
+    <h1>The GENIUS Act, Explained</h1>
+    <p class="lead">Full-graphic explainer, editorial grade. Each frame is one screen: dimensional illustration, a quiet brand motif behind the focal point, and the voiceover it sits under. Approve the look here and it becomes the animated render with your AI voiceover. Target runtime <b>~1:20</b>.</p>
+    <div class="runbar"><span><b>12</b> scenes</span><span><b>~80s</b> runtime</span><span>Series: <b>Stablecoin Rulebook</b></span><span><b>[VERIFY]</b> = checked vs OCC rule before VO</span></div>
+  </header>
+  <div id="deck"></div>
+  <footer>Original <b>antier-full.svg</b> (navy and cyan, with tagline) on every frame. Every figure and date tagged <b>[VERIFY]</b> is confirmed against the OCC final rule text before it is voiced. Say which scenes to rework and I will iterate.</footer>
+</div>
+
+<script>
+/* ======================= shared SVG system ======================= */
+const BRAND = `<image href="antier-full.svg" x="72" y="50" width="158" height="50"/>`;
+const defs = `<defs>
+  <linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#0C9EDA"/><stop offset="1" stop-color="#0A1F44"/></linearGradient>
+  <radialGradient id="coinG" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#f3fbff"/><stop offset=".55" stop-color="#dcf1fb"/><stop offset="1" stop-color="#b7e2f6"/></radialGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef6fc"/></linearGradient>
+  <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+  <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#1f5f99" opacity=".07"/></pattern>
+</defs>`;
+// page background: soft gradient + faint dot grid + corner ring motif
+const bg = `<rect width="1280" height="720" fill="url(#sky)"/><rect width="1280" height="720" fill="url(#dots)"/>`;
+// grounding shadow under a floating object
+const shadow=(cx,cy,rx,ry=15,op=.14)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#0A1F44" opacity="${op}" filter="url(#soft)"/>`;
+// quiet brand-mark motif (concentric rings) behind a focal point
+const rings=(cx,cy,r)=>`<g opacity=".6"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#cfe0f0" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r*.72}" fill="none" stroke="#dbe9f5" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r*.46}" fill="none" stroke="#e6eff8" stroke-width="2"/></g>`;
+// dimensional coin
+function coin(x,y,r){return `<g transform="translate(${x},${y})">
+  ${shadow(0,r*1.02,r*.82,r*.2,.16)}
+  <circle r="${r}" fill="url(#coinG)" stroke="#0C9EDA" stroke-width="${r*.1}"/>
+  <path d="M ${-r*.66} ${-r*.26} A ${r*.74} ${r*.74} 0 0 1 ${r*.28} ${-r*.68}" fill="none" stroke="#ffffff" stroke-width="${r*.15}" stroke-linecap="round" opacity=".7"/>
+  <circle r="${r*.72}" fill="none" stroke="#0C9EDA" stroke-width="2" opacity=".4"/>
+  <text y="${r*.35}" text-anchor="middle" font-size="${r*1.08}" font-weight="700" fill="#0A2E63">$</text></g>`;}
+function usflag(x,y,w){const h=w*.63,st=h/13;let s='';for(let i=0;i<13;i++)s+=`<rect x="0" y="${i*st}" width="${w}" height="${st}" fill="${i%2?'#f4f7fb':'#d64545'}"/>`;
+  return `<g transform="translate(${x},${y})">${shadow(w/2,h+8,w*.5,10,.12)}<clipPath id="ff${x}${y}"><rect width="${w}" height="${h}" rx="6"/></clipPath>
+   <g clip-path="url(#ff${x}${y})">${s}<rect width="${w*.42}" height="${st*7}" fill="#0A2E63"/></g>
+   <rect width="${w}" height="${h}" rx="6" fill="none" stroke="#c7d3e2"/></g>`;}
+// title with optional colored keyword
+const Title=(x,y,parts)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="48" font-weight="700" fill="#0A1F44" letter-spacing="-.015em">${parts}</text>`;
+const key=(t,c='#0C9EDA')=>`<tspan fill="${c}">${t}</tspan>`;
+const L=(x,y,s,t,c='#44597a',a='middle',w=500)=>`<text class="body" x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" font-weight="${w}" fill="${c}">${t}</text>`;
+const H=(x,y,s,t,c='#0A1F44',a='middle',w=700)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" font-weight="${w}" fill="${c}" letter-spacing="-.01em">${t}</text>`;
+// small bottom-left footnote
+const foot=(t)=>`<text class="body" x="72" y="690" font-size="17" font-weight="500" fill="#7d93ad">${t}</text>`;
+// clock face (detailed)
+function clock(cx,cy,r,face='#2f9fd8'){let ticks='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180,lg=i%3===0;
+  ticks+=`<line x1="${cx+Math.sin(a)*(r-6)}" y1="${cy-Math.cos(a)*(r-6)}" x2="${cx+Math.sin(a)*(r-(lg?22:14))}" y2="${cy-Math.cos(a)*(r-(lg?22:14))}" stroke="#fff" stroke-width="${lg?5:3}" stroke-linecap="round" opacity=".92"/>`;}
+  return `<g>${shadow(cx,cy+r+6,r*.78,14,.16)}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${face}"/>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#0A2E63" stroke-width="3" opacity=".25"/>${ticks}
+  <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r*.56}" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <line x1="${cx}" y1="${cy}" x2="${cx+r*.4}" y2="${cy+r*.26}" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="${cy}" r="11" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="5" fill="${face}"/></g>`;}
+// premium licence medallion
+const STAR='M 0 -10 L 2.9 -3.1 L 9.5 -3.1 L 4.3 1.8 L 6.2 8.6 L 0 4.5 L -6.2 8.6 L -4.3 1.8 L -9.5 -3.1 L -2.9 -3.1 Z';
+function seal(cx,cy,r){
+  const rn=r*0.72, n=20, bc=r*0.8, br=r*0.165;
+  let bumps='';for(let i=0;i<n;i++){const a=i*2*Math.PI/n;bumps+=`<circle cx="${(Math.cos(a)*bc).toFixed(1)}" cy="${(Math.sin(a)*bc).toFixed(1)}" r="${br.toFixed(1)}" fill="#0C9EDA"/>`;}
+  return `<g transform="translate(${cx},${cy})">
+   ${shadow(0,r*1.1,r*0.62,16,.16)}
+   <path d="M ${-r*0.33} ${r*0.55} L ${-r*0.33} ${r*1.4} L ${-r*0.145} ${r*1.2} L ${r*0.04} ${r*1.4} L ${r*0.04} ${r*0.55} Z" fill="#0a2550"/>
+   <path d="M ${r*0.33} ${r*0.55} L ${r*0.33} ${r*1.4} L ${r*0.145} ${r*1.2} L ${-r*0.04} ${r*1.4} L ${-r*0.04} ${r*0.55} Z" fill="#0C9EDA"/>
+   ${bumps}
+   <circle r="${r*0.84}" fill="#0C9EDA"/>
+   <circle r="${rn}" fill="#0a2550"/>
+   <circle r="${rn}" fill="none" stroke="#2f5a8c" stroke-width="2"/>
+   <circle r="${rn*0.9}" fill="none" stroke="#3a6ca3" stroke-width="1.5" stroke-dasharray="1.5 5"/>
+   <path d="${STAR}" transform="translate(0,${-rn*0.58}) scale(${(rn*0.013).toFixed(3)})" fill="#8fd6f5"/>
+   <path d="M ${-rn*0.44} ${-rn*0.04} L ${-rn*0.1} ${rn*0.32} L ${rn*0.54} ${-rn*0.46}" fill="none" stroke="#fff" stroke-width="${(rn*0.17).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>
+   <g transform="translate(0,${(rn*0.62).toFixed(1)})">
+     <path d="M ${-rn*0.82} -15 L ${-rn*0.98} 0 L ${-rn*0.82} 15 L ${rn*0.82} 15 L ${rn*0.98} 0 L ${rn*0.82} -15 Z" fill="#0C9EDA"/>
+     <text class="body" y="5" text-anchor="middle" font-size="${(rn*0.2).toFixed(0)}" font-weight="700" fill="#0a2550" letter-spacing="2">APPROVED</text>
+   </g>
+  </g>`;}
+
+/* ======================= scenes ======================= */
+const SC = [
+{id:'Hero',dur:'5.5s',vo:'A new U.S. law is about to change how digital dollars work.',verify:false,svg:`
+  ${bg}${rings(640,250,250)}
+  <path d="M 320 300 Q 640 128 960 300" fill="none" stroke="url(#arc)" stroke-width="4" stroke-dasharray="3 14" stroke-linecap="round"/>
+  ${usflag(160,250,210)}${coin(640,186,64)}
+  ${H(1050,296,30,'JAN 18','#0C9EDA')}${H(1050,342,54,'2027')}
+  ${Title(640,476,'The '+key('GENIUS')+' Act')}
+  ${L(640,528,30,'the first U.S. rulebook for stablecoins','#44597a')}`},
+
+{id:'The promise',dur:'7s',vo:'A stablecoin holds one simple promise: one token equals one dollar. Hand it back any time and you get your dollar.',verify:false,svg:`
+  ${bg}${rings(640,360,230)}
+  ${Title(640,150,'One token, '+key('one dollar'))}
+  <g>
+    <rect x="636" y="246" width="8" height="54" rx="4" fill="#0A2E63"/>
+    <line x1="420" y1="282" x2="860" y2="282" stroke="#0A2E63" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="640" cy="246" r="12" fill="#0A2E63"/>
+    <line x1="420" y1="282" x2="420" y2="352" stroke="#9fb6cc" stroke-width="3"/>
+    <line x1="860" y1="282" x2="860" y2="352" stroke="#9fb6cc" stroke-width="3"/>
+    <path d="M 356 352 A 64 40 0 0 0 484 352" fill="#eaf4fb" stroke="#0C9EDA" stroke-width="3.5"/>
+    <path d="M 796 352 A 64 40 0 0 0 924 352" fill="#eaf7ef" stroke="#1f8a4c" stroke-width="3.5"/>
+    <rect x="300" y="500" width="680" height="3" rx="1.5" fill="none"/>
+    ${coin(420,336,38)}
+    <g transform="translate(860,336)">${shadow(0,40,34,9,.14)}<circle r="38" fill="#ffffff" stroke="#1f8a4c" stroke-width="4"/>${H(0,12,30,'$1','#1f8a4c')}</g>
+  </g>
+  ${L(420,470,26,'1 stablecoin','#0A2E63')}${L(860,470,26,'1 US dollar','#0A2E63')}
+  ${L(640,560,26,'held one for one, and the balance must always hold','#44597a')}`},
+
+{id:'The 2023 break',dur:'6.5s',vo:'In 2023, the market watched one break its dollar for a weekend. A digital dollar is only as safe as what sits behind it.',verify:true,svg:`
+  ${bg}
+  ${H(640,138,30,'MARCH 2023','#d64545',undefined,600)}
+  <g transform="translate(640,372)">
+    ${shadow(0,196,160,16,.14)}
+    <circle r="178" fill="#ffffff" stroke="#f0d6d6" stroke-width="3"/>
+    <path d="M -126 126 A 178 178 0 0 1 -126 -126 A 178 178 0 0 1 126 -126" fill="none" stroke="#eef3f8" stroke-width="22" stroke-linecap="round"/>
+    <path d="M -126 126 A 178 178 0 0 1 -168 -58" fill="none" stroke="#d64545" stroke-width="22" stroke-linecap="round"/>
+    <g><line x1="0" y1="0" x2="118" y2="-130" stroke="#0A2E63" stroke-width="9" stroke-linecap="round"/><circle r="13" fill="#0A2E63"/></g>
+    ${H(0,18,54,'$0.88','#d64545')}${L(0,66,22,'off its peg','#8192a8')}
+  </g>
+  ${foot('The promise is only as good as the reserves.')}`},
+
+{id:'Be licensed',dur:'6.5s',vo:'From January 18, only licensed issuers may offer a dollar stablecoin. No license, no coin.',verify:true,svg:`
+  ${bg}
+  ${Title(640,132,key('Licensed')+' issuers only')}
+  ${seal(428,372,116)}
+  <g transform="translate(866,384)" opacity=".5">${coin(0,0,86)}<circle r="104" fill="none" stroke="#d64545" stroke-width="8"/><line x1="-74" y1="-74" x2="74" y2="74" stroke="#d64545" stroke-width="12" stroke-linecap="round"/></g>
+  ${L(428,580,25,'licensed issuer','#0A2E63')}${L(866,580,25,'unlicensed, not allowed','#c0392f')}`},
+
+{id:'1:1 reserves',dur:'7.5s',vo:'Every token is backed one-to-one. Cash and short-term Treasuries. No lending it out, no betting with it.',verify:true,svg:`
+  ${bg}
+  ${Title(640,120,'Backed '+key('one-to-one'))}
+  <g transform="translate(452,380)">
+    ${shadow(0,164,140,15,.14)}
+    <circle r="150" fill="none" stroke="#e7f3fb" stroke-width="48"/>
+    <circle r="150" fill="none" stroke="#0C9EDA" stroke-width="48" stroke-dasharray="936 942" stroke-dashoffset="235" stroke-linecap="round" transform="rotate(-90)"/>
+    <circle r="100" fill="#ffffff"/><circle r="100" fill="none" stroke="#eef3f8" stroke-width="2"/>
+    ${H(0,-2,42,'100%')}${L(0,34,20,'reserves','#44597a')}
+  </g>
+  <g transform="translate(760,240)">${shadow(150,86,150,8,.08)}
+    <rect width="320" height="78" rx="14" fill="#ffffff" stroke="#0A2E63" stroke-width="2"/>
+    <circle cx="46" cy="39" r="22" fill="#0A2E63"/><text x="46" y="47" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">$</text>${L(196,48,24,'Cash','#0A2E63')}</g>
+  <g transform="translate(760,350)">
+    <rect width="320" height="78" rx="14" fill="#ffffff" stroke="#0C9EDA" stroke-width="2"/>
+    <rect x="24" y="19" width="46" height="42" rx="5" fill="#0C9EDA"/><line x1="33" y1="31" x2="61" y2="31" stroke="#fff" stroke-width="3"/><line x1="33" y1="41" x2="61" y2="41" stroke="#fff" stroke-width="3"/>${L(206,48,24,'T-bills','#0A2E63')}</g>
+  <g transform="translate(760,460)">
+    <rect width="320" height="78" rx="14" fill="#faf0f0" stroke="#d64545" stroke-width="2" stroke-dasharray="7 6"/>
+    <line x1="36" y1="23" x2="68" y2="55" stroke="#d64545" stroke-width="5" stroke-linecap="round"/><line x1="68" y1="23" x2="36" y2="55" stroke="#d64545" stroke-width="5" stroke-linecap="round"/>${L(206,47,22,'lending / risk','#c0392f')}</g>`},
+
+{id:'Redeem on demand',dur:'6.5s',vo:'You can redeem. Hand back the token and get your dollar on a clear timeline, set by the rule and not by the issuer.',verify:true,svg:`
+  ${bg}
+  ${Title(640,120,'Redeem '+key('on demand'))}
+  ${clock(408,380,120)}
+  <path d="M 548 380 C 620 380 680 380 760 380" fill="none" stroke="#0C9EDA" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>
+  <polygon points="760,369 790,380 760,391" fill="#0C9EDA"/>
+  <g transform="translate(900,380)">${shadow(0,84,70,12,.14)}<circle r="78" fill="#eaf7ef" stroke="#1f8a4c" stroke-width="5"/>${H(0,22,56,'$1','#1f8a4c')}</g>
+  ${L(900,500,25,'cash back, on a fixed window','#0A2E63')}
+  ${foot('Redemption window set by the rule.  [VERIFY]')}`},
+
+{id:'Show the receipts',dur:'6s',vo:'They publish what’s in reserve. Every month. In the open.',verify:true,svg:`
+  ${bg}
+  ${Title(640,120,'Show the '+key('receipts'))}
+  <g transform="translate(452,196)">${shadow(170,430,150,12,.12)}
+    <rect width="340" height="420" rx="16" fill="#ffffff" stroke="#DCE8F2" stroke-width="2"/>
+    <path d="M0 16 A16 16 0 0 1 16 0 H324 A16 16 0 0 1 340 16 V70 H0 Z" fill="#0A2E63"/>
+    ${L(170,46,23,'RESERVE REPORT','#fff',undefined,600)}
+    ${[120,170,220,270].map((y,i)=>`<rect x="34" y="${y}" width="${272-i*30}" height="14" rx="7" fill="#eaf0f7"/>`).join('')}
+    <rect x="34" y="320" width="272" height="62" rx="12" fill="#eaf7ef"/><text x="50" y="360" font-size="26" font-weight="700" fill="#1f8a4c">100% backed</text>
+  </g>
+  <g transform="translate(856,470)">${shadow(0,116,66,10,.14)}
+    <circle r="70" fill="#ffffff" stroke="#0C9EDA" stroke-width="12"/><line x1="50" y1="50" x2="112" y2="112" stroke="#0C9EDA" stroke-width="15" stroke-linecap="round"/>
+    <path d="M -26 2 L -8 24 L 30 -22" fill="none" stroke="#1f8a4c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+  ${H(900,250,30,'audited','#0A1F44','start')}${L(900,290,23,'monthly and public','#44597a','start')}`},
+
+{id:'No interest',dur:'6s',vo:'One line holds it together: no interest to holders. The issuer keeps what the reserves earn.',verify:true,svg:`
+  ${bg}
+  ${Title(640,128,'No interest '+key('to holders'))}
+  <g transform="translate(396,384)">${shadow(0,146,118,15,.12)}
+    <circle r="128" fill="#faf0f0"/><circle r="128" fill="none" stroke="#f0d6d6" stroke-width="2"/>
+    <text y="48" text-anchor="middle" font-size="150" font-weight="700" fill="#c4cfdc">%</text>
+    <line x1="-94" y1="-94" x2="94" y2="94" stroke="#d64545" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  ${L(396,558,24,'you keep a dollar that stays a dollar','#0A2E63')}
+  <path d="M 540 384 C 600 384 660 384 740 384" fill="none" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="3 13"/><polygon points="740,373 770,384 740,395" fill="#1f8a4c"/>
+  <g transform="translate(910,384)">${shadow(0,116,96,12,.16)}<circle r="108" fill="#0A2E63"/><text y="6" text-anchor="middle" font-size="38" font-weight="700" fill="#fff">Issuer</text>${L(0,48,21,'keeps the yield','#9fe3ff',undefined,600)}</g>`},
+
+{id:'The gate',dur:'7s',vo:'Platforms have until mid-2028 to drop coins that do not qualify. The change lands in stages, not on a single day.',verify:true,svg:`
+  ${bg}
+  ${Title(640,118,'The gate closes '+key('in stages'))}
+  <!-- gate structure -->
+  ${shadow(628,566,120,12,.12)}
+  <rect x="600" y="190" width="84" height="150" rx="10" fill="#0C9EDA"/><rect x="606" y="200" width="72" height="20" rx="4" fill="#38b0e8"/>
+  <rect x="612" y="196" width="24" height="366" rx="7" fill="#0A2E63"/><rect x="648" y="196" width="24" height="366" rx="7" fill="#0A2E63"/>
+  <!-- licensed passes -->
+  <path d="M 230 296 C 360 296 470 296 600 296" fill="none" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="3 13"/>
+  ${coin(292,296,38)}${L(292,372,22,'licensed, passes through','#1f8a4c')}
+  <!-- unlicensed stopped -->
+  ${coin(292,470,38)}<path d="M 480 470 L 600 470" fill="none" stroke="#d64545" stroke-width="5" stroke-dasharray="4 10"/>
+  <g transform="translate(548,470)"><circle r="22" fill="#faf0f0" stroke="#d64545" stroke-width="3"/><line x1="-9" y1="-9" x2="9" y2="9" stroke="#d64545" stroke-width="5" stroke-linecap="round"/><line x1="9" y1="-9" x2="-9" y2="9" stroke="#d64545" stroke-width="5" stroke-linecap="round"/></g>
+  ${L(292,546,22,'unlicensed, stopped','#c0392f')}
+  <g transform="translate(922,372)">${shadow(0,138,116,13,.12)}<circle r="128" fill="#ffffff" stroke="#e3922a" stroke-width="4"/>${H(0,-8,32,'JULY','#e3922a')}${H(0,46,56,'2028')}${L(0,86,19,'grace period ends','#8192a8')}</g>`},
+
+{id:'Beyond crypto',dur:'6.5s',vo:'Clear rules turn “should we?” into “how do we do it properly?” That’s usually when the real money arrives.',verify:false,svg:`
+  ${bg}
+  ${Title(640,120,'The money that was '+key('waiting'))}
+  ${(()=>{const N=[[300,440,'Banks'],[520,254,'Businesses'],[760,254,'Treasuries'],[980,440,'Payments'],[640,540,'Wallets']];
+    let lines='';for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const d=Math.hypot(N[i][0]-N[j][0],N[i][1]-N[j][1]);if(d>360)continue;
+      lines+=`<line x1="${N[i][0]}" y1="${N[i][1]}" x2="${N[j][0]}" y2="${N[j][1]}" stroke="#0C9EDA" stroke-width="3" stroke-dasharray="3 10" opacity=".65"/>`;}
+    let nodes='';N.forEach(n=>{nodes+=`<g transform="translate(${n[0]},${n[1]})">${shadow(0,52,44,8,.12)}
+      <circle r="47" fill="#ffffff" stroke="#0C9EDA" stroke-width="3"/><circle r="30" fill="#eaf6fd"/><circle r="12" fill="#0C9EDA"/>
+      ${L(0,80,22,n[2],'#0A2E63')}</g>`;});
+    return lines+nodes;})()}`},
+
+{id:'The catch',dur:'5s',vo:'Rules make a run less likely. They do not make it impossible, and January 18 is only the starting line.',verify:true,svg:`
+  ${bg}${rings(640,322,200)}
+  <g transform="translate(640,322)">${shadow(0,138,112,14,.12)}
+    <circle r="120" fill="#ffffff" stroke="#e3922a" stroke-width="5"/><text y="58" text-anchor="middle" font-size="168" font-weight="700" fill="#e3922a">*</text></g>
+  ${H(640,524,34,'only the starting line')}${L(640,568,23,'some agency rules are still being written','#44597a')}`},
+
+{id:'Antier',dur:'5s',vo:'Licensed issuance, auditable reserves, redemption that works. That’s the part Antier builds.',verify:false,svg:`
+  ${bg}${rings(640,250,220)}
+  <image href="antier-full.svg" x="440" y="190" width="400" height="128"/>
+  ${H(640,432,38,'Build compliant stablecoin rails','#0A1F44')}
+  ${L(640,490,25,'issuance · reserve reporting · compliance','#44597a')}
+  <g>${shadow(640,610,110,8,.1)}<rect x="518" y="544" width="244" height="58" rx="29" fill="#0C9EDA"/>${H(640,582,24,'antier.com','#ffffff')}</g>`},
+];
+
+/* ======================= render storyboard ======================= */
+const deck=document.getElementById('deck');
+deck.style.display='flex';deck.style.flexDirection='column';deck.style.gap='18px';
+SC.forEach((s,i)=>{
+  const voHtml=s.vo.replace(/“([^”]*)”/g,'“<span style="color:#8fd6f5">$1</span>”');
+  const el=document.createElement('div');el.className='frame';
+  el.innerHTML=`
+    <div class="shot"><div class="num">${String(i+1).padStart(2,'0')}</div>
+      <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">${defs}${s.svg}${s.id==='Antier'?'':BRAND}</svg></div>
+    <div class="side">
+      <div class="scene-t">${s.id}</div>
+      <div class="vo">${voHtml}</div>
+      <div class="tags"><span class="tag">${s.dur}</span>${s.verify?'<span class="tag v">Verify</span>':''}</div>
+    </div>`;
+  deck.appendChild(el);
+});
+</script>
