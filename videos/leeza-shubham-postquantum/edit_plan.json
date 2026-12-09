@@ -1,0 +1,2186 @@
+{
+ "off": {
+  "front": 0.0,
+  "shub": -0.398,
+  "leeza": 1.479
+ },
+ "src": {
+  "front": "E:\\Videos\\Leeza and Shubham\\Front\\IMG_1094.MOV",
+  "shub": "E:\\Videos\\Leeza and Shubham\\Side\\IMG_0149.MOV",
+  "leeza": "E:\\Videos\\Leeza and Shubham\\Side\\IMG_0238.MOV"
+ },
+ "edl": [
+  {
+   "t0": 1.1,
+   "t1": 14.1,
+   "cam": "shub",
+   "ui": false
+  },
+  {
+   "t0": 14.1,
+   "t1": 27.1,
+   "cam": "front",
+   "ui": false
+  },
+  {
+   "t0": 27.1,
+   "t1": 31.36,
+   "cam": "shub",
+   "ui": false
+  },
+  {
+   "t0": 31.36,
+   "t1": 35.02,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 35.02,
+   "t1": 43.36,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 43.36,
+   "t1": 44.92,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 44.92,
+   "t1": 45.92,
+   "cam": "front",
+   "ui": false
+  },
+  {
+   "t0": 45.92,
+   "t1": 48.4,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 48.4,
+   "t1": 49.4,
+   "cam": "shub",
+   "ui": false
+  },
+  {
+   "t0": 49.4,
+   "t1": 52.16,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 52.16,
+   "t1": 56.1,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 56.1,
+   "t1": 60.54,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 60.54,
+   "t1": 73.53999999999999,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 73.53999999999999,
+   "t1": 86.53999999999999,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 86.53999999999999,
+   "t1": 99.53999999999999,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 99.53999999999999,
+   "t1": 112.53999999999999,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 112.53999999999999,
+   "t1": 125.53999999999999,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 125.53999999999999,
+   "t1": 133.47,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 133.47,
+   "t1": 137.51,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 137.51,
+   "t1": 148.35,
+   "cam": "front",
+   "ui": false
+  },
+  {
+   "t0": 148.51,
+   "t1": 158.19,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 158.19,
+   "t1": 171.19,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 171.19,
+   "t1": 184.19,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 184.19,
+   "t1": 197.19,
+   "cam": "shub",
+   "ui": false
+  },
+  {
+   "t0": 197.19,
+   "t1": 210.19,
+   "cam": "front",
+   "ui": false
+  },
+  {
+   "t0": 210.19,
+   "t1": 223.19,
+   "cam": "shub",
+   "ui": false
+  },
+  {
+   "t0": 223.19,
+   "t1": 236.19,
+   "cam": "front",
+   "ui": false
+  },
+  {
+   "t0": 236.19,
+   "t1": 243.23,
+   "cam": "shub",
+   "ui": false
+  },
+  {
+   "t0": 243.23,
+   "t1": 251.15,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 251.15,
+   "t1": 264.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 264.15,
+   "t1": 277.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 277.15,
+   "t1": 290.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 290.15,
+   "t1": 303.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 303.15,
+   "t1": 316.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 316.15,
+   "t1": 329.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 329.15,
+   "t1": 340.28,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 340.4,
+   "t1": 345.6,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 345.6,
+   "t1": 358.6,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 358.6,
+   "t1": 371.6,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 371.6,
+   "t1": 384.6,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 384.6,
+   "t1": 397.6,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 397.6,
+   "t1": 410.6,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 410.6,
+   "t1": 421.59,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 421.59,
+   "t1": 428.81,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 428.81,
+   "t1": 434.29,
+   "cam": "front",
+   "ui": false
+  },
+  {
+   "t0": 434.29,
+   "t1": 438.03,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 438.03,
+   "t1": 451.03,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 451.03,
+   "t1": 464.03,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 464.03,
+   "t1": 473.37,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 473.37,
+   "t1": 476.15,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 476.15,
+   "t1": 489.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 489.15,
+   "t1": 502.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 502.15,
+   "t1": 515.15,
+   "cam": "shub",
+   "ui": false
+  },
+  {
+   "t0": 515.15,
+   "t1": 528.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 528.15,
+   "t1": 541.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 541.15,
+   "t1": 554.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 554.15,
+   "t1": 567.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 567.15,
+   "t1": 580.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 580.15,
+   "t1": 593.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 593.15,
+   "t1": 606.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 606.15,
+   "t1": 619.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 619.15,
+   "t1": 632.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 632.15,
+   "t1": 645.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 645.15,
+   "t1": 658.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 658.15,
+   "t1": 671.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 671.15,
+   "t1": 684.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 684.15,
+   "t1": 697.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 697.15,
+   "t1": 710.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 710.15,
+   "t1": 723.15,
+   "cam": "front",
+   "ui": false
+  },
+  {
+   "t0": 723.15,
+   "t1": 736.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 736.15,
+   "t1": 749.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 749.15,
+   "t1": 762.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 762.15,
+   "t1": 775.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 775.15,
+   "t1": 788.15,
+   "cam": "shub",
+   "ui": false
+  },
+  {
+   "t0": 788.15,
+   "t1": 801.15,
+   "cam": "front",
+   "ui": false
+  },
+  {
+   "t0": 801.15,
+   "t1": 814.15,
+   "cam": "shub",
+   "ui": false
+  },
+  {
+   "t0": 814.15,
+   "t1": 827.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 827.15,
+   "t1": 840.15,
+   "cam": "front",
+   "ui": false
+  },
+  {
+   "t0": 840.15,
+   "t1": 853.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 853.15,
+   "t1": 866.15,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 866.15,
+   "t1": 875.48,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 875.48,
+   "t1": 877.48,
+   "cam": "leeza",
+   "ui": false
+  },
+  {
+   "t0": 877.48,
+   "t1": 888.12,
+   "cam": "shub",
+   "ui": true
+  },
+  {
+   "t0": 888.12,
+   "t1": 890.62,
+   "cam": "leeza",
+   "ui": false
+  }
+ ],
+ "qcards": [
+  {
+   "t": 45.92,
+   "text": "Hope you are doing well. I'm doing good, how are you?"
+  },
+  {
+   "t": 49.4,
+   "text": "So Shubham, I'll just start with a very simple question, right?"
+  },
+  {
+   "t": 148.51,
+   "text": "So now I have another question. So there is a saying that quantum computing is going to impact the real system. Is it the real thing or it's just a word around there out in the world?"
+  },
+  {
+   "t": 421.59,
+   "text": "So how prepared are you for the shift? Would the shift be a very quick one or it is going to take its own pace and time for"
+  },
+  {
+   "t": 473.37,
+   "text": "So how we are tackling it right now?"
+  }
+ ],
+ "caps": [
+  {
+   "t0": 1.1,
+   "t1": 9.94,
+   "lines": [
+    "Every wallet on blockchain is protected by one",
+    "thing, a maths problem."
+   ]
+  },
+  {
+   "t0": 9.94,
+   "t1": 12.52,
+   "lines": [
+    "So that is being a competition, right?"
+   ]
+  },
+  {
+   "t0": 12.52,
+   "t1": 17.26,
+   "lines": [
+    "It can't be solved today, maybe not in a year,",
+    "maybe not in a thousand years itself."
+   ]
+  },
+  {
+   "t0": 17.26,
+   "t1": 20.96,
+   "lines": [
+    "What quantum computer is trying to change is a",
+    "different equation."
+   ]
+  },
+  {
+   "t0": 20.96,
+   "t1": 24.96,
+   "lines": [
+    "Maybe it's not happening this year, but in the",
+    "near future and it's more a current"
+   ]
+  },
+  {
+   "t0": 24.96,
+   "t1": 29.38,
+   "lines": [
+    "and hot topic which is happening and in more",
+    "talks within the community or let's"
+   ]
+  },
+  {
+   "t0": 29.38,
+   "t1": 31.36,
+   "lines": [
+    "say the crypto industry itself."
+   ]
+  },
+  {
+   "t0": 31.36,
+   "t1": 35.02,
+   "lines": [
+    "So hi everyone, welcome to today's session."
+   ]
+  },
+  {
+   "t0": 35.02,
+   "t1": 40.12,
+   "lines": [
+    "We have Shubham Gupta, he is the head at the",
+    "blockchain department at NTA and he is"
+   ]
+  },
+  {
+   "t0": 40.12,
+   "t1": 43.36,
+   "lines": [
+    "also our post quantum engineer at InstaNodes."
+   ]
+  },
+  {
+   "t0": 43.36,
+   "t1": 44.92,
+   "lines": [
+    "So hi Shubham, welcome to the session."
+   ]
+  },
+  {
+   "t0": 44.92,
+   "t1": 45.92,
+   "lines": [
+    "Hi Liza."
+   ]
+  },
+  {
+   "t0": 45.92,
+   "t1": 46.92,
+   "lines": [
+    "Hope you are doing well."
+   ]
+  },
+  {
+   "t0": 46.92,
+   "t1": 48.4,
+   "lines": [
+    "I'm doing good, how are you?"
+   ]
+  },
+  {
+   "t0": 48.4,
+   "t1": 49.4,
+   "lines": [
+    "Okay."
+   ]
+  },
+  {
+   "t0": 49.4,
+   "t1": 52.16,
+   "lines": [
+    "So Shubham, I'll just start with a very simple",
+    "question, right?"
+   ]
+  },
+  {
+   "t0": 52.16,
+   "t1": 56.1,
+   "lines": [
+    "So there is a lot of buzz and talking around",
+    "post quantum, right?"
+   ]
+  },
+  {
+   "t0": 56.1,
+   "t1": 60.54,
+   "lines": [
+    "So what are your thoughts about post quantum",
+    "computing, why everyone in crypto industry"
+   ]
+  },
+  {
+   "t0": 60.54,
+   "t1": 62.38,
+   "lines": [
+    "is talking about it?"
+   ]
+  },
+  {
+   "t0": 62.38,
+   "t1": 68.54,
+   "lines": [
+    "So post quantum in briefly what I say is a",
+    "high level maths problem that you just"
+   ]
+  },
+  {
+   "t0": 68.54,
+   "t1": 73.94,
+   "lines": [
+    "mentioned in your introduction that every",
+    "cryptography is a math problem in itself."
+   ]
+  },
+  {
+   "t0": 73.94,
+   "t1": 78.5,
+   "lines": [
+    "So when I talk about the previous",
+    "cryptographies that are currently in place in"
+   ]
+  },
+  {
+   "t0": 78.5,
+   "t1": 82.78,
+   "lines": [
+    "ecosystems in the crypto world everywhere are",
+    "those maths problems."
+   ]
+  },
+  {
+   "t0": 82.78,
+   "t1": 89.46,
+   "lines": [
+    "When I go to quantum computing cryptography,",
+    "then those math problems are quite unique"
+   ]
+  },
+  {
+   "t0": 89.46,
+   "t1": 97.14,
+   "lines": [
+    "and quite new and quite, not quite very hard",
+    "to break when according to the quantum"
+   ]
+  },
+  {
+   "t0": 97.14,
+   "t1": 98.14,
+   "lines": [
+    "computing world."
+   ]
+  },
+  {
+   "t0": 98.14,
+   "t1": 103.82,
+   "lines": [
+    "So when we come to the current cryptographies,",
+    "so with current mathematics, with current"
+   ]
+  },
+  {
+   "t0": 103.82,
+   "t1": 107.9,
+   "lines": [
+    "infrastructure with everything, it will take",
+    "around a thousand of years, thousand"
+   ]
+  },
+  {
+   "t0": 107.9,
+   "t1": 113.08,
+   "lines": [
+    "of years to break any cryptography for the",
+    "banking world, for the crypto world,"
+   ]
+  },
+  {
+   "t0": 113.08,
+   "t1": 119.03,
+   "lines": [
+    "for crypto wallets, for the blockchain",
+    "ecosystem, for valetors, for delegators, for"
+   ]
+  },
+  {
+   "t0": 119.19,
+   "t1": 126.55,
+   "lines": [
+    "I talk specifically about the crypto world for",
+    "the post quantum threat or how the post"
+   ]
+  },
+  {
+   "t0": 126.55,
+   "t1": 127.55,
+   "lines": [
+    "quantum readiness is."
+   ]
+  },
+  {
+   "t0": 127.55,
+   "t1": 133.47,
+   "lines": [
+    "So for the crypto world, it is right now the",
+    "time to move to the post quantum world."
+   ]
+  },
+  {
+   "t0": 133.47,
+   "t1": 137.51,
+   "lines": [
+    "So you are saying we need to take another step",
+    "advance from the blockchain industry,"
+   ]
+  },
+  {
+   "t0": 137.51,
+   "t1": 141.19,
+   "lines": [
+    "we need to move within the blockchain itself,",
+    "we need to add a one step another layer,"
+   ]
+  },
+  {
+   "t0": 141.19,
+   "t1": 142.69,
+   "lines": [
+    "which is the quantum itself."
+   ]
+  },
+  {
+   "t0": 142.69,
+   "t1": 146.67,
+   "lines": [
+    "The world is moving towards AI also, but we",
+    "need to introduce the quantum itself,"
+   ]
+  },
+  {
+   "t0": 146.67,
+   "t1": 148.35,
+   "lines": [
+    "the quantum computing."
+   ]
+  },
+  {
+   "t0": 148.51,
+   "t1": 150.19,
+   "lines": [
+    "So now I have another question."
+   ]
+  },
+  {
+   "t0": 150.19,
+   "t1": 153.71,
+   "lines": [
+    "So there is a saying that quantum computing is",
+    "going to impact the real system."
+   ]
+  },
+  {
+   "t0": 153.71,
+   "t1": 158.19,
+   "lines": [
+    "Is it the real thing or it's just a word",
+    "around there out in the world?"
+   ]
+  },
+  {
+   "t0": 158.19,
+   "t1": 160.31,
+   "lines": [
+    "No, it is the real thing right now."
+   ]
+  },
+  {
+   "t0": 160.31,
+   "t1": 167.67,
+   "lines": [
+    "So if we go to Google reports, Microsoft",
+    "reports, Google has already built around 100"
+   ]
+  },
+  {
+   "t0": 167.67,
+   "t1": 170.99,
+   "lines": [
+    "physical qubits in their last report."
+   ]
+  },
+  {
+   "t0": 170.99,
+   "t1": 175.51,
+   "lines": [
+    "Microsoft is also working around is every big",
+    "player in the market is already moving"
+   ]
+  },
+  {
+   "t0": 175.51,
+   "t1": 177.73,
+   "lines": [
+    "towards a post quantum world."
+   ]
+  },
+  {
+   "t0": 177.73,
+   "t1": 182.07,
+   "lines": [
+    "So if we say that it is not real, it is real."
+   ]
+  },
+  {
+   "t0": 182.07,
+   "t1": 186.47,
+   "lines": [
+    "It is not the current threat, but it is going",
+    "to happen in the near future."
+   ]
+  },
+  {
+   "t0": 186.47,
+   "t1": 190.19,
+   "lines": [
+    "So it's going to impact how the AI is actually",
+    "impacting at the moment or it's"
+   ]
+  },
+  {
+   "t0": 190.19,
+   "t1": 191.95,
+   "lines": [
+    "just would be a very smooth transition."
+   ]
+  },
+  {
+   "t0": 191.95,
+   "t1": 195.87,
+   "lines": [
+    "So if we talk about AI, so current era is of",
+    "the day."
+   ]
+  },
+  {
+   "t0": 195.87,
+   "t1": 202.07,
+   "lines": [
+    "So every development, every kind of thing that",
+    "is already in the market, every in"
+   ]
+  },
+  {
+   "t0": 202.07,
+   "t1": 206.11,
+   "lines": [
+    "every place there is a, even if you use your",
+    "phone, even if you are buying something,"
+   ]
+  },
+  {
+   "t0": 206.11,
+   "t1": 211.59,
+   "lines": [
+    "you will ask your chat GPTs, how should I buy",
+    "this?"
+   ]
+  },
+  {
+   "t0": 211.59,
+   "t1": 212.95,
+   "lines": [
+    "What should I do?"
+   ]
+  },
+  {
+   "t0": 212.95,
+   "t1": 216.75,
+   "lines": [
+    "So like this AI, this is the AI era."
+   ]
+  },
+  {
+   "t0": 216.75,
+   "t1": 218.15,
+   "lines": [
+    "After this, we have the quantum era."
+   ]
+  },
+  {
+   "t0": 218.15,
+   "t1": 222.99,
+   "lines": [
+    "So what quantum will impact is everything will",
+    "be lightning fast, right like this."
+   ]
+  },
+  {
+   "t0": 222.99,
+   "t1": 227.31,
+   "lines": [
+    "Right now, the things that take around a",
+    "minute, it will be within milliseconds."
+   ]
+  },
+  {
+   "t0": 227.31,
+   "t1": 231.95,
+   "lines": [
+    "So like how people are instead of Google",
+    "anything, they're using chart GPT to get the"
+   ]
+  },
+  {
+   "t0": 231.95,
+   "t1": 232.95,
+   "lines": [
+    "answer."
+   ]
+  },
+  {
+   "t0": 232.95,
+   "t1": 236.87,
+   "lines": [
+    "So it would be more easier transition for the",
+    "public out there, let's say the crypto"
+   ]
+  },
+  {
+   "t0": 236.87,
+   "t1": 240.47,
+   "lines": [
+    "industry to use it to quantum itself, right?"
+   ]
+  },
+  {
+   "t0": 240.47,
+   "t1": 243.23,
+   "lines": [
+    "I think that would be a positive change in",
+    "itself."
+   ]
+  },
+  {
+   "t0": 243.23,
+   "t1": 245.99,
+   "lines": [
+    "So I have another question."
+   ]
+  },
+  {
+   "t0": 245.99,
+   "t1": 251.15,
+   "lines": [
+    "So is it only Bitcoin that's, you know, being",
+    "exposed to the quantum computing or"
+   ]
+  },
+  {
+   "t0": 251.15,
+   "t1": 255.05,
+   "lines": [
+    "is it any other area that is getting impacted?"
+   ]
+  },
+  {
+   "t0": 255.05,
+   "t1": 257.45,
+   "lines": [
+    "It is not only Bitcoin, that is first thing."
+   ]
+  },
+  {
+   "t0": 257.45,
+   "t1": 264.09,
+   "lines": [
+    "So if I go a little technical, Bitcoin uses a",
+    "SEP26K1 curve."
+   ]
+  },
+  {
+   "t0": 264.09,
+   "t1": 272.29,
+   "lines": [
+    "So that curve is right now that takes around",
+    "100s, 1000s of years to break any private"
+   ]
+  },
+  {
+   "t0": 272.29,
+   "t1": 273.55,
+   "lines": [
+    "key of the Bitcoin."
+   ]
+  },
+  {
+   "t0": 273.55,
+   "t1": 280.69,
+   "lines": [
+    "But with post quantum algorithms, that will be",
+    "within days or within minutes, right?"
+   ]
+  },
+  {
+   "t0": 280.69,
+   "t1": 285.41,
+   "lines": [
+    "So like this, the cryptography that Bitcoin is",
+    "using, every industry in the market is"
+   ]
+  },
+  {
+   "t0": 285.41,
+   "t1": 288.71,
+   "lines": [
+    "currently using cryptography similar to it."
+   ]
+  },
+  {
+   "t0": 288.71,
+   "t1": 296.14,
+   "lines": [
+    "But with the, you can say, with the advance of",
+    "quantum computing development, and everything,"
+   ]
+  },
+  {
+   "t0": 296.14,
+   "t1": 299.26,
+   "lines": [
+    "it will be a threat to every blockchain that",
+    "is in the market."
+   ]
+  },
+  {
+   "t0": 299.26,
+   "t1": 307.22,
+   "lines": [
+    "Ethereum is also using the same SEP26K1 curve,",
+    "Solana also uses that, every L2E"
+   ]
+  },
+  {
+   "t0": 307.22,
+   "t1": 314.1,
+   "lines": [
+    "Ethereum, Arbitrum, Base, any L2 that are also",
+    "using that same cryptography."
+   ]
+  },
+  {
+   "t0": 314.1,
+   "t1": 318.62,
+   "lines": [
+    "So every wallet that is present in the market",
+    "are vulnerable to it."
+   ]
+  },
+  {
+   "t0": 318.62,
+   "t1": 324.54,
+   "lines": [
+    "And if we say, so there is a term in the post",
+    "quantum wallet that is, save now, decrypt"
+   ]
+  },
+  {
+   "t0": 324.54,
+   "t1": 325.54,
+   "lines": [
+    "later."
+   ]
+  },
+  {
+   "t0": 325.54,
+   "t1": 326.54,
+   "lines": [
+    "Okay."
+   ]
+  },
+  {
+   "t0": 326.54,
+   "t1": 331.88,
+   "lines": [
+    "So what that terms itself is, so if we move to",
+    "the post quantum in near future,"
+   ]
+  },
+  {
+   "t0": 331.88,
+   "t1": 336.32,
+   "lines": [
+    "but if we are using that same private keys and",
+    "everything, it can be decrypted later"
+   ]
+  },
+  {
+   "t0": 336.32,
+   "t1": 339.28,
+   "lines": [
+    "if you are not moving to the post quantum safe",
+    "algorithms."
+   ]
+  },
+  {
+   "t0": 339.28,
+   "t1": 340.28,
+   "lines": [
+    "Okay."
+   ]
+  },
+  {
+   "t0": 340.4,
+   "t1": 345.6,
+   "lines": [
+    "So in your thoughts, is industry doing",
+    "anything about it related to post quantum or"
+   ]
+  },
+  {
+   "t0": 345.6,
+   "t1": 346.6,
+   "lines": [
+    "you feel like?"
+   ]
+  },
+  {
+   "t0": 346.6,
+   "t1": 348.24,
+   "lines": [
+    "Yes, industry is moving toward it."
+   ]
+  },
+  {
+   "t0": 348.24,
+   "t1": 356.24,
+   "lines": [
+    "So if I say globally, not only the blockchain",
+    "world or any crypto world, so NIST, National"
+   ]
+  },
+  {
+   "t0": 356.24,
+   "t1": 364.2,
+   "lines": [
+    "Institute of Standard Technology has issued",
+    "many algorithms that is SLHDSA, MLDSA."
+   ]
+  },
+  {
+   "t0": 364.2,
+   "t1": 367.24,
+   "lines": [
+    "So these are the algorithms that are post",
+    "quantum safe."
+   ]
+  },
+  {
+   "t0": 367.32,
+   "t1": 375.0,
+   "lines": [
+    "But these algorithms are currently in their",
+    "early phases, you can say are in the cubic"
+   ]
+  },
+  {
+   "t0": 375.0,
+   "t1": 376.0,
+   "lines": [
+    "phases."
+   ]
+  },
+  {
+   "t0": 376.0,
+   "t1": 381.36,
+   "lines": [
+    "So there needs to be more development around",
+    "it, more testing around it, but they are"
+   ]
+  },
+  {
+   "t0": 381.36,
+   "t1": 384.44,
+   "lines": [
+    "already there and market is already using it."
+   ]
+  },
+  {
+   "t0": 384.44,
+   "t1": 389.22,
+   "lines": [
+    "There are many blockchains in the market that",
+    "are moving toward the post quantum world."
+   ]
+  },
+  {
+   "t0": 389.22,
+   "t1": 393.92,
+   "lines": [
+    "So Ethereum has their agenda for 2030 that",
+    "they will be completely post quantum"
+   ]
+  },
+  {
+   "t0": 393.92,
+   "t1": 402.3,
+   "lines": [
+    "resistant, there will be no quantum computing,",
+    "there can be no quantum attack on Ethereum"
+   ]
+  },
+  {
+   "t0": 402.3,
+   "t1": 403.3,
+   "lines": [
+    "after 2030."
+   ]
+  },
+  {
+   "t0": 403.3,
+   "t1": 407.98,
+   "lines": [
+    "That is what their claim like this other",
+    "avalanche is also moving toward it."
+   ]
+  },
+  {
+   "t0": 407.98,
+   "t1": 413.66,
+   "lines": [
+    "There is a BIP361 proposing on Bitcoin that is",
+    "for this particular post quantum threat"
+   ]
+  },
+  {
+   "t0": 413.66,
+   "t1": 415.54,
+   "lines": [
+    "on the Bitcoin."
+   ]
+  },
+  {
+   "t0": 415.54,
+   "t1": 421.59,
+   "lines": [
+    "So everyone is moving towards the post quantum",
+    "security."
+   ]
+  },
+  {
+   "t0": 421.59,
+   "t1": 423.73,
+   "lines": [
+    "So how prepared are you for the shift?"
+   ]
+  },
+  {
+   "t0": 423.73,
+   "t1": 428.81,
+   "lines": [
+    "Would the shift be a very quick one or it is",
+    "going to take its own pace and time for"
+   ]
+  },
+  {
+   "t0": 428.81,
+   "t1": 430.85,
+   "lines": [
+    "it to grow in the market?"
+   ]
+  },
+  {
+   "t0": 430.85,
+   "t1": 434.29,
+   "lines": [
+    "So I will not say that it is a quick one or a",
+    "slow one."
+   ]
+  },
+  {
+   "t0": 434.29,
+   "t1": 438.03,
+   "lines": [
+    "It is about how are you going to do it."
+   ]
+  },
+  {
+   "t0": 438.03,
+   "t1": 445.15,
+   "lines": [
+    "So for us, what we are doing is we are",
+    "currently analyzing every system where there"
+   ]
+  },
+  {
+   "t0": 445.15,
+   "t1": 450.09,
+   "lines": [
+    "be a break or where they can be attacked after",
+    "the post quantum world."
+   ]
+  },
+  {
+   "t0": 450.09,
+   "t1": 454.05,
+   "lines": [
+    "So right now, what everyone needs to do is",
+    "they need to identify in their systems"
+   ]
+  },
+  {
+   "t0": 454.05,
+   "t1": 456.85,
+   "lines": [
+    "that this place is vulnerable and that place",
+    "is vulnerable."
+   ]
+  },
+  {
+   "t0": 456.85,
+   "t1": 457.85,
+   "lines": [
+    "We need to change it."
+   ]
+  },
+  {
+   "t0": 457.85,
+   "t1": 460.61,
+   "lines": [
+    "We need to move to this algorithm."
+   ]
+  },
+  {
+   "t0": 460.61,
+   "t1": 465.69,
+   "lines": [
+    "So this current time is that we need to plan",
+    "everything that we need to change."
+   ]
+  },
+  {
+   "t0": 465.69,
+   "t1": 469.01,
+   "lines": [
+    "We need to apply algorithms, what algorithms",
+    "should we use?"
+   ]
+  },
+  {
+   "t0": 469.01,
+   "t1": 470.77,
+   "lines": [
+    "Should we develop our own algorithms?"
+   ]
+  },
+  {
+   "t0": 470.77,
+   "t1": 473.37,
+   "lines": [
+    "Should we use NIST approved algorithms?"
+   ]
+  },
+  {
+   "t0": 473.37,
+   "t1": 476.15,
+   "lines": [
+    "So how we are tackling it right now?"
+   ]
+  },
+  {
+   "t0": 476.15,
+   "t1": 478.87,
+   "lines": [
+    "So we are already identifying every places."
+   ]
+  },
+  {
+   "t0": 478.87,
+   "t1": 485.69,
+   "lines": [
+    "So we have also done a thing for InstaNodes",
+    "that is signatures."
+   ]
+  },
+  {
+   "t0": 485.69,
+   "t1": 492.32,
+   "lines": [
+    "So we have built post quantum secure",
+    "signatures for Ethereum using smart contracts,"
+   ]
+  },
+  {
+   "t0": 492.32,
+   "t1": 495.82,
+   "lines": [
+    "smart accounts on smart contracts that is",
+    "ERC4331."
+   ]
+  },
+  {
+   "t0": 495.82,
+   "t1": 499.2,
+   "lines": [
+    "So I was saying InstaNodes is already doing",
+    "all these things and they have taken the"
+   ]
+  },
+  {
+   "t0": 499.2,
+   "t1": 502.02,
+   "lines": [
+    "initial steps towards it."
+   ]
+  },
+  {
+   "t0": 502.02,
+   "t1": 506.0,
+   "lines": [
+    "So then I have a few more questions that we",
+    "have."
+   ]
+  },
+  {
+   "t0": 506.0,
+   "t1": 512.2,
+   "lines": [
+    "So what does building for the quantum world",
+    "actually involves within it?"
+   ]
+  },
+  {
+   "t0": 512.2,
+   "t1": 517.32,
+   "lines": [
+    "So what actually involves is that I guess I",
+    "have already mentioned it."
+   ]
+  },
+  {
+   "t0": 517.32,
+   "t1": 525.04,
+   "lines": [
+    "So what actually involves is we have a system,",
+    "let us say you have a crypto wallet."
+   ]
+  },
+  {
+   "t0": 525.04,
+   "t1": 529.34,
+   "lines": [
+    "So that crypto wallet will have private keys,",
+    "public keys."
+   ]
+  },
+  {
+   "t0": 529.34,
+   "t1": 535.64,
+   "lines": [
+    "So what we need to secure right now is the",
+    "private keys of those crypto wallets."
+   ]
+  },
+  {
+   "t0": 535.78,
+   "t1": 542.0,
+   "lines": [
+    "So what we need to identify how are we going",
+    "to move those private key to post quantum"
+   ]
+  },
+  {
+   "t0": 542.0,
+   "t1": 545.8,
+   "lines": [
+    "Right now for that to happen, we need to have",
+    "a chain level."
+   ]
+  },
+  {
+   "t0": 545.8,
+   "t1": 549.44,
+   "lines": [
+    "Let us say if your wallet support Ethereum."
+   ]
+  },
+  {
+   "t0": 549.44,
+   "t1": 556.36,
+   "lines": [
+    "So Ethereum needs to have that particular post",
+    "quantum algorithm that will be securing"
+   ]
+  },
+  {
+   "t0": 556.36,
+   "t1": 559.36,
+   "lines": [
+    "your funds when the post quantum world is",
+    "real."
+   ]
+  },
+  {
+   "t0": 559.36,
+   "t1": 563.68,
+   "lines": [
+    "That way is in the near future."
+   ]
+  },
+  {
+   "t0": 563.68,
+   "t1": 570.71,
+   "lines": [
+    "So for that what we need is right now, we need",
+    "to identify every place."
+   ]
+  },
+  {
+   "t0": 570.71,
+   "t1": 574.23,
+   "lines": [
+    "We need to identify every place that can be",
+    "threatened after the post quantum is"
+   ]
+  },
+  {
+   "t0": 574.23,
+   "t1": 575.23,
+   "lines": [
+    "real."
+   ]
+  },
+  {
+   "t0": 575.23,
+   "t1": 577.83,
+   "lines": [
+    "I will not say real, it is real right now."
+   ]
+  },
+  {
+   "t0": 577.83,
+   "t1": 581.93,
+   "lines": [
+    "So Google has already built some physical and",
+    "logical qubits."
+   ]
+  },
+  {
+   "t0": 581.93,
+   "t1": 589.11,
+   "lines": [
+    "And to break any Bitcoin or Ethereum address,",
+    "it will take around 1000 logical qubits"
+   ]
+  },
+  {
+   "t0": 589.11,
+   "t1": 590.61,
+   "lines": [
+    "around it."
+   ]
+  },
+  {
+   "t0": 590.61,
+   "t1": 593.46,
+   "lines": [
+    "And everyone is moving towards that."
+   ]
+  },
+  {
+   "t0": 593.46,
+   "t1": 597.12,
+   "lines": [
+    "So there is a term right within the quantum,",
+    "which is hybrid."
+   ]
+  },
+  {
+   "t0": 597.12,
+   "t1": 602.56,
+   "lines": [
+    "So why are we not just switching to the new",
+    "algorithm by hybrid?"
+   ]
+  },
+  {
+   "t0": 602.56,
+   "t1": 604.14,
+   "lines": [
+    "That is a really good question."
+   ]
+  },
+  {
+   "t0": 604.14,
+   "t1": 606.6,
+   "lines": [
+    "So why hybrid right now?"
+   ]
+  },
+  {
+   "t0": 606.6,
+   "t1": 612.64,
+   "lines": [
+    "So the current post quantum algorithms are",
+    "really new."
+   ]
+  },
+  {
+   "t0": 612.64,
+   "t1": 617.5,
+   "lines": [
+    "No one knows how they are going to impact the",
+    "system."
+   ]
+  },
+  {
+   "t0": 617.5,
+   "t1": 624.06,
+   "lines": [
+    "So current ecosystem and current technologies,",
+    "what they are moving towards is hybrid kind"
+   ]
+  },
+  {
+   "t0": 624.1,
+   "t1": 630.38,
+   "lines": [
+    "of approach that in the near future when they",
+    "have, when we have a real testing environment"
+   ]
+  },
+  {
+   "t0": 630.38,
+   "t1": 635.1,
+   "lines": [
+    "for the post quantum, we will decide that,",
+    "okay, the SRTSA is the best algorithm for"
+   ]
+  },
+  {
+   "t0": 635.1,
+   "t1": 639.66,
+   "lines": [
+    "me, note the MLTSA and note the MLKM."
+   ]
+  },
+  {
+   "t0": 639.66,
+   "t1": 640.88,
+   "lines": [
+    "So like this."
+   ]
+  },
+  {
+   "t0": 640.88,
+   "t1": 646.94,
+   "lines": [
+    "So right now, why hybrid, everyone can have",
+    "multiple options when they have a real"
+   ]
+  },
+  {
+   "t0": 646.94,
+   "t1": 647.94,
+   "lines": [
+    "testing environment."
+   ]
+  },
+  {
+   "t0": 647.94,
+   "t1": 653.34,
+   "lines": [
+    "Right now, there is no real testing",
+    "environment for the post quantum one."
+   ]
+  },
+  {
+   "t0": 653.38,
+   "t1": 657.46,
+   "lines": [
+    "So that's why everyone is moving towards",
+    "hybrid so that they will know how it is going"
+   ]
+  },
+  {
+   "t0": 657.46,
+   "t1": 662.78,
+   "lines": [
+    "to impact when the post quantum is really",
+    "live."
+   ]
+  },
+  {
+   "t0": 662.78,
+   "t1": 667.72,
+   "lines": [
+    "So can other projects, you know, utilize or",
+    "can they have any learnings from this"
+   ]
+  },
+  {
+   "t0": 667.72,
+   "t1": 672.18,
+   "lines": [
+    "what they can use within their project itself",
+    "when it comes to quantum?"
+   ]
+  },
+  {
+   "t0": 672.18,
+   "t1": 674.14,
+   "lines": [
+    "Definitely, definitely."
+   ]
+  },
+  {
+   "t0": 674.14,
+   "t1": 682.46,
+   "lines": [
+    "Everyone can be, so everyone right now, what",
+    "everyone needs to do is they need to be"
+   ]
+  },
+  {
+   "t0": 682.5,
+   "t1": 688.78,
+   "lines": [
+    "So post quantum set is not now, but it is a",
+    "reality in the near future."
+   ]
+  },
+  {
+   "t0": 688.78,
+   "t1": 696.11,
+   "lines": [
+    "That is going to impact every, when I say",
+    "every, that is every ecosystem, every"
+   ]
+  },
+  {
+   "t0": 696.11,
+   "t1": 698.78,
+   "lines": [
+    "in that is present in the market right now."
+   ]
+  },
+  {
+   "t0": 698.78,
+   "t1": 704.07,
+   "lines": [
+    "That is going to be impacted with the",
+    "advancement of the post quantum."
+   ]
+  },
+  {
+   "t0": 704.07,
+   "t1": 708.01,
+   "lines": [
+    "So according to you, is there any mantra or",
+    "let's say a roadmap they need to follow"
+   ]
+  },
+  {
+   "t0": 708.01,
+   "t1": 712.57,
+   "lines": [
+    "or they just need to be aware about what's out",
+    "there in the market itself to be, have"
+   ]
+  },
+  {
+   "t0": 712.57,
+   "t1": 718.36,
+   "lines": [
+    "a smoother transition to when it comes to",
+    "quantum."
+   ]
+  },
+  {
+   "t0": 718.36,
+   "t1": 721.89,
+   "lines": [
+    "So that is the mantra that I already told."
+   ]
+  },
+  {
+   "t0": 721.89,
+   "t1": 725.69,
+   "lines": [
+    "So mantra is, know your system completely in",
+    "and out."
+   ]
+  },
+  {
+   "t0": 725.69,
+   "t1": 731.61,
+   "lines": [
+    "If there are any vulnerabilities or any",
+    "cryptography algorithm, you are using RSA or"
+   ]
+  },
+  {
+   "t0": 731.61,
+   "t1": 737.69,
+   "lines": [
+    "any other algorithms, therefore the",
+    "cryptography, you need to know their"
+   ]
+  },
+  {
+   "t0": 737.69,
+   "t1": 743.09,
+   "lines": [
+    "Is this the current ecosystem that, is this",
+    "currently that we need to change or it will"
+   ]
+  },
+  {
+   "t0": 743.09,
+   "t1": 746.95,
+   "lines": [
+    "be less impact for us, we don't need to change",
+    "it."
+   ]
+  },
+  {
+   "t0": 746.95,
+   "t1": 751.83,
+   "lines": [
+    "So you need to know your system in and out to",
+    "be really prepared for the post quantum"
+   ]
+  },
+  {
+   "t0": 751.83,
+   "t1": 752.83,
+   "lines": [
+    "model."
+   ]
+  },
+  {
+   "t0": 752.83,
+   "t1": 758.03,
+   "lines": [
+    "So if I say the Shor's algorithm, so Shor's",
+    "algorithm says that it can be"
+   ]
+  },
+  {
+   "t0": 758.03,
+   "t1": 764.63,
+   "lines": [
+    "break it using MLDSC, you can break any",
+    "signature in the world right."
+   ]
+  },
+  {
+   "t0": 764.63,
+   "t1": 770.75,
+   "lines": [
+    "So if QA days is no years away, so why should",
+    "we or any project act, start acting"
+   ]
+  },
+  {
+   "t0": 770.75,
+   "t1": 771.75,
+   "lines": [
+    "today?"
+   ]
+  },
+  {
+   "t0": 771.75,
+   "t1": 773.46,
+   "lines": [
+    "Why do you think so?"
+   ]
+  },
+  {
+   "t0": 773.74,
+   "t1": 781.44,
+   "lines": [
+    "Yes, Q day is years away, but not that far in",
+    "the future, if like with the advancement"
+   ]
+  },
+  {
+   "t0": 781.44,
+   "t1": 787.18,
+   "lines": [
+    "of AI everywhere and with the advancement of",
+    "the researchers as well."
+   ]
+  },
+  {
+   "t0": 787.18,
+   "t1": 794.14,
+   "lines": [
+    "So if I can predict, it can be within 10",
+    "years, quantum world can be within the"
+   ]
+  },
+  {
+   "t0": 794.14,
+   "t1": 796.0,
+   "lines": [
+    "10 years with us."
+   ]
+  },
+  {
+   "t0": 796.0,
+   "t1": 805.37,
+   "lines": [
+    "So why we need to move now is the same threat",
+    "that save now, decrypt later."
+   ]
+  },
+  {
+   "t0": 805.37,
+   "t1": 813.27,
+   "lines": [
+    "So if an attacker, any hacker that wants to",
+    "impact you or drain your money, what"
+   ]
+  },
+  {
+   "t0": 813.27,
+   "t1": 817.67,
+   "lines": [
+    "they will do is they will save you publicly",
+    "right now."
+   ]
+  },
+  {
+   "t0": 817.67,
+   "t1": 821.79,
+   "lines": [
+    "That public can be decrypted with the post",
+    "quantum within few seconds of use when the"
+   ]
+  },
+  {
+   "t0": 821.79,
+   "t1": 823.27,
+   "lines": [
+    "post quantum is there."
+   ]
+  },
+  {
+   "t0": 823.27,
+   "t1": 828.51,
+   "lines": [
+    "So that's why we need to move now so that we",
+    "can be secured later in the near future."
+   ]
+  },
+  {
+   "t0": 828.51,
+   "t1": 830.57,
+   "lines": [
+    "So last question for the session that we have."
+   ]
+  },
+  {
+   "t0": 830.57,
+   "t1": 835.5,
+   "lines": [
+    "So what do you think the founders need to do",
+    "this week?"
+   ]
+  },
+  {
+   "t0": 835.5,
+   "t1": 841.01,
+   "lines": [
+    "So what founders need to do, they need to",
+    "understand their complete ecosystem, where"
+   ]
+  },
+  {
+   "t0": 841.01,
+   "t1": 845.77,
+   "lines": [
+    "they are using cryptography, where everything",
+    "is happening, how everything is happening"
+   ]
+  },
+  {
+   "t0": 845.77,
+   "t1": 849.25,
+   "lines": [
+    "within their ecosystem."
+   ]
+  },
+  {
+   "t0": 849.25,
+   "t1": 853.05,
+   "lines": [
+    "If they are moving, so what they need to know",
+    "is they need to know if they are"
+   ]
+  },
+  {
+   "t0": 853.05,
+   "t1": 860.57,
+   "lines": [
+    "moving anything to the post quantum",
+    "cryptography, then it is the right thing to"
+   ]
+  },
+  {
+   "t0": 860.57,
+   "t1": 865.89,
+   "lines": [
+    "So because there are many systems that use",
+    "cryptography, but are not that vulnerable"
+   ]
+  },
+  {
+   "t0": 865.89,
+   "t1": 868.76,
+   "lines": [
+    "to post quantum world, they can be a victim."
+   ]
+  },
+  {
+   "t0": 868.76,
+   "t1": 873.2,
+   "lines": [
+    "So what founders need to know is that they are",
+    "doing the right thing for their"
+   ]
+  },
+  {
+   "t0": 873.2,
+   "t1": 875.48,
+   "lines": [
+    "current ecosystem."
+   ]
+  },
+  {
+   "t0": 875.48,
+   "t1": 876.48,
+   "lines": [
+    "So thank you, Shubham."
+   ]
+  },
+  {
+   "t0": 876.48,
+   "t1": 877.48,
+   "lines": [
+    "Thank you for today."
+   ]
+  },
+  {
+   "t0": 877.48,
+   "t1": 883.28,
+   "lines": [
+    "Hope everyone had a very insightful, what",
+    "exactly are quantum, post quantum is, and"
+   ]
+  },
+  {
+   "t0": 883.28,
+   "t1": 887.12,
+   "lines": [
+    "if they want to know more about it, we'll have",
+    "more sessions around it and you can"
+   ]
+  },
+  {
+   "t0": 887.12,
+   "t1": 888.12,
+   "lines": [
+    "stay in touch with us."
+   ]
+  },
+  {
+   "t0": 888.12,
+   "t1": 889.12,
+   "lines": [
+    "Thank you for today."
+   ]
+  },
+  {
+   "t0": 889.12,
+   "t1": 890.12,
+   "lines": [
+    "Thank you, Shubham."
+   ]
+  },
+  {
+   "t0": 890.12,
+   "t1": 890.62,
+   "lines": [
+    "Thank you."
+   ]
+  }
+ ],
+ "n_turns": 28,
+ "dur": 890.62
+}

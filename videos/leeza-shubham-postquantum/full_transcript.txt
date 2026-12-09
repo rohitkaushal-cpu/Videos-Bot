@@ -1,0 +1,215 @@
+[00:01.10 -> 00:09.94] Every wallet on blockchain is protected by one thing, a maths problem.
+[00:09.94 -> 00:12.52] So that is being a competition, right?
+[00:12.52 -> 00:17.26] It can't be solved today, maybe not in a year, maybe not in a thousand years itself.
+[00:17.26 -> 00:20.96] What quantum computer is trying to change is a different equation.
+[00:20.96 -> 00:24.96] Maybe it's not happening this year, but in the near future and it's more a current
+[00:24.96 -> 00:29.38] and hot topic which is happening and in more talks within the community or let's
+[00:29.38 -> 00:31.36] say the crypto industry itself.
+[00:31.36 -> 00:35.02] So hi everyone, welcome to today's session.
+[00:35.02 -> 00:40.12] We have Shubham Gupta, he is the head at the blockchain department at NTA and he is
+[00:40.12 -> 00:43.36] also our post quantum engineer at InstaNodes.
+[00:43.36 -> 00:44.92] So hi Shubham, welcome to the session.
+[00:44.92 -> 00:45.92] Hi Liza.
+[00:45.92 -> 00:46.92] Hope you are doing well.
+[00:46.92 -> 00:48.40] I'm doing good, how are you?
+[00:48.40 -> 00:49.40] Okay.
+[00:49.40 -> 00:52.16] So Shubham, I'll just start with a very simple question, right?
+[00:52.16 -> 00:56.10] So there is a lot of buzz and talking around post quantum, right?
+[00:56.10 -> 01:00.54] So what are your thoughts about post quantum computing, why everyone in crypto industry
+[01:00.54 -> 01:02.38] is talking about it?
+[01:02.38 -> 01:08.54] So post quantum in briefly what I say is a high level maths problem that you just
+[01:08.54 -> 01:13.94] mentioned in your introduction that every cryptography is a math problem in itself.
+[01:13.94 -> 01:18.50] So when I talk about the previous cryptographies that are currently in place in the banking
+[01:18.50 -> 01:22.78] ecosystems in the crypto world everywhere are those maths problems.
+[01:22.78 -> 01:29.46] When I go to quantum computing cryptography, then those math problems are quite unique
+[01:29.46 -> 01:37.14] and quite new and quite, not quite very hard to break when according to the quantum
+[01:37.14 -> 01:38.14] computing world.
+[01:38.14 -> 01:43.82] So when we come to the current cryptographies, so with current mathematics, with current
+[01:43.82 -> 01:47.90] infrastructure with everything, it will take around a thousand of years, thousand
+[01:47.90 -> 01:53.08] of years to break any cryptography for the banking world, for the crypto world,
+[01:53.08 -> 01:59.03] for crypto wallets, for the blockchain ecosystem, for valetors, for delegators, for everyone.
+[01:59.19 -> 02:06.55] I talk specifically about the crypto world for the post quantum threat or how the post
+[02:06.55 -> 02:07.55] quantum readiness is.
+[02:07.55 -> 02:13.47] So for the crypto world, it is right now the time to move to the post quantum world.
+[02:13.47 -> 02:17.51] So you are saying we need to take another step advance from the blockchain industry,
+[02:17.51 -> 02:21.19] we need to move within the blockchain itself, we need to add a one step another layer,
+[02:21.19 -> 02:22.69] which is the quantum itself.
+[02:22.69 -> 02:26.67] The world is moving towards AI also, but we need to introduce the quantum itself,
+[02:26.67 -> 02:28.35] the quantum computing.
+[02:28.51 -> 02:30.19] So now I have another question.
+[02:30.19 -> 02:33.71] So there is a saying that quantum computing is going to impact the real system.
+[02:33.71 -> 02:38.19] Is it the real thing or it's just a word around there out in the world?
+[02:38.19 -> 02:40.31] No, it is the real thing right now.
+[02:40.31 -> 02:47.67] So if we go to Google reports, Microsoft reports, Google has already built around 100
+[02:47.67 -> 02:50.99] physical qubits in their last report.
+[02:50.99 -> 02:55.51] Microsoft is also working around is every big player in the market is already moving
+[02:55.51 -> 02:57.73] towards a post quantum world.
+[02:57.73 -> 03:02.07] So if we say that it is not real, it is real.
+[03:02.07 -> 03:06.47] It is not the current threat, but it is going to happen in the near future.
+[03:06.47 -> 03:10.19] So it's going to impact how the AI is actually impacting at the moment or it's
+[03:10.19 -> 03:11.95] just would be a very smooth transition.
+[03:11.95 -> 03:15.87] So if we talk about AI, so current era is of the day.
+[03:15.87 -> 03:22.07] So every development, every kind of thing that is already in the market, every in
+[03:22.07 -> 03:26.11] every place there is a, even if you use your phone, even if you are buying something,
+[03:26.11 -> 03:31.59] you will ask your chat GPTs, how should I buy this?
+[03:31.59 -> 03:32.95] What should I do?
+[03:32.95 -> 03:36.75] So like this AI, this is the AI era.
+[03:36.75 -> 03:38.15] After this, we have the quantum era.
+[03:38.15 -> 03:42.99] So what quantum will impact is everything will be lightning fast, right like this.
+[03:42.99 -> 03:47.31] Right now, the things that take around a minute, it will be within milliseconds.
+[03:47.31 -> 03:51.95] So like how people are instead of Google anything, they're using chart GPT to get the
+[03:51.95 -> 03:52.95] answer.
+[03:52.95 -> 03:56.87] So it would be more easier transition for the public out there, let's say the crypto
+[03:56.87 -> 04:00.47] industry to use it to quantum itself, right?
+[04:00.47 -> 04:03.23] I think that would be a positive change in itself.
+[04:03.23 -> 04:05.99] So I have another question.
+[04:05.99 -> 04:11.15] So is it only Bitcoin that's, you know, being exposed to the quantum computing or
+[04:11.15 -> 04:15.05] is it any other area that is getting impacted?
+[04:15.05 -> 04:17.45] It is not only Bitcoin, that is first thing.
+[04:17.45 -> 04:24.09] So if I go a little technical, Bitcoin uses a SEP26K1 curve.
+[04:24.09 -> 04:32.29] So that curve is right now that takes around 100s, 1000s of years to break any private
+[04:32.29 -> 04:33.55] key of the Bitcoin.
+[04:33.55 -> 04:40.69] But with post quantum algorithms, that will be within days or within minutes, right?
+[04:40.69 -> 04:45.41] So like this, the cryptography that Bitcoin is using, every industry in the market is
+[04:45.41 -> 04:48.71] currently using cryptography similar to it.
+[04:48.71 -> 04:56.14] But with the, you can say, with the advance of quantum computing development, and everything,
+[04:56.14 -> 04:59.26] it will be a threat to every blockchain that is in the market.
+[04:59.26 -> 05:07.22] Ethereum is also using the same SEP26K1 curve, Solana also uses that, every L2E
+[05:07.22 -> 05:14.10] Ethereum, Arbitrum, Base, any L2 that are also using that same cryptography.
+[05:14.10 -> 05:18.62] So every wallet that is present in the market are vulnerable to it.
+[05:18.62 -> 05:24.54] And if we say, so there is a term in the post quantum wallet that is, save now, decrypt
+[05:24.54 -> 05:25.54] later.
+[05:25.54 -> 05:26.54] Okay.
+[05:26.54 -> 05:31.88] So what that terms itself is, so if we move to the post quantum in near future,
+[05:31.88 -> 05:36.32] but if we are using that same private keys and everything, it can be decrypted later
+[05:36.32 -> 05:39.28] if you are not moving to the post quantum safe algorithms.
+[05:39.28 -> 05:40.28] Okay.
+[05:40.40 -> 05:45.60] So in your thoughts, is industry doing anything about it related to post quantum or anything
+[05:45.60 -> 05:46.60] you feel like?
+[05:46.60 -> 05:48.24] Yes, industry is moving toward it.
+[05:48.24 -> 05:56.24] So if I say globally, not only the blockchain world or any crypto world, so NIST, National
+[05:56.24 -> 06:04.20] Institute of Standard Technology has issued many algorithms that is SLHDSA, MLDSA.
+[06:04.20 -> 06:07.24] So these are the algorithms that are post quantum safe.
+[06:07.32 -> 06:15.00] But these algorithms are currently in their early phases, you can say are in the cubic
+[06:15.00 -> 06:16.00] phases.
+[06:16.00 -> 06:21.36] So there needs to be more development around it, more testing around it, but they are
+[06:21.36 -> 06:24.44] already there and market is already using it.
+[06:24.44 -> 06:29.22] There are many blockchains in the market that are moving toward the post quantum world.
+[06:29.22 -> 06:33.92] So Ethereum has their agenda for 2030 that they will be completely post quantum
+[06:33.92 -> 06:42.30] resistant, there will be no quantum computing, there can be no quantum attack on Ethereum
+[06:42.30 -> 06:43.30] after 2030.
+[06:43.30 -> 06:47.98] That is what their claim like this other avalanche is also moving toward it.
+[06:47.98 -> 06:53.66] There is a BIP361 proposing on Bitcoin that is for this particular post quantum threat
+[06:53.66 -> 06:55.54] on the Bitcoin.
+[06:55.54 -> 07:01.59] So everyone is moving towards the post quantum security.
+[07:01.59 -> 07:03.73] So how prepared are you for the shift?
+[07:03.73 -> 07:08.81] Would the shift be a very quick one or it is going to take its own pace and time for
+[07:08.81 -> 07:10.85] it to grow in the market?
+[07:10.85 -> 07:14.29] So I will not say that it is a quick one or a slow one.
+[07:14.29 -> 07:18.03] It is about how are you going to do it.
+[07:18.03 -> 07:25.15] So for us, what we are doing is we are currently analyzing every system where there can
+[07:25.15 -> 07:30.09] be a break or where they can be attacked after the post quantum world.
+[07:30.09 -> 07:34.05] So right now, what everyone needs to do is they need to identify in their systems
+[07:34.05 -> 07:36.85] that this place is vulnerable and that place is vulnerable.
+[07:36.85 -> 07:37.85] We need to change it.
+[07:37.85 -> 07:40.61] We need to move to this algorithm.
+[07:40.61 -> 07:45.69] So this current time is that we need to plan everything that we need to change.
+[07:45.69 -> 07:49.01] We need to apply algorithms, what algorithms should we use?
+[07:49.01 -> 07:50.77] Should we develop our own algorithms?
+[07:50.77 -> 07:53.37] Should we use NIST approved algorithms?
+[07:53.37 -> 07:56.15] So how we are tackling it right now?
+[07:56.15 -> 07:58.87] So we are already identifying every places.
+[07:58.87 -> 08:05.69] So we have also done a thing for InstaNodes that is signatures.
+[08:05.69 -> 08:12.32] So we have built post quantum secure signatures for Ethereum using smart contracts, using
+[08:12.32 -> 08:15.82] smart accounts on smart contracts that is ERC4331.
+[08:15.82 -> 08:19.20] So I was saying InstaNodes is already doing all these things and they have taken the
+[08:19.20 -> 08:22.02] initial steps towards it.
+[08:22.02 -> 08:26.00] So then I have a few more questions that we have.
+[08:26.00 -> 08:32.20] So what does building for the quantum world actually involves within it?
+[08:32.20 -> 08:37.32] So what actually involves is that I guess I have already mentioned it.
+[08:37.32 -> 08:45.04] So what actually involves is we have a system, let us say you have a crypto wallet.
+[08:45.04 -> 08:49.34] So that crypto wallet will have private keys, public keys.
+[08:49.34 -> 08:55.64] So what we need to secure right now is the private keys of those crypto wallets.
+[08:55.78 -> 09:02.00] So what we need to identify how are we going to move those private key to post quantum algorithms.
+[09:02.00 -> 09:05.80] Right now for that to happen, we need to have a chain level.
+[09:05.80 -> 09:09.44] Let us say if your wallet support Ethereum.
+[09:09.44 -> 09:16.36] So Ethereum needs to have that particular post quantum algorithm that will be securing
+[09:16.36 -> 09:19.36] your funds when the post quantum world is real.
+[09:19.36 -> 09:23.68] That way is in the near future.
+[09:23.68 -> 09:30.71] So for that what we need is right now, we need to identify every place.
+[09:30.71 -> 09:34.23] We need to identify every place that can be threatened after the post quantum is
+[09:34.23 -> 09:35.23] real.
+[09:35.23 -> 09:37.83] I will not say real, it is real right now.
+[09:37.83 -> 09:41.93] So Google has already built some physical and logical qubits.
+[09:41.93 -> 09:49.11] And to break any Bitcoin or Ethereum address, it will take around 1000 logical qubits somewhere
+[09:49.11 -> 09:50.61] around it.
+[09:50.61 -> 09:53.46] And everyone is moving towards that.
+[09:53.46 -> 09:57.12] So there is a term right within the quantum, which is hybrid.
+[09:57.12 -> 10:02.56] So why are we not just switching to the new algorithm by hybrid?
+[10:02.56 -> 10:04.14] That is a really good question.
+[10:04.14 -> 10:06.60] So why hybrid right now?
+[10:06.60 -> 10:12.64] So the current post quantum algorithms are really new.
+[10:12.64 -> 10:17.50] No one knows how they are going to impact the system.
+[10:17.50 -> 10:24.06] So current ecosystem and current technologies, what they are moving towards is hybrid kind
+[10:24.10 -> 10:30.38] of approach that in the near future when they have, when we have a real testing environment
+[10:30.38 -> 10:35.10] for the post quantum, we will decide that, okay, the SRTSA is the best algorithm for
+[10:35.10 -> 10:39.66] me, note the MLTSA and note the MLKM.
+[10:39.66 -> 10:40.88] So like this.
+[10:40.88 -> 10:46.94] So right now, why hybrid, everyone can have multiple options when they have a real
+[10:46.94 -> 10:47.94] testing environment.
+[10:47.94 -> 10:53.34] Right now, there is no real testing environment for the post quantum one.
+[10:53.38 -> 10:57.46] So that's why everyone is moving towards hybrid so that they will know how it is going
+[10:57.46 -> 11:02.78] to impact when the post quantum is really live.
+[11:02.78 -> 11:07.72] So can other projects, you know, utilize or can they have any learnings from this
+[11:07.72 -> 11:12.18] what they can use within their project itself when it comes to quantum?
+[11:12.18 -> 11:14.14] Definitely, definitely.
+[11:14.14 -> 11:22.46] Everyone can be, so everyone right now, what everyone needs to do is they need to be educated.
+[11:22.50 -> 11:28.78] So post quantum set is not now, but it is a reality in the near future.
+[11:28.78 -> 11:36.11] That is going to impact every, when I say every, that is every ecosystem, every everything
+[11:36.11 -> 11:38.78] in that is present in the market right now.
+[11:38.78 -> 11:44.07] That is going to be impacted with the advancement of the post quantum.
+[11:44.07 -> 11:48.01] So according to you, is there any mantra or let's say a roadmap they need to follow
+[11:48.01 -> 11:52.57] or they just need to be aware about what's out there in the market itself to be, have
+[11:52.57 -> 11:58.36] a smoother transition to when it comes to quantum.
+[11:58.36 -> 12:01.89] So that is the mantra that I already told.
+[12:01.89 -> 12:05.69] So mantra is, know your system completely in and out.
+[12:05.69 -> 12:11.61] If there are any vulnerabilities or any cryptography algorithm, you are using RSA or
+[12:11.61 -> 12:17.69] any other algorithms, therefore the cryptography, you need to know their vulnerabilities.
+[12:17.69 -> 12:23.09] Is this the current ecosystem that, is this currently that we need to change or it will
+[12:23.09 -> 12:26.95] be less impact for us, we don't need to change it.
+[12:26.95 -> 12:31.83] So you need to know your system in and out to be really prepared for the post quantum
+[12:31.83 -> 12:32.83] model.
+[12:32.83 -> 12:38.03] So if I say the Shor's algorithm, so Shor's algorithm says that it can be
+[12:38.03 -> 12:44.63] break it using MLDSC, you can break any signature in the world right.
+[12:44.63 -> 12:50.75] So if QA days is no years away, so why should we or any project act, start acting
+[12:50.75 -> 12:51.75] today?
+[12:51.75 -> 12:53.46] Why do you think so?
+[12:53.74 -> 13:01.44] Yes, Q day is years away, but not that far in the future, if like with the advancement
+[13:01.44 -> 13:07.18] of AI everywhere and with the advancement of the researchers as well.
+[13:07.18 -> 13:14.14] So if I can predict, it can be within 10 years, quantum world can be within the
+[13:14.14 -> 13:16.00] 10 years with us.
+[13:16.00 -> 13:25.37] So why we need to move now is the same threat that save now, decrypt later.
+[13:25.37 -> 13:33.27] So if an attacker, any hacker that wants to impact you or drain your money, what
+[13:33.27 -> 13:37.67] they will do is they will save you publicly right now.
+[13:37.67 -> 13:41.79] That public can be decrypted with the post quantum within few seconds of use when the
+[13:41.79 -> 13:43.27] post quantum is there.
+[13:43.27 -> 13:48.51] So that's why we need to move now so that we can be secured later in the near future.
+[13:48.51 -> 13:50.57] So last question for the session that we have.
+[13:50.57 -> 13:55.50] So what do you think the founders need to do this week?
+[13:55.50 -> 14:01.01] So what founders need to do, they need to understand their complete ecosystem, where
+[14:01.01 -> 14:05.77] they are using cryptography, where everything is happening, how everything is happening
+[14:05.77 -> 14:09.25] within their ecosystem.
+[14:09.25 -> 14:13.05] If they are moving, so what they need to know is they need to know if they are
+[14:13.05 -> 14:20.57] moving anything to the post quantum cryptography, then it is the right thing to do.
+[14:20.57 -> 14:25.89] So because there are many systems that use cryptography, but are not that vulnerable
+[14:25.89 -> 14:28.76] to post quantum world, they can be a victim.
+[14:28.76 -> 14:33.20] So what founders need to know is that they are doing the right thing for their
+[14:33.20 -> 14:35.48] current ecosystem.
+[14:35.48 -> 14:36.48] So thank you, Shubham.
+[14:36.48 -> 14:37.48] Thank you for today.
+[14:37.48 -> 14:43.28] Hope everyone had a very insightful, what exactly are quantum, post quantum is, and
+[14:43.28 -> 14:47.12] if they want to know more about it, we'll have more sessions around it and you can
+[14:47.12 -> 14:48.12] stay in touch with us.
+[14:48.12 -> 14:49.12] Thank you for today.
+[14:49.12 -> 14:50.12] Thank you, Shubham.
+[14:50.12 -> 14:50.62] Thank you.

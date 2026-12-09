@@ -1,0 +1,1077 @@
+[
+ {
+  "start": 1.1,
+  "end": 9.94,
+  "text": "Every wallet on blockchain is protected by one thing, a maths problem."
+ },
+ {
+  "start": 9.94,
+  "end": 12.52,
+  "text": "So that is being a competition, right?"
+ },
+ {
+  "start": 12.52,
+  "end": 17.26,
+  "text": "It can't be solved today, maybe not in a year, maybe not in a thousand years itself."
+ },
+ {
+  "start": 17.26,
+  "end": 20.96,
+  "text": "What quantum computer is trying to change is a different equation."
+ },
+ {
+  "start": 20.96,
+  "end": 24.96,
+  "text": "Maybe it's not happening this year, but in the near future and it's more a current"
+ },
+ {
+  "start": 24.96,
+  "end": 29.38,
+  "text": "and hot topic which is happening and in more talks within the community or let's"
+ },
+ {
+  "start": 29.38,
+  "end": 31.36,
+  "text": "say the crypto industry itself."
+ },
+ {
+  "start": 31.36,
+  "end": 35.02,
+  "text": "So hi everyone, welcome to today's session."
+ },
+ {
+  "start": 35.02,
+  "end": 40.12,
+  "text": "We have Shubham Gupta, he is the head at the blockchain department at NTA and he is"
+ },
+ {
+  "start": 40.12,
+  "end": 43.36,
+  "text": "also our post quantum engineer at InstaNodes."
+ },
+ {
+  "start": 43.36,
+  "end": 44.92,
+  "text": "So hi Shubham, welcome to the session."
+ },
+ {
+  "start": 44.92,
+  "end": 45.92,
+  "text": "Hi Liza."
+ },
+ {
+  "start": 45.92,
+  "end": 46.92,
+  "text": "Hope you are doing well."
+ },
+ {
+  "start": 46.92,
+  "end": 48.4,
+  "text": "I'm doing good, how are you?"
+ },
+ {
+  "start": 48.4,
+  "end": 49.4,
+  "text": "Okay."
+ },
+ {
+  "start": 49.4,
+  "end": 52.16,
+  "text": "So Shubham, I'll just start with a very simple question, right?"
+ },
+ {
+  "start": 52.16,
+  "end": 56.1,
+  "text": "So there is a lot of buzz and talking around post quantum, right?"
+ },
+ {
+  "start": 56.1,
+  "end": 60.54,
+  "text": "So what are your thoughts about post quantum computing, why everyone in crypto industry"
+ },
+ {
+  "start": 60.54,
+  "end": 62.38,
+  "text": "is talking about it?"
+ },
+ {
+  "start": 62.38,
+  "end": 68.54,
+  "text": "So post quantum in briefly what I say is a high level maths problem that you just"
+ },
+ {
+  "start": 68.54,
+  "end": 73.94,
+  "text": "mentioned in your introduction that every cryptography is a math problem in itself."
+ },
+ {
+  "start": 73.94,
+  "end": 78.5,
+  "text": "So when I talk about the previous cryptographies that are currently in place in the banking"
+ },
+ {
+  "start": 78.5,
+  "end": 82.78,
+  "text": "ecosystems in the crypto world everywhere are those maths problems."
+ },
+ {
+  "start": 82.78,
+  "end": 89.46,
+  "text": "When I go to quantum computing cryptography, then those math problems are quite unique"
+ },
+ {
+  "start": 89.46,
+  "end": 97.14,
+  "text": "and quite new and quite, not quite very hard to break when according to the quantum"
+ },
+ {
+  "start": 97.14,
+  "end": 98.14,
+  "text": "computing world."
+ },
+ {
+  "start": 98.14,
+  "end": 103.82,
+  "text": "So when we come to the current cryptographies, so with current mathematics, with current"
+ },
+ {
+  "start": 103.82,
+  "end": 107.9,
+  "text": "infrastructure with everything, it will take around a thousand of years, thousand"
+ },
+ {
+  "start": 107.9,
+  "end": 113.08,
+  "text": "of years to break any cryptography for the banking world, for the crypto world,"
+ },
+ {
+  "start": 113.08,
+  "end": 119.03,
+  "text": "for crypto wallets, for the blockchain ecosystem, for valetors, for delegators, for everyone."
+ },
+ {
+  "start": 119.19,
+  "end": 126.55,
+  "text": "I talk specifically about the crypto world for the post quantum threat or how the post"
+ },
+ {
+  "start": 126.55,
+  "end": 127.55,
+  "text": "quantum readiness is."
+ },
+ {
+  "start": 127.55,
+  "end": 133.47,
+  "text": "So for the crypto world, it is right now the time to move to the post quantum world."
+ },
+ {
+  "start": 133.47,
+  "end": 137.51,
+  "text": "So you are saying we need to take another step advance from the blockchain industry,"
+ },
+ {
+  "start": 137.51,
+  "end": 141.19,
+  "text": "we need to move within the blockchain itself, we need to add a one step another layer,"
+ },
+ {
+  "start": 141.19,
+  "end": 142.69,
+  "text": "which is the quantum itself."
+ },
+ {
+  "start": 142.69,
+  "end": 146.67,
+  "text": "The world is moving towards AI also, but we need to introduce the quantum itself,"
+ },
+ {
+  "start": 146.67,
+  "end": 148.35,
+  "text": "the quantum computing."
+ },
+ {
+  "start": 148.51,
+  "end": 150.19,
+  "text": "So now I have another question."
+ },
+ {
+  "start": 150.19,
+  "end": 153.71,
+  "text": "So there is a saying that quantum computing is going to impact the real system."
+ },
+ {
+  "start": 153.71,
+  "end": 158.19,
+  "text": "Is it the real thing or it's just a word around there out in the world?"
+ },
+ {
+  "start": 158.19,
+  "end": 160.31,
+  "text": "No, it is the real thing right now."
+ },
+ {
+  "start": 160.31,
+  "end": 167.67,
+  "text": "So if we go to Google reports, Microsoft reports, Google has already built around 100"
+ },
+ {
+  "start": 167.67,
+  "end": 170.99,
+  "text": "physical qubits in their last report."
+ },
+ {
+  "start": 170.99,
+  "end": 175.51,
+  "text": "Microsoft is also working around is every big player in the market is already moving"
+ },
+ {
+  "start": 175.51,
+  "end": 177.73,
+  "text": "towards a post quantum world."
+ },
+ {
+  "start": 177.73,
+  "end": 182.07,
+  "text": "So if we say that it is not real, it is real."
+ },
+ {
+  "start": 182.07,
+  "end": 186.47,
+  "text": "It is not the current threat, but it is going to happen in the near future."
+ },
+ {
+  "start": 186.47,
+  "end": 190.19,
+  "text": "So it's going to impact how the AI is actually impacting at the moment or it's"
+ },
+ {
+  "start": 190.19,
+  "end": 191.95,
+  "text": "just would be a very smooth transition."
+ },
+ {
+  "start": 191.95,
+  "end": 195.87,
+  "text": "So if we talk about AI, so current era is of the day."
+ },
+ {
+  "start": 195.87,
+  "end": 202.07,
+  "text": "So every development, every kind of thing that is already in the market, every in"
+ },
+ {
+  "start": 202.07,
+  "end": 206.11,
+  "text": "every place there is a, even if you use your phone, even if you are buying something,"
+ },
+ {
+  "start": 206.11,
+  "end": 211.59,
+  "text": "you will ask your chat GPTs, how should I buy this?"
+ },
+ {
+  "start": 211.59,
+  "end": 212.95,
+  "text": "What should I do?"
+ },
+ {
+  "start": 212.95,
+  "end": 216.75,
+  "text": "So like this AI, this is the AI era."
+ },
+ {
+  "start": 216.75,
+  "end": 218.15,
+  "text": "After this, we have the quantum era."
+ },
+ {
+  "start": 218.15,
+  "end": 222.99,
+  "text": "So what quantum will impact is everything will be lightning fast, right like this."
+ },
+ {
+  "start": 222.99,
+  "end": 227.31,
+  "text": "Right now, the things that take around a minute, it will be within milliseconds."
+ },
+ {
+  "start": 227.31,
+  "end": 231.95,
+  "text": "So like how people are instead of Google anything, they're using chart GPT to get the"
+ },
+ {
+  "start": 231.95,
+  "end": 232.95,
+  "text": "answer."
+ },
+ {
+  "start": 232.95,
+  "end": 236.87,
+  "text": "So it would be more easier transition for the public out there, let's say the crypto"
+ },
+ {
+  "start": 236.87,
+  "end": 240.47,
+  "text": "industry to use it to quantum itself, right?"
+ },
+ {
+  "start": 240.47,
+  "end": 243.23,
+  "text": "I think that would be a positive change in itself."
+ },
+ {
+  "start": 243.23,
+  "end": 245.99,
+  "text": "So I have another question."
+ },
+ {
+  "start": 245.99,
+  "end": 251.15,
+  "text": "So is it only Bitcoin that's, you know, being exposed to the quantum computing or"
+ },
+ {
+  "start": 251.15,
+  "end": 255.05,
+  "text": "is it any other area that is getting impacted?"
+ },
+ {
+  "start": 255.05,
+  "end": 257.45,
+  "text": "It is not only Bitcoin, that is first thing."
+ },
+ {
+  "start": 257.45,
+  "end": 264.09,
+  "text": "So if I go a little technical, Bitcoin uses a SEP26K1 curve."
+ },
+ {
+  "start": 264.09,
+  "end": 272.29,
+  "text": "So that curve is right now that takes around 100s, 1000s of years to break any private"
+ },
+ {
+  "start": 272.29,
+  "end": 273.55,
+  "text": "key of the Bitcoin."
+ },
+ {
+  "start": 273.55,
+  "end": 280.69,
+  "text": "But with post quantum algorithms, that will be within days or within minutes, right?"
+ },
+ {
+  "start": 280.69,
+  "end": 285.41,
+  "text": "So like this, the cryptography that Bitcoin is using, every industry in the market is"
+ },
+ {
+  "start": 285.41,
+  "end": 288.71,
+  "text": "currently using cryptography similar to it."
+ },
+ {
+  "start": 288.71,
+  "end": 296.14,
+  "text": "But with the, you can say, with the advance of quantum computing development, and everything,"
+ },
+ {
+  "start": 296.14,
+  "end": 299.26,
+  "text": "it will be a threat to every blockchain that is in the market."
+ },
+ {
+  "start": 299.26,
+  "end": 307.22,
+  "text": "Ethereum is also using the same SEP26K1 curve, Solana also uses that, every L2E"
+ },
+ {
+  "start": 307.22,
+  "end": 314.1,
+  "text": "Ethereum, Arbitrum, Base, any L2 that are also using that same cryptography."
+ },
+ {
+  "start": 314.1,
+  "end": 318.62,
+  "text": "So every wallet that is present in the market are vulnerable to it."
+ },
+ {
+  "start": 318.62,
+  "end": 324.54,
+  "text": "And if we say, so there is a term in the post quantum wallet that is, save now, decrypt"
+ },
+ {
+  "start": 324.54,
+  "end": 325.54,
+  "text": "later."
+ },
+ {
+  "start": 325.54,
+  "end": 326.54,
+  "text": "Okay."
+ },
+ {
+  "start": 326.54,
+  "end": 331.88,
+  "text": "So what that terms itself is, so if we move to the post quantum in near future,"
+ },
+ {
+  "start": 331.88,
+  "end": 336.32,
+  "text": "but if we are using that same private keys and everything, it can be decrypted later"
+ },
+ {
+  "start": 336.32,
+  "end": 339.28,
+  "text": "if you are not moving to the post quantum safe algorithms."
+ },
+ {
+  "start": 339.28,
+  "end": 340.28,
+  "text": "Okay."
+ },
+ {
+  "start": 340.4,
+  "end": 345.6,
+  "text": "So in your thoughts, is industry doing anything about it related to post quantum or anything"
+ },
+ {
+  "start": 345.6,
+  "end": 346.6,
+  "text": "you feel like?"
+ },
+ {
+  "start": 346.6,
+  "end": 348.24,
+  "text": "Yes, industry is moving toward it."
+ },
+ {
+  "start": 348.24,
+  "end": 356.24,
+  "text": "So if I say globally, not only the blockchain world or any crypto world, so NIST, National"
+ },
+ {
+  "start": 356.24,
+  "end": 364.2,
+  "text": "Institute of Standard Technology has issued many algorithms that is SLHDSA, MLDSA."
+ },
+ {
+  "start": 364.2,
+  "end": 367.24,
+  "text": "So these are the algorithms that are post quantum safe."
+ },
+ {
+  "start": 367.32,
+  "end": 375.0,
+  "text": "But these algorithms are currently in their early phases, you can say are in the cubic"
+ },
+ {
+  "start": 375.0,
+  "end": 376.0,
+  "text": "phases."
+ },
+ {
+  "start": 376.0,
+  "end": 381.36,
+  "text": "So there needs to be more development around it, more testing around it, but they are"
+ },
+ {
+  "start": 381.36,
+  "end": 384.44,
+  "text": "already there and market is already using it."
+ },
+ {
+  "start": 384.44,
+  "end": 389.22,
+  "text": "There are many blockchains in the market that are moving toward the post quantum world."
+ },
+ {
+  "start": 389.22,
+  "end": 393.92,
+  "text": "So Ethereum has their agenda for 2030 that they will be completely post quantum"
+ },
+ {
+  "start": 393.92,
+  "end": 402.3,
+  "text": "resistant, there will be no quantum computing, there can be no quantum attack on Ethereum"
+ },
+ {
+  "start": 402.3,
+  "end": 403.3,
+  "text": "after 2030."
+ },
+ {
+  "start": 403.3,
+  "end": 407.98,
+  "text": "That is what their claim like this other avalanche is also moving toward it."
+ },
+ {
+  "start": 407.98,
+  "end": 413.66,
+  "text": "There is a BIP361 proposing on Bitcoin that is for this particular post quantum threat"
+ },
+ {
+  "start": 413.66,
+  "end": 415.54,
+  "text": "on the Bitcoin."
+ },
+ {
+  "start": 415.54,
+  "end": 421.59,
+  "text": "So everyone is moving towards the post quantum security."
+ },
+ {
+  "start": 421.59,
+  "end": 423.73,
+  "text": "So how prepared are you for the shift?"
+ },
+ {
+  "start": 423.73,
+  "end": 428.81,
+  "text": "Would the shift be a very quick one or it is going to take its own pace and time for"
+ },
+ {
+  "start": 428.81,
+  "end": 430.85,
+  "text": "it to grow in the market?"
+ },
+ {
+  "start": 430.85,
+  "end": 434.29,
+  "text": "So I will not say that it is a quick one or a slow one."
+ },
+ {
+  "start": 434.29,
+  "end": 438.03,
+  "text": "It is about how are you going to do it."
+ },
+ {
+  "start": 438.03,
+  "end": 445.15,
+  "text": "So for us, what we are doing is we are currently analyzing every system where there can"
+ },
+ {
+  "start": 445.15,
+  "end": 450.09,
+  "text": "be a break or where they can be attacked after the post quantum world."
+ },
+ {
+  "start": 450.09,
+  "end": 454.05,
+  "text": "So right now, what everyone needs to do is they need to identify in their systems"
+ },
+ {
+  "start": 454.05,
+  "end": 456.85,
+  "text": "that this place is vulnerable and that place is vulnerable."
+ },
+ {
+  "start": 456.85,
+  "end": 457.85,
+  "text": "We need to change it."
+ },
+ {
+  "start": 457.85,
+  "end": 460.61,
+  "text": "We need to move to this algorithm."
+ },
+ {
+  "start": 460.61,
+  "end": 465.69,
+  "text": "So this current time is that we need to plan everything that we need to change."
+ },
+ {
+  "start": 465.69,
+  "end": 469.01,
+  "text": "We need to apply algorithms, what algorithms should we use?"
+ },
+ {
+  "start": 469.01,
+  "end": 470.77,
+  "text": "Should we develop our own algorithms?"
+ },
+ {
+  "start": 470.77,
+  "end": 473.37,
+  "text": "Should we use NIST approved algorithms?"
+ },
+ {
+  "start": 473.37,
+  "end": 476.15,
+  "text": "So how we are tackling it right now?"
+ },
+ {
+  "start": 476.15,
+  "end": 478.87,
+  "text": "So we are already identifying every places."
+ },
+ {
+  "start": 478.87,
+  "end": 485.69,
+  "text": "So we have also done a thing for InstaNodes that is signatures."
+ },
+ {
+  "start": 485.69,
+  "end": 492.32,
+  "text": "So we have built post quantum secure signatures for Ethereum using smart contracts, using"
+ },
+ {
+  "start": 492.32,
+  "end": 495.82,
+  "text": "smart accounts on smart contracts that is ERC4331."
+ },
+ {
+  "start": 495.82,
+  "end": 499.2,
+  "text": "So I was saying InstaNodes is already doing all these things and they have taken the"
+ },
+ {
+  "start": 499.2,
+  "end": 502.02,
+  "text": "initial steps towards it."
+ },
+ {
+  "start": 502.02,
+  "end": 506.0,
+  "text": "So then I have a few more questions that we have."
+ },
+ {
+  "start": 506.0,
+  "end": 512.2,
+  "text": "So what does building for the quantum world actually involves within it?"
+ },
+ {
+  "start": 512.2,
+  "end": 517.32,
+  "text": "So what actually involves is that I guess I have already mentioned it."
+ },
+ {
+  "start": 517.32,
+  "end": 525.04,
+  "text": "So what actually involves is we have a system, let us say you have a crypto wallet."
+ },
+ {
+  "start": 525.04,
+  "end": 529.34,
+  "text": "So that crypto wallet will have private keys, public keys."
+ },
+ {
+  "start": 529.34,
+  "end": 535.64,
+  "text": "So what we need to secure right now is the private keys of those crypto wallets."
+ },
+ {
+  "start": 535.78,
+  "end": 542.0,
+  "text": "So what we need to identify how are we going to move those private key to post quantum algorithms."
+ },
+ {
+  "start": 542.0,
+  "end": 545.8,
+  "text": "Right now for that to happen, we need to have a chain level."
+ },
+ {
+  "start": 545.8,
+  "end": 549.44,
+  "text": "Let us say if your wallet support Ethereum."
+ },
+ {
+  "start": 549.44,
+  "end": 556.36,
+  "text": "So Ethereum needs to have that particular post quantum algorithm that will be securing"
+ },
+ {
+  "start": 556.36,
+  "end": 559.36,
+  "text": "your funds when the post quantum world is real."
+ },
+ {
+  "start": 559.36,
+  "end": 563.68,
+  "text": "That way is in the near future."
+ },
+ {
+  "start": 563.68,
+  "end": 570.71,
+  "text": "So for that what we need is right now, we need to identify every place."
+ },
+ {
+  "start": 570.71,
+  "end": 574.23,
+  "text": "We need to identify every place that can be threatened after the post quantum is"
+ },
+ {
+  "start": 574.23,
+  "end": 575.23,
+  "text": "real."
+ },
+ {
+  "start": 575.23,
+  "end": 577.83,
+  "text": "I will not say real, it is real right now."
+ },
+ {
+  "start": 577.83,
+  "end": 581.93,
+  "text": "So Google has already built some physical and logical qubits."
+ },
+ {
+  "start": 581.93,
+  "end": 589.11,
+  "text": "And to break any Bitcoin or Ethereum address, it will take around 1000 logical qubits somewhere"
+ },
+ {
+  "start": 589.11,
+  "end": 590.61,
+  "text": "around it."
+ },
+ {
+  "start": 590.61,
+  "end": 593.46,
+  "text": "And everyone is moving towards that."
+ },
+ {
+  "start": 593.46,
+  "end": 597.12,
+  "text": "So there is a term right within the quantum, which is hybrid."
+ },
+ {
+  "start": 597.12,
+  "end": 602.56,
+  "text": "So why are we not just switching to the new algorithm by hybrid?"
+ },
+ {
+  "start": 602.56,
+  "end": 604.14,
+  "text": "That is a really good question."
+ },
+ {
+  "start": 604.14,
+  "end": 606.6,
+  "text": "So why hybrid right now?"
+ },
+ {
+  "start": 606.6,
+  "end": 612.64,
+  "text": "So the current post quantum algorithms are really new."
+ },
+ {
+  "start": 612.64,
+  "end": 617.5,
+  "text": "No one knows how they are going to impact the system."
+ },
+ {
+  "start": 617.5,
+  "end": 624.06,
+  "text": "So current ecosystem and current technologies, what they are moving towards is hybrid kind"
+ },
+ {
+  "start": 624.1,
+  "end": 630.38,
+  "text": "of approach that in the near future when they have, when we have a real testing environment"
+ },
+ {
+  "start": 630.38,
+  "end": 635.1,
+  "text": "for the post quantum, we will decide that, okay, the SRTSA is the best algorithm for"
+ },
+ {
+  "start": 635.1,
+  "end": 639.66,
+  "text": "me, note the MLTSA and note the MLKM."
+ },
+ {
+  "start": 639.66,
+  "end": 640.88,
+  "text": "So like this."
+ },
+ {
+  "start": 640.88,
+  "end": 646.94,
+  "text": "So right now, why hybrid, everyone can have multiple options when they have a real"
+ },
+ {
+  "start": 646.94,
+  "end": 647.94,
+  "text": "testing environment."
+ },
+ {
+  "start": 647.94,
+  "end": 653.34,
+  "text": "Right now, there is no real testing environment for the post quantum one."
+ },
+ {
+  "start": 653.38,
+  "end": 657.46,
+  "text": "So that's why everyone is moving towards hybrid so that they will know how it is going"
+ },
+ {
+  "start": 657.46,
+  "end": 662.78,
+  "text": "to impact when the post quantum is really live."
+ },
+ {
+  "start": 662.78,
+  "end": 667.72,
+  "text": "So can other projects, you know, utilize or can they have any learnings from this"
+ },
+ {
+  "start": 667.72,
+  "end": 672.18,
+  "text": "what they can use within their project itself when it comes to quantum?"
+ },
+ {
+  "start": 672.18,
+  "end": 674.14,
+  "text": "Definitely, definitely."
+ },
+ {
+  "start": 674.14,
+  "end": 682.46,
+  "text": "Everyone can be, so everyone right now, what everyone needs to do is they need to be educated."
+ },
+ {
+  "start": 682.5,
+  "end": 688.78,
+  "text": "So post quantum set is not now, but it is a reality in the near future."
+ },
+ {
+  "start": 688.78,
+  "end": 696.11,
+  "text": "That is going to impact every, when I say every, that is every ecosystem, every everything"
+ },
+ {
+  "start": 696.11,
+  "end": 698.78,
+  "text": "in that is present in the market right now."
+ },
+ {
+  "start": 698.78,
+  "end": 704.07,
+  "text": "That is going to be impacted with the advancement of the post quantum."
+ },
+ {
+  "start": 704.07,
+  "end": 708.01,
+  "text": "So according to you, is there any mantra or let's say a roadmap they need to follow"
+ },
+ {
+  "start": 708.01,
+  "end": 712.57,
+  "text": "or they just need to be aware about what's out there in the market itself to be, have"
+ },
+ {
+  "start": 712.57,
+  "end": 718.36,
+  "text": "a smoother transition to when it comes to quantum."
+ },
+ {
+  "start": 718.36,
+  "end": 721.89,
+  "text": "So that is the mantra that I already told."
+ },
+ {
+  "start": 721.89,
+  "end": 725.69,
+  "text": "So mantra is, know your system completely in and out."
+ },
+ {
+  "start": 725.69,
+  "end": 731.61,
+  "text": "If there are any vulnerabilities or any cryptography algorithm, you are using RSA or"
+ },
+ {
+  "start": 731.61,
+  "end": 737.69,
+  "text": "any other algorithms, therefore the cryptography, you need to know their vulnerabilities."
+ },
+ {
+  "start": 737.69,
+  "end": 743.09,
+  "text": "Is this the current ecosystem that, is this currently that we need to change or it will"
+ },
+ {
+  "start": 743.09,
+  "end": 746.95,
+  "text": "be less impact for us, we don't need to change it."
+ },
+ {
+  "start": 746.95,
+  "end": 751.83,
+  "text": "So you need to know your system in and out to be really prepared for the post quantum"
+ },
+ {
+  "start": 751.83,
+  "end": 752.83,
+  "text": "model."
+ },
+ {
+  "start": 752.83,
+  "end": 758.03,
+  "text": "So if I say the Shor's algorithm, so Shor's algorithm says that it can be"
+ },
+ {
+  "start": 758.03,
+  "end": 764.63,
+  "text": "break it using MLDSC, you can break any signature in the world right."
+ },
+ {
+  "start": 764.63,
+  "end": 770.75,
+  "text": "So if QA days is no years away, so why should we or any project act, start acting"
+ },
+ {
+  "start": 770.75,
+  "end": 771.75,
+  "text": "today?"
+ },
+ {
+  "start": 771.75,
+  "end": 773.46,
+  "text": "Why do you think so?"
+ },
+ {
+  "start": 773.74,
+  "end": 781.44,
+  "text": "Yes, Q day is years away, but not that far in the future, if like with the advancement"
+ },
+ {
+  "start": 781.44,
+  "end": 787.18,
+  "text": "of AI everywhere and with the advancement of the researchers as well."
+ },
+ {
+  "start": 787.18,
+  "end": 794.14,
+  "text": "So if I can predict, it can be within 10 years, quantum world can be within the"
+ },
+ {
+  "start": 794.14,
+  "end": 796.0,
+  "text": "10 years with us."
+ },
+ {
+  "start": 796.0,
+  "end": 805.37,
+  "text": "So why we need to move now is the same threat that save now, decrypt later."
+ },
+ {
+  "start": 805.37,
+  "end": 813.27,
+  "text": "So if an attacker, any hacker that wants to impact you or drain your money, what"
+ },
+ {
+  "start": 813.27,
+  "end": 817.67,
+  "text": "they will do is they will save you publicly right now."
+ },
+ {
+  "start": 817.67,
+  "end": 821.79,
+  "text": "That public can be decrypted with the post quantum within few seconds of use when the"
+ },
+ {
+  "start": 821.79,
+  "end": 823.27,
+  "text": "post quantum is there."
+ },
+ {
+  "start": 823.27,
+  "end": 828.51,
+  "text": "So that's why we need to move now so that we can be secured later in the near future."
+ },
+ {
+  "start": 828.51,
+  "end": 830.57,
+  "text": "So last question for the session that we have."
+ },
+ {
+  "start": 830.57,
+  "end": 835.5,
+  "text": "So what do you think the founders need to do this week?"
+ },
+ {
+  "start": 835.5,
+  "end": 841.01,
+  "text": "So what founders need to do, they need to understand their complete ecosystem, where"
+ },
+ {
+  "start": 841.01,
+  "end": 845.77,
+  "text": "they are using cryptography, where everything is happening, how everything is happening"
+ },
+ {
+  "start": 845.77,
+  "end": 849.25,
+  "text": "within their ecosystem."
+ },
+ {
+  "start": 849.25,
+  "end": 853.05,
+  "text": "If they are moving, so what they need to know is they need to know if they are"
+ },
+ {
+  "start": 853.05,
+  "end": 860.57,
+  "text": "moving anything to the post quantum cryptography, then it is the right thing to do."
+ },
+ {
+  "start": 860.57,
+  "end": 865.89,
+  "text": "So because there are many systems that use cryptography, but are not that vulnerable"
+ },
+ {
+  "start": 865.89,
+  "end": 868.76,
+  "text": "to post quantum world, they can be a victim."
+ },
+ {
+  "start": 868.76,
+  "end": 873.2,
+  "text": "So what founders need to know is that they are doing the right thing for their"
+ },
+ {
+  "start": 873.2,
+  "end": 875.48,
+  "text": "current ecosystem."
+ },
+ {
+  "start": 875.48,
+  "end": 876.48,
+  "text": "So thank you, Shubham."
+ },
+ {
+  "start": 876.48,
+  "end": 877.48,
+  "text": "Thank you for today."
+ },
+ {
+  "start": 877.48,
+  "end": 883.28,
+  "text": "Hope everyone had a very insightful, what exactly are quantum, post quantum is, and"
+ },
+ {
+  "start": 883.28,
+  "end": 887.12,
+  "text": "if they want to know more about it, we'll have more sessions around it and you can"
+ },
+ {
+  "start": 887.12,
+  "end": 888.12,
+  "text": "stay in touch with us."
+ },
+ {
+  "start": 888.12,
+  "end": 889.12,
+  "text": "Thank you for today."
+ },
+ {
+  "start": 889.12,
+  "end": 890.12,
+  "text": "Thank you, Shubham."
+ },
+ {
+  "start": 890.12,
+  "end": 890.62,
+  "text": "Thank you."
+ }
+]
