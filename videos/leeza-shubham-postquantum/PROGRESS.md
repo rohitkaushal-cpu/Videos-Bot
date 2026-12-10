@@ -46,8 +46,27 @@ Question starts (front/transcript clock, approx): 52, 148, 257, 421, 506, 597, 6
 - Lower third: navy box + cyan accent. **Names/titles still to confirm** — placeholder "Shubham Gupta / Head of Blockchain, Antier" + host "Leeza". (Transcript also: Shubham = "post-quantum engineer at InstaNodes".)
 - Transitions = SAP-restrained: hard cuts on sentence ends, 0.4s blue wipe only on question cards, keyword in cyan.
 
-## Quantum stock footage (optional, Rohit asked)
-Getty clips at `I:\Antier\Getty Images Downloaded\Video 2\` (Quantum Computing.mov, qubit/Ethereum). Verdict: use **sparingly, colour-treated to navy/cyan**, 1.5–3s cutaways at ~4 spots (cold open, "Google ~100 qubits", "quantum era lightning fast", section transitions). **Confirm licensing** before publishing. Prefer code UI over stock for concrete claims.
+## Graphics map (2026-12-10) — two layers
+**Layer A — code/data UI cards (I build these; already in storyboard, 60/40 split):**
+`wallet` (secp256k1+Ed25519 vulnerable → ML-DSA/SLH-DSA ready → migrate CTA), `nist` (FIPS 203/204/205),
+`eth` (roadmap + BIP-360), `erc` (ERC-4337 smart account / InstaNodes), `qday` (~1,000 logical qubits),
+`founders` (3-step checklist). Real SVG icons, exposed→safe zones, no wrap orphans. These carry every concrete claim.
+
+**Layer B — Getty b-roll cutaways (1.5–3s), from `I:\Antier\Getty Images Downloaded\Video 2\`:**
+Reviewed. Best fits (most are dark-bg, drop in clean):
+- `Nodes.mp4` — cyan particle network. **Already on-brand.** Cold open ("every wallet…"), InstaNodes/network beats.
+- `Cube Pattern.mov` — blue cubes forming a block. **On-brand.** Intro atmosphere + section transitions (0.5s).
+- `Quantum Computing.mov` — real dilution-fridge "chandelier" (amber). The quantum-machine shot for Q-day / "quantum era" beats. Amber is off-brand → optional cyan grade, or keep as "the machine".
+- `Blockchain.mov` — crystalline network (purple-white). "cryptography/blockchain" abstract; treat to navy/cyan.
+- `Etherium.mov` — rotating ETH octahedron (pink stone). Ethereum-roadmap transition; treat to navy/cyan.
+- `Bitcoin.mov` / `Bitcoin Splash.mov` — if BTC/secp256k1 needs a visual beat.
+Abstract loops for transitions: `AI Pattern.mov`, `C Pattern.mov`, `AW1–8.mov`.
+Rules: **sparingly**, colour-treated to navy/cyan where off-brand, never behind a concrete claim (UI card wins there),
+cutaway only to hide a splice or breathe between sections. **Confirm Getty licensing before publishing.**
+
+Where b-roll lands (front/transcript clock): cold open 0–31 (Nodes/Cube) · Q2 ~2:28 quantum basics (Quantum Computing) ·
+"save now decrypt later" (Blockchain, under statement card) · Ethereum/BIP-360 ~5:xx (Etherium) · Q-day (Quantum Computing) ·
+section wipes between questions (Cube/AW, 0.5s). Everything else stays on the speakers + UI cards.
 
 ## Next steps
 1. Hand-tune `edit_plan.json` EDL editorially (the heuristic over-used Shubham single / over-placed UI beats).
