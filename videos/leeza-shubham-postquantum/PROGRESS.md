@@ -57,7 +57,14 @@ Getty clips at `I:\Antier\Getty Images Downloaded\Video 2\` (Quantum Computing.m
 
 ## Content fixes (editing-only, NO re-record) — apply during the cut
 Fact-check artifact: slug `5cc533d8-71ba-4216-9e28-f49c26997126`.
-Two audio micro-cuts (on word boundaries, splice hidden under a cutaway/graphic):
+
+> **HOLD the two audio micro-cuts for v1 (Rohit, 2026-12-10).** Do NOT splice Shubham's
+> words in the first full render. Rohit will show Shubham the video and get his approval
+> before any content cut. For v1: fix everything in GRAPHICS only (the list below),
+> keep ALL spoken audio verbatim, caption verbatim. Re-enable the two cuts only after
+> Shubham signs off.
+
+Two audio micro-cuts (on word boundaries, splice hidden under a cutaway/graphic) — **ON HOLD, see note above**:
 1. **Cut "Solana also uses that"** (Q3, ~5:07). Solana uses Ed25519, NOT secp256k1. Result:
    "Ethereum also uses the same secp256k1 curve, and every L2 — Arbitrum, Base — uses the same cryptography." Hide splice under the wallet-vulnerability UI.
 2. **Cut "things that take a minute will be within milliseconds"** (Q2, ~3:11). Quantum ≠ general speedup. Keep the general point; never use this beat in a Short.
