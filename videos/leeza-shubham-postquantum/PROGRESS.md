@@ -54,3 +54,17 @@ Getty clips at `I:\Antier\Getty Images Downloaded\Video 2\` (Quantum Computing.m
 2. Design the ~8 UI graphics as PNGs (reuse the wallet-vulnerability UI from the review artifact).
 3. Render full graded multicam body per EDL (libplacebo on HLG cams), composite captions + question cards + 60/40 UI beats + lower thirds + intro + animated end card + cleaned audio.
 4. Deliver full-video review artifact. Then cut 3–4 shorts.
+
+## Content fixes (editing-only, NO re-record) — apply during the cut
+Fact-check artifact: slug `5cc533d8-71ba-4216-9e28-f49c26997126`.
+Two audio micro-cuts (on word boundaries, splice hidden under a cutaway/graphic):
+1. **Cut "Solana also uses that"** (Q3, ~5:07). Solana uses Ed25519, NOT secp256k1. Result:
+   "Ethereum also uses the same secp256k1 curve, and every L2 — Arbitrum, Base — uses the same cryptography." Hide splice under the wallet-vulnerability UI.
+2. **Cut "things that take a minute will be within milliseconds"** (Q2, ~3:11). Quantum ≠ general speedup. Keep the general point; never use this beat in a Short.
+Everything else = fix in GRAPHICS only, keep audio verbatim:
+- BIP number graphic → **BIP-360** (he says 361).
+- NIST graphic → **"NIST standards — FIPS 203/204/205, 2024"** (he says "early phases").
+- Ethereum roadmap graphic → **"Ethereum's 2030 agenda"**, not a guarantee.
+- Wallet-vulnerability UI → **secp256k1 (BTC/ETH) + Ed25519 (Solana) — all ECC, all quantum-breakable**; frame threat as "a quantum computer running Shor's".
+- Never put "~1000 years" as a hard figure on screen.
+Captions must match the FINAL edited audio (never caption a cut clause). Verify each micro-cut sounds clean; if not, cover fully with the graphic.
