@@ -12,6 +12,7 @@ Antier YouTube (builder's-POV). Host **Leeza**, expert **Shubham Gupta**. ~15 mi
 - Front/IMG_1094.MOV — 2-shot, 3840x2160, HLG (arib-std-b67), 893.72s = **master clock** (= `main_front.wav`, = transcript times).
 - Side/IMG_0149.MOV — **Shubham single**, 3840x2160, **bt709 (already SDR)**, 893.18s.
 - Side/IMG_0238.MOV — **Leeza single**, 3840x2160, HLG, 893.33s.
+- **Side/IMG_0150.MOV — ENDING RESHOOT (Rohit 2026-12-10, "use this one for the ending")**. Shubham single, 3840x2160, HEVC **bt709 (SDR, scale only, NO libplacebo)**, **91.08s**, centered framing. Standalone reshoot — NOT part of the synced multicam (its own audio/clock), so treat as a separate insert for the closing segment; do not apply the 893s sync offsets to it. OPEN: which exact close beats it fills and whether Leeza's sign-off (close_leeza) stays before/after it.
 
 ## Camera sync (audio cross-correlation, self-test = 0, sub-frame)
 `side_time = front_time + offset`:
