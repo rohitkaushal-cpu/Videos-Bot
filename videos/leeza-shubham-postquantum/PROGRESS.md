@@ -36,7 +36,9 @@ Question starts (front/transcript clock, approx): 52, 148, 257, 421, 506, 597, 6
 
 ## Locked treatments (Rohit's decisions — apply exactly)
 - Caption pill: Inter Medium, white on navy rounded pill, centred bottom (Shivam/Prashant style). **No em dashes.**
-- **60/40 split** (not 50-50): person on larger 60%, product UI on 40%. UI on the side the speaker faces (his eyeline into frame). Floating cards on black, InstaNodes-grade.
+- **40/60 full-bleed split** (Rohit 2026-12-10, supersedes the floating-card version): UI panel = left 40%, person = right 60%, BOTH full height, **square corners, flush to edges, no black margin/gap**. White panel content vertically centered (justify-content:center) so short cards breathe in white, not a black letterbox void. Caption sits over the person (right 60%), not over the panel. Internal card padding tightened (he said "padding not margin").
+- **It's a VIDEO**: b-roll beats PLAY (short looped clips in the storyboard: broll_quantum.mp4 amber, broll_nodes.mp4 cyan). In the final render all graphics are motion — cards slide in, callouts animate.
+- **Showcase callout style ≠ subtitle** (Rohit 2026-12-10): when we SHOW a stat/point, use the big kinetic display callout (62px, cyan keyword, left cyan bar, no pill) — distinct from the small navy subtitle pill. See `.bstat` in build_storyboard.py.
 - **No Antier logo inside the product UI** (frame's top-left brand chip carries Antier). Wallet avatar = neutral `0x`, not personal initials.
 - Stray hand of the other person → **slow zoom-push transition** or cut to 2-shot. **No permanent tight crop, no over-zoom.** Base framing stays natural (~1.05x max).
 - **Statement card = full-frame navy** (cyan eyebrow, last line cyan). **No big text over the person.**
