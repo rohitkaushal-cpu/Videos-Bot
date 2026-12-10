@@ -44,7 +44,13 @@ Question starts (front/transcript clock, approx): 52, 148, 257, 421, 506, 597, 6
 - **End card = ANIMATED** (`assets/antier-endcard-animated.mp4`, frame draws in around antier logo → antier.com), not the static PNG.
 - Brand bar: white chip top-left, Antier logo + tagline. **No top-right URL chip.**
 - Lower third: navy box + cyan accent. **Names/titles still to confirm** — placeholder "Shubham Gupta / Head of Blockchain, Antier" + host "Leeza". (Transcript also: Shubham = "post-quantum engineer at InstaNodes".)
-- Transitions = SAP-restrained: hard cuts on sentence ends, 0.4s blue wipe only on question cards, keyword in cyan.
+- Transitions (Rohit 2026-12-10: wipe is the QUESTION signature, don't reuse it elsewhere):
+  - Question card → **0.4s blue wipe** (keyword in cyan). Locked, questions only.
+  - Into a UI/graphic card → **card slides in** over the footage.
+  - Into b-roll or statement card → **quick dip to navy**.
+  - Interview answers → **hard cut** (invisible, natural).
+- Graphic beats expanded to 32 scenes (Rohit: "if the two people are talking about something, show a graphic to keep interest"). Added:
+  `crypto` card (public/private one-way maths + Shor) during Answer 01; `quantum` b-roll (amber Getty + "~100 today / tens of thousands needed" stat) at "it's real"; `hybrid` card (classical+PQ=one signature) during the why-hybrid answer; `nodes` b-roll breather in the Q8–Q10 question run. Total 8 UI cards + 3 b-roll graphics.
 
 ## Graphics map (2026-12-10) — two layers
 **Layer A — code/data UI cards (I build these; already in storyboard, 60/40 split):**
