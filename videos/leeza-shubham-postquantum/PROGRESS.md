@@ -56,7 +56,7 @@ Question starts (front/transcript clock, approx): 52, 148, 257, 421, 506, 597, 6
 Reviewed. Best fits (most are dark-bg, drop in clean):
 - `Nodes.mp4` — cyan particle network. **Already on-brand.** Cold open ("every wallet…"), InstaNodes/network beats.
 - `Cube Pattern.mov` — blue cubes forming a block. **On-brand.** Intro atmosphere + section transitions (0.5s).
-- `Quantum Computing.mov` — real dilution-fridge "chandelier" (amber). The quantum-machine shot for Q-day / "quantum era" beats. Amber is off-brand → optional cyan grade, or keep as "the machine".
+- `Quantum Computing.mov` — real dilution-fridge "chandelier" (amber). The quantum-machine shot for Q-day / "quantum era" beats. **KEEP AMBER as-shot (Rohit, 2026-12-10) — no cyan grade; it reads as "the machine".**
 - `Blockchain.mov` — crystalline network (purple-white). "cryptography/blockchain" abstract; treat to navy/cyan.
 - `Etherium.mov` — rotating ETH octahedron (pink stone). Ethereum-roadmap transition; treat to navy/cyan.
 - `Bitcoin.mov` / `Bitcoin Splash.mov` — if BTC/secp256k1 needs a visual beat.
