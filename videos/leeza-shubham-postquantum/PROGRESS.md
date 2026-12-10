@@ -26,9 +26,42 @@ libplacebo on the **HLG** sources only (front 1094, Leeza 0238):
 `libplacebo=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv:tonemapping=bt.2446a`
 IMG_0149 is already bt709 → scale only. **No creative grade, no zscale+hable** (rejected: darkened/desaturated).
 
-## Audio
+## Audio (Rohit 2026-12-10: "take care of background music, voice")
 - `main_front.wav` (front, 893.7s) = master.
 - `clean_full.wav` built: `highpass=80, afftdn=nf=-25, acompressor, loudnorm I=-16:TP=-1.5:LRA=11`. (On E:, not git.)
+
+### Music bed — SAME track as the Shivam film (Rohit's pick), LOCKED
+- Source = the published **Antier/Tokel video `Vts7Hg7In2w`**, music stem separated with Demucs
+  (htdemucs, two-stems=vocals) → `references/r3/sep/htdemucs/a48/no_vocals.wav`. Identical source to
+  `instanodes-01-shivam-validator-nodes/music`. Regenerate with `python -I -X utf8 music/fetch_stem.py`
+  (downloads + separates; the raw stem is NOT committed — too large, E:/cleanup rules).
+- Fit to length: `python -I -X utf8 music/antier_bed.py [LEN]` → `music/antier_bed.wav`. Shivam's film
+  was 1:48 so it only removed a span; this film is ~15 min, so the ~164s stem is **looped** across a
+  rhythm+chroma self-matched seam with 0.8s equal-power crossfades (intro once at top, real outro once
+  at the end, 2.5s fade under the end card). Needs `film/timeline.json` END or a CLI length.
+- **Mix levels (from Shivam `final.py`, keep):** bed sits **~12 dB under the voice** in pauses and
+  **ducks a further 10 dB** while anyone speaks; carve the voice's consonant band out of the bed
+  (`PeakFilter(3000,-5), PeakFilter(1200,-2.5)`) so captions/ASR stay clean. Music carries the intro
+  sting and the end card (no voice there), ramping over 0.6s.
+- Licence: the Antier film's music bed licence is **unconfirmed** (same flag as Shivam) — confirm before publishing.
+
+### Voice chain — reuse the Shivam/Prashant pipeline
+- ClearerVoice **MossFormer2_SE_48K** denoise, soft pause expander, EQ fitted to the SAP presenters.
+- If a mic hard-clips (front mic did on Shivam v10): **Janssen AR declip**, keep the ClearerVoice input
+  under 1.0 so it doesn't re-clip; a high shelf cancels the compressor's +4 dB > 5 kHz "sharp" sound.
+- Measure each speaker's skin-tone R/G before grading (don't reuse another speaker's selectivecolor).
+- Final loudnorm I=-16:TP=-1.5 for YouTube.
+
+## Animation (motion spec for the render — storyboard shows the static frames)
+- **Question card:** navy base with a luminous blue sweep from top-left (the "wipe"), a large ghosted
+  question number, keyword in cyan. The old hard cyan accent bar is removed ("sign of Claude"). In motion
+  the sweep animates L→R over 0.4s; number and headline settle after.
+- **UI/graphic cards:** slide in over the footage; rows/chips stagger up; meters/counabers count up.
+- **Showcase line (`.kline`) / stat (`.bstat`):** large display type animates on the footage (no pill) —
+  used for a thesis line (e.g. nodes beat "The whole network has to move. / not one wallet") or a stat
+  (quantum beat "~100 / qubits today"). Distinct from the small navy subtitle pill = ordinary dialogue.
+- **Lower thirds:** navy box + cyan accent key in; **b-roll:** clips PLAY (looped), logo top-LEFT.
+- **Front 2-shot** cut in for rhythm on a **soft cross-dissolve**; use it regularly to break the singles.
 
 ## Editorial spine (from `edit_plan.json` + manual read of transcript)
 Cold open (Shubham VO 0–31 "every wallet protected by a maths problem") → Leeza intro → **10 interviewer questions** (each = question card on 0.4s blue wipe) → thank-you close.
