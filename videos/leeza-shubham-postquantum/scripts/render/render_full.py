@@ -38,6 +38,12 @@ TMP = RD / "tmp"; TMP.mkdir(exist_ok=True)
 
 CHROME = next((c for c in [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
               r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"] if os.path.exists(c)), None)
+# Keep Chrome's auto scratch (scoped_dir*) off C: — point its TEMP at this drive (RD/TMP live on E:).
+import shutil as _shutil
+CHROME_TMP = TMP / "_chrometemp"; _shutil.rmtree(CHROME_TMP, ignore_errors=True); CHROME_TMP.mkdir(parents=True, exist_ok=True)
+CHROME_ENV = {**os.environ, "TEMP": str(CHROME_TMP), "TMP": str(CHROME_TMP)}
+CHROME_QUIET = ["--no-first-run","--disable-breakpad","--disable-crash-reporter","--disable-features=Crashpad"]
+def chrome_cleanup(): _shutil.rmtree(CHROME_TMP, ignore_errors=True)
 PL = "libplacebo=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv:tonemapping=bt.2446a"
 
 CAM = {"front": SRCDIR/"Front"/"IMG_1094.MOV", "shub": SRCDIR/"Side"/"IMG_0149.MOV",
@@ -93,8 +99,8 @@ for i, b in enumerate(B):
 B[0]["end"] = 2.4                    # sting fixed 2.4s (prepended, not on body clock)
 B[-1]["dur"] = 6.0                   # end card length
 
-def run(cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+def run(cmd, env=None):
+    r = subprocess.run(cmd, capture_output=True, text=True, env=env)
     if r.returncode != 0:
         sys.stderr.write(" ".join(str(c) for c in cmd[:6]) + " ...\n" + r.stderr[-2000:] + "\n")
         raise SystemExit("ffmpeg/cmd failed")
@@ -156,8 +162,8 @@ def chrome_png(html, out, w=W, h=H):
     for a in SB.glob("antier-full.svg"):
         (TMP/"antier-full.svg").write_bytes(a.read_bytes())
     run([CHROME,"--headless=new","--disable-gpu","--no-sandbox","--hide-scrollbars",
-         f"--window-size={w},{h}","--default-background-color=00000000",
-         f"--screenshot={out}", f"file:///{f.as_posix()}"])
+         f"--window-size={w},{h}","--default-background-color=00000000",*CHROME_QUIET,
+         f"--screenshot={out}", f"file:///{f.as_posix()}"], env=CHROME_ENV)
 
 ROOT="--ink:#0A1628;--cy:#0C9EDA;--cy2:#49C4F2;"
 def qcard_html(qn,q,hl):
@@ -358,10 +364,13 @@ def assemble():
 
 if __name__=="__main__":
     args=sys.argv[1:]
-    if args and args[0]=="assemble": assemble()
-    else:
-        lo=int(args[0]) if len(args)>=1 else 1
-        hi=int(args[1]) if len(args)>=2 else len(B)
-        for i,b in enumerate(B):
-            if lo<=i+1<=hi: render_beat(i,b)
-        print(f"rendered beats {lo}..{hi}")
+    try:
+        if args and args[0]=="assemble": assemble()
+        else:
+            lo=int(args[0]) if len(args)>=1 else 1
+            hi=int(args[1]) if len(args)>=2 else len(B)
+            for i,b in enumerate(B):
+                if lo<=i+1<=hi: render_beat(i,b)
+            print(f"rendered beats {lo}..{hi}")
+    finally:
+        chrome_cleanup()   # wipe Chrome's scratch so it never refills the drive

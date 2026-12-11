@@ -28,6 +28,12 @@ for c in [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
           r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"]:
     if os.path.exists(c):
         CHROME = c; break
+# Keep Chrome's scratch (scoped_dir*) off C: — redirect its TEMP to an E: folder and wipe it after.
+CHROME_TMP = Path(r"E:\Antier-Video\leeza-shubham\_chrometemp_cards")
+shutil.rmtree(CHROME_TMP, ignore_errors=True); CHROME_TMP.mkdir(parents=True, exist_ok=True)
+CHROME_ENV = {**os.environ, "TEMP": str(CHROME_TMP), "TMP": str(CHROME_TMP)}
+CHROME_QUIET = ["--no-first-run","--disable-breakpad","--disable-crash-reporter","--disable-features=Crashpad"]
+import atexit; atexit.register(lambda: shutil.rmtree(CHROME_TMP, ignore_errors=True))
 
 ROOT_VARS = ("--ink:#0A1628;--navy:#022446;--cy:#0C9EDA;--cy2:#49C4F2;--mut:#5E7088;--line:#E6EBF2;"
              "--red:#C0362C;--redbg:#FBE7E5;--grn:#0C7CB0;--grnbg:#E3F4FB;--ok:#1C9E6A;")
@@ -225,9 +231,9 @@ def render_card(name, out_dir):
         png = out / f"{name}_{i:03d}.png"
         subprocess.run([CHROME,"--headless=new","--disable-gpu","--no-sandbox","--hide-scrollbars",
             "--force-device-scale-factor=2","--default-background-color=00000000",
-            f"--window-size={PW},{PH}","--virtual-time-budget=1500",
+            f"--window-size={PW},{PH}","--virtual-time-budget=1500",*CHROME_QUIET,
             f"--screenshot={png}", f"file:///{html.as_posix()}?t={t}"],
-            capture_output=True)
+            capture_output=True, env=CHROME_ENV)
     print(f"{name}: {nframes} frames -> {out}")
     return nframes
 

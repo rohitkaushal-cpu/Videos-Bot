@@ -29,6 +29,13 @@ TMP = RD / "tmp"; TMP.mkdir(exist_ok=True)
 FR = RD / "frames"; FR.mkdir(exist_ok=True)
 CHROME = next((c for c in [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
               r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"] if os.path.exists(c)), None)
+# Keep Chrome's auto-created scratch (scoped_dir*) off C: — redirect its TEMP to a folder on this drive (RD lives on E:).
+import shutil as _shutil
+CHROME_TMP = TMP / "_chrometemp"; _shutil.rmtree(CHROME_TMP, ignore_errors=True); CHROME_TMP.mkdir(parents=True, exist_ok=True)
+CHROME_ENV = {**os.environ, "TEMP": str(CHROME_TMP), "TMP": str(CHROME_TMP)}
+CHROME_QUIET = ["--no-first-run","--disable-breakpad","--disable-crash-reporter","--disable-features=Crashpad"]
+def chrome_cleanup():
+    _shutil.rmtree(CHROME_TMP, ignore_errors=True)
 PL = "libplacebo=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv:tonemapping=bt.2446a"
 CAM = {"front": SRCDIR/"Front"/"IMG_1094.MOV", "shub": SRCDIR/"Side"/"IMG_0149.MOV", "leeza": SRCDIR/"Side"/"IMG_0238.MOV"}
 OFF = {"front": 0.0, "shub": -0.398, "leeza": 1.479}
@@ -82,10 +89,10 @@ def _chrome_shot(html, out, w, h, vtb=2500, params=""):
     ud = TMP/f"_ud_{uid}"
     cmd = [CHROME,"--headless=new","--disable-gpu","--no-sandbox","--hide-scrollbars",
            "--force-device-scale-factor=1",f"--window-size={w},{h}",f"--virtual-time-budget={vtb}",
-           f"--user-data-dir={ud}","--default-background-color=00000000",
+           f"--user-data-dir={ud}","--default-background-color=00000000",*CHROME_QUIET,
            f"--screenshot={out}", f"file:///{hf.as_posix()}{params}"]
-    subprocess.run([str(c) for c in cmd], capture_output=True)
-    import shutil; shutil.rmtree(ud, ignore_errors=True)
+    subprocess.run([str(c) for c in cmd], capture_output=True, env=CHROME_ENV)
+    _shutil.rmtree(ud, ignore_errors=True)
 
 def render_anim_frames(anim_file, nframes, outdir, kind):
     """Render nframes of an anim HTML (?t=ms) in parallel -> outdir/f%03d.png."""
@@ -102,9 +109,9 @@ def render_anim_frames(anim_file, nframes, outdir, kind):
         ud = TMP/f"_uda_{kind}_{i}"
         cmd=[CHROME,"--headless=new","--disable-gpu","--no-sandbox","--hide-scrollbars",
              "--force-device-scale-factor=1",f"--window-size={W},{H}","--virtual-time-budget=2500",
-             f"--user-data-dir={ud}", f"--screenshot={out}", f"file:///{pg.as_posix()}?t={ms}"]
-        subprocess.run([str(c) for c in cmd], capture_output=True)
-        import shutil; shutil.rmtree(ud, ignore_errors=True)
+             f"--user-data-dir={ud}",*CHROME_QUIET, f"--screenshot={out}", f"file:///{pg.as_posix()}?t={ms}"]
+        subprocess.run([str(c) for c in cmd], capture_output=True, env=CHROME_ENV)
+        _shutil.rmtree(ud, ignore_errors=True)
     with ThreadPoolExecutor(max_workers=5) as ex:
         list(ex.map(one, range(nframes)))
 
@@ -217,10 +224,10 @@ def render_wipecard(b, out):
     def one(j):
         ms=int(j/FPS*1000); ud=TMP/f"_udw_{b['name']}_{j}"
         cmd=[CHROME,"--headless=new","--disable-gpu","--no-sandbox","--hide-scrollbars","--force-device-scale-factor=1",
-             f"--window-size={W},{H}","--virtual-time-budget=1800",f"--user-data-dir={ud}",
+             f"--window-size={W},{H}","--virtual-time-budget=1800",f"--user-data-dir={ud}",*CHROME_QUIET,
              f"--screenshot={fd/f'f{j:03d}.png'}", f"file:///{pg.as_posix()}?t={ms}"]
-        subprocess.run([str(c) for c in cmd],capture_output=True)
-        import shutil; shutil.rmtree(ud,ignore_errors=True)
+        subprocess.run([str(c) for c in cmd],capture_output=True, env=CHROME_ENV)
+        _shutil.rmtree(ud,ignore_errors=True)
     with ThreadPoolExecutor(max_workers=5) as ex: list(ex.map(one,range(ent)))
     if ent>=nfull:
         frames_to_mp4(fd,nfull,out)
@@ -275,7 +282,10 @@ def assemble():
     print("ASSEMBLED ->",out)
 
 if __name__=="__main__":
-    if sys.argv[1:] and sys.argv[1]=="assemble": assemble()
-    else:
-        for i,b in enumerate(B): render_beat(i,b)
-        assemble()
+    try:
+        if sys.argv[1:] and sys.argv[1]=="assemble": assemble()
+        else:
+            for i,b in enumerate(B): render_beat(i,b)
+            assemble()
+    finally:
+        chrome_cleanup()   # wipe Chrome's scratch so it never refills the drive
