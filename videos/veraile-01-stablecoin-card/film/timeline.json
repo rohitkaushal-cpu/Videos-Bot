@@ -1,0 +1,556 @@
+{
+ "INTRO": 3.0,
+ "ENDCARD": 6.0,
+ "CUT_END": 153.32,
+ "END": 159.32,
+ "XF_D": 0.5,
+ "title": {
+  "text": "The Veraile Stablecoin Card",
+  "in": 11.34,
+  "out": 14.739999999999998
+ },
+ "chapters": [
+  {
+   "text": "For the people who carry it",
+   "in": 25.6,
+   "out": 27.8
+  },
+  {
+   "text": "For the businesses that give it",
+   "in": 68.76,
+   "out": 71.16000000000001
+  }
+ ],
+ "lower": {
+  "in": 14.739999999999998,
+  "out": 18.560000000000002,
+  "name": "Shubham Attri",
+  "role": "Product & Delivery, Veraile"
+ },
+ "statements": [
+  {
+   "lines": [
+    "Pay for all of it.",
+    "With one card."
+   ],
+   "hi": "With one card.",
+   "in": 6.34,
+   "out": 11.14,
+   "side": "l"
+  },
+  {
+   "lines": [
+    "You stay in control",
+    "the whole time."
+   ],
+   "hi": "the whole time.",
+   "in": 55.52,
+   "out": 58.099999999999994,
+   "side": "l"
+  },
+  {
+   "lines": [
+    "Turn their balance",
+    "into everyday money."
+   ],
+   "hi": "everyday money.",
+   "in": 78.36,
+   "out": 83.6,
+   "side": "l"
+  },
+  {
+   "lines": [
+    "Users keep their balance.",
+    "And spend it every day."
+   ],
+   "hi": "every day.",
+   "in": 87.08,
+   "out": 94.26,
+   "side": "l"
+  },
+  {
+   "lines": [
+    "Everyday spending becomes",
+    "a new revenue line."
+   ],
+   "hi": "a new revenue line.",
+   "in": 99.28,
+   "out": 102.18,
+   "side": "l"
+  },
+  {
+   "lines": [
+    "Your users see",
+    "your brand. Not ours."
+   ],
+   "hi": "Not ours.",
+   "in": 107.72,
+   "out": 110.38,
+   "side": "l"
+  },
+  {
+   "lines": [
+    "One partner.",
+    "One integration.",
+    "Live in weeks."
+   ],
+   "hi": "Live in weeks.",
+   "in": 146.06,
+   "out": 150.42,
+   "side": "l"
+  }
+ ],
+ "ui": [
+  {
+   "id": "signup",
+   "in": 27.02,
+   "out": 31.98
+  },
+  {
+   "id": "wallet",
+   "in": 31.98,
+   "out": 35.44
+  },
+  {
+   "id": "plastic",
+   "in": 35.44,
+   "out": 38.54
+  },
+  {
+   "id": "topup",
+   "in": 38.54,
+   "out": 43.14
+  },
+  {
+   "id": "spend",
+   "in": 43.14,
+   "out": 55.52
+  },
+  {
+   "id": "feed",
+   "in": 57.8,
+   "out": 60.72
+  },
+  {
+   "id": "controls",
+   "in": 60.72,
+   "out": 68.76
+  },
+  {
+   "id": "whitelabel",
+   "in": 103.7,
+   "out": 107.72
+  },
+  {
+   "id": "tiers",
+   "in": 112.74,
+   "out": 122.48
+  },
+  {
+   "id": "admin",
+   "in": 122.48,
+   "out": 130.94
+  },
+  {
+   "id": "compliance",
+   "in": 130.94,
+   "out": 137.3
+  },
+  {
+   "id": "diy",
+   "in": 137.3,
+   "out": 145.46
+  }
+ ],
+ "splits": [
+  {
+   "in": 27.02,
+   "out": 31.98
+  },
+  {
+   "in": 31.98,
+   "out": 35.44
+  },
+  {
+   "in": 35.44,
+   "out": 38.54
+  },
+  {
+   "in": 38.54,
+   "out": 43.14
+  },
+  {
+   "in": 43.14,
+   "out": 55.52
+  },
+  {
+   "in": 57.8,
+   "out": 60.72
+  },
+  {
+   "in": 60.72,
+   "out": 68.76
+  },
+  {
+   "in": 103.7,
+   "out": 107.72
+  },
+  {
+   "in": 112.74,
+   "out": 122.48
+  },
+  {
+   "in": 122.48,
+   "out": 130.94
+  },
+  {
+   "in": 130.94,
+   "out": 137.3
+  },
+  {
+   "in": 137.3,
+   "out": 145.46
+  }
+ ],
+ "captions": [
+  [
+   3.0,
+   6.04,
+   "Coffee, groceries, travelling or booking a ride home."
+  ],
+  [
+   6.04,
+   8.59,
+   "What if you could pay for all of it with your stablecoins,"
+  ],
+  [
+   8.59,
+   11.14,
+   "using just one card."
+  ],
+  [
+   11.14,
+   14.54,
+   "That's exactly what our Stablecoin Card does."
+  ],
+  [
+   14.54,
+   16.65,
+   "Hi, I'm Shubham Attri, and I"
+  ],
+  [
+   16.65,
+   18.76,
+   "look after product and delivery at Veraile."
+  ],
+  [
+   18.76,
+   22.18,
+   "Let me show you how our Stablecoin Card works,"
+  ],
+  [
+   22.18,
+   25.6,
+   "for the people who carry it and for the businesses that give it to them."
+  ],
+  [
+   25.6,
+   27.02,
+   "It all starts in the app."
+  ],
+  [
+   27.02,
+   29.5,
+   "You sign up, verify who you are,"
+  ],
+  [
+   29.5,
+   31.98,
+   "and get a digital card you can use right away."
+  ],
+  [
+   31.98,
+   33.71,
+   "Add it to Apple Pay or Google Pay,"
+  ],
+  [
+   33.71,
+   35.44,
+   "and you're ready."
+  ],
+  [
+   35.44,
+   36.99,
+   "If you'd like something to hold,"
+  ],
+  [
+   36.99,
+   38.54,
+   "you can order a plastic card too."
+  ],
+  [
+   38.54,
+   40.84,
+   "Then you top it up with stablecoins,"
+  ],
+  [
+   40.84,
+   43.14,
+   "and it works like any other card."
+  ],
+  [
+   43.14,
+   45.77,
+   "The morning coffee, the weekly shop, online orders,"
+  ],
+  [
+   45.77,
+   48.39,
+   "your streaming subscriptions, a hotel on holiday,"
+  ],
+  [
+   48.39,
+   51.02,
+   "or cash from an ATM abroad."
+  ],
+  [
+   51.02,
+   53.27,
+   "Anywhere cards are accepted, it works, and"
+  ],
+  [
+   53.27,
+   55.52,
+   "the shop is paid in local currency."
+  ],
+  [
+   55.52,
+   57.8,
+   "You stay in control the whole time."
+  ],
+  [
+   57.8,
+   59.26,
+   "Every payment shows up in"
+  ],
+  [
+   59.26,
+   60.72,
+   "the app as it happens."
+  ],
+  [
+   60.72,
+   63.4,
+   "You can freeze the card with one tap,"
+  ],
+  [
+   63.4,
+   66.08,
+   "set your own limits, change your PIN,"
+  ],
+  [
+   66.08,
+   68.76,
+   "and switch online or ATM payments on and off."
+  ],
+  [
+   68.76,
+   71.06,
+   "The card is built for"
+  ],
+  [
+   71.06,
+   73.36,
+   "any business whose users hold stablecoins."
+  ],
+  [
+   73.36,
+   78.48,
+   "Whatever your users do with them, whether they trade,"
+  ],
+  [
+   78.48,
+   83.6,
+   "save or get paid in stablecoins, you can give them a card that turns that balance into everyday money."
+  ],
+  [
+   83.6,
+   85.34,
+   "For these businesses, the card"
+  ],
+  [
+   85.34,
+   87.08,
+   "changes the relationship with their users."
+  ],
+  [
+   87.08,
+   90.67,
+   "Instead of cashing out and leaving, users keep"
+  ],
+  [
+   90.67,
+   94.26,
+   "their balance with you and spend it every day."
+  ],
+  [
+   94.26,
+   96.77,
+   "Your brand sits in their pocket, on"
+  ],
+  [
+   96.77,
+   99.28,
+   "something they use several times a day."
+  ],
+  [
+   99.28,
+   100.63,
+   "And everyday spending becomes a"
+  ],
+  [
+   100.63,
+   101.98,
+   "new revenue line for you."
+  ],
+  [
+   101.98,
+   103.7,
+   "And it's yours from end to end."
+  ],
+  [
+   103.7,
+   105.71,
+   "Your name and logo, your own card design,"
+  ],
+  [
+   105.71,
+   107.72,
+   "inside your own app."
+  ],
+  [
+   107.72,
+   110.08,
+   "Your users see your brand, not ours."
+  ],
+  [
+   110.08,
+   112.74,
+   "You also choose how much you want to build."
+  ],
+  [
+   112.74,
+   114.81,
+   "No app yet? Launch our"
+  ],
+  [
+   114.81,
+   116.88,
+   "ready-made app under your brand."
+  ],
+  [
+   116.88,
+   119.52,
+   "Already have one? Add our Card SDK to it."
+  ],
+  [
+   119.52,
+   121.0,
+   "Want full control of the"
+  ],
+  [
+   121.0,
+   122.48,
+   "experience? Build on our API."
+  ],
+  [
+   122.48,
+   124.17,
+   "Once you're live, your admin"
+  ],
+  [
+   124.17,
+   125.86,
+   "panel is where you run everything."
+  ],
+  [
+   125.86,
+   128.4,
+   "Issue cards, manage cardholders, set limits for your whole program,"
+  ],
+  [
+   128.4,
+   130.94,
+   "and see every transaction."
+  ],
+  [
+   130.94,
+   134.12,
+   "Transaction screening and sanctions checks are built in,"
+  ],
+  [
+   134.12,
+   137.3,
+   "so compliance comes with the platform."
+  ],
+  [
+   137.3,
+   140.02,
+   "Doing this on your own means bringing in card issuers,"
+  ],
+  [
+   140.02,
+   142.74,
+   "processors, compliance and wallet providers one by one,"
+  ],
+  [
+   142.74,
+   145.46,
+   "then months of integration."
+  ],
+  [
+   145.46,
+   147.94,
+   "With Veraile, it's one partner and one integration,"
+  ],
+  [
+   147.94,
+   150.42,
+   "and you're live in weeks."
+  ],
+  [
+   150.42,
+   151.87,
+   "Give your users a card"
+  ],
+  [
+   151.87,
+   153.32,
+   "they'll reach for every day."
+  ]
+ ],
+ "xfades": [
+  6.04,
+  11.14,
+  38.54,
+  43.14,
+  51.02,
+  55.52,
+  73.36,
+  83.6,
+  87.08,
+  99.28,
+  101.98,
+  103.7,
+  107.72,
+  116.88,
+  119.52,
+  122.48,
+  125.86,
+  137.3
+ ],
+ "endcard": {
+  "url": "veraile.com",
+  "tagline": "Turn a stablecoin balance into everyday spending"
+ }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veraile Stablecoin Card — Real Frame Look-book (Video 1)</title>
+<style>
+:root{--navy:#0A1628;--cyan:#0C9EDA;--citron:#D2EE2B;--ink:#131518;--mut:#8A94A6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0f16;color:#eef2f7;font:16px/1.5 Inter,system-ui,sans-serif;padding:40px 20px 80px}
+.wrap{max-width:1180px;margin:0 auto}
+.hd{border-bottom:1px solid #1c2636;padding-bottom:22px;margin-bottom:30px}
+.eyebrow{font:12px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:30px;letter-spacing:-.02em;margin:12px 0 8px}
+h1 em{font-style:normal;color:var(--citron)}
+.sub{color:var(--mut);max-width:760px}
+.note{background:#121a28;border:1px solid #1c2636;border-left:3px solid var(--cyan);border-radius:10px;padding:14px 18px;margin:22px 0 10px;color:#c6d0dd;font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:26px}
+figure{background:#0e1420;border:1px solid #1c2636;border-radius:14px;overflow:hidden}
+figure img{width:100%;display:block}
+figcaption{padding:12px 16px;font-size:14px;color:#c6d0dd;display:flex;gap:10px;align-items:baseline}
+figcaption b{color:#fff;font-weight:600}
+figcaption span{font:11px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.foot{margin-top:40px;color:var(--mut);font-size:13.5px;border-top:1px solid #1c2636;padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hd">
+<div class="eyebrow">Antier · @antierofficial — Video 1</div>
+<h1>Veraile Stablecoin Card — <em>real footage frames</em></h1>
+<p class="sub">Shubham Attri, Product &amp; Delivery, Veraile. Shivam-grade treatment on the real 4K HLG footage, graded to Rec.709 (libplacebo bt.2446a). Antier-brand furniture (captions, lower-third, statements, end card), Veraile-brand product UI, both logos co-branded. These are actual composited frames from the film, not mockups.</p>
+</div>
+
+<div class="note">Every frame below is the real camera under the real overlay. Caption text is verbatim to Shubham's audio; cyan marks the emphasis word. The compliance caption is deliberately softened (VO stays verbatim). Still to drop in: your Antier opener animation (the sting here is a placeholder in the house motif).</div>
+
+<div class="grid" id="g"></div>
+
+<div class="foot">Film 2:39 · 34 lines · 7 statements · 12 Veraile UI beats · caption −14 LUFS voice chain. Next: full-length render through the compositor (face-tracked push + cross-dissolves), then the video-unit-tester gate.</div>
+</div>
+<script>
+const F=[["00150","01 Antier intro sting","Open"],["00700","Hook — pay with one card","Statement"],["01200","Title lockup","The Veraile Stablecoin Card"],["01550","Shubham Attri lower-third","Name tag"],["02900","App → digital card","UI split"],["03300","Apple Pay / Google Pay","UI split"],["04500","Spend anywhere","UI split"],["06300","Card controls","UI split"],["08900","Users keep their balance","Statement"],["11400","Build options — app / SDK / API","UI split"],["12400","Admin panel","UI split"],["15600","End card — both logos","Close"]];
+document.getElementById('g').innerHTML=F.map(([n,t,k])=>`<figure><img src="frames/f${n}.jpg" alt="${t}"><figcaption><b>${t}</b><span>${k}</span></figcaption></figure>`).join('');
+</script>
+</body>
+</html>

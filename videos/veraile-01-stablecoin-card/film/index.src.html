@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Veraile Stablecoin Card — overlay</title>
+<style>
+@font-face{font-family:Inter;src:url(data:font/woff2;base64,{{FONT_BODY}}) format("woff2");font-weight:400 600;font-display:block}
+@font-face{font-family:"Inter Tight";src:url(data:font/woff2;base64,{{FONT_DISP}}) format("woff2");font-weight:500 800;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url(data:font/woff2;base64,{{FONT_MONO}}) format("woff2");font-weight:400 500;font-display:block}
+:root{
+--carbon:#24282D;--ink:#17191C;--panel:#1C1F23;
+--ground:#F5F5F3;--muted:#8A8E93;--onDark:#F7F7F5;--onDarkMut:#9CA0A6;
+--citron:#B7CF24;--citron-lit:#D2EE2B;
+--anavy:#0A1628;--acyan:#0C9EDA;--anavy-deep:#022446;
+--fd:"Inter Tight",system-ui,sans-serif;--fb:Inter,system-ui,sans-serif;--fm:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;background:transparent;overflow:hidden;font-family:var(--fb);color:#fff}
+#stage{position:absolute;inset:0}
+.layer{position:absolute;inset:0;pointer-events:none}
+.hidden{display:none!important}
+
+/* ---- co-brand bar (Antier furniture) ---- */
+#bar{display:flex;align-items:flex-start;justify-content:space-between;padding:40px 48px}
+.lock{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.94);border-radius:12px;padding:12px 18px;box-shadow:0 10px 34px -16px rgba(0,0,0,.5)}
+.lock .al{height:30px}.lock .vl{height:21px}
+.lock .div{width:1px;height:28px;background:#D7DAE0}
+.eyebrow{display:flex;align-items:center;gap:9px;background:var(--anavy);border-radius:10px;padding:11px 16px;font-family:var(--fm);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;box-shadow:0 10px 34px -16px rgba(0,0,0,.55)}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--acyan)}
+
+/* ---- captions (Antier furniture) ---- */
+#cap{display:flex;align-items:flex-end;justify-content:center;padding-bottom:64px}
+.capbox{max-width:1380px;text-align:center;background:var(--anavy);color:#fff;border-radius:14px;padding:16px 30px;
+ font-family:var(--fd);font-weight:600;font-size:36px;letter-spacing:-.01em;line-height:1.24;box-shadow:0 20px 50px -24px rgba(0,0,0,.6)}
+.capbox em{font-style:normal;color:var(--acyan)}
+
+/* ---- statement (big type, open side) ---- */
+#stmt{display:flex;align-items:center}
+.stmtbox{max-width:900px;padding:38px 44px;margin-left:96px;background:rgba(10,22,40,.82);
+ border-left:5px solid var(--acyan);border-radius:16px;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.stmtbox.r{margin-left:auto;margin-right:96px}
+.stmtbox div{font-family:var(--fd);font-weight:700;font-size:62px;line-height:1.05;letter-spacing:-.025em;color:#fff}
+.stmtbox div em{font-style:normal;color:var(--acyan)}
+
+/* ---- lower-third name tag (Antier furniture) ---- */
+#lower{display:flex;align-items:flex-end;padding:0 0 150px 96px}
+.lt{background:var(--anavy);border-radius:14px;padding:18px 26px 18px 22px;border-left:5px solid var(--acyan);box-shadow:0 20px 50px -24px rgba(0,0,0,.6)}
+.lt b{display:block;font-family:var(--fd);font-weight:700;font-size:34px;letter-spacing:-.01em;color:#fff}
+.lt span{display:block;margin-top:5px;font-family:var(--fm);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--acyan)}
+
+/* ---- title lockup ---- */
+#title{display:flex;align-items:center;justify-content:center}
+.titlebox{text-align:center}
+.titlebox .k{font-family:var(--fm);font-size:18px;letter-spacing:.3em;text-transform:uppercase;color:var(--acyan);margin-bottom:18px}
+.titlebox .t{font-family:var(--fd);font-weight:800;font-size:76px;letter-spacing:-.03em;line-height:1.02;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+
+/* ---- chapter cue ---- */
+#chap{display:flex;align-items:center}
+.chapbox{margin-left:96px;font-family:var(--fd);font-weight:700;font-size:46px;letter-spacing:-.02em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+.chapbox .r{display:block;width:72px;height:5px;border-radius:3px;background:var(--acyan);margin-top:18px}
+
+/* ---- Veraile product console (right 40%) ---- */
+#ui{display:flex;align-items:center;justify-content:center;left:auto;right:0;width:800px}
+.console{display:flex;align-items:center;justify-content:center;gap:22px}
+.vcard{width:300px;aspect-ratio:1.586;border-radius:18px;background:linear-gradient(135deg,#DFF55A,#D2EE2B 45%,#BDD81F);box-shadow:0 28px 54px -26px rgba(60,80,0,.55);display:grid;place-items:center;position:relative}
+.vcard .m{width:56%}.vcard .mi{position:absolute;left:20px;top:20px;width:44px;height:33px;border-radius:6px;background:linear-gradient(135deg,#ECEDEF,#A7ACB3)}
+.vcard .yb{font-family:var(--fd);font-weight:700;color:#24282D;font-size:25px;opacity:.6}
+.panel{background:#131518;color:#F4F5F6;border-radius:18px;padding:24px;width:420px;border:1px solid #23272D;box-shadow:0 28px 60px -34px rgba(0,0,0,.7)}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;font-family:var(--fd);font-weight:600;font-size:21px}
+.ok{font-family:var(--fm);font-size:12px;letter-spacing:.06em;background:rgba(210,238,43,.16);color:var(--citron-lit);padding:5px 10px;border-radius:6px}
+.lim{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--citron-lit),#B8D41A);color:#131518;border-radius:13px;padding:13px 16px;font-family:var(--fd);font-weight:700;font-size:25px;margin:16px 0 14px}
+.lim i{width:30px;height:30px;border-radius:50%;background:rgba(17,19,22,.14);display:grid;place-items:center;font-style:normal}
+.lim span{flex:1;text-align:center}.lim small{font:500 15px var(--fb);color:rgba(17,19,22,.6)}
+.tog{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid rgba(255,255,255,.08);font-size:18px}
+.sw{width:50px;height:30px;border-radius:15px;position:relative}
+.sw::after{content:"";position:absolute;top:4px;width:22px;height:22px;border-radius:50%}
+.sw.on{background:var(--citron-lit)}.sw.on::after{right:4px;background:#131518}
+.sw.off{background:#3A3E44}.sw.off::after{left:4px;background:#8A8E93}
+.wal{width:360px;background:#14171A;border-radius:18px;padding:22px;color:#F4F5F6;border:1px solid #23272D}
+.wline{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid rgba(255,255,255,.08);font-size:18px}
+.wline:first-of-type{border-top:0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--citron-lit);display:inline-block;margin-right:9px}
+.tap{margin:20px auto 6px;width:96px;height:96px;border-radius:50%;border:2px solid var(--citron-lit);display:grid;place-items:center}
+.pipe{width:440px;display:flex;flex-direction:column;gap:13px}
+.nd{display:flex;justify-content:space-between;align-items:center;background:#14171A;border:1px solid #23272D;border-radius:14px;padding:15px 18px;color:#F4F5F6;font-size:18px}
+.nd.hl{border-color:rgba(210,238,43,.5);box-shadow:0 0 0 3px rgba(210,238,43,.09)}
+.nd b{color:var(--citron-lit)}
+.nd .ok2{font-family:var(--fm);font-size:12px;background:rgba(210,238,43,.16);color:var(--citron-lit);padding:5px 9px;border-radius:6px;letter-spacing:.05em}
+.tiers{display:grid;gap:15px;width:460px}
+.tier{background:#fff;border:1px solid #E1E2DE;border-radius:16px;padding:20px 22px}
+.tier.v{background:var(--carbon);color:var(--onDark)}
+.tier .k{font-family:var(--fm);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#8A8E93}
+.tier.v .k{color:var(--citron-lit)}
+.tier b{display:block;font-family:var(--fd);font-size:23px;margin:8px 0 5px;letter-spacing:-.01em}
+.tier p{font-size:16px;color:#5B6068}.tier.v p{color:var(--onDarkMut)}
+.adm{width:560px;background:#131518;border:1px solid #23272D;border-radius:16px;overflow:hidden;color:#F4F5F6}
+.adm .abar{display:flex;align-items:center;gap:7px;padding:13px 18px;background:#1B1D21;border-bottom:1px solid rgba(255,255,255,.07)}
+.adm .abar i{width:11px;height:11px;border-radius:50%;background:#3A3D42}
+.adm .abar span{margin-left:12px;font-size:15px;color:#9C9E9F}
+.adm .abar em{margin-left:auto;font-family:var(--fm);font-size:11px;letter-spacing:.08em;color:#7B8087;font-style:normal}
+.adm table{width:100%;border-collapse:collapse;font-size:17px}
+.adm th,.adm td{text-align:left;padding:15px 18px;border-top:1px solid rgba(255,255,255,.08)}
+.adm th{font-family:var(--fm);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A8E93;border-top:0}
+.adm td.n{font-variant-numeric:tabular-nums;font-weight:600}
+.adm .s{font-family:var(--fm);font-size:12px;background:rgba(210,238,43,.15);color:var(--citron-lit);border-radius:99px;padding:4px 11px}
+.adm .s.fz{background:rgba(255,255,255,.1);color:#B9BDC4}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;width:620px}
+.vs .col{border-radius:16px;padding:22px}
+.vs .a{background:#fff;border:1px solid #E1E2DE}
+.vs .b{background:var(--carbon);color:var(--onDark)}
+.vs .k{font-family:var(--fm);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8A8E93}
+.vs .b .k{color:var(--citron-lit)}
+.vs ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:11px}
+.vs li{font-size:17px;position:relative;padding-left:24px}
+.vs .a li{color:#5B6068}.vs .a li::before{content:"";position:absolute;left:0;top:.6em;width:13px;height:2px;background:#B9BDC4}
+.vs .b li::before{content:"";position:absolute;left:0;top:.35em;width:14px;height:14px;border-radius:50%;background:var(--citron-lit)}
+.vs .arrow{color:#fff;font-size:34px;font-weight:700;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.comp{display:flex;flex-direction:column;gap:14px;width:420px}
+.crow{display:flex;align-items:center;gap:14px;background:#14171A;border:1px solid #23272D;border-radius:14px;padding:16px 18px;color:#F4F5F6;font-size:19px;font-family:var(--fd);font-weight:600}
+.crow .tick{width:30px;height:30px;border-radius:50%;background:rgba(210,238,43,.16);color:var(--citron-lit);display:grid;place-items:center;font-weight:700}
+
+/* ---- intro sting (Antier motif) ---- */
+#intro{background:var(--anavy);display:flex;align-items:center;justify-content:center}
+.amark{position:relative;width:220px;height:220px}
+.asq{position:absolute;border-radius:16px;background:#fff}
+.adot{position:absolute;border-radius:50%;background:var(--acyan)}
+#intro .word{position:absolute;bottom:120px;left:0;right:0;text-align:center;font-family:var(--fm);letter-spacing:.42em;text-transform:uppercase;font-size:17px;color:#A7B4C6}
+
+/* ---- end card (Antier field, both logos) ---- */
+#end{background:var(--anavy);display:flex;align-items:center;justify-content:center}
+.endin{text-align:center;display:flex;flex-direction:column;align-items:center;gap:30px;padding:0 80px}
+.endlock{display:flex;align-items:center;gap:26px}
+.endlock .al{height:52px}.endlock .vl{height:38px}.endlock .div{width:1px;height:46px;background:rgba(255,255,255,.22)}
+.endin .big{font-family:var(--fd);font-weight:700;font-size:54px;letter-spacing:-.03em;line-height:1.05;color:#fff;max-width:1100px}
+.endin .big em{font-style:normal;color:var(--acyan)}
+.endin .url{font-family:var(--fm);font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:#A7B4C6}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="layer" id="ui"></div>
+ <div class="layer hidden" id="stmt"></div>
+ <div class="layer hidden" id="chap"></div>
+ <div class="layer hidden" id="title"></div>
+ <div class="layer hidden" id="cap"></div>
+ <div class="layer hidden" id="lower"></div>
+ <div class="layer" id="bar"></div>
+ <div class="layer hidden" id="intro"></div>
+ <div class="layer hidden" id="end"></div>
+</div>
+
+<!-- logo defs -->
+<div id="defs" style="display:none">
+ <span id="d_af">{{ANTIER_FULL}}</span>
+ <span id="d_afw">{{ANTIER_FULL_WHITE}}</span>
+ <span id="d_vd">{{VERAILE_DARK}}</span>
+ <span id="d_vl">{{VERAILE_LIGHT}}</span>
+</div>
+
+<script>
+const TL = {{TIMELINE}};
+const AF = document.getElementById('d_af').innerHTML;     // Antier full colour (on light)
+const AFW = document.getElementById('d_afw').innerHTML;   // Antier full white (on dark)
+const VD = document.getElementById('d_vd').innerHTML;     // Veraile carbon/citron (on light)
+const VL = document.getElementById('d_vl').innerHTML;     // Veraile light (on dark)
+const INTRO = TL.INTRO, CUT_END = TL.CUT_END, END = TL.END;
+
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const es=(t,t0,d=.45)=>eio(clamp((t-t0)/d));               // eased ramp 0..1
+const win=(t,a,b,d=.4)=>Math.min(es(t,a,d),1-es(t,b-d,d)); // 0..1 window with d in/out fades
+
+const $=id=>document.getElementById(id);
+function show(el,on){el.classList.toggle('hidden',!on);}
+function fade(el,v){el.style.opacity=v;}
+
+// ---- product UI builders (Veraile) ----
+const CARD=(inner)=>`<div class="vcard">${inner?'':'<div class="mi"></div>'}${inner||VD.replace('viewBox','class="m" viewBox')}</div>`;
+function uiHTML(id){
+ if(id==='signup') return `<div class="console">${CARD()}<div class="wal"><div class="wline"><b style="font-family:var(--fd);font-size:20px">Veraile app</b><span class="ok">Verified</span></div><div class="wline"><span>Digital card</span><span><span class="dot"></span>Ready</span></div><div class="wline"><span>Use right away</span><span><span class="dot"></span>Active</span></div></div></div>`;
+ if(id==='wallet') return `<div class="wal"><div class="wline"><b style="font-family:var(--fd);font-size:20px">Wallet</b><span class="ok">Card added</span></div><div class="wline"><span>Apple Pay</span><span><span class="dot"></span>Ready</span></div><div class="wline"><span>Google Pay</span><span><span class="dot"></span>Ready</span></div><div class="tap"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D2EE2B" stroke-width="2" stroke-linecap="round"><path d="M6 8a8 8 0 010 8M10 6a11 11 0 010 12M14 4a14 14 0 010 16"/></svg></div></div>`;
+ if(id==='plastic') return `<div class="console">${CARD()}</div>`;
+ if(id==='topup') return `<div class="pipe"><div class="nd"><span>Top up</span><b>stablecoins</b></div><div class="nd hl"><span>Card balance</span><b>ready to spend</b></div><div class="nd"><span>Works like</span><b>any other card</b></div></div>`;
+ if(id==='spend') return `<div class="pipe"><div class="nd"><span><span class="dot"></span>Morning coffee</span><span class="ok2">Approved</span></div><div class="nd"><span><span class="dot"></span>Weekly shop</span><span class="ok2">Approved</span></div><div class="nd hl"><span>Hotel on holiday</span><span class="ok2">Approved</span></div><div class="nd"><span>ATM abroad</span><span class="ok2">Approved</span></div></div>`;
+ if(id==='feed') return `<div class="panel"><div class="ph">Activity<span class="ok">Live</span></div><div class="tog" style="border-top:0"><span>Coffee shop</span><b style="font-variant-numeric:tabular-nums">&minus;$4.20</b></div><div class="tog"><span>Groceries</span><b style="font-variant-numeric:tabular-nums">&minus;$48.00</b></div><div class="tog"><span>Streaming</span><b style="font-variant-numeric:tabular-nums">&minus;$12.99</b></div></div>`;
+ if(id==='controls') return `<div class="panel"><div class="ph">Card controls<span class="ok">Live</span></div><div class="lim"><i>&minus;</i><span>2,500 <small>USD / day</small></span><i>+</i></div><div class="tog"><span>Freeze card</span><span class="sw off"></span></div><div class="tog"><span>Online payments</span><span class="sw on"></span></div><div class="tog"><span>ATM withdrawals</span><span class="sw off"></span></div></div>`;
+ if(id==='whitelabel') return `<div class="console">${CARD('<span class="yb">Your brand</span>')}</div>`;
+ if(id==='tiers') return `<div class="tiers"><div class="tier"><span class="k">No app yet</span><b>White-label app</b><p>Ready-made card app, your brand.</p></div><div class="tier"><span class="k">Have an app</span><b>Card SDK</b><p>Add card features to your app.</p></div><div class="tier v"><span class="k">Full control</span><b>Card API</b><p>Build on our API.</p></div></div>`;
+ if(id==='admin') return `<div class="adm"><div class="abar"><i></i><i></i><i></i><span>admin.veraile — Cards</span><em>Illustrative</em></div><table><tr><th>Cardholder</th><th>Program</th><th>Spend</th><th>Status</th></tr><tr><td>A. Mensah</td><td>Debit</td><td class="n">$904 / 2,500</td><td><span class="s">Active</span></td></tr><tr><td>Ops team</td><td>Prepaid</td><td class="n">$1,210 / 5,000</td><td><span class="s">Active</span></td></tr><tr><td>R. Costa</td><td>Debit</td><td class="n">$0 / 1,000</td><td><span class="s fz">Frozen</span></td></tr></table></div>`;
+ if(id==='compliance') return `<div class="comp"><div class="crow"><span class="tick">&check;</span>Transaction screening</div><div class="crow"><span class="tick">&check;</span>Sanctions checks</div><div class="crow"><span class="tick">&check;</span>Part of the platform</div></div>`;
+ if(id==='diy') return `<div class="vs"><div class="col a"><span class="k">On your own</span><ul><li>Card issuer</li><li>Processor</li><li>Compliance</li><li>Wallet provider</li><li>Months of integration</li></ul></div><div class="arrow">&rarr;</div><div class="col b"><span class="k">With Veraile</span><ul><li>One partner</li><li>One integration</li><li>Live in weeks</li></ul></div></div>`;
+ return '';
+}
+
+// caches so DOM is built only when content changes
+let _ui=null,_cap=null,_stmt=null,_title=null,_chap=null;
+
+function activeUI(t){for(const u of TL.ui) if(u.in<=t&&t<u.out) return u; return null;}
+function activeCap(t){for(const c of TL.captions) if(c[0]<=t&&t<c[1]) return c; return null;}
+function activeStmt(t){for(const s of TL.statements) if(s.in<=t&&t<s.out) return s; return null;}
+function activeChap(t){for(const c of TL.chapters) if(c.in<=t&&t<c.out) return c; return null;}
+
+function hiHTML(text,hi){ if(!hi) return text; const i=text.indexOf(hi); if(i<0) return text;
+ return text.slice(0,i)+'<em>'+hi+'</em>'+text.slice(i+hi.length); }
+
+function render(t){
+ const body = t>=INTRO-1e-3 && t<CUT_END;
+
+ // intro sting (Antier motif)
+ show($('intro'), t<INTRO);
+ if(t<INTRO){
+  if(_ui!=='intro'){ _ui='intro';
+   $('intro').innerHTML=`<div class="amark" id="amk"></div><div class="word">Antier</div>`; }
+  const p=clamp(t/INTRO), g=es(t,.15,.7), d=es(t,.9,.7);
+  const s1=70, gap=14;
+  $('amk').innerHTML=
+   `<div class="asq" style="left:0;top:0;width:${s1}px;height:${s1}px;opacity:${g};transform:translate(${(1-g)*-30}px,${(1-g)*-30}px)"></div>`+
+   `<div class="asq" style="right:0;bottom:0;width:${s1}px;height:${s1}px;opacity:${g};transform:translate(${(1-g)*30}px,${(1-g)*30}px)"></div>`+
+   `<div class="adot" style="left:50%;top:50%;width:84px;height:84px;transform:translate(-50%,-50%) scale(${.3+.7*d});opacity:${d}"></div>`;
+ }
+
+ // end card (Antier field, both logos)
+ show($('end'), t>=CUT_END);
+ if(t>=CUT_END){
+  if(_ui!=='end'){ _ui='end';
+   $('end').innerHTML=`<div class="endin"><div class="endlock"><span class="al">${AFW}</span><span class="div"></span><span class="vl">${VL}</span></div>`+
+    `<div class="big">Turn a stablecoin balance into <em>everyday spending</em>.</div><div class="url">${TL.endcard.url}</div></div>`;
+   [...$('end').querySelectorAll('.al svg')].forEach(s=>s.setAttribute('style','height:52px;width:auto'));
+   [...$('end').querySelectorAll('.vl svg')].forEach(s=>s.setAttribute('style','height:38px;width:auto'));
+  }
+  const a=es(t,CUT_END+.1,.6); fade($('end').firstElementChild,a);
+ }
+
+ // co-brand bar (body only)
+ show($('bar'), body);
+ if(body){
+  if($('bar').childElementCount===0){
+   $('bar').innerHTML=`<div class="lock"><span class="al">${AF}</span><span class="div"></span><span class="vl">${VD}</span></div>`+
+    `<div class="eyebrow"><i></i>Stablecoin Card</div>`;
+   [...$('bar').querySelectorAll('.al svg')].forEach(s=>s.setAttribute('style','height:30px;width:auto'));
+   [...$('bar').querySelectorAll('.vl svg')].forEach(s=>s.setAttribute('style','height:21px;width:auto'));
+  }
+  fade($('bar'), Math.min(es(t,INTRO,.5), 1-es(t,CUT_END-.4,.4)));
+ }
+
+ // product UI console
+ const u=activeUI(t);
+ show($('ui'), body && !!u);
+ if(body && u){
+  if(_ui!==u.id){ _ui=u.id; $('ui').innerHTML=`<div class="console">${uiHTML(u.id)}</div>`; }
+  const k=win(t,u.in,u.out,.5);
+  $('ui').firstElementChild.style.transform=`translateX(${(1-es(t,u.in,.5))*40}px)`;
+  fade($('ui'), k);
+ } else if(_ui && _ui!=='intro' && _ui!=='end' && !u){ _ui=null; }
+
+ // statement (hides caption while up)
+ const st=activeStmt(t);
+ show($('stmt'), body && !!st);
+ if(body && st){
+  if(_stmt!==st){ _stmt=st;
+   const lines=st.lines.map(l=>`<div>${hiHTML(l,st.hi)}</div>`).join('');
+   $('stmt').innerHTML=`<div class="stmtbox ${st.side==='r'?'r':''}">${lines}</div>`; }
+  const b=$('stmt').firstElementChild;
+  fade($('stmt'), win(t,st.in,st.out,.4));
+  b.style.transform=`translateY(${(1-es(t,st.in,.5))*18}px)`;
+ } else _stmt=null;
+
+ // title lockup
+ const tt=TL.title;
+ const titleOn = body && tt.in<=t && t<tt.out && !st;
+ show($('title'), titleOn);
+ if(titleOn){
+  if(_title!==1){ _title=1; $('title').innerHTML=`<div class="titlebox"><div class="k">Veraile</div><div class="t">The Veraile<br>Stablecoin Card</div></div>`; }
+  fade($('title'), win(t,tt.in,tt.out,.45));
+ } else _title=0;
+
+ // chapter cue
+ const ch=activeChap(t);
+ const chapOn = body && !!ch && !st && !titleOn;
+ show($('chap'), chapOn);
+ if(chapOn){
+  if(_chap!==ch){ _chap=ch; $('chap').innerHTML=`<div class="chapbox">${ch.text}<span class="r"></span></div>`; }
+  fade($('chap'), win(t,ch.in,ch.out,.4));
+ } else _chap=null;
+
+ // lower-third
+ const lw=TL.lower;
+ const lowOn = body && lw.in<=t && t<lw.out;
+ show($('lower'), lowOn);
+ if(lowOn){
+  if($('lower').childElementCount===0) $('lower').innerHTML=`<div class="lt"><b>${lw.name}</b><span>${lw.role}</span></div>`;
+  fade($('lower'), win(t,lw.in,lw.out,.4));
+ }
+
+ // caption (suppressed under statement / title / chapter)
+ const c=activeCap(t);
+ const capOn = body && !!c && !st && !titleOn && !chapOn;
+ show($('cap'), capOn);
+ if(capOn){
+  if(_cap!==c){ _cap=c; $('cap').innerHTML=`<div class="capbox">${c[2]}</div>`; }
+  fade($('cap'), win(t,c[0],c[1],.12));
+ } else _cap=null;
+}
+
+window.render=render;
+document.fonts.ready.then(()=>{ render(0); window.READY=true; });
+</script>
+</body>
+</html>
