@@ -52,13 +52,31 @@ def run(cmd):
 # ---------- beats (body/front clock; reveals are 2s takeovers that replace camera, same timeline) ----------
 B = [
  dict(name="sting",  kind="sting", dur=2.4),
- dict(name="leezaA", kind="cam", cam="leeza", t=1.45, end=8.0),   # cut exactly on her first word (onset body 1.5): no silent lead after the sting
- dict(name="rLeeza", kind="wipecard", card="card_nlee.png",  revcam="leeza", wipeout=True, t=8.0,  end=10.0),
- dict(name="leezaB", kind="cam", cam="leeza", t=10.0, end=35.0),
- dict(name="front1", kind="cam", cam="front", t=35.0, end=38.0),
- dict(name="rShub",  kind="wipecard", card="card_nshub.png", revcam="front", wipeout=True, t=38.0, end=40.0),
- dict(name="front2", kind="cam", cam="front", t=40.0, end=52.0),
- dict(name="Q1",     kind="wipecard", card="card_q1.png", revcam="front", wipeout=False, t=52.0, end=60.5),
+ dict(name="title",  kind="wipecard", card="card_title.png", revcam="leeza", wipeout=False, t=0.0, end=3.0),  # main heading after sting, holds 3s
+ # --- Leeza cold-open hook (cut on her first word). Punch-in at 5.3 breaks the static hold Rohit kept flagging. ---
+ dict(name="leezaA",  kind="cam", cam="leeza", t=1.45, end=5.3),
+ dict(name="leezaA2", kind="cam", cam="leeza", t=5.3,  end=8.0, zoom=1.16),   # punch-in cut (angle change, not a frozen hold)
+ dict(name="rLeeza",  kind="wipecard", card="card_nlee.png",  revcam="leeza", wipeout=True, t=8.0, end=10.0),
+ # --- Leeza monologue continues, with an internal punch-in for pace ---
+ dict(name="leezaB",  kind="cam", cam="leeza", t=10.0, end=18.0),
+ dict(name="leezaB2", kind="cam", cam="leeza", t=18.0, end=24.0, zoom=1.14),
+ dict(name="leezaB3", kind="cam", cam="leeza", t=24.0, end=31.36),
+ # --- she welcomes + introduces Shubham -> two-shot shows both (Shubham listening) ---
+ dict(name="welcomeL", kind="cam", cam="leeza", t=31.36, end=35.02),
+ dict(name="introF",   kind="cam", cam="front", t=35.02, end=38.0),
+ dict(name="rShub",    kind="wipecard", card="card_nshub.png", revcam="front", wipeout=True, t=38.0, end=40.0),
+ dict(name="introF2",  kind="cam", cam="front", t=40.0, end=44.92),
+ # --- greeting back-and-forth: switch angle to whoever is speaking (listening angles) ---
+ # after 44s: side angles for both, switch to whoever speaks, rotate every ~5-6s with the centre two-shot for variety
+ dict(name="shubHi",    kind="cam", cam="shub",  t=44.92, end=46.92),   # Shubham greets -> his side
+ dict(name="leezaResp", kind="cam", cam="leeza", t=46.92, end=49.4),    # Leeza responds -> her side
+ dict(name="leezaAsk",  kind="cam", cam="leeza", t=49.4,  end=52.16),   # Leeza starts the question -> her side
+ dict(name="centerAsk", kind="cam", cam="front", t=52.16, end=56.0),    # cut to centre two-shot as she continues (angle change ~5s)
+ # --- animated question card, opens as she asks the crux ("why everyone is talking about it"), 3s, matched to her voice ---
+ dict(name="Q1",        kind="qanim", t=56.0, end=59.0),
+ dict(name="shubListen",kind="cam", cam="shub",  t=59.0,  end=62.38),   # Shubham LISTENING while she finishes the question
+ dict(name="shubAns",   kind="cam", cam="shub",  t=62.38, end=64.0),    # he begins to answer -> his side
+ dict(name="leezaListen",kind="cam",cam="leeza", t=64.0,  end=65.8),    # Leeza LISTENING to his answer (reaction)
 ]
 
 # ---------- caption pill (1080p) ----------
@@ -155,9 +173,12 @@ function line(el,s){{const p=seg(T,s,.56,softLand);el.style.clipPath=`inset(0 ${
 </script></body></html>'''
 
 # ---------- renderers ----------
-def cam_segment(cam, t0, t1, out):
+def cam_segment(cam, t0, t1, out, zoom=1.0):
     src=CAM[cam]; off=OFF[cam]; dur=t1-t0; ss=t0+off
-    vf=(f"{PL},format=yuv420p," if cam in HLG else "")+f"scale={W}:{H}:flags=lanczos,fps={FPS},setsar=1"
+    vf=(f"{PL},format=yuv420p," if cam in HLG else "")+f"scale={W}:{H}:flags=lanczos"
+    if zoom and zoom>1.001:   # punch-in: scale up then centre-crop back to frame (visible angle change)
+        vf+=f",scale={int(W*zoom)}:{int(H*zoom)}:flags=lanczos,crop={W}:{H}:(iw-{W})/2:(ih-{H})/2"
+    vf+=f",fps={FPS},setsar=1"
     run(["ffmpeg","-y","-ss",f"{ss:.3f}","-t",f"{dur:.3f}","-i",src,"-vf",vf,"-an",
          "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",out,"-loglevel","error"])
 
@@ -184,57 +205,151 @@ def overlay_caps(base, t0, t1, out, logo=True):
     run(["ffmpeg","-y"]+inputs+["-filter_complex",fc[:-1],"-map",f"[{prev}]",
         "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",str(out),"-loglevel","error"])
 
+def nframes_of(path):
+    r=subprocess.run(["ffprobe","-v","error","-count_frames","-select_streams","v:0",
+        "-show_entries","stream=nb_read_frames","-of","default=nk=1:nw=1",str(path)],
+        capture_output=True,text=True)
+    try: return int(r.stdout.strip())
+    except: return 0
+
 def frames_to_mp4(framedir, nframes, out):
     run(["ffmpeg","-y","-framerate",str(FPS),"-start_number","0","-i",str(framedir/"f%03d.png"),
          "-frames:v",str(nframes),"-vf",f"format=yuv420p","-c:v","libx264","-preset","medium","-crf","16",out,"-loglevel","error"])
 
 ACCENT="#0C9EDA"  # the leading wipe panel (Prashant/Shivam two-layer wipe)
-def wipe_html(bg_name, card_name, dur, wipeout):
-    WIPE=0.5; OUT=(dur-WIPE) if wipeout else 9999
+def wipe_html(card_name, dur, wipeout):
+    # Transparent page: only the accent panel + card slide. The live camera is
+    # composited underneath in ffmpeg, so the wipe plays over real motion (no freeze).
+    WIPE=0.49; LAG=0.14; OUT=(dur-WIPE) if wipeout else 9999   # 0.7x feel (slower, deliberate) per Rohit
     return f'''<!doctype html><html><head><meta charset=utf-8><style>
-*{{margin:0}}html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
-.l{{position:absolute;inset:0;background-size:cover;background-position:center}}
+*{{margin:0}}html,body{{width:{W}px;height:{H}px;overflow:hidden;background:transparent}}
+.l{{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform}}
 #wp{{background:{ACCENT}}}
 </style></head><body>
-<div class="l" id=bg style="background-image:url('{bg_name}')"></div>
 <div class="l" id=wp></div>
 <div class="l" id=card style="background-image:url('{card_name}')"></div>
 <script>
-const clamp=x=>x<0?0:x>1?1:x, sio=x=>{{x=clamp(x);return x*x*(3-2*x);}};
+const clamp=x=>x<0?0:x>1?1:x, eo=x=>{{x=clamp(x);return 1-Math.pow(1-x,4);}};  // snappy easeOutQuart
 const T=parseFloat(new URLSearchParams(location.search).get('t')||'0')/1000;
-const W={WIPE}, OUT={OUT};
-const i1=sio((T-0)/(W*0.8)), i2=sio((T-W*0.2)/(W*0.8));
-const o1=sio((T-OUT)/(W*0.8)), o2=sio((T-(OUT+W*0.2))/(W*0.8));
+const W={WIPE}, LAG={LAG}, OUT={OUT};
+const i1=eo(T/W), i2=eo((T-LAG)/W);                 // accent leads in, card follows
+const o1=eo((T-OUT)/W), o2=eo((T-(OUT+LAG))/W);     // and leads out
 document.getElementById('wp').style.transform=`translateX(${{-100+100*i1+100*o1}}%)`;
 document.getElementById('card').style.transform=`translateX(${{-100+100*i2+100*o2}}%)`;
 </script></body></html>'''
 
 def render_wipecard(b, out):
-    """Shivam two-layer wipe: accent panel leads, static card follows, over a graded camera still."""
-    dur=b["end"]-b["t"]; revcam=b["revcam"]; ss=b["t"]+OFF[revcam]
-    bg=TMP/f"wbg_{b['name']}.png"
-    vf=(f"{PL},format=yuv420p," if revcam in HLG else "")+f"scale={W}:{H}:flags=lanczos"
-    run(["ffmpeg","-y","-ss",f"{ss:.3f}","-i",CAM[revcam],"-frames:v","1","-vf",vf,str(bg),"-loglevel","error"])
-    (TMP/b["card"]).write_bytes((REVEAL2/b["card"]).read_bytes())
-    pg=TMP/f"_wipe_{b['name']}.html"; pg.write_text(wipe_html(bg.name,b["card"],dur,b.get("wipeout",True)),encoding="utf-8")
-    fd=FR/b["name"]; fd.mkdir(parents=True,exist_ok=True)
+    """Shivam two-layer wipe: accent panel leads, card follows, sliding OVER the live
+    graded camera (real motion underneath, not a frozen frame). Snappy 0.34s wipe."""
+    dur=b["end"]-b["t"]; revcam=b["revcam"]; wipeout=b.get("wipeout",True)
     nfull=int(round(dur*FPS))
-    # reveals: render all frames (in+hold+out). qcard: render in+settle then freeze-hold.
-    ent = nfull if b.get("wipeout",True) else min(nfull, int(0.9*FPS))
+    # 1) live graded camera segment underneath (actual motion for the whole beat)
+    cambase=TMP/f"wcam_{b['name']}.mp4"
+    cam_segment(revcam, b["t"], b["end"], cambase)
+    # 2) transparent wipe overlay (accent + card slide), rendered as alpha PNGs
+    (TMP/b["card"]).write_bytes((REVEAL2/b["card"]).read_bytes())
+    pg=TMP/f"_wipe_{b['name']}.html"; pg.write_text(wipe_html(b["card"],dur,wipeout),encoding="utf-8")
+    fd=FR/b["name"]; fd.mkdir(parents=True,exist_ok=True)
+    # reveals: overlay the full beat (motion shows at wipe-in AND wipe-out).
+    # qcard: render entrance+settle, then the settled card fully covers -> freeze-hold copies.
+    ent = nfull if wipeout else min(nfull, int(round(0.95*FPS))+1)
     def one(j):
-        ms=int(j/FPS*1000); ud=TMP/f"_udw_{b['name']}_{j}"
-        cmd=[CHROME,"--headless=new","--disable-gpu","--no-sandbox","--hide-scrollbars","--force-device-scale-factor=1",
-             f"--window-size={W},{H}","--virtual-time-budget=1800",f"--user-data-dir={ud}",*CHROME_QUIET,
-             f"--screenshot={fd/f'f{j:03d}.png'}", f"file:///{pg.as_posix()}?t={ms}"]
-        subprocess.run([str(c) for c in cmd],capture_output=True, env=CHROME_ENV)
-        _shutil.rmtree(ud,ignore_errors=True)
+        png=fd/f"f{j:03d}.png"; ms=int(j/FPS*1000)
+        for attempt in range(3):        # retry: parallel Chrome occasionally writes no PNG
+            ud=TMP/f"_udw_{b['name']}_{j}_{attempt}"
+            cmd=[CHROME,"--headless=new","--disable-gpu","--no-sandbox","--hide-scrollbars","--force-device-scale-factor=1",
+                 f"--window-size={W},{H}","--virtual-time-budget=1800",f"--user-data-dir={ud}",
+                 "--default-background-color=00000000",*CHROME_QUIET,
+                 f"--screenshot={png}", f"file:///{pg.as_posix()}?t={ms}"]
+            subprocess.run([str(c) for c in cmd],capture_output=True, env=CHROME_ENV)
+            _shutil.rmtree(ud,ignore_errors=True)
+            if png.exists() and png.stat().st_size>1000: return
     with ThreadPoolExecutor(max_workers=10) as ex: list(ex.map(one,range(ent)))
-    if ent>=nfull:
-        frames_to_mp4(fd,nfull,out)
-    else:
-        run(["ffmpeg","-y","-framerate",str(FPS),"-start_number","0","-i",str(fd/"f%03d.png"),
-             "-vf",f"tpad=stop_mode=clone:stop_duration={max(0,dur-ent/FPS):.3f},format=yuv420p",
-             "-frames:v",str(nfull),"-c:v","libx264","-preset","medium","-crf","16",str(out),"-loglevel","error"])
+    # guarantee a complete, gapless sequence (copy nearest good frame into any that still failed)
+    good=None
+    for j in range(ent):
+        p=fd/f"f{j:03d}.png"
+        if p.exists() and p.stat().st_size>1000: good=p
+        elif good is not None: _shutil.copy(good, p)
+    if ent<nfull:                       # fill the covered hold with copies of the settled overlay
+        last=fd/f"f{ent-1:03d}.png"
+        for j in range(ent,nfull): _shutil.copy(last, fd/f"f{j:03d}.png")
+    # 3) composite the alpha overlay over the live camera -> live motion under the wipe.
+    # Force fps=30 on BOTH so the image-sequence PTS aligns with the camera (else overlay drops frames).
+    # Verify the output length and re-run if the image demuxer stopped short (occasional write race).
+    def composite():
+        run(["ffmpeg","-y","-i",str(cambase),"-framerate",str(FPS),"-start_number","0","-i",str(fd/"f%03d.png"),
+             "-filter_complex",f"[0:v]fps={FPS}[bg];[1:v]fps={FPS}[ov];[bg][ov]overlay=0:0:shortest=1,format=yuv420p[v]",
+             "-map","[v]","-r",str(FPS),"-frames:v",str(nfull),
+             "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",str(out),"-loglevel","error"])
+    for _ in range(3):
+        composite()
+        if nframes_of(out) >= nfull: break
+
+# Animated question card — the APPROVED design (Anton headline, blue gradient, "Question 01",
+# no rule line, no ghost word) with an accent wipe-reveal + line-by-line text reveal. Driven by ?t=ms.
+QCARD_ANIM_HTML = '''<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+.stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Inter,sans-serif;
+  background:radial-gradient(120% 120% at 88% 10%, rgba(11,134,246,.95), rgba(11,134,246,0) 55%),
+  radial-gradient(130% 120% at 6% 96%, rgba(1,24,80,1), rgba(1,24,80,0) 60%),
+  linear-gradient(120deg,#01205f 0%, #063da7 45%, #0a56d6 100%);}
+.grn{position:absolute;width:620px;height:620px;background:radial-gradient(closest-side, rgba(2,10,38,.85), rgba(2,10,38,0) 70%);filter:blur(2px)}
+.g1{top:-180px;right:-120px;transform:rotate(18deg)}
+.g2{bottom:-200px;left:-160px}
+.wrap{position:absolute;left:150px;top:0;height:1080px;width:1360px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{display:flex;align-items:center;gap:22px;margin-bottom:30px}
+.eyebrow b{font-family:Inter;font-weight:800;font-size:26px;letter-spacing:7px;color:#cfe4ff;text-transform:uppercase}
+.q{font-family:Anton,sans-serif;font-weight:400;font-size:104px;line-height:1.08;color:#fff;letter-spacing:.5px;max-width:1300px;text-shadow:0 6px 30px rgba(0,20,60,.35)}
+.q .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.q .ln i{display:block;font-style:normal;will-change:clip-path,transform}
+.q .hl{color:#8fd0ff}
+#swipe{position:absolute;inset:0;z-index:9;background:linear-gradient(120deg,#0b86f6,#0a56d6)}
+</style></head>
+<body><div class="stage">
+  <div class="grn g1"></div><div class="grn g2"></div>
+  <div class="wrap">
+    <div class="eyebrow" id=eb><b>Question 01</b></div>
+    <div class="q"><span class=ln><i id=l1>Why is everyone in crypto</i></span><span class=ln><i id=l2>talking about <span class="hl">post-quantum?</span></i></span></div>
+  </div>
+  <div id=swipe></div>
+<script>
+const clamp=x=>x<0?0:x>1?1:x, eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3);};
+const seg=(t,s,d)=>eo((t-s)/d);
+const T=parseFloat(new URLSearchParams(location.search).get('t')||'0')/1000;
+document.getElementById('swipe').style.transform='translateX('+(100*eo(clamp(T/0.33)))+'%)';  // accent panel wipes off to the right, revealing the card
+var eb=document.getElementById('eb'),pe=seg(T,0.30,0.34);
+eb.style.opacity=pe; eb.style.transform='translateY('+((1-pe)*16)+'px)';
+function line(el,s){var p=seg(T,s,0.52);el.style.clipPath='inset(0 '+((1-p)*100)+'% -8% 0)';el.style.transform='translateY('+((1-p)*18)+'px)';}
+line(document.getElementById('l1'),0.42);
+line(document.getElementById('l2'),0.58);
+</script>
+</div></body></html>'''
+
+def render_qanim(b, out):
+    dur=b["end"]-b["t"]; nfull=int(round(dur*FPS))
+    pg=TMP/"_qanim.html"; pg.write_text(QCARD_ANIM_HTML, encoding="utf-8")
+    fd=FR/b["name"]; fd.mkdir(parents=True, exist_ok=True)
+    def one(j):
+        png=fd/f"f{j:03d}.png"; ms=int(j/FPS*1000)
+        for attempt in range(3):
+            ud=TMP/f"_udq_{j}_{attempt}"
+            cmd=[CHROME,"--headless=new","--disable-gpu","--no-sandbox","--hide-scrollbars","--force-device-scale-factor=1",
+                 f"--window-size={W},{H}","--virtual-time-budget=3500",f"--user-data-dir={ud}","--default-background-color=ffffffff",
+                 *CHROME_QUIET, f"--screenshot={png}", f"file:///{pg.as_posix()}?t={ms}"]
+            subprocess.run([str(c) for c in cmd], capture_output=True, env=CHROME_ENV)
+            _shutil.rmtree(ud, ignore_errors=True)
+            if png.exists() and png.stat().st_size>1000: return
+    with ThreadPoolExecutor(max_workers=10) as ex: list(ex.map(one, range(nfull)))
+    good=None
+    for j in range(nfull):
+        p=fd/f"f{j:03d}.png"
+        if p.exists() and p.stat().st_size>1000: good=p
+        elif good is not None: _shutil.copy(good, p)
+    frames_to_mp4(fd, nfull, str(out))
 
 def render_beat(i, b):
     out=BEATS/f"{i:02d}_{b['name']}.mp4"
@@ -245,10 +360,12 @@ def render_beat(i, b):
              "-vf",f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1","-an",
              "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",out,"-loglevel","error"])
     elif k=="cam":
-        base=TMP/f"cam_{b['name']}.mp4"; cam_segment(b["cam"],b["t"],b["end"],base)
+        base=TMP/f"cam_{b['name']}.mp4"; cam_segment(b["cam"],b["t"],b["end"],base,zoom=b.get("zoom",1.0))
         overlay_caps(base,b["t"],b["end"],out,logo=True)
     elif k=="wipecard":
         render_wipecard(b, out)
+    elif k=="qanim":
+        render_qanim(b, out)
     print("done",out.name); return out
 
 def assemble():
@@ -257,9 +374,12 @@ def assemble():
         for i,b in enumerate(B): f.write(f"file '{(BEATS/f'{i:02d}_{b['name']}.mp4').as_posix()}'\n")
     vid=RD/"_video.mp4"
     run(["ffmpeg","-y","-f","concat","-safe","0","-i",lst,"-c","copy",vid,"-loglevel","error"])
-    LEAD=B[1]["t"]                  # leezaA starts here (silent lead-in trimmed)
-    body_end=B[-1]["end"]           # 60.5
-    total=2.4+(body_end-LEAD)       # sting + trimmed body
+    cam_i=next(i for i,b in enumerate(B) if b["kind"]=="cam")   # first on-camera beat (leezaA)
+    LEAD=B[cam_i]["t"]              # her first word (silent lead-in trimmed)
+    pre=sum((b["dur"] if b["kind"]=="sting" else b["end"]-b["t"]) for b in B[:cam_i])  # sting+title before voice
+    body_end=B[-1]["end"]
+    total=pre+(body_end-LEAD)
+    dly=int(round(pre*1000))        # voice starts exactly when leezaA begins
     sting=SB/"antier-intro-2.4s.mp4"
     # generate music bed if missing
     bed=RD/"bed.wav"
@@ -271,8 +391,9 @@ def assemble():
     # inputs: 0=bed 1=voice 2=video 3=sting
     # sting's OWN audio for 0..2.4; voice trimmed of its silent lead then delayed past the sting;
     # bed audible under voice with a GENTLE duck so the music is clearly heard.
+    # voice: trim silent lead, kill low rumble + background hiss (afftdn), then delay past the sting
     af=(f"[3:a]atrim=0:2.4,asetpts=N/SR/TB,volume=1.1[st];"
-        f"[1:a]atrim=start={LEAD:.3f},asetpts=N/SR/TB,adelay=2400|2400,volume=1.0,asplit=2[v1][v2];"
+        f"[1:a]atrim=start={LEAD:.3f},asetpts=N/SR/TB,highpass=f=85,afftdn=nr=12:nf=-25,afftdn=nr=10:nf=-28,adelay={dly}|{dly},volume=1.08,asplit=2[v1][v2];"
         f"[0:a]atrim=0:{total:.3f},volume=0.85[m0];"
         f"[m0][v2]sidechaincompress=threshold=0.09:ratio=3.5:attack=25:release=350[md];"
         f"[md][v1][st]amix=inputs=3:normalize=0:dropout_transition=0[a]")
