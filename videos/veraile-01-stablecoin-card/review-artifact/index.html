@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veraile · Stablecoin Card — Video 1 Edit Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+--carbon:#24282D;--ink:#17191C;--panel:#1C1F23;--line:#DCDDD8;--line-d:#2A2E34;
+--ground:#F5F5F3;--card:#fff;--muted:#5B6068;--onDark:#F7F7F5;--onDarkMut:#9CA0A6;
+--citron:#B7CF24;--citron-lit:#D2EE2B;--citron-deep:#616E13;
+--fd:"Inter Tight",system-ui,sans-serif;--fb:Inter,system-ui,sans-serif;--fm:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--fb);-webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.d{font-family:var(--fd);letter-spacing:-.02em}
+.mono{font-family:var(--fm);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.cit{color:var(--citron-deep)}
+.vlogo{height:30px;width:auto}
+.vlogo .lp{fill:var(--carbon)}.vlogo .la{fill:var(--citron)}
+.vlogo.on-dark .lp{fill:var(--onDark)}.vlogo.on-dark .la{fill:var(--citron-lit)}
+
+/* header */
+header.top{background:var(--carbon);color:var(--onDark);padding:46px 0 40px;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;right:-8%;top:-40%;width:48vw;height:140%;background:radial-gradient(circle,rgba(210,238,43,.16),transparent 62%);pointer-events:none}
+.top .row{display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative}
+.top .tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--onDarkMut);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 13px}
+.top .tag i{width:7px;height:7px;border-radius:50%;background:var(--citron-lit);box-shadow:0 0 10px var(--citron-lit)}
+.top h1{margin:26px 0 0;font-size:clamp(34px,5vw,60px);line-height:1;font-weight:800;color:var(--onDark)}
+.top h1 em{font-style:normal;color:var(--citron-lit)}
+.top .sub{margin:16px 0 0;max-width:46em;color:#D3D6DA;font-size:17px}
+.meta{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.14)}
+.meta div{padding:18px 20px 4px;border-right:1px solid rgba(255,255,255,.1)}
+.meta div:last-child{border-right:0}
+.meta dt{font-family:var(--fm);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;color:var(--onDarkMut)}
+.meta dd{margin:7px 0 0;font-family:var(--fd);font-weight:600;font-size:16px;letter-spacing:-.01em}
+
+/* section */
+section{padding:56px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--muted)}
+.eyebrow::before{content:"";width:9px;height:9px;background:var(--citron);border-radius:2px}
+.sec-h{font-size:clamp(26px,3vw,38px);font-weight:700;margin:14px 0 0}
+.sec-l{margin:12px 0 0;color:var(--muted);max-width:52em;font-size:16.5px}
+
+/* treatment grid */
+.treat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px}
+.tcard .mono{color:var(--muted);display:block;margin-bottom:10px}
+.tcard b{font-family:var(--fd);font-size:17px;letter-spacing:-.01em}
+.tcard p{margin:7px 0 0;font-size:14.5px;color:var(--muted);line-height:1.55}
+
+/* act band */
+.act{margin-top:46px;border-top:2px solid var(--carbon);padding-top:18px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.act .n{font-family:var(--fm);font-size:12px;letter-spacing:.14em;color:var(--citron-deep);background:var(--citron);color:#17191C;padding:6px 10px;border-radius:5px}
+.act h3{font-size:24px;font-weight:700;margin:0}
+.act .t{margin-left:auto;font-family:var(--fm);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+
+/* beat */
+.beat{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.beat .side .bn{font-family:var(--fd);font-weight:800;font-size:40px;line-height:1;letter-spacing:-.04em;color:var(--carbon)}
+.beat .side .tc{font-family:var(--fm);font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.06em}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);text-transform:uppercase;letter-spacing:.07em;font-size:10px;padding:5px 8px;border-radius:5px;margin-top:12px}
+.chip.cam{background:#EDEEEA;color:#3A3F45}
+.chip.side{background:#E7EFC9;color:#4C5A0F}
+.chip.split{background:var(--carbon);color:var(--citron-lit)}
+.beat .body .vo{font-family:var(--fd);font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--ink);font-weight:500}
+.beat .body .vo span{color:var(--citron-deep);font-weight:700}
+.beat .lbl{font-family:var(--fm);text-transform:uppercase;letter-spacing:.09em;font-size:10.5px;color:var(--muted);margin:18px 0 7px}
+.beat .viz{font-size:14.5px;color:#3A3F45;line-height:1.55;max-width:48em}
+.beat .cap{margin-top:14px;display:inline-block;background:var(--carbon);color:var(--onDark);border-radius:10px;padding:11px 15px;font-family:var(--fd);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.beat .cap em{font-style:normal;color:var(--citron-lit)}
+.flag{margin-top:14px;display:flex;gap:9px;align-items:flex-start;background:#FFF7DB;border:1px solid #F0E3A8;border-radius:10px;padding:11px 14px;font-size:13.5px;color:#5C4E05;max-width:48em}
+.flag b{color:#3A3100}
+
+/* ui mocks */
+.mock{margin-top:16px;display:inline-flex;gap:14px;flex-wrap:wrap}
+.panel{background:#131518;color:#F4F5F6;border-radius:16px;padding:16px 16px 18px;width:300px;border:1px solid #23272D;box-shadow:0 24px 50px -30px rgba(0,0,0,.5)}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;font-family:var(--fd);font-weight:600;font-size:15px}
+.panel .ok{font-family:var(--fm);font-size:9.5px;letter-spacing:.06em;background:rgba(210,238,43,.16);color:var(--citron-lit);padding:4px 8px;border-radius:5px}
+.seg{display:flex;gap:3px;background:#0E1013;border-radius:9px;padding:3px;margin:12px 0}
+.seg span{flex:1;text-align:center;font-size:12px;padding:6px 0;border-radius:6px;color:#8A8E93}
+.seg .on{background:var(--citron-lit);color:#131518;font-weight:600}
+.lim{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--citron-lit),#B8D41A);color:#131518;border-radius:11px;padding:9px 11px;font-family:var(--fd);font-weight:700;font-size:18px;margin:4px 0 10px}
+.lim i{width:22px;height:22px;border-radius:50%;background:rgba(17,19,22,.14);display:grid;place-items:center;font-style:normal;font-size:15px}
+.lim span{flex:1;text-align:center}.lim small{font:500 12px var(--fb);color:rgba(17,19,22,.6)}
+.tog{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13.5px}
+.sw{width:36px;height:22px;border-radius:12px;background:var(--citron-lit);position:relative}.sw::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#131518}
+.sw.off{background:#3A3E44}.sw.off::after{right:auto;left:3px;background:#8A8E93}
+.vcard{width:230px;aspect-ratio:1.586;border-radius:15px;background:linear-gradient(135deg,#DFF55A,#D2EE2B 45%,#BDD81F);box-shadow:0 22px 40px -22px rgba(60,80,0,.5);display:grid;place-items:center;position:relative}
+.vcard .m{width:60%;height:auto}
+.vcard .mi{position:absolute;left:16px;top:16px;width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#ECEDEF,#A7ACB3)}
+.wal{width:260px;background:#14171A;border-radius:16px;padding:16px;color:#F4F5F6;border:1px solid #23272D}
+.wline{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13.5px}
+.wline:first-of-type{border-top:0}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--citron-lit);display:inline-block;margin-right:7px}
+.tap{margin:14px auto 4px;width:70px;height:70px;border-radius:50%;border:2px solid var(--citron-lit);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(210,238,43,.08)}
+.pipe{width:310px;display:flex;flex-direction:column;gap:9px}
+.nd{display:flex;justify-content:space-between;align-items:center;background:#14171A;border:1px solid #23272D;border-radius:12px;padding:11px 14px;color:#F4F5F6;font-size:13.5px}
+.nd.hl{border-color:rgba(210,238,43,.5);box-shadow:0 0 0 3px rgba(210,238,43,.09)}
+.nd b{color:var(--citron-lit)}
+.nd .ok{font-family:var(--fm);font-size:9.5px;background:rgba(210,238,43,.16);color:var(--citron-lit);padding:4px 7px;border-radius:5px;letter-spacing:.05em}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;max-width:760px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tier .k{font-family:var(--fm);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.tier b{display:block;font-family:var(--fd);font-size:18px;margin:9px 0 6px;letter-spacing:-.01em}
+.tier p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.tier.v{background:var(--carbon);color:var(--onDark);border-color:var(--carbon)}
+.tier.v .k{color:var(--citron-lit)}.tier.v p{color:var(--onDarkMut)}
+.adminwin{width:520px;max-width:100%;background:#131518;border:1px solid #23272D;border-radius:14px;overflow:hidden;color:#F4F5F6}
+.adminwin .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#1B1D21;border-bottom:1px solid rgba(255,255,255,.07)}
+.adminwin .bar i{width:9px;height:9px;border-radius:50%;background:#3A3D42}
+.adminwin .bar span{margin-left:10px;font-size:12px;color:#9C9E9F}
+.adminwin .bar em{margin-left:auto;font-family:var(--fm);font-size:9.5px;letter-spacing:.08em;color:#7B8087;font-style:normal}
+.adminwin table{width:100%;border-collapse:collapse;font-size:12.5px}
+.adminwin th,.adminwin td{text-align:left;padding:11px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.adminwin th{font-family:var(--fm);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#8A8E93;border-top:0}
+.adminwin td.n{font-variant-numeric:tabular-nums;font-weight:600}
+.adminwin .s{font-family:var(--fm);font-size:9.5px;background:rgba(210,238,43,.15);color:var(--citron-lit);border-radius:99px;padding:3px 9px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;max-width:760px}
+.vs>div{border-radius:16px;padding:22px}
+.vs .a{background:var(--card);border:1px solid var(--line)}
+.vs .b{background:var(--carbon);color:var(--onDark)}
+.vs .k{font-family:var(--fm);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vs .b .k{color:var(--citron-lit)}
+.vs ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:11px}
+.vs li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.45}
+.vs .a li{color:var(--muted)}.vs .a li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:2px;background:#B9BDC4}
+.vs .b li::before{content:"";position:absolute;left:0;top:.3em;width:13px;height:13px;border-radius:50%;background:var(--citron-lit)}
+
+/* intro / endcard */
+.bookend{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.be{border-radius:18px;padding:30px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.be.intro{background:var(--carbon);color:var(--onDark);position:relative;overflow:hidden}
+.be.intro::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 70% 40%,rgba(210,238,43,.14),transparent 65%)}
+.be.end{background:var(--citron);color:#17191C}
+.be .k{font-family:var(--fm);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;position:relative}
+.be .big{font-family:var(--fd);font-weight:700;font-size:26px;letter-spacing:-.02em;position:relative;margin-top:8px}
+.be small{font-size:13px;opacity:.75;position:relative}
+
+/* flags list */
+.flags{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.frow{display:grid;grid-template-columns:120px 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--citron);border-radius:12px;padding:16px 18px}
+.frow .t{font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--citron-deep);padding-top:2px}
+.frow p{margin:0;font-size:14.5px;color:#3A3F45;line-height:1.55}
+.frow b{color:var(--ink)}
+
+footer{margin-top:60px;background:var(--carbon);color:var(--onDarkMut);padding:34px 0 46px;font-size:13px}
+footer .row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+@media(max-width:900px){.treat,.tiers{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.beat{grid-template-columns:1fr}.bookend,.vs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="vl"><g class="lp" transform="translate(16 16) scale(1)">
+<path d="M0 0 C7.59 0 15.18 0 23 0 C23.704 1.832 24.408 3.664 25.133 5.551 C30.659 19.907 36.266 34.226 42 48.5 C46.4 59.463 50.78 70.432 55.07 81.438 C55.603 82.802 56.137 84.166 56.673 85.529 C57.409 87.403 58.139 89.279 58.867 91.156 C59.281 92.217 59.694 93.277 60.121 94.369 C61 97 61 97 61 100 C61.66 100 62.32 100 63 100 C63.175 99.38 63.35 98.76 63.531 98.122 C65.217 92.313 67.193 86.761 69.562 81.199 C69.907 80.38 70.251 79.561 70.605 78.717 C71.732 76.038 72.866 73.363 74 70.688 C74.792 68.809 75.584 66.93 76.375 65.051 C78.042 61.093 79.713 57.137 81.386 53.182 C84.057 46.869 86.718 40.552 89.379 34.234 C92.709 26.331 96.041 18.428 99.379 10.527 C99.732 9.69 100.086 8.852 100.45 7.989 C100.772 7.226 101.095 6.462 101.428 5.676 C101.709 5.01 101.99 4.345 102.28 3.66 C102.816 2.423 103.397 1.206 104 0 C111.59 0 119.18 0 127 0 C122.302 10.712 117.463 21.346 112.5 31.938 C107.3 43.038 102.154 54.162 97.062 65.312 C96.731 66.038 96.4 66.763 96.059 67.51 C90.373 79.967 84.705 92.433 79.047 104.904 C75.395 112.95 71.711 120.981 68 129 C62.39 129 56.78 129 51 129 C45.594 115.62 40.19 102.239 34.787 88.857 C34.266 87.566 33.745 86.274 33.223 84.983 C32.961 84.335 32.7 83.686 32.43 83.018 C30.498 78.233 28.565 73.447 26.632 68.662 C24.083 62.35 21.535 56.038 18.987 49.725 C17.614 46.322 16.24 42.919 14.866 39.516 C13.56 36.285 12.256 33.054 10.952 29.822 C10.475 28.639 9.997 27.456 9.519 26.273 C7.037 20.133 4.58 13.983 2.174 7.812 C1.757 6.746 1.34 5.68 0.91 4.582 C0 2 0 2 0 0 Z " transform="translate(302,11)"/>
+<path d="M0 0 C6.6 0 13.2 0 20 0 C20 42.57 20 85.14 20 129 C13.4 129 6.8 129 0 129 C0 86.43 0 43.86 0 0 Z " transform="translate(656,11)"/>
+<path d="M0 0 C2.238 1.7 4.411 3.422 6.531 5.266 C7.297 5.914 8.063 6.562 8.852 7.23 C10.531 9.266 10.531 9.266 10.574 11.219 C9.153 14.007 7.109 15.918 4.844 18.016 C0.567 22.114 -3.105 26.37 -6.469 31.266 C-9.874 30.13 -10.449 29.272 -12.594 26.516 C-18.288 19.799 -26.144 15.839 -34.914 14.895 C-45.542 14.54 -54.239 16.691 -62.844 23.328 C-69.491 29.726 -73.28 38.423 -73.637 47.605 C-73.167 55.05 -70.518 62.685 -65.469 68.266 C-59.77 72.802 -53.787 76.431 -46.469 77.266 C-45.847 77.347 -45.226 77.428 -44.586 77.512 C-37.163 78.008 -29.803 75.308 -24.055 70.691 C-19.903 66.986 -16.819 62.628 -13.656 58.078 C-13.085 57.272 -12.513 56.466 -11.924 55.635 C-9.733 52.537 -7.561 49.431 -5.469 46.266 C-0.901 47.791 2.465 50.224 6.219 53.141 C6.799 53.575 7.38 54.009 7.979 54.457 C10.986 56.773 13.203 58.58 14.531 62.266 C8.671 70.756 2.779 78.886 -4.469 86.266 C-5.102 86.911 -5.735 87.557 -6.387 88.223 C-18.429 99.619 -32.382 101.876 -48.312 101.582 C-54.604 101.31 -59.751 99.99 -65.469 97.266 C-66.25 96.915 -67.031 96.564 -67.836 96.203 C-80.55 89.868 -90.427 78.515 -95.465 65.363 C-100.291 50.471 -99.058 35.683 -92.188 21.648 C-83.537 6.222 -69.831 -4.567 -52.906 -9.609 C-34.841 -13.558 -15.248 -10.712 0 0 Z " transform="translate(113.46875,34.734375)"/>
+<path d="M0 0 C3.099 1.556 5.349 3.437 6.699 6.68 C7.385 9.999 7.005 11.986 5.938 15.25 C3.577 18.601 1.878 19.707 -2 21 C-5.723 21 -8.036 20.284 -10.812 17.875 C-13.622 14.729 -14 12.185 -14 8 C-11.313 1.778 -6.917 -1.565 0 0 Z " transform="translate(639,24)"/>
+<path d="M0 0 C0.311 -0.003 0.311 -0.003 1.888 -0.02 C3.963 -0.04 6.037 -0.051 8.112 -0.061 C8.823 -0.065 9.534 -0.069 10.267 -0.074 C14.042 -0.095 17.818 -0.109 21.594 -0.118 C25.464 -0.129 29.333 -0.163 33.202 -0.203 C36.2 -0.23 39.198 -0.238 42.196 -0.241 C43.62 -0.246 45.044 -0.258 46.467 -0.276 C61.027 -0.456 73.354 2.182 84.409 12.365 C96.188 24.453 98.424 39.563 98.335 55.795 C97.991 69.49 94.329 82.212 84.858 92.552 C74.184 102.061 62.791 105.302 48.874 105.354 C48.089 105.361 47.305 105.367 46.496 105.374 C43.916 105.394 41.337 105.405 38.757 105.415 C37.868 105.419 36.978 105.423 36.062 105.428 C31.349 105.448 26.636 105.463 21.924 105.472 C17.099 105.483 12.275 105.518 7.451 105.557 C3.704 105.584 -0.042 105.592 -3.789 105.595 C-5.565 105.6 -7.341 105.612 -9.117 105.63 C-28.267 105.82 -43.806 102.59 -59.153 90.552 C-59.636 90.18 -60.118 89.808 -60.615 89.424 C-63.878 86.73 -63.878 86.73 -64.263 84.295 C-63.883 81.586 -62.898 80.295 -61.228 78.138 C-60.655 77.393 -60.082 76.648 -59.491 75.88 C-59.188 75.496 -59.188 75.496 -57.653 73.552 C-57.356 73.164 -57.356 73.164 -55.851 71.2 C-50.997 64.954 -50.997 64.954 -47.966 63.177 C-47.765 63.431 -47.765 63.431 -46.751 64.716 C-40.809 71.911 -32.633 79.06 -23.024 80.46 C-20.898 80.571 -18.791 80.594 -16.663 80.581 C-15.864 80.588 -15.064 80.595 -14.241 80.602 C-11.618 80.62 -8.995 80.616 -6.372 80.611 C-4.538 80.615 -2.704 80.62 -0.87 80.626 C2.967 80.635 6.803 80.633 10.639 80.623 C15.545 80.612 20.45 80.632 25.356 80.661 C29.141 80.679 32.926 80.679 36.712 80.673 C38.52 80.673 40.328 80.679 42.137 80.692 C44.669 80.707 47.199 80.696 49.731 80.679 C50.471 80.688 51.211 80.698 51.974 80.708 C58.123 80.621 62.387 78.529 66.96 74.466 C67.418 73.917 67.875 73.368 68.347 72.802 C68.817 72.258 69.288 71.714 69.772 71.154 C73.365 65.526 73.371 59.817 73.347 53.365 C73.363 52.513 73.379 51.662 73.396 50.784 C73.401 43.65 72.037 37.515 68.347 31.365 C62.749 26.07 56.851 24.582 49.323 24.631 C48.493 24.621 47.663 24.61 46.807 24.6 C44.091 24.571 41.376 24.569 38.659 24.568 C36.765 24.553 34.871 24.536 32.976 24.518 C28.012 24.474 23.047 24.454 18.082 24.439 C13.007 24.419 7.933 24.377 2.858 24.337 C-7.083 24.262 -17.024 24.212 -26.966 24.177 C-20.744 15.735 -20.744 15.735 -17.353 12.15 C-16.745 11.503 -16.137 10.857 -15.511 10.191 C-14.898 9.547 -14.285 8.903 -13.653 8.24 C-13.021 7.569 -12.389 6.898 -11.737 6.206 C-5.931 0.052 -5.931 0.052 0 0 Z " transform="translate(190.9658203125,29.822998046875)"/>
+<path d="M0 0 C9.298 5.712 15.408 13.738 19 24 C20 29 20 29 20 40 C-1.45 40 -22.9 40 -45 40 C-41.143 60.571 -41.143 60.571 -33.75 68.375 C-24.787 73.671 -16.709 75.384 -6.367 73.527 C0.702 71.677 7.799 68.201 13 63 C13.495 63.165 13.495 63.165 16 64 C16.064 67.592 15.942 70.748 13.727 73.691 C3.542 82.848 -9.636 86.38 -23.039 86.215 C-34.692 85.369 -47.066 80.867 -55 72 C-63.859 60.157 -67.345 47.721 -66 33 C-64.246 21.56 -59.136 11.609 -49.953 4.309 C-35.588 -5.316 -15.779 -8.217 0 0 Z M-38 12 C-42.484 18.362 -43.385 22.925 -45 31 C-30.48 31 -15.96 31 -1 31 C-1.936 21.643 -2.585 15.845 -9.375 9.625 C-18.415 2.532 -30.067 3.852 -38 12 Z " transform="translate(472,55)"/>
+<path d="M0 0 C4.929 4.714 8.381 9.718 11 16 C11.392 16.928 11.784 17.856 12.188 18.812 C13.373 23.465 13.894 28.199 14 33 C12.421 34.579 10.676 34.119 8.56 34.124 C7.928 34.121 7.296 34.117 6.644 34.114 C5.981 34.114 5.318 34.114 4.634 34.114 C2.432 34.113 0.23 34.105 -1.973 34.098 C-3.496 34.096 -5.019 34.094 -6.542 34.093 C-10.558 34.09 -14.575 34.08 -18.591 34.069 C-22.686 34.058 -26.782 34.054 -30.877 34.049 C-38.918 34.038 -46.959 34.021 -55 34 C-54.712 36.406 -54.415 38.811 -54.113 41.215 C-54.073 41.553 -54.073 41.553 -53.87 43.267 C-53.208 48.466 -51.99 52.63 -49 57 C-48.652 57.539 -48.304 58.078 -47.945 58.633 C-44.018 64.022 -37.567 67.855 -31 69 C-16.976 70.187 -6.731 67.306 4.785 59.293 C5.151 59.08 5.151 59.08 7 58 C7.66 58.33 8.32 58.66 9 59 C9.254 62.91 8.969 65.874 6.352 68.914 C-5.2 78.38 -20.251 82.259 -35 81 C-48.777 78.996 -60.488 73.18 -69 62 C-76.985 49.834 -79.053 35.754 -76.348 21.582 C-73.245 11.287 -66.995 2.027 -58 -4 C-39.596 -13.815 -16.476 -13.751 0 0 Z M-49 6 C-53.768 12.61 -54.124 16.245 -55 25 C-40.15 25 -25.3 25 -10 25 C-10 16.917 -10.778 11.088 -16.438 5.125 C-21.745 0.723 -26.06 -1.338 -33.004 -1.219 C-39.025 -0.559 -44.807 1.574 -49 6 Z " transform="translate(763,61)"/>
+<path d="M0 0 C7.286 5.428 11.228 12.416 12.75 21.25 C12.862 23.334 12.926 25.422 12.955 27.509 C12.965 28.114 12.975 28.72 12.985 29.344 C13.017 31.329 13.042 33.315 13.066 35.301 C13.087 36.684 13.108 38.067 13.129 39.45 C13.184 43.078 13.234 46.706 13.282 50.334 C13.333 54.041 13.388 57.748 13.443 61.455 C13.551 68.72 13.652 75.985 13.75 83.25 C7.81 83.25 1.87 83.25 -4.25 83.25 C-5.749 80.252 -5.312 77.586 -5.25 74.25 C-5.735 74.648 -6.219 75.047 -6.719 75.457 C-15.324 82.258 -24.264 85.143 -35.25 84.25 C-44.43 82.825 -51.932 80 -57.625 72.375 C-61.646 65.458 -62.051 57.96 -60.25 50.25 C-56.71 41.462 -51.042 36.967 -42.66 33.035 C-35.346 29.944 -28.627 29.069 -20.75 29.062 C-20.017 29.05 -19.283 29.038 -18.527 29.025 C-13.99 29.013 -10.468 29.562 -6.25 31.25 C-7.872 16.865 -7.872 16.865 -12.25 12.25 C-17.128 8.626 -21.367 7.566 -27.375 7.688 C-28.111 7.693 -28.846 7.698 -29.604 7.703 C-35.927 7.911 -40.993 9.551 -46.711 12.156 C-49.25 13.25 -49.25 13.25 -52.25 13.25 C-52.386 11.836 -52.482 10.418 -52.562 9 C-52.621 8.211 -52.679 7.422 -52.738 6.609 C-52.25 4.25 -52.25 4.25 -50.145 2.125 C-36.122 -6.958 -14.589 -8.612 0 0 Z M-38.168 47.527 C-40.961 51.975 -41.984 55.997 -41.25 61.25 C-39.446 66.261 -36.644 69.378 -32.25 72.25 C-26.522 74.159 -20.474 74.162 -14.938 71.625 C-11.191 69.723 -8.167 66.998 -6.25 63.25 C-5.654 59.435 -5.776 55.724 -5.938 51.875 C-5.949 51.364 -5.949 51.364 -6.006 48.777 C-6.065 46.267 -6.147 43.759 -6.25 41.25 C-7.678 40.755 -9.108 40.265 -10.539 39.777 C-11.335 39.504 -12.131 39.231 -12.952 38.949 C-22.14 36.155 -32.526 39.869 -38.168 47.527 Z " transform="translate(602.25,56.75)"/>
+<path d="M0 0 C0.027 1.229 0.047 2.458 0.062 3.688 C0.074 4.372 0.086 5.056 0.098 5.762 C-0.011 8.255 -0.459 10.567 -1 13 C-1.339 12.983 -1.339 12.983 -3.055 12.895 C-10.764 12.67 -18.584 12.84 -24.5 18.312 C-27.212 23.171 -28.248 27.557 -28.319 33.097 C-28.329 33.674 -28.339 34.25 -28.349 34.844 C-28.38 36.726 -28.397 38.609 -28.414 40.492 C-28.433 41.806 -28.452 43.121 -28.473 44.435 C-28.524 47.877 -28.564 51.32 -28.601 54.762 C-28.641 58.282 -28.692 61.801 -28.742 65.32 C-28.839 72.213 -28.922 79.107 -29 86 C-34.94 86 -40.88 86 -47 86 C-47.204 77.567 -47.369 69.137 -47.466 60.702 C-47.513 56.785 -47.576 52.869 -47.679 48.953 C-47.777 45.166 -47.831 41.381 -47.854 37.593 C-47.87 36.155 -47.903 34.717 -47.952 33.28 C-48.2 25.678 -48.115 20.014 -42.719 14.248 C-30.784 2.724 -16.504 -2.751 0 0 Z " transform="translate(543,54)"/>
+<path d="M0 0 C6.27 0 12.54 0 19 0 C19 28.05 19 56.1 19 85 C12.73 85 6.46 85 0 85 C0 56.95 0 28.9 0 0 Z " transform="translate(626,55)"/>
+</g><g class="la" transform="translate(16 16)"><path d="M0 0 C-0.66 0.474 -1.32 0.949 -2 1.438 C-9.097 7.142 -14.463 14.732 -19.562 22.188 C-20.15 23.036 -20.738 23.885 -21.344 24.759 C-24.585 29.448 -27.791 34.159 -30.992 38.875 C-31.323 39.362 -31.654 39.849 -31.995 40.35 C-33.589 42.697 -35.179 45.047 -36.762 47.401 C-40.626 53.116 -44.694 58.61 -49 64 C-52.024 62.878 -54.547 61.817 -57.008 59.723 C-57.52 59.291 -58.031 58.86 -58.559 58.416 C-59.076 57.969 -59.592 57.523 -60.125 57.062 C-60.65 56.62 -61.174 56.177 -61.715 55.721 C-64.245 53.572 -66.702 51.401 -69 49 C-37.703 4.686 -37.703 4.686 -22.172 0.457 C-14.854 -0.597 -7.373 -0.221 0 0 Z " transform="translate(178,31)"/></g></g>
+<symbol id="lg" viewBox="31 27 762 131"><use href="#vl"/></symbol>
+</defs></svg>
+
+<header class="top">
+<div class="wrap">
+<div class="row">
+<svg class="vlogo on-dark" viewBox="0 0 762 131" aria-label="Veraile"><use href="#lg"/></svg>
+<span class="tag"><i></i>Edit plan · for review</span>
+</div>
+<h1>Stablecoin Card <em>— the whole film, beat by beat</em></h1>
+<p class="sub">Video 1 of 2. A solo talking-head explainer with Shubham Attri, in the SAP grammar we used for Shivam and Prashant, dressed in Veraile's own brand. This page is the plan to approve before any footage is cut.</p>
+<dl class="meta">
+<div><dt>Format</dt><dd>1920×1080 · 30fps</dd></div>
+<div><dt>Est. length</dt><dd>~2:25</dd></div>
+<div><dt>Voice</dt><dd>Shubham, verbatim</dd></div>
+<div><dt>Audio</dt><dd>−14 LUFS</dd></div>
+<div><dt>Channel</dt><dd>Antier (Veraile brand)</dd></div>
+</dl>
+</div>
+</header>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">The treatment</span>
+<h2 class="sec-h">How it looks and moves</h2>
+<p class="sec-l">One argument, told in Veraile's own voice: for the person who carries the card, then for the business that gives it. No templated tiles, no glass dashboards, no wipe bars. Flat Carbon ground, Citron used only where it earns attention.</p>
+<div class="treat">
+<div class="tcard"><span class="mono">Grammar</span><b>SAP "what is" explainer</b><p>Static framed shots, plain cuts. Deliberate tighter beats come from framing, not zoom. Face-matched 0.6s dissolves on every front↔side angle change.</p></div>
+<div class="tcard"><span class="mono">Brand</span><b>Carbon + Citron</b><p>Ink #24282D, accent #B7CF24 (lit #D2EE2B on dark UI), ground #F5F5F3. Inter Tight / Inter / JetBrains Mono. The real Veraile logo, never recoloured white.</p></div>
+<div class="tcard"><span class="mono">Product beats</span><b>50 / 50 camera + UI</b><p>On product lines the frame eases to a left inset and the real Veraile UI draws on the right — rebuilt to match the site, not screen-grabbed.</p></div>
+<div class="tcard"><span class="mono">Captions</span><b>Verbatim, Citron emphasis</b><p>Every caption word is what Shubham says. Only the key phrases carry Citron weight. Nothing invented, no claim stronger than the site.</p></div>
+<div class="tcard"><span class="mono">Camera</span><b>Two angles, 4K</b><p>Front 4K HLG (→709 via libplacebo), side SDR. Cut between them to keep the talking head alive; UI splits sit on the front angle.</p></div>
+<div class="tcard"><span class="mono">Open + close</span><b>Circle-to-card sting</b><p>The Veraile mark's ring resolves into a card to open; a Citron end card to close. Built from the logo, not a stock animation.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">The spine</span>
+<h2 class="sec-h">Four acts, thirteen beats</h2>
+
+<!-- ACT 0 -->
+<div class="act"><span class="n">ACT 0</span><h3>Open — the hook, and who's talking</h3><span class="t">0:00 – 0:26</span></div>
+
+<div class="beat">
+<div class="side"><div class="bn">00</div><div class="tc">0:00 – 0:03</div><span class="chip split">Intro sting</span></div>
+<div class="body">
+<div class="vo">Antier house animation → Veraile</div>
+<div class="lbl">On screen</div>
+<div class="viz">Open on the <b>Antier house animation</b> (the same sting as the Shivam film) — it names the company behind the product. It then hands off: the Antier mark gives way, and the Veraile ring resolves into the card shape as the wordmark settles. Soft Citron swell, cut to Shubham. No frozen first frame.</div>
+<div class="bookend" style="margin-top:14px">
+<div class="be intro"><span class="k">0:00–0:02 · Antier</span><div class="big">Antier house sting</div><small>Reused house opener — the parent brand, up front. Then it resolves into Veraile.</small></div>
+<div class="be end" style="background:#17191C;color:var(--onDark)"><span class="k" style="color:var(--citron-lit)">0:02–0:04 · Veraile</span><div class="big" style="color:var(--onDark)">Ring → card</div><small style="color:var(--onDarkMut)">Veraile mark resolves, wordmark settles, cut to camera.</small></div>
+</div>
+</div>
+</div>
+
+<div class="beat">
+<div class="side"><div class="bn">01</div><div class="tc">0:03 – 0:12</div><span class="chip cam">Camera · front</span></div>
+<div class="body">
+<div class="vo">"Coffee, groceries, travelling or booking a ride home. What if you could pay for all of it with <span>your stablecoins</span>, using <span>just one card</span>?"</div>
+<div class="lbl">On screen</div>
+<div class="viz">Shubham to camera. The four everyday moments tick in as small mono labels beside him (coffee · groceries · travel · ride), each landing on a beat — then they collapse into one card silhouette as he says "just one card".</div>
+<div class="cap">pay for all of it with <em>your stablecoins</em>, using <em>just one card</em></div>
+</div>
+</div>
+
+<div class="beat">
+<div class="side"><div class="bn">02</div><div class="tc">0:12 – 0:16</div><span class="chip cam">Camera · front</span></div>
+<div class="body">
+<div class="vo">"That's exactly what our <span>Stablecoin Card</span> does."</div>
+<div class="lbl">On screen</div>
+<div class="viz">Tighter framing. The card silhouette fills to the real Citron Veraile card for a held beat.</div>
+<div class="cap">That's exactly what our <em>Stablecoin Card</em> does</div>
+<div class="mock"><div class="vcard"><div class="mi"></div><svg class="m" viewBox="31 27 762 131" style="--lp:#24282D"><use href="#lg"/></svg></div></div>
+</div>
+</div>
+
+<div class="beat">
+<div class="side"><div class="bn">03</div><div class="tc">0:16 – 0:26</div><span class="chip side">Camera · side</span></div>
+<div class="body">
+<div class="vo">"Hi, I'm Shubham Attri, and I look after product and delivery at Veraile. Let me show you how our Stablecoin Card works — for the <span>people who carry it</span> and for the <span>businesses that give it</span> to them."</div>
+<div class="lbl">On screen</div>
+<div class="viz">Cut to side angle on the intro (face-matched dissolve). Lower third: <b>Shubham Attri · Product & Delivery, Veraile</b>. On the last line, two quiet labels set up the film's two halves — "the carrier" and "the business".</div>
+<div class="cap">for the <em>people who carry it</em> and the <em>businesses that give it</em></div>
+</div>
+</div>
+
+<!-- ACT 1 -->
+<div class="act"><span class="n">ACT 1</span><h3>For the person who carries it</h3><span class="t">0:26 – 1:08</span></div>
+
+<div class="beat">
+<div class="side"><div class="bn">04</div><div class="tc">0:26 – 0:40</div><span class="chip split">50/50 · UI</span></div>
+<div class="body">
+<div class="vo">"It all starts in the app. You <span>sign up</span>, verify who you are, and get a <span>digital card</span> you can use right away. Add it to <span>Apple Pay or Google Pay</span>, and you're ready. If you'd like something to hold, you can order a <span>plastic card</span> too."</div>
+<div class="lbl">On screen · right panel</div>
+<div class="viz">Frame eases left. Right side runs the four steps as one short sequence: sign-up → the Citron digital card appears in-app → added to the phone wallet (Apple/Google Pay, "Ready") → a plastic card slides in behind it.</div>
+<div class="cap">a <em>digital card</em> you can use right away · <em>Apple Pay or Google Pay</em></div>
+<div class="mock">
+<div class="vcard" style="width:200px"><div class="mi"></div><svg class="m" viewBox="31 27 762 131" style="--lp:#24282D"><use href="#lg"/></svg></div>
+<div class="wal"><div class="wline" style="border:0"><b style="font-family:var(--fd)">Wallet</b><span class="ok" style="font-family:var(--fm);font-size:9.5px;background:rgba(210,238,43,.16);color:var(--citron-lit);padding:4px 8px;border-radius:5px">Card added</span></div><div class="wline"><span>Apple Pay</span><span><span class="dot"></span>Ready</span></div><div class="wline"><span>Google Pay</span><span><span class="dot"></span>Ready</span></div><div class="tap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D2EE2B" stroke-width="2" stroke-linecap="round"><path d="M6 8a8 8 0 010 8M10 6a11 11 0 010 12M14 4a14 14 0 010 16"/></svg></div></div>
+</div>
+</div>
+</div>
+
+<div class="beat">
+<div class="side"><div class="bn">05</div><div class="tc">0:40 – 0:56</div><span class="chip split">50/50 · UI</span></div>
+<div class="body">
+<div class="vo">"Then you <span>top it up with stablecoins</span>, and it works like any other card. The morning coffee, the weekly shop, online orders, streaming, a hotel on holiday, or <span>cash from an ATM abroad</span>. Anywhere cards are accepted, it works — and the <span>shop is paid in local currency</span>."</div>
+<div class="lbl">On screen · right panel</div>
+<div class="viz">A spend pipeline: top-up (stablecoin) lands on the card, then everyday purchases stream through — each approved, within limit. End on "paid in local currency" with the merchant line settling.</div>
+<div class="cap"><em>top it up with stablecoins</em> · the shop is <em>paid in local currency</em></div>
+<div class="mock"><div class="pipe">
+<div class="nd"><span>Card balance</span><b>topped up · stablecoin</b></div>
+<div class="nd"><span><span class="dot"></span>Weekly shop · £48.20</span><span class="ok">Approved</span></div>
+<div class="nd hl"><span>Hotel on holiday · $220.00</span><span class="ok">Approved</span></div>
+<div class="nd"><span>Merchant paid</span><b>local currency</b></div>
+</div></div>
+</div>
+</div>
+
+<div class="beat">
+<div class="side"><div class="bn">06</div><div class="tc">0:56 – 1:08</div><span class="chip split">50/50 · UI</span></div>
+<div class="body">
+<div class="vo">"You stay <span>in control</span> the whole time. Every payment shows up in the app as it happens. You can <span>freeze the card with one tap</span>, set your own limits, change your PIN, and switch online or ATM payments on and off."</div>
+<div class="lbl">On screen · right panel</div>
+<div class="viz">The in-app controls card: a live payment lands at the top, then freeze toggles, a daily-limit setting, and online/ATM switches flick as he names each one.</div>
+<div class="cap">stay <em>in control</em> · <em>freeze the card with one tap</em></div>
+<div class="mock"><div class="panel">
+<div class="ph">Card controls<span class="ok">Live</span></div>
+<div class="lim"><i>&minus;</i><span>2,500 <small>USD / day</small></span><i>+</i></div>
+<div class="tog"><span>Freeze card</span><span class="sw off"></span></div>
+<div class="tog"><span>Online payments</span><span class="sw"></span></div>
+<div class="tog"><span>ATM withdrawals</span><span class="sw off"></span></div>
+</div></div>
+</div>
+</div>
+
+<!-- ACT 2 -->
+<div class="act"><span class="n">ACT 2</span><h3>For the business that gives it</h3><span class="t">1:08 – 2:05</span></div>
+
+<div class="beat">
+<div class="side"><div class="bn">07</div><div class="tc">1:08 – 1:19</div><span class="chip side">Camera · side</span></div>
+<div class="body">
+<div class="vo">"The card is built for <span>any business whose users hold stablecoins</span>. Whether they trade, save or get paid in stablecoins, you can give them a card that turns that <span>balance into everyday money</span>."</div>
+<div class="lbl">On screen</div>
+<div class="viz">The pivot. Cut to side angle (dissolve). A single quiet mark beside him: a stablecoin balance → Veraile card → "everyday money". This is the hinge of the whole film — let it breathe.</div>
+<div class="cap">turns that <em>balance into everyday money</em></div>
+</div>
+</div>
+
+<div class="beat">
+<div class="side"><div class="bn">08</div><div class="tc">1:19 – 1:33</div><span class="chip cam">Camera · front</span></div>
+<div class="body">
+<div class="vo">"The card changes the relationship with their users. Instead of <span>cashing out and leaving</span>, users keep their balance with you and spend it every day. Your <span>brand sits in their pocket</span>. And everyday spending becomes a <span>new revenue line</span> for you."</div>
+<div class="lbl">On screen</div>
+<div class="viz">Three short editorial callouts beside the face, one per claim — "balance stays", "brand in pocket", "new revenue line" — each wiping in behind a Citron edge, Carbon panels. No chart; these are statements.</div>
+<div class="cap">your <em>brand in their pocket</em> · a <em>new revenue line</em></div>
+</div>
+</div>
+
+<div class="beat">
+<div class="side"><div class="bn">09</div><div class="tc">1:33 – 1:41</div><span class="chip split">50/50 · UI</span></div>
+<div class="body">
+<div class="vo">"And it's <span>yours from end to end</span>. Your name and logo, your own card design, inside your own app. Your users see <span>your brand, not ours</span>."</div>
+<div class="lbl">On screen · right panel</div>
+<div class="viz">White-label beat. The Citron card morphs: Veraile's mark fades out, a neutral "Your brand" placeholder fades in on the same card — same product, their badge. Honest and literal.</div>
+<div class="cap"><em>yours from end to end</em> · your brand, <em>not ours</em></div>
+<div class="mock"><div class="vcard"><div class="mi"></div><span style="font-family:var(--fd);font-weight:700;color:#24282D;font-size:18px;opacity:.55">Your brand</span></div></div>
+</div>
+</div>
+
+<div class="beat">
+<div class="side"><div class="bn">10</div><div class="tc">1:41 – 1:53</div><span class="chip split">50/50 · UI</span></div>
+<div class="body">
+<div class="vo">"You also choose <span>how much you want to build</span>. No app yet? Launch our <span>ready-made app</span> under your brand. Already have one? Add our <span>Card SDK</span>. Want full control? Build on our <span>API</span>."</div>
+<div class="lbl">On screen · right panel</div>
+<div class="viz">Three tiers reveal in turn as he names them, each lighting Citron on cue. This is the one "list" moment — kept as a clean three-up, no over-animation.</div>
+<div class="cap">choose <em>how much you want to build</em></div>
+<div class="tiers">
+<div class="tier"><span class="k">No app yet</span><b>White-label app</b><p>Launch a ready-made card app under your brand.</p></div>
+<div class="tier"><span class="k">Have an app</span><b>Card SDK</b><p>Add card features to the app you already run.</p></div>
+<div class="tier v"><span class="k">Full control</span><b>Card API</b><p>Build the whole experience on our API.</p></div>
+</div>
+</div>
+</div>
+
+<div class="beat">
+<div class="side"><div class="bn">11</div><div class="tc">1:53 – 2:05</div><span class="chip split">50/50 · UI</span></div>
+<div class="body">
+<div class="vo">"Once you're live, your <span>admin panel</span> is where you run everything. Issue cards, manage cardholders, set limits for your whole program, and see every transaction. Transaction screening and sanctions checks are built in, so compliance comes with the platform."</div>
+<div class="lbl">On screen · right panel</div>
+<div class="viz">The client admin panel: cardholders + a live transaction table settling in real time. Caption stays on "issue cards · set limits · every transaction" — see the compliance flag below; the VO stays verbatim, the caption does not repeat the "built in" claim.</div>
+<div class="cap">issue cards · set limits · <em>see every transaction</em></div>
+<div class="mock"><div class="adminwin">
+<div class="bar"><i></i><i></i><i></i><span>admin.veraile · Cards</span><em>Illustrative</em></div>
+<table><tr><th>Cardholder</th><th>Program</th><th>Spend</th><th>Status</th></tr>
+<tr><td>A. Mensah</td><td>Debit</td><td class="n">$904 / 2,500</td><td><span class="s">Active</span></td></tr>
+<tr><td>Ops team</td><td>Prepaid</td><td class="n">$1,210 / 5,000</td><td><span class="s">Active</span></td></tr>
+<tr><td>R. Costa</td><td>Debit</td><td class="n">$0 / 1,000</td><td><span class="s">Frozen</span></td></tr></table>
+</div></div>
+<div class="flag"><span>⚑</span><div><b>Compliance wording:</b> the spoken line says screening is "built in". The live site actually says you <b>connect the compliance providers you use</b>. VO stays verbatim; the on-screen caption will not restate "built-in compliance". Confirm before lock.</div></div>
+</div>
+</div>
+
+<!-- ACT 3 -->
+<div class="act"><span class="n">ACT 3</span><h3>Close</h3><span class="t">2:05 – 2:25</span></div>
+
+<div class="beat">
+<div class="side"><div class="bn">12</div><div class="tc">2:05 – 2:18</div><span class="chip split">50/50 · UI</span></div>
+<div class="body">
+<div class="vo">"Doing this on your own means bringing in card issuers, processors, compliance and wallet providers one by one, then months of integration. With Veraile, it's <span>one partner, one integration</span>, and you're <span>live in weeks</span>."</div>
+<div class="lbl">On screen · right panel</div>
+<div class="viz">A simple contrast: left column, four scattered provider boxes joined by tangled lines ("on your own"); they converge into one Veraile node ("one integration"). No fixed week count on screen — "weeks" stays spoken only.</div>
+<div class="cap"><em>one partner, one integration</em> · live in weeks</div>
+<div class="vs">
+<div class="a"><span class="k">On your own</span><ul><li>Card issuer</li><li>Processor</li><li>Compliance</li><li>Wallet provider</li><li>Months of integration</li></ul></div>
+<div class="b"><span class="k">With Veraile</span><ul><li>One partner</li><li>One integration</li><li>Live in weeks</li></ul></div>
+</div>
+</div>
+</div>
+
+<div class="beat" style="border-bottom:0">
+<div class="side"><div class="bn">13</div><div class="tc">2:18 – 2:25</div><span class="chip cam">Camera → end card</span></div>
+<div class="body">
+<div class="vo">"Give your users a card they'll <span>reach for every day</span>."</div>
+<div class="lbl">On screen</div>
+<div class="viz">Last line to camera, then dip to the Citron end card: Veraile lockup, the closing line, and the URL. The card motif returns one last time.</div>
+<div class="cap">a card they'll <em>reach for every day</em></div>
+<div class="bookend">
+<div class="be end"><span class="k">End card · 2:18–2:25</span><div class="big">A card they'll reach for every day.</div><small>Veraile lockup · veraile.com · Citron ground, Carbon mark.</small></div>
+<div class="be intro"><span class="k">Sound</span><div class="big">Soft Citron swell</div><small>Same bed family as the Shivam film; clicks on cursor presses, ticks on toggles, a landing on each "Approved".</small></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">Production spec</span>
+<h2 class="sec-h">The seven you flagged</h2>
+<p class="sec-l">Locked into the build, each handled the way it was proven on the Shivam film.</p>
+<div class="treat" style="grid-template-columns:repeat(2,1fr)">
+<div class="tcard"><span class="mono">01 · Colour / grade</span><b>HLG → Rec.709, matched to player</b><p>Front 4K is HLG — converted with libplacebo bt.2446a (never zscale+hable). Shubham's skin tone measured per clip; no stylised grade, side angle matched to front in level and tone.</p></div>
+<div class="tcard"><span class="mono">02 · Opening</span><b>Antier house animation first</b><p>Starts on the Antier sting (same as Shivam), then resolves into the Veraile ring-to-card and cuts to camera. Parent brand up front, product brand throughout.</p></div>
+<div class="tcard"><span class="mono">03 · Cuts follow the voice</span><b>Speech-driven EDL</b><p>Every cut lands on the voice, not a clock — multi-clip EDL across the two angles, the way the Shivam cut was built. Pauses and restarts trimmed, sign-offs dropped.</p></div>
+<div class="tcard"><span class="mono">04 · Captions</span><b>Verbatim, Citron emphasis</b><p>Exactly what Shubham says, broken to the caption column so nothing wraps. Only the key phrases carry Citron weight. No claim added beyond the VO.</p></div>
+<div class="tcard"><span class="mono">05 · Transitions</span><b>Motivated, not gimmicky</b><p>Face-matched optical-flow morphs on every front↔side change (no two-heads), the ring-to-card open, UI that eases in on cue. Smooth and earned — no wipe bars, no cheap tile cascades.</p></div>
+<div class="tcard"><span class="mono">06 · Voice</span><b>Cleaned, −14 LUFS</b><p>Declip → ClearerVoice denoise → flat EQ (no treble boost), mastered to −14 LUFS. Checked for clipping and the "sharp" compressor artefact, per the Shivam v10 chain. Skin-and-mic measured fresh for this speaker.</p></div>
+<div class="tcard" style="grid-column:1/-1"><span class="mono">07 · Music</span><b>Same bed as the Shivam Pandya film</b><p>Reuses the exact music bed from the InstaNodes · Shivam cut (<code style="font-family:var(--fm);font-size:12px">music/bed.wav</code>), fitted to this length and ducked under the voice. Sound effects sit on actions — clicks on presses, ticks on toggles, a soft landing on each "Approved".</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">Before we build</span>
+<h2 class="sec-h">Open questions for you</h2>
+<div class="flags">
+<div class="frow"><div class="t">Compliance</div><p><b>"Built in" vs "connect providers."</b> Keep Shubham's spoken line verbatim, caption avoids the stronger claim — or do you want the VO itself adjusted? (Site says providers are connected.)</p></div>
+<div class="frow"><div class="t">Co-brand · set</div><p><b>Antier presence — resolved per your note.</b> Film <b>opens on the Antier house animation</b>, then runs Veraile-branded throughout (its own palette/logo). End card: Veraile. Flag if you also want an Antier sign-off at the very end.</p></div>
+<div class="frow"><div class="t">Length</div><p><b>~2:25.</b> Longer than Shivam's 1:48 because the script carries both audiences. Happy with that, or should Act 2 (business) be tightened?</p></div>
+<div class="frow"><div class="t">UI source</div><p><b>Rebuilt, not grabbed.</b> The right-hand UI is rebuilt to match veraile.com (as mocked above). Confirm that's the look you want, or if you have real app screens to use instead.</p></div>
+<div class="frow"><div class="t">CTA / URL</div><p><b>End card.</b> veraile.com + "Talk to sales", or a different call to action for the YouTube audience?</p></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap row">
+<svg class="vlogo on-dark" viewBox="0 0 762 131" style="height:24px"><use href="#lg"/></svg>
+<span class="mono" style="letter-spacing:.1em">Veraile · Stablecoin Card · Video 1 edit plan · for Rohit's review · not final</span>
+</div>
+</footer>
+</body>
+</html>
