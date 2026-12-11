@@ -27,9 +27,9 @@ h1{font-size:25px;letter-spacing:-.02em}
 .mt p{font-size:13px;color:var(--mut)}
 .n{position:absolute;top:10px;right:12px;z-index:60;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#fff;background:rgba(10,22,40,.55);border-radius:999px;padding:3px 9px}
 /* brand bar */
-.bar{position:absolute;top:4.2%;left:2.4%;z-index:40;background:rgba(255,255,255,.96);border-radius:9px;padding:7px 12px 8px;box-shadow:0 4px 14px rgba(2,20,50,.2)}
+.bar{position:absolute;top:4.2%;left:2.4%;z-index:40;background:rgba(255,255,255,.96);border-radius:10px;padding:9px 15px 10px;box-shadow:0 4px 14px rgba(2,20,50,.2)}
 .bar.rt{left:auto;right:5.5%;top:8%}
-.bar img{height:15px;display:block}
+.bar img{height:20px;display:block}
 /* caption pill */
 .cap{position:absolute;left:50%;transform:translateX(-50%);bottom:6%;z-index:45;background:var(--pill);color:#fff;font-weight:500;font-size:20px;line-height:1.26;padding:7px 20px 9px;border-radius:10px;text-align:center;max-width:90%;width:max-content;text-wrap:balance;white-space:normal}
 .cap.rt{left:70%;max-width:56%}
@@ -50,16 +50,20 @@ h1{font-size:25px;letter-spacing:-.02em}
 .kline{position:absolute;left:5%;bottom:11%;z-index:45;max-width:72%}
 .kline .big{font-size:60px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.03;text-shadow:0 4px 30px rgba(0,0,0,.82)}
 .kline .big .cy{color:var(--cy2)}
-.kline .sub{display:flex;align-items:center;gap:13px;margin-top:17px;font-size:21px;font-weight:600;color:#cfe6fa;text-shadow:0 2px 16px rgba(0,0,0,.88)}
-.kline .sub::before{content:"";width:34px;height:2px;background:var(--cy2);opacity:.85;flex:none}
+.kline .sub{margin-top:15px;font-size:21px;font-weight:600;color:#cfe6fa;text-shadow:0 2px 16px rgba(0,0,0,.88)}
 .vtag{position:absolute;right:2.4%;bottom:5%;z-index:46;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--cy2);background:rgba(6,16,38,.72);border:1px solid rgba(73,196,242,.4);border-radius:999px;padding:4px 11px}
 /* question card */
-.qc{position:absolute;inset:0;z-index:50;background:radial-gradient(135% 160% at 7% -5%,#164a77 0%,#0c2a4d 40%,#061428 100%);display:flex;flex-direction:column;justify-content:center;padding:0 9%;overflow:hidden}
-.qc .ghost{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:330px;font-weight:800;line-height:.8;color:rgba(130,185,235,.05);letter-spacing:-.05em;z-index:0;pointer-events:none}
-.qc .k{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7ba0c6;margin-bottom:17px;z-index:2}
-.qc h3{font-size:42px;font-weight:800;color:#fff;letter-spacing:-.022em;line-height:1.08;max-width:80%;z-index:2}
-.qc h3 .hl{color:var(--cy2)}
+.qc{position:absolute;inset:0;z-index:50;background:#006edf;display:flex;flex-direction:column;justify-content:center;padding:0 9%;overflow:hidden}
+.qc .k{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:17px;z-index:2}
+.qc h3{font-size:42px;font-weight:800;color:rgba(255,255,255,.72);letter-spacing:-.022em;line-height:1.08;max-width:80%;z-index:2}
+.qc h3 .hl{color:#fff}
 .wipe{position:absolute;left:0;top:0;bottom:0;width:48%;z-index:1;background:linear-gradient(102deg,rgba(26,135,214,.5),rgba(12,158,218,.14) 38%,transparent 70%);mix-blend-mode:screen;pointer-events:none}
+/* question-card depth (same #006edf bg, just richer) */
+.qc .qglow{position:absolute;inset:0;z-index:0;background:radial-gradient(72% 92% at 22% 28%,rgba(135,192,255,.36),rgba(0,110,223,0) 60%),radial-gradient(64% 84% at 96% 104%,rgba(0,52,130,.55),transparent 56%)}
+.qc .qsmoke{position:absolute;inset:0;z-index:0;mix-blend-mode:multiply;opacity:.55}
+.qc .qsmoke.a{-webkit-mask-image:radial-gradient(58% 70% at 100% 0%,#000 0,transparent 54%);mask-image:radial-gradient(58% 70% at 100% 0%,#000 0,transparent 54%)}
+.qc .qsmoke.b{-webkit-mask-image:radial-gradient(66% 78% at 0% 104%,#000 0,transparent 54%);mask-image:radial-gradient(66% 78% at 0% 104%,#000 0,transparent 54%)}
+.qc .k,.qc h3{position:relative}
 /* statement card */
 .sc{position:absolute;inset:0;z-index:50;background:radial-gradient(130% 120% at 50% 0%,#0d2036,#05101f 70%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 11%;overflow:hidden}
 .sc::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70%;height:90%;border-radius:50%;background:radial-gradient(circle,rgba(73,196,242,.14),transparent 66%)}
@@ -158,7 +162,7 @@ def card(head,body,foot):
     return f'<div class="ui"><div class="uhead">{head}</div><div class="umid">{body}</div><div class="ufoot"><div class="fn">{foot}</div></div></div>'
 def hdr(name,mark,av,headline,chips):
     ch='<div class="chips">'+''.join(f'<span class="{c[1]}">{c[0]}</span>' for c in chips)+'</div>'
-    return (f'<div class="uh"><div class="brand"><span class="mk">{mark}</span><b>{name}</b></div><span class="av">{av}</span></div>'
+    return (f'<div class="uh"><div class="brand"><span class="mk">{mark}</span><b>{name}</b></div></div>'
             f'<div class="uhl">{headline}</div>{ch}')
 
 def ui_wallet():
@@ -240,9 +244,15 @@ def stage(sc):
         hl=sc.get('hl','')
         h=sc['q']
         if hl: h=h.replace(hl,f'<span class="hl">{hl}</span>')
-        inner=f'<div class="qc"><div class="wipe"></div><div class="ghost">{sc["qn"]:02d}</div><div class="k">Question {sc["qn"]:02d}</div><h3>{h}</h3></div>'
+        inner=(f'<div class="qc"><div class="qglow"></div>'
+               f'<svg class="qsmoke a" viewBox="0 0 1920 1080" preserveAspectRatio="none"><rect width="1920" height="1080" filter="url(#qsmk)"/></svg>'
+               f'<svg class="qsmoke b" viewBox="0 0 1920 1080" preserveAspectRatio="none"><rect width="1920" height="1080" filter="url(#qsmk)"/></svg>'
+               f'<div class="k">Question {sc["qn"]:02d}</div><h3>{h}</h3></div>')
     elif k=='statement':
-        inner=f'<div class="sc"><div class="q"><div>{sc["l1"]}</div><div class="hl">{sc["l2"]}</div></div><div class="eb">{sc.get("eb","The threat")}</div></div>'
+        if sc.get('img'):
+            inner=f'<img class="bg" src="{sc["img"]}"><div class="vtag">▶ animated graphic</div>'
+        else:
+            inner=f'<div class="sc"><div class="q"><div>{sc["l1"]}</div><div class="hl">{sc["l2"]}</div></div><div class="eb">{sc.get("eb","The threat")}</div></div>'
     elif k=='endcard':
         inner=f'<video class="bg" src="endcard-animated.mp4" autoplay muted loop playsinline></video>'
     elif k=='broll':
@@ -256,8 +266,12 @@ def stage(sc):
         caphtml=f'<div class="cap rt">{sc["cap"]}</div>' if sc.get("cap") else ''
         inner=(f'<div class="split"><div class="person"><img src="{sc["img"]}"></div>'
                f'{UICARDS[sc["ui"]]()}</div>'
-               f'<div class="bar rt">{ANTIER}</div>{caphtml}'
+               f'{caphtml}'
                f'<div class="splabel">40 / 60 · {sc["ui"]}</div>')
+    elif k=='reveal':
+        inner=f'<img class="bg" src="{sc["img"]}"><div class="vtag">▶ name reveal</div>'
+    elif k=='fullgfx':
+        inner=f'<img class="bg" src="{sc["img"]}"><div class="vtag">▶ {sc.get("vt","live motion")}</div>'
     else: # plain / lowerthird
         inner=f'<img class="bg" src="{sc["img"]}">{bar()}{cap(sc.get("cap"))}{lt(*sc["lt"]) if sc.get("lt") else ""}'
     return f'<div class="stage"><div class="n">{sc["n"]:02d}</div>{inner}</div>'
@@ -275,20 +289,27 @@ S=[]
 def add(**k): S.append(k)
 n=lambda: len(S)+1
 # 1 sting
-add(n=1,kind='sting',tc='0:00',trans='Open · logo sting',title='Antier intro sting',desc='Your 2.4s intro animation — white circle opens, the Antier mark (grid blocks + cyan dot) builds in the centre. No title-text card. (This is the START clip, not the end card.)')
-add(n=2,kind='plain',img='cold.jpg',cap='Every wallet on blockchain is protected by one thing: a maths problem.',tc='0:01',trans='Hard cut',title='Cold open (Shubham VO)',desc='2-shot establisher under the hook line. Pulls you in before we see the intro.')
-add(n=3,kind='plain',img='intro_leeza.jpg',lt=('Leeza Singh','Product Owner'),cap="Welcome. Today, post-quantum security with Shubham Gupta.",tc='0:31',trans='Hard cut',title='Intro — host',desc='Leeza single. Lower third keys in.')
-add(n=4,kind='plain',img='intro_shub.jpg',lt=('Shubham Gupta','Head of Blockchain, Antier'),cap="Head of Blockchain at Antier, post-quantum engineer at InstaNodes.",tc='0:40',trans='Hard cut',title='Intro — guest',desc='Shubham single. Lower third keys in.')
+add(n=1,kind='sting',tc='0:00',trans='Open · logo sting',title='Antier intro sting (2.4s)',desc='Your 2.4s intro animation — white circle opens, the Antier mark (grid blocks + cyan dot) builds in the centre. No title-text card. (This is the START clip, not the end card.)')
+# 2 host on her own side angle, carrying the hook + welcome
+add(n=2,kind='plain',img='leeza_side.jpg',cap='Every wallet on blockchain is protected by one thing: a maths problem.',tc='0:02',trans='Cut to host · side angle',title='Host — Leeza side angle (VO hook)',desc='Straight after the sting we cut to Leeza on her own side-angle camera. She carries the cold-open hook and the welcome. This single camera holds until she names Shubham.')
+# 3 host designation — 2s card, 5-8s in
+add(n=3,kind='reveal',img='reveal_leeza.png',tc='0:08',trans='Name card · 2s takeover',title='Host designation — 2s card',desc='5-8s into her side-angle shot, the full-frame reveal card takes over for ~2 seconds (measured snapSettle entry, settles ~1.2s, brief hold), then cuts back to her. Clean cutout on the blue field, HOST ghost word, corner smoke. Her voice continues underneath.')
+# 4 back on host, hook finishes into the welcome
+add(n=4,kind='plain',img='leeza_side.jpg',cap='...it is a current, hot topic in the crypto industry. So, hi everyone, welcome to today\'s session.',tc='0:12',trans='Back to host',title='Host continues (side angle)',desc='Card out, back on Leeza. She finishes the hook and opens the session, right up to the moment she introduces the guest.')
+# 5 cut to front two-shot exactly when she introduces Shubham
+add(n=5,kind='plain',img='front_intro.jpg',cap='We have Shubham Gupta, head of the blockchain department at Antier, and our post-quantum engineer at InstaNodes.',tc='0:35',trans='Cut to FRONT angle',title='Front 2-shot — she introduces Shubham',desc='Exactly when she names him (0:35), cut to the front two-shot so we see both of them together for the introduction.')
+# 6 guest card — 2s, 2-3s after the front cut
+add(n=6,kind='reveal',img='reveal_shub.png',tc='0:38',trans='Name card · 2s takeover',title='Guest designation — 2s card',desc='2-3s after the front cut, the guest reveal card takes over for ~2 seconds, then back to the two-shot. Mirror of the host card: person right, name left, EXPERT ghost.')
 add(n=5,kind='qcard',qn=1,q='Why is everyone in crypto talking about post-quantum?',hl='post-quantum?',tc='0:52',trans='0.4s blue wipe',title='Question 01',desc='Full-screen navy question card, keyword in cyan, wipes in.')
 add(n=6,kind='plain',img='a1_shub.jpg',cap='Every cryptography is a maths problem.',tc='1:02',trans='Cut to answer',title='Answer 01',desc='Shubham single, alternating with 2-shot cutaways.')
 add(n=6.5,kind='ui',ui='crypto',img='a1_shub.jpg',cap='Easy one way. Infeasible the other way, until quantum.',tc='1:20',trans='Card slides in',title='GRAPHIC — the one-way maths',desc='NEW graphic beat. 60/40 while he explains "a maths problem" — shows the public/private key asymmetry and that Shor reverses it. Turns an abstract sentence into a visual.')
 add(n=6.7,kind='plain',img='front_120.jpg',cap=None,tc='2:10',trans='Soft cut (cross-dissolve)',title='Front 2-shot — rhythm',desc='FRONT ANGLE. Cut wide to both of them as he lands the point. Breaks up the singles and lets the room breathe before Q2.')
 add(n=7,kind='qcard',qn=2,q='Is it real, or just a word out there?',hl='real,',tc='2:28',trans='0.4s blue wipe',title='Question 02',desc='Question card.')
 add(n=8,kind='plain',img='a2_qubits.jpg',cap='Google has already built around 100 physical qubits.',tc='2:40',trans='Hard cut',title='Answer 02 — qubits',desc='The "lightning fast → milliseconds" clause is trimmed here (misconception).',note='EDIT: micro-cut removes "a minute becomes milliseconds" — covered by a 2-shot cutaway.')
-add(n=8.5,kind='broll',img='broll_quantum.jpg',vid='broll_quantum.mp4',stat=('~100','qubits today','Tens of thousands needed to break a key',''),cap="It's real, and it's being built right now.",tc='2:52',trans='Dip to navy',title='GRAPHIC — real quantum hardware (plays)',desc='NEW. Your Getty "Quantum Computing" clip (amber, as-shot) PLAYS here; the big showcase stat animates in. Proves "it is real" with the actual machine in motion.')
+add(n=8.5,kind='fullgfx',img='beat13_split.png',vt='live motion',tc='2:52',trans='Dip to navy',title='GRAPHIC — real quantum hardware (split)',desc='NEW. Split frame: your Getty "Quantum Computing" clip PLAYS on the right (feathered into the navy); all the text sits on the left — Antier chip, the "~100 qubits today" stat, the "tens of thousands to break a key" line, and the spoken caption. Proves "it is real" with the machine in motion, without text sitting on top of the footage.')
 add(n=9,kind='qcard',qn=3,q='Is it only Bitcoin that is exposed?',hl='only Bitcoin',tc='4:05',trans='0.4s blue wipe',title='Question 03',desc='Question card.')
 add(n=10,kind='ui',ui='wallet',img='secp_shub.jpg',cap='Every wallet in the market is vulnerable.',tc='4:15',trans='Card slides in',title='Hero beat — wallet vulnerability',desc='60/40: Shubham on 60%, enhanced wallet UI on 40%. Correct curves: secp256k1 (BTC/ETH) + Ed25519 (Solana).',note='EDIT: micro-cut removes "Solana also uses that [secp256k1]" — UI shows the correct curves instead.')
-add(n=11,kind='statement',eb='The threat',l1='Save now,',l2='decrypt later.',tc='5:24',trans='Dip to navy',title='Statement card',desc='Full-frame navy, no text over the person. Used sparingly.')
+add(n=11,kind='plain',img='front_324.jpg',cap='There is a term in post-quantum: save now, decrypt later.',tc='5:24',trans='Cut to front angle',title='Key line — front 2-shot',desc='No card. He lands the "save now, decrypt later" term, so we cut to the front two-shot (different angle from his single) to give the line weight on the people.')
 add(n=12,kind='qcard',qn=4,q='Is the industry doing anything about it?',hl='doing anything',tc='5:40',trans='0.4s blue wipe',title='Question 04',desc='Question card.')
 add(n=13,kind='ui',ui='nist',img='nist_shub.jpg',cap='NIST has issued post-quantum-safe algorithms.',tc='5:48',trans='Card slides in',title='NIST standards',desc='60/40 + NIST card. Labelled finalised 2024 standards (fix for "early phases").')
 add(n=14,kind='ui',ui='eth',img='eth_shub.jpg',cap="Ethereum's agenda: post-quantum resistant by 2030.",tc='6:30',trans='Card slides in',title='Ethereum 2030 roadmap',desc='60/40 + roadmap card. Framed as agenda, not a guarantee. BIP-360 (fix for "361").')
@@ -298,15 +319,15 @@ add(n=17,kind='qcard',qn=6,q='What does building for the quantum world involve?'
 add(n=18,kind='ui',ui='qday',img='qday_shub.jpg',cap='To break an address: around 1,000 logical qubits.',tc='9:40',trans='Card slides in',title='Q-day stat',desc='60/40 + resource-estimate card. ~1,000 logical qubits (accurate); physical far higher.')
 add(n=19,kind='qcard',qn=7,q='Why hybrid, not just switch the algorithm?',hl='hybrid,',tc='9:57',trans='0.4s blue wipe',title='Question 07',desc='Question card.')
 add(n=20,kind='plain',img='q7_leeza.jpg',cap='The new algorithms are new. No one knows how they behave yet.',tc='10:04',trans='Cut to answer',title='Answer 07 — hybrid',desc='Shubham single + 2-shot. Hybrid rationale (correct industry stance).')
-add(n=20.5,kind='ui',ui='hybrid',img='q7_leeza.jpg',cap='So you run both. Safe if either one holds.',tc='10:22',trans='Card slides in',title='GRAPHIC — hybrid signature',desc='NEW graphic beat. 60/40 while he explains "why hybrid": classical secp256k1 (proven) + post-quantum ML-DSA (new) combined into one signature. Makes an abstract strategy concrete.')
+add(n=20.5,kind='ui',ui='hybrid',img='hybrid_shub.jpg',cap='So you run both. Safe if either one holds.',tc='10:22',trans='Card slides in',title='GRAPHIC — hybrid signature',desc='NEW graphic beat. 60/40 over SHUBHAM (UI cards only ever sit beside him, never Leeza) while he explains "why hybrid": classical secp256k1 (proven) + post-quantum ML-DSA (new) combined into one signature.')
 add(n=21,kind='qcard',qn=8,q='Can other projects learn from this?',hl='learn',tc='11:02',trans='0.4s blue wipe',title='Question 08',desc='Question card.')
 add(n=21.5,kind='broll',img='broll_nodes.jpg',vid='broll_nodes.mp4',keyline=('The whole <span class="cy">network</span><br>has to move.','not one wallet'),tc='11:12',trans='Dip to navy',title='GRAPHIC — network b-roll (plays)',desc='NEW. Getty "Nodes" clip (navy/cyan) PLAYS as a breather between three question cards. The thesis line is set as a large showcase statement (verbatim to audio), not a subtitle pill, so this reads as a point, not ordinary dialogue.')
 add(n=22,kind='qcard',qn=9,q='Is there a roadmap or mantra to follow?',hl='mantra',tc='11:44',trans='0.4s blue wipe',title='Question 09',desc='Question card. Answer: "know your system, in and out."')
 add(n=23,kind='qcard',qn=10,q='If Q-day is years away, why act today?',hl='act today?',tc='12:44',trans='0.4s blue wipe',title='Question 10',desc='Question card.')
-add(n=24,kind='statement',eb='Why now',l1='Harvest now,',l2='decrypt later.',tc='13:10',trans='Dip to navy',title='Statement reprise',desc='The real industry term, reinforcing the "why now".')
+add(n=24,kind='plain',img='front_790.jpg',cap='Why we need to move now is the same threat: save now, decrypt later.',tc='13:10',trans='Cut to front angle',title='Key line reprise — front 2-shot',desc='No card. He reprises "save now, decrypt later" as the reason to act now, so again we cut to the front two-shot (different angle) to mark the line on the people.')
 add(n=25,kind='qcard',qn=11,q='What should founders do this week?',hl='this week?',tc='13:48',trans='0.4s blue wipe',title='Question 11',desc='Question card.')
 add(n=26,kind='ui',ui='founders',img='founders_shub.jpg',cap='Understand your complete ecosystem.',tc='13:55',trans='Card slides in',title='Founder checklist',desc='60/40 + checklist card. The actionable close.')
-add(n=27,kind='plain',img='close_leeza.jpg',lt=('Leeza Singh','Product Owner'),cap='Thank you, Shubham. More sessions soon.',tc='14:35',trans='Hard cut',title='Close',desc='Leeza, lower third, sign-off.')
+add(n=27,kind='plain',img='front_close.jpg',cap='Thank you, Shubham. More sessions soon.',tc='14:35',trans='Hard cut',title='Close — front 2-shot',desc='Front two-shot for the sign-off so we see both of them as she thanks Shubham. No lower third — both were already named in the opener.')
 add(n=28,kind='endcard',tc='14:50',trans='Frame draws in',title='Animated end card',desc='Your real antier.com end card — the glowing frame draws in. Not static.')
 
 for i,s in enumerate(S): s['n']=i+1
@@ -315,7 +336,9 @@ HTML=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <title>Full video storyboard — Leeza &amp; Shubham</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body><div class="wrap">
+<style>{CSS}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="qsmk" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="6" seed="7" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.004  0 0 0 0 0.03  0 0 0 0 0.09  1.25 0 0 0 -0.06"/></filter></svg>
+<div class="wrap">
 <header><h1>Post-Quantum Security — full video storyboard</h1>
 <div class="sub">Leeza Singh &amp; Shubham Gupta · ~15 min · every beat, in order, with the real graded footage and the on-screen graphics. This is the whole video in image form, to approve before I render.</div>
 <div class="bench"><span>{len(S)} beats</span><span>11 questions</span><span>8 UI graphic cards</span><span>3 b-roll graphics</span><span>questions = blue wipe</span><span>cards slide in · b-roll dips to navy</span><span>animated end card</span></div></header>
