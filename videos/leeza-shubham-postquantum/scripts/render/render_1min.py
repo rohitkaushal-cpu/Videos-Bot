@@ -72,7 +72,8 @@ B = [
  dict(name="leezaAsk",  kind="cam", cam="leeza", t=49.4,  end=52.16),   # Leeza starts the question -> her side
  dict(name="centerAsk", kind="cam", cam="front", t=52.16, end=56.0),    # cut to centre two-shot as she continues (angle change ~5s)
  # --- question card: SAME two-layer wipe as the name cards (Shivam style), over the live two-shot; opens as she asks the crux ---
- dict(name="Q1",        kind="wipecard", card="card_q1.png", revcam="front", wipeout=True, t=56.0, end=59.0),
+ # wipeout=False: card holds then hard-cuts straight to Shubham (no wipe-back-to-two-shot flash before him)
+ dict(name="Q1",        kind="wipecard", card="card_q1.png", revcam="front", wipeout=False, t=56.0, end=59.0),
  dict(name="shubListen",kind="cam", cam="shub",  t=59.0,  end=62.38),   # Shubham LISTENING while she finishes the question
  dict(name="shubAns",   kind="cam", cam="shub",  t=62.38, end=64.0),    # he begins to answer -> his side
  dict(name="leezaListen",kind="cam",cam="leeza", t=64.0,  end=65.8),    # Leeza LISTENING to his answer (reaction)
