@@ -52,9 +52,11 @@ def run(cmd):
 # ---------- beats (body/front clock; reveals are 2s takeovers that replace camera, same timeline) ----------
 B = [
  dict(name="sting",  kind="sting", dur=2.4),
- dict(name="title",  kind="wipecard", card="card_title.png", revcam="leeza", wipeout=False, t=0.0, end=3.0),  # main heading after sting, holds 3s
- # --- Leeza cold-open hook (cut on her first word). Punch-in at 5.3 breaks the static hold Rohit kept flagging. ---
- dict(name="leezaA",  kind="cam", cam="leeza", t=1.45, end=5.3),
+ # Title now rides ON the live hook: her voice starts the instant the sting ends and plays UNDER the title,
+ # which wipes on over her, holds, then wipes off to reveal her (no silent gap / "3-2-1" wait).
+ dict(name="title",  kind="wipecard", card="card_title.png", revcam="leeza", wipeout=True, t=1.45, end=4.05),
+ # --- Leeza cold-open hook continues once the title clears. Punch-in at 5.3 breaks the static hold. ---
+ dict(name="leezaA",  kind="cam", cam="leeza", t=4.05, end=5.3),
  dict(name="leezaA2", kind="cam", cam="leeza", t=5.3,  end=8.0, zoom=1.16),   # punch-in cut (angle change, not a frozen hold)
  dict(name="rLeeza",  kind="wipecard", card="card_nlee.png",  revcam="leeza", wipeout=True, t=8.0, end=10.0),
  # --- Leeza monologue continues, with an internal punch-in for pace ---
@@ -72,8 +74,8 @@ B = [
  dict(name="leezaResp", kind="cam", cam="leeza", t=46.92, end=49.4),    # Leeza responds -> her side
  dict(name="leezaAsk",  kind="cam", cam="leeza", t=49.4,  end=52.16),   # Leeza starts the question -> her side
  dict(name="centerAsk", kind="cam", cam="front", t=52.16, end=56.0),    # cut to centre two-shot as she continues (angle change ~5s)
- # --- animated question card, opens as she asks the crux ("why everyone is talking about it"), 3s, matched to her voice ---
- dict(name="Q1",        kind="qanim", t=56.0, end=59.0),
+ # --- question card: SAME two-layer wipe as the name cards (Shivam style), over the live two-shot; opens as she asks the crux ---
+ dict(name="Q1",        kind="wipecard", card="card_q1.png", revcam="front", wipeout=True, t=56.0, end=59.0),
  dict(name="shubListen",kind="cam", cam="shub",  t=59.0,  end=62.38),   # Shubham LISTENING while she finishes the question
  dict(name="shubAns",   kind="cam", cam="shub",  t=62.38, end=64.0),    # he begins to answer -> his side
  dict(name="leezaListen",kind="cam",cam="leeza", t=64.0,  end=65.8),    # Leeza LISTENING to his answer (reaction)
@@ -374,9 +376,9 @@ def assemble():
         for i,b in enumerate(B): f.write(f"file '{(BEATS/f'{i:02d}_{b['name']}.mp4').as_posix()}'\n")
     vid=RD/"_video.mp4"
     run(["ffmpeg","-y","-f","concat","-safe","0","-i",lst,"-c","copy",vid,"-loglevel","error"])
-    cam_i=next(i for i,b in enumerate(B) if b["kind"]=="cam")   # first on-camera beat (leezaA)
-    LEAD=B[cam_i]["t"]              # her first word (silent lead-in trimmed)
-    pre=sum((b["dur"] if b["kind"]=="sting" else b["end"]-b["t"]) for b in B[:cam_i])  # sting+title before voice
+    body_i=next(i for i,b in enumerate(B) if b["kind"]!="sting")  # first body-footage beat (title, on the live timeline)
+    LEAD=B[body_i]["t"]            # her first word (silent lead-in trimmed) — voice starts under the title
+    pre=sum(b["dur"] for b in B[:body_i] if b["kind"]=="sting")   # only the sting precedes the voice now
     body_end=B[-1]["end"]
     total=pre+(body_end-LEAD)
     dly=int(round(pre*1000))        # voice starts exactly when leezaA begins
