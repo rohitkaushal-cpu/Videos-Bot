@@ -52,15 +52,14 @@ def run(cmd):
 # ---------- beats (body/front clock; reveals are 2s takeovers that replace camera, same timeline) ----------
 B = [
  dict(name="sting",  kind="sting", dur=2.4),
- # Title now rides ON the live hook: her voice starts the instant the sting ends and plays UNDER the title,
- # which wipes on over her, holds, then wipes off to reveal her (no silent gap / "3-2-1" wait).
- dict(name="title",  kind="wipecard", card="card_title.png", revcam="leeza", wipeout=True, t=1.45, end=4.05),
- # --- Leeza cold-open hook continues once the title clears. Punch-in at 5.3 breaks the static hold. ---
- dict(name="leezaA",  kind="cam", cam="leeza", t=4.05, end=5.3),
- dict(name="leezaA2", kind="cam", cam="leeza", t=5.3,  end=8.0, zoom=1.16),   # punch-in cut (angle change, not a frozen hold)
- dict(name="rLeeza",  kind="wipecard", card="card_nlee.png",  revcam="leeza", wipeout=True, t=8.0, end=10.0),
+ # The voice track opens with a slate "three, two, one, go" (0-~4.2s) then a gap; her real first
+ # line "Every wallet..." starts at 5.48s. CUT the countdown: body starts at 5.3 (audio + video).
+ # Title wipes on over her hook, holds ~2.5s, wipes off to reveal her.
+ dict(name="title",  kind="wipecard", card="card_title.png", revcam="leeza", wipeout=True, t=5.3, end=7.9),
+ dict(name="leezaA",  kind="cam", cam="leeza", t=7.9, end=9.9),
+ dict(name="rLeeza",  kind="wipecard", card="card_nlee.png",  revcam="leeza", wipeout=True, t=9.9, end=11.9),
  # --- Leeza monologue continues, with an internal punch-in for pace ---
- dict(name="leezaB",  kind="cam", cam="leeza", t=10.0, end=18.0),
+ dict(name="leezaB",  kind="cam", cam="leeza", t=11.9, end=18.0),
  dict(name="leezaB2", kind="cam", cam="leeza", t=18.0, end=24.0, zoom=1.14),
  dict(name="leezaB3", kind="cam", cam="leeza", t=24.0, end=31.36),
  # --- she welcomes + introduces Shubham -> two-shot shows both (Shubham listening) ---
@@ -396,7 +395,7 @@ def assemble():
     # voice: trim silent lead, kill low rumble + background hiss (afftdn), then delay past the sting
     af=(f"[3:a]atrim=0:2.4,asetpts=N/SR/TB,volume=1.1[st];"
         f"[1:a]atrim=start={LEAD:.3f},asetpts=N/SR/TB,highpass=f=85,afftdn=nr=12:nf=-25,afftdn=nr=10:nf=-28,adelay={dly}|{dly},volume=1.08,asplit=2[v1][v2];"
-        f"[0:a]atrim=0:{total:.3f},volume=0.85[m0];"
+        f"[0:a]atrim=0:{total:.3f},volume=0.42[m0];"
         f"[m0][v2]sidechaincompress=threshold=0.09:ratio=3.5:attack=25:release=350[md];"
         f"[md][v1][st]amix=inputs=3:normalize=0:dropout_transition=0[a]")
     run(["ffmpeg","-y","-i",bed,"-i",WORK/"clean_full.wav","-i",vid,"-i",sting,
