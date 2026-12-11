@@ -52,13 +52,11 @@ def run(cmd):
 # ---------- beats (body/front clock; reveals are 2s takeovers that replace camera, same timeline) ----------
 B = [
  dict(name="sting",  kind="sting", dur=2.4),
- # The voice track opens with a slate "three, two, one, go" (0-~4.2s) then a gap; her real first
- # line "Every wallet..." starts at 5.48s. CUT the countdown: body starts at 5.3 (audio + video).
- # Title wipes on over her hook, holds ~2.5s, wipes off to reveal her.
- dict(name="title",  kind="wipecard", card="card_title.png", revcam="leeza", wipeout=True, t=5.3, end=7.9),
- dict(name="leezaA",  kind="cam", cam="leeza", t=7.9, end=9.9),
+ # Heading card removed (Rohit): open straight on Leeza's hook. Slate "three two one go" still cut
+ # (voice starts at her real first line 5.48s; body starts 5.3). Punch-in mid-hook so it isn't static.
+ dict(name="leezaA",  kind="cam", cam="leeza", t=5.3, end=7.6),
+ dict(name="leezaA2", kind="cam", cam="leeza", t=7.6, end=9.9, zoom=1.16),
  dict(name="rLeeza",  kind="wipecard", card="card_nlee.png",  revcam="leeza", wipeout=True, t=9.9, end=11.9),
- # --- Leeza monologue continues, with an internal punch-in for pace ---
  dict(name="leezaB",  kind="cam", cam="leeza", t=11.9, end=18.0),
  dict(name="leezaB2", kind="cam", cam="leeza", t=18.0, end=24.0, zoom=1.14),
  dict(name="leezaB3", kind="cam", cam="leeza", t=24.0, end=31.36),
