@@ -112,7 +112,7 @@ def render_anim_frames(anim_file, nframes, outdir, kind):
              f"--user-data-dir={ud}",*CHROME_QUIET, f"--screenshot={out}", f"file:///{pg.as_posix()}?t={ms}"]
         subprocess.run([str(c) for c in cmd], capture_output=True, env=CHROME_ENV)
         _shutil.rmtree(ud, ignore_errors=True)
-    with ThreadPoolExecutor(max_workers=5) as ex:
+    with ThreadPoolExecutor(max_workers=10) as ex:
         list(ex.map(one, range(nframes)))
 
 def anim_qcard_html(qn, lines):
@@ -228,7 +228,7 @@ def render_wipecard(b, out):
              f"--screenshot={fd/f'f{j:03d}.png'}", f"file:///{pg.as_posix()}?t={ms}"]
         subprocess.run([str(c) for c in cmd],capture_output=True, env=CHROME_ENV)
         _shutil.rmtree(ud,ignore_errors=True)
-    with ThreadPoolExecutor(max_workers=5) as ex: list(ex.map(one,range(ent)))
+    with ThreadPoolExecutor(max_workers=10) as ex: list(ex.map(one,range(ent)))
     if ent>=nfull:
         frames_to_mp4(fd,nfull,out)
     else:

@@ -15,6 +15,7 @@ of a 1920x1080 frame -> 710 x 989 px at (58, 45). Rendered at device-scale-facto
 """
 import os, sys, subprocess, shutil
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = Path(__file__).parent
 SB = Path(r"C:\Users\Rohit-ATR456\AppData\Local\Temp\claude\a361d6b5e9404c4f\78d2b4b8-bd94-4bef-a646-52231aa5b58e\scratchpad\sb_img")
@@ -226,14 +227,18 @@ def render_card(name, out_dir):
     html = work / f"{name}.html"
     html.write_text(page(name), encoding="utf-8")
     nframes = int(round(ENTRANCE_MS/1000*FPS)) + 1
-    for i in range(nframes):
+    def one(i):
         t = round(i*1000/FPS)
         png = out / f"{name}_{i:03d}.png"
+        ud = CHROME_TMP / f"_ud_{name}_{i}"   # unique profile per frame so parallel Chromes don't collide
         subprocess.run([CHROME,"--headless=new","--disable-gpu","--no-sandbox","--hide-scrollbars",
             "--force-device-scale-factor=2","--default-background-color=00000000",
-            f"--window-size={PW},{PH}","--virtual-time-budget=1500",*CHROME_QUIET,
+            f"--window-size={PW},{PH}","--virtual-time-budget=1500",f"--user-data-dir={ud}",*CHROME_QUIET,
             f"--screenshot={png}", f"file:///{html.as_posix()}?t={t}"],
             capture_output=True, env=CHROME_ENV)
+        shutil.rmtree(ud, ignore_errors=True)
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        list(ex.map(one, range(nframes)))
     print(f"{name}: {nframes} frames -> {out}")
     return nframes
 
